@@ -50,16 +50,16 @@ body { margin: 0 }
 @media (prefers-reduced-motion: reduce) { .rwin-kachi, .rwin-score, .rwin-ubatta, .rwin-beat, .rwin-plus, .rwin-net, .rwin-shadow, .rwin-card, .rwin-sunk, .rwin-gleam, .rwin-drop, .rwin-panel, .rwin-reel > span, .rwin-bar { animation: none } }
 </style>
 </helmet>
-<div ref="{{ root }}" data-pond="1" class="rtext" onAnimationStart="{{ cue }}" onAnimationEnd="{{ drip }}" style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #39422a">
+<div ref="{{ root }}" data-pond="1" class="rtext" onAnimationStart="{{ cue }}" onAnimationEnd="{{ drip }}" style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #39422a; {{ skin }}">
   <dc-import name="R-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
-  <dc-import name="R-Pond" rank="B" gem="A" floats="{{ floats }}" wide="{{ wide }}" hint-size="390px,844px"></dc-import>
+  <dc-import name="R-Pond" look="{{ look }}" rank="B" gem="A" floats="{{ floats }}" wide="{{ wide }}" hint-size="390px,844px"></dc-import>
 
   <!-- ネットと、相手のカード。ネットの絵は、枠の真ん中が (206, 262) -->
   <img src="../blob/fd5a2832.webp" alt="" aria-hidden="true" draggable="false" class="rwin-shadow" style="position: absolute; left: -9px; top: 122px; width: 440px; height: 744px">
   <img src="../blob/eb5d2f57.webp" alt="" aria-hidden="true" draggable="false" class="rwin-net" style="position: absolute; left: -9px; top: 122px; width: 440px; height: 744px">
   <div class="rwin-card" data-pond-float="0" style="position: absolute; left: 91px; top: 228px; width: 208px; height: 306px">
     <dc-import name="R-Card" rank="A" width="{{ 208 }}" photo="../blob/005040f5.webp" name-text="ニジマスハンター" hint-size="208px,306px"></dc-import>
-    <div aria-hidden="true" style="position: absolute; inset: 0; border-radius: 19px; overflow: hidden"><div class="rwin-sunk" style="position: absolute; inset: 0; background: linear-gradient(160deg, #6f7f45, #33502f)"></div><div class="rwin-gleam" style="position: absolute; left: 0; top: -20px; width: 110px; height: 350px; background: linear-gradient(104deg, transparent, rgba(255,255,255,.7) 50%, transparent)"></div></div>
+    <div aria-hidden="true" style="position: absolute; inset: 0; border-radius: 19px; overflow: hidden"><div class="rwin-sunk" style="position: absolute; inset: 0; background: linear-gradient(160deg, var(--rsunk1, #6f7f45), var(--rsunk2, #33502f))"></div><div class="rwin-gleam" style="position: absolute; left: 0; top: -20px; width: 110px; height: 350px; background: linear-gradient(104deg, transparent, rgba(255,255,255,.7) 50%, transparent)"></div></div>
   </div>
   <svg viewBox="0 0 390 844" aria-hidden="true" style="position: absolute; inset: 0; width: 390px; height: 844px; pointer-events: none; overflow: visible"><defs><radialGradient id="rwin-bead" cx=".36" cy=".30" r=".8"><stop offset="0" stop-color="#ffffff"></stop><stop offset=".45" stop-color="#eaf6ee" stop-opacity=".92"></stop><stop offset="1" stop-color="#b9d3b4" stop-opacity=".78"></stop></radialGradient></defs><sc-for list="{{ drops }}" as="d" hint-placeholder-count="0"><circle class="rwin-drop" cx="{{ d.x }}" cy="{{ d.y }}" r="{{ d.r }}" fill="url(#rwin-bead)" style="{{ d.css }}"></circle></sc-for></svg>
 
@@ -74,7 +74,7 @@ body { margin: 0 }
     <span class="rwin-plus" style="position: absolute; right: -2px; top: -16px; width: 116px; height: 54px; display: block"><span class="rplate is-red" style="display: flex; align-items: center; justify-content: center; width: 116px; height: 54px; padding-bottom: 3px; border-radius: 20px; font-size: 34px; transform: rotate(4deg)">+485</span></span>
   </div>
 
-  <div style="position: absolute; left: 12px; top: 722px"><dc-import name="R-Exit" hint-size="366px,76px"></dc-import></div>
+  <div style="position: absolute; left: 12px; top: 722px"><dc-import name="R-Exit" look="{{ look }}" hint-size="366px,76px"></dc-import></div>
 
   <!-- 勝ち！と、匹数 -->
   <h1 style="position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%)">勝ち！ Aランクのニジマスハンターのカードを奪った！</h1>
@@ -82,7 +82,7 @@ body { margin: 0 }
   <div class="rwin-score" style="position: absolute; left: 66px; top: 146px; width: 258px; height: 48px"><span class="rplate" style="display: flex; align-items: center; justify-content: center; gap: 11px; width: 258px; height: 48px; padding-bottom: 3px; border-radius: 18px; font-size: 17px; white-space: nowrap"><span>自分 <span style="font-size: 30px; line-height: 30px; color: #bb2a43">7</span> 匹</span><span style="color: #55634f">対</span><span>相手 <span style="font-size: 25px; line-height: 30px">5</span> 匹</span></span></div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"look":{"editor":"enum","options":["stone","sand","spring","pebble"],"default":"stone"},"$preview":{"width":390,"height":844}}'>
 // 影を落とす物 [左, 上, 幅, 高さ, 角の丸み, 傾き]。はじめがカード（.rwin-card の動きに、影がついてくる）
 const FLOATS = [[91, 228, 208, 306, 19, -4], [12, 616, 366, 94, 24], [12, 722, 366, 76, 26]], WIDE = [10, 560, 370, 60];
 // 動きが始まったときの波紋 [遅れ（ミリ秒）, x, y, 強さ]
@@ -93,6 +93,8 @@ const random = (seed) => () => (seed = seed * 16807 % 2147483647) / 2147483647;
 // 水しぶき：カードのふちから、外へ
 const DROPS = (() => { const r = random(23); return Array.from({ length: 30 }, (_, i) => { const a = i / 30 * 6.283 + r() * .3, c = Math.cos(a), s = Math.sin(a), far = 40 + r() * 70; return { x: +(195 + c * 96).toFixed(1), y: +(382 + s * 138).toFixed(1), r: +(2 + r() ** 2 * 6).toFixed(1), css: `--dx: ${(c * far).toFixed(0)}px; --dy: ${(s * far - 46).toFixed(0)}px; animation-delay: ${(1.34 + r() * .1).toFixed(2)}s` }; }); })();
 const SPOTS = (() => { const r = random(7); let d = ''; for (let i = 0; i < 60; i++) { const x = 6 + r() * 226, far = r() ** 1.7, y = i % 2 ? 4 + far * 15 : 60 - far * 14, s = .9 + r() * 1.2; d += `M${(x - s).toFixed(1)} ${y.toFixed(1)}a${s.toFixed(1)} ${s.toFixed(1)} 0 1 0 ${(2 * s).toFixed(1)} 0a${s.toFixed(1)} ${s.toFixed(1)} 0 1 0 ${(-2 * s).toFixed(1)} 0Z`; } return d; })();
+// 明るい背景（R2〜R4）では、見出しは濃い字、自分の行と切り替えは深い青緑、沈んだカードにかかる水の色も青緑にする
+const CLEAR = '--rink: #0f3a3a; --rhalo: 0 0 10px rgba(255,255,255,.75), 0 1px 0 rgba(255,255,255,.6); --rdeep1: #1c5552; --rdeep2: #0f3b3c; --rsunk1: #7cc3bb; --rsunk2: #2c7f82';
 class Component extends DCLogic {
   root = { current: null };
   timers = [];
@@ -101,7 +103,7 @@ class Component extends DCLogic {
   // すくい上げたあと、ネットから落ちるしずく。だんだん、間があく
   drip = (e) => { if (e.animationName === 'rwin-net') [300, 700, 1300, 2100, 3200, 4800].forEach((wait, i) => this.ring([wait, 120 + (i * 67) % 170, 470 + (i * 41) % 110, .42 - i * .04], true)); };
   componentWillUnmount() { this.timers.forEach(clearTimeout); }
-  renderVals() { return { root: this.root, cue: this.cue, drip: this.drip, floats: FLOATS, wide: WIDE, drops: DROPS, spots: SPOTS }; }
+  renderVals() { const look = this.props.look ?? 'stone'; return { look, skin: look === 'stone' ? '' : CLEAR, root: this.root, cue: this.cue, drip: this.drip, floats: FLOATS, wide: WIDE, drops: DROPS, spots: SPOTS }; }
 }
 </script>
 </body>

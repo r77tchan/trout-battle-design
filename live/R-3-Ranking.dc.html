@@ -23,9 +23,9 @@ button.rrank-tab { height: 40px; border-radius: 14px; font-size: 17px; line-heig
 button.rrank-tab[aria-pressed="true"] { background: #ffffff; color: #1c2a1d }
 </style>
 </helmet>
-<div data-pond="1" class="rtext" style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #39422a">
+<div data-pond="1" class="rtext" style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #39422a; {{ skin }}">
   <dc-import name="R-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
-  <dc-import name="R-Pond" rank="B" gem="D" floats="{{ floats }}" hint-size="390px,844px"></dc-import>
+  <dc-import name="R-Pond" look="{{ look }}" rank="B" gem="D" floats="{{ floats }}" hint-size="390px,844px"></dc-import>
 
   <!-- 上の人ほど大きい。流せる -->
   <div class="rrank-list" style="position: absolute; left: 0; right: 0; top: 112px; height: 492px; overflow-y: auto; overflow-x: hidden; -webkit-mask-image: linear-gradient(180deg, #000 0, #000 452px, transparent 492px); mask-image: linear-gradient(180deg, #000 0, #000 452px, transparent 492px)">
@@ -42,8 +42,8 @@ button.rrank-tab[aria-pressed="true"] { background: #ffffff; color: #1c2a1d }
     </ol>
   </div>
 
-  <h1 style="position: absolute; left: 18px; top: 54px; margin: 0; font-size: 31px; line-height: 46px; font-weight: 900; color: #ffffff; white-space: nowrap; text-shadow: 0 2px 3px rgba(10, 24, 10, .75), 0 0 16px rgba(10, 24, 10, .8)">ランキング</h1>
-  <div role="group" aria-label="順位の種類" style="position: absolute; left: 192px; top: 53px; width: 186px; height: 48px; box-sizing: border-box; padding: 4px; border-radius: 18px; background: #1f3320; box-shadow: 0 1px 3px rgba(12,28,14,.5); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr))"><button type="button" class="rhit rrank-tab" aria-pressed="true">レート</button><button type="button" class="rhit rrank-tab" aria-pressed="false">ポイント</button></div>
+  <h1 style="position: absolute; left: 18px; top: 54px; margin: 0; font-size: 31px; line-height: 46px; font-weight: 900; color: var(--rink, #ffffff); white-space: nowrap; text-shadow: var(--rhalo, 0 2px 3px rgba(10, 24, 10, .75), 0 0 16px rgba(10, 24, 10, .8))">ランキング</h1>
+  <div role="group" aria-label="順位の種類" style="position: absolute; left: 192px; top: 53px; width: 186px; height: 48px; box-sizing: border-box; padding: 4px; border-radius: 18px; background: var(--rdeep2, #1f3320); box-shadow: 0 1px 3px rgba(12,28,14,.5); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr))"><button type="button" class="rhit rrank-tab" aria-pressed="true">レート</button><button type="button" class="rhit rrank-tab" aria-pressed="false">ポイント</button></div>
 
   <!-- 自分。いつも、ここに見えている。自分の帯は、どの画面でも濃い緑 -->
   <div class="rrank-in" style="position: absolute; left: 12px; top: 618px; width: 366px; height: 88px; color: #ffffff; animation-delay: .55s">
@@ -54,10 +54,10 @@ button.rrank-tab[aria-pressed="true"] { background: #ffffff; color: #1c2a1d }
     <span style="position: absolute; right: 14px; top: 13px"><dc-import name="R-Stone" rank="B" size="{{ 62 }}" hint-size="62px,62px"></dc-import></span>
   </div>
 
-  <div style="position: absolute; left: 12px; top: 722px"><dc-import name="R-Exit" hint-size="366px,76px"></dc-import></div>
+  <div style="position: absolute; left: 12px; top: 722px"><dc-import name="R-Exit" look="{{ look }}" hint-size="366px,76px"></dc-import></div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"look":{"editor":"enum","options":["stone","sand","spring","pebble"],"default":"stone"},"$preview":{"width":390,"height":844}}'>
 const LIST = [
   ['ミノーのタケ', '12,840', 'S', '../blob/18fce3ee.webp'], ['クランク名人', '10,950', 'S', '../blob/e913056a.webp'], ['大物ねらい', '8,720', 'A', '../blob/22ba9908.webp'],
   ['朝イチ一番', '7,410', 'A', '../blob/fd7748e5.webp'], ['トラウト女子ゆい', '6,630', 'A', '../blob/7827121a.webp'], ['池のヌシ', '5,160', 'B', '../blob/bb0d810c.webp'],
@@ -66,7 +66,9 @@ const SIZE = { 1: { h: 98, big: 46, card: 56, nameSize: 22, rateSize: 29, badge:
 const ROWS = LIST.map(([name, rate, rank, photo], i) => { const z = SIZE[i ? rank : 1]; return { ...z, name, rate, rank, photo, place: i + 1, cardX: 88 - z.card / 2, cardY: (z.h - z.card * 1.291) / 2, textX: 88 + z.card / 2 + 14, badgeX: 52 - z.badge / 2, badgeY: (z.h - z.badge) / 2, wait: .05 + i * .08 }; });
 // 影は、動かない2枚だけ（一覧は流れるので、底の影はつけない）
 const FLOATS = [[12, 618, 366, 88, 22], [12, 722, 366, 76, 26]];
-class Component extends DCLogic { renderVals() { return { rows: ROWS, floats: FLOATS }; } }
+// 明るい背景（R2〜R4）では、見出しは濃い字、自分の行と切り替えは深い青緑、沈んだカードにかかる水の色も青緑にする
+const CLEAR = '--rink: #0f3a3a; --rhalo: 0 0 10px rgba(255,255,255,.75), 0 1px 0 rgba(255,255,255,.6); --rdeep1: #1c5552; --rdeep2: #0f3b3c; --rsunk1: #7cc3bb; --rsunk2: #2c7f82';
+class Component extends DCLogic { renderVals() { const look = this.props.look ?? 'stone'; return { look, skin: look === 'stone' ? '' : CLEAR, rows: ROWS, floats: FLOATS }; } }
 </script>
 </body>
 </html>

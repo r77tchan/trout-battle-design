@@ -20,10 +20,10 @@ body { margin: 0 }
 @media (prefers-reduced-motion: reduce) { .rranks-in { animation: none } }
 </style>
 </helmet>
-<div data-pond="1" class="rtext" style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #39422a">
+<div data-pond="1" class="rtext" style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #39422a; {{ skin }}">
   <dc-import name="R-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
-  <dc-import name="R-Pond" rank="B" gem="S" floats="{{ floats }}" hint-size="390px,844px"></dc-import>
-  <h1 style="position: absolute; left: 18px; top: 48px; margin: 0; font-size: 33px; line-height: 46px; font-weight: 900; color: #ffffff; text-shadow: 0 2px 3px rgba(10, 24, 10, .75), 0 0 16px rgba(10, 24, 10, .8)">ランク</h1>
+  <dc-import name="R-Pond" look="{{ look }}" rank="B" gem="S" floats="{{ floats }}" hint-size="390px,844px"></dc-import>
+  <h1 style="position: absolute; left: 18px; top: 48px; margin: 0; font-size: 33px; line-height: 46px; font-weight: 900; color: var(--rink, #ffffff); text-shadow: var(--rhalo, 0 2px 3px rgba(10, 24, 10, .75), 0 0 16px rgba(10, 24, 10, .8))">ランク</h1>
   <ol style="margin: 0; padding: 0; list-style: none">
     <sc-for list="{{ rows }}" as="r" hint-placeholder-count="5">
       <li class="rranks-in" data-pond-float="{{ r.at }}" style="position: absolute; left: 12px; top: {{ r.y }}px; width: 366px; height: {{ r.h }}px; animation-delay: {{ r.wait }}s; color: {{ r.ink }}">
@@ -39,10 +39,10 @@ body { margin: 0 }
       </li>
     </sc-for>
   </ol>
-  <div style="position: absolute; left: 12px; top: 722px"><dc-import name="R-Exit" back="{{ true }}" hint-size="366px,76px"></dc-import></div>
+  <div style="position: absolute; left: 12px; top: 722px"><dc-import name="R-Exit" look="{{ look }}" back="{{ true }}" hint-size="366px,76px"></dc-import></div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"look":{"editor":"enum","options":["stone","sand","spring","pebble"],"default":"stone"},"$preview":{"width":390,"height":844}}'>
 // 上のランクほど、帯も石も大きい。自分のランクだけ、濃い緑の帯（自分の帯は、どの画面でも濃い緑）
 const LIST = [
   { rank: 'S', min: '10,000', name: 'ミノーのタケ', y: 100, h: 126, badge: 108, title: 29, num: 25, card: 72 },
@@ -53,7 +53,9 @@ const LIST = [
 ];
 const ROWS = LIST.map((r, i) => { const me = !!r.me, head = me ? 98 : r.h; return { ...r, at: i, me, head, ink: me ? '#ffffff' : '#1c2a1d', soft: me ? '#cfdcc4' : '#55634f', badgeX: 66 - r.badge / 2, badgeY: (head - r.badge) / 2 + (me ? 2 : 0), cardX: 56 - r.card / 2, cardY: (head - r.card * 1.291) / 2 + (me ? 3 : 0), wait: .05 + (4 - i) * .09 }; });
 const FLOATS = [...LIST.map((r) => [12, r.y, 366, r.h, 22]), [12, 722, 366, 76, 26]];
-class Component extends DCLogic { renderVals() { return { rows: ROWS, floats: FLOATS }; } }
+// 明るい背景（R2〜R4）では、見出しは濃い字、自分の行と切り替えは深い青緑、沈んだカードにかかる水の色も青緑にする
+const CLEAR = '--rink: #0f3a3a; --rhalo: 0 0 10px rgba(255,255,255,.75), 0 1px 0 rgba(255,255,255,.6); --rdeep1: #1c5552; --rdeep2: #0f3b3c; --rsunk1: #7cc3bb; --rsunk2: #2c7f82';
+class Component extends DCLogic { renderVals() { const look = this.props.look ?? 'stone'; return { look, skin: look === 'stone' ? '' : CLEAR, rows: ROWS, floats: FLOATS }; } }
 </script>
 </body>
 </html>
