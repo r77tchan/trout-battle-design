@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ホーム（U2 厚いボタン）</title>
+<script src="./parts-U2.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@600;700;800&family=LINE+Seed+JP:wght@700;800&display=swap" rel="stylesheet">
+<style>
+body { margin: 0 }
+/* 白い字に、濃いふち */
+.uout { color: #ffffff; paint-order: stroke fill; -webkit-text-stroke: 5px #0a2470; stroke-linejoin: round }
+@keyframes uarena-shine { 0%, 64% { transform: translateX(-140px) skewX(-18deg) } 86%, 100% { transform: translateX(420px) skewX(-18deg) } }
+.uarena-shine { animation: uarena-shine 4.6s ease-in-out infinite }
+@media (prefers-reduced-motion: reduce) { .uarena-shine { animation: none; transform: translateX(-140px) } }
+</style>
+</helmet>
+<!-- 濃い青の地に、厚みのある板。持ち物（奪ったカード、お題のルーレット）が、板から飛び出す -->
+<div class="tlook" data-look="arena" style="position: relative; width: 390px; height: 844px; overflow: hidden; font-weight: 800">
+  <dc-import name="T-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+  <dc-import name="T-Ground" look="arena" hint-size="390px,844px"></dc-import>
+
+  <!-- ランク、レート、順位と、次のランクまでの棒 -->
+  <a href="U2-3-Ranking.dc.html" draggable="false" class="thit" aria-label="{{ d.say }}" style="position: absolute; left: 14px; top: 46px; width: 296px; height: 84px"><span style="position: absolute; left: 34px; top: 8px; width: 258px; height: 68px; border-radius: 18px; background: #0a2470; box-shadow: inset 0 3px 0 rgba(3,10,44,.6), 0 2px 0 rgba(130,190,255,.55)"></span>
+    <span style="position: absolute; left: 92px; top: 13px; right: 16px; display: flex; align-items: center; gap: 16px; font-size: 14px; line-height: 14px; color: #b9d6ff; white-space: nowrap"><span style="display: flex; flex-direction: column; gap: 4px">レート<span class="tnum" style="font-size: 28px; line-height: 23px; font-weight: 800; color: #ffffff">{{ d.rate }}</span></span><span style="display: flex; flex-direction: column; gap: 4px">順位<span class="tnum" style="font-size: 28px; line-height: 23px; font-weight: 800; color: #ffffff">{{ d.place }}<span style="font-size: 16px; line-height: 16px">位</span></span></span><svg viewBox="0 0 12 20" aria-hidden="true" class="ticon" style="width: 9px; height: 16px; flex: none; stroke-width: 3; color: #b9d6ff; margin-left: auto"><path d="M2 2 10 10 2 18"></path></svg></span>
+    <span style="position: absolute; left: 88px; right: 44px; top: 60px; height: 11px; border-radius: 6px; background: #04134a"><span style="display: block; width: {{ d.done }}%; min-width: 11px; height: 11px; border-radius: 6px; background: linear-gradient(180deg, #ffef8a, #ffbf1a 55%, #f39a00)"></span></span>
+    <sc-if value="{{ d.next }}" hint-placeholder-val="{{ true }}"><span style="position: absolute; right: 8px; top: 48px"><dc-import name="U-Medal" rank="{{ d.next }}" size="{{ 34 }}" hint-size="34px,34px"></dc-import></span></sc-if>
+    <span style="position: absolute; left: -4px; top: -2px"><dc-import name="U-Medal" rank="{{ rank }}" size="{{ 90 }}" hint-size="90px,90px"></dc-import></span></a>
+  <button type="button" class="thit" aria-label="設定" style="position: absolute; right: 14px; top: 58px; width: 60px; height: 60px"><dc-import name="U-Plate" kind="blue-small" hint-size="60px,60px"></dc-import><svg viewBox="0 0 24 24" aria-hidden="true" style="position: absolute; left: 14px; top: 11px; width: 32px; height: 32px; fill: #ffffff; filter: drop-shadow(0 2px 0 rgba(8,30,100,.6))"><path fill-rule="evenodd" d="M10.300 2H13.700L14.300 4.600A7.800 7.800 0 0 1 16.400 5.800L18.900 5 20.600 7.900 18.700 9.700A8 8 0 0 1 18.700 12.200L20.600 14.100 18.900 17 16.400 16.200A7.800 7.800 0 0 1 14.300 17.400L13.700 20H10.300L9.700 17.400A7.800 7.800 0 0 1 7.600 16.200L5.100 17 3.400 14.100 5.300 12.200A8 8 0 0 1 5.300 9.700L3.400 7.900 5.100 5 7.600 5.800A7.800 7.800 0 0 1 9.700 4.600ZM12 7.600A3.400 3.400 0 1 0 12 14.400 3.400 3.400 0 0 0 12 7.600Z" transform="translate(0 1)"></path></svg></button>
+
+  <!-- 自分のカード -->
+  <div style="position: absolute; left: 53px; top: 146px"><dc-import name="T-Flip" rank="{{ rank }}" width="{{ 284 }}" flipped="{{ flipped }}" set="U2" hint-size="284px,417px"></dc-import></div>
+
+  <!-- 行き先 -->
+  <button type="button" class="thit" aria-label="{{ d.cardsSay }}" style="position: absolute; left: 20px; top: 612px; width: 170px; height: 88px"><dc-import name="U-Plate" kind="blue-tile" hint-size="170px,88px"></dc-import>
+    <sc-for list="{{ taken }}" as="t" hint-placeholder-count="3"><span style="position: absolute; left: {{ t.x }}px; top: {{ t.y }}px; transform: rotate({{ t.lean }}deg); border-radius: 6px; box-shadow: 0 0 0 1.500px #0a1f63, 0 3px 5px rgba(4,16,60,.5)"><dc-import name="T-Card" mini="{{ true }}" rank="{{ t.rank }}" photo="{{ t.photo }}" width="{{ 56 }}" hint-size="56px,74px"></dc-import></span></sc-for>
+    <span style="position: absolute; right: 12px; top: 13px; display: flex; flex-direction: column; align-items: flex-end; gap: 5px; white-space: nowrap"><span class="uout" style="font-size: 18px; line-height: 24px">カード</span><span class="uout tnum" style="font-size: 25px; line-height: 26px; font-weight: 800; letter-spacing: 0">{{ d.cards }}<span style="font-size: 16px">枚</span></span></span></button>
+  <button type="button" class="thit" aria-label="{{ d.pointsSay }}" style="position: absolute; right: 20px; top: 612px; width: 170px; height: 88px"><dc-import name="U-Plate" kind="blue-tile" hint-size="170px,88px"></dc-import><span style="position: absolute; left: 1px; top: -8px"><dc-import name="U-Wheel" size="{{ 68 }}" hint-size="68px,68px"></dc-import></span>
+    <span style="position: absolute; right: 10px; top: 13px; display: flex; flex-direction: column; align-items: flex-end; gap: 5px; white-space: nowrap"><span class="uout" style="font-size: 18px; line-height: 24px">お題</span><span class="uout tnum" style="font-size: 24px; line-height: 26px; font-weight: 800; letter-spacing: -.02em">{{ d.points }}<span style="font-size: 13px; letter-spacing: -.05em">ポイント</span></span></span></button>
+  <button type="button" class="thit" aria-label="対戦する" style="position: absolute; left: 20px; top: 712px; width: 350px; height: 98px"><dc-import name="U-Plate" kind="go-sun" hint-size="350px,98px"></dc-import><span aria-hidden="true" style="position: absolute; left: 3px; top: 3px; width: 344px; height: 83px; border-radius: 24px; overflow: hidden"><span class="uarena-shine" style="position: absolute; left: 0; top: 0; width: 70px; height: 83px; background: linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent)"></span></span><svg viewBox="0 0 350 98" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 350px; height: 98px"><g text-anchor="middle" style="font-family: 'LINE Seed JP', 'Hiragino Sans', sans-serif; font-weight: 800; font-size: 45px; letter-spacing: .02em; font-feature-settings: 'palt'"><text x="175" y="63" fill="#7a3500" stroke="#7a3500" stroke-width="9" stroke-linejoin="round">対戦する</text><text x="175" y="59" fill="#ffffff" stroke="#7a3500" stroke-width="8" stroke-linejoin="round" paint-order="stroke">対戦する</text></g></svg></button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"rank":{"editor":"enum","options":["S","A","B","C","D"],"default":"B"},"flipped":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+// 見本の人の、レート、順位、奪ったカードの枚数、お題のポイント、棒の進み（%）、次のランク（戦績は T-Back、写真と名前は T-Card）
+const DATA = { S: ['12,840', 1, 48, 350, 100, ''], A: ['6,630', 5, 21, 120, 16, 'S'], B: ['4,280', 12, 3, 86, 43, 'A'], C: ['1,640', 31, 2, 40, 32, 'B'], D: ['120', 58, 1, 10, 12, 'C'] };
+// 奪ったカード（新しい順）：ランクと写真
+const P = { hunter: ['A', '../blob/005040f5.webp'], cat: ['S', '../blob/e913056a.webp'], brown: ['A', '../blob/22ba9908.webp'], sunday: ['C', '../blob/daa31ed5.webp'], ren: ['D', '../blob/1ac70184.webp'], nushi: ['B', '../blob/bb0d810c.webp'] };
+const TAKEN = { S: ['cat', 'brown', 'hunter'], A: ['brown', 'nushi', 'sunday'], B: ['hunter', 'sunday', 'ren'], C: ['ren', 'nushi'], D: ['nushi'] };
+const SPOT = { 1: [[20, -18, -4]], 2: [[36, -15, 7], [8, -17, -7]], 3: [[44, -14, 9], [22, -20, 0], [0, -14, -9]] };   // 枚数ごとの、板から飛び出す場所（左、上、傾き）。新しいカードほど手前
+class Component extends DCLogic {
+  renderVals() {
+    const rank = this.props.rank ?? 'B', [rate, place, cards, points, done, next] = DATA[rank], own = TAKEN[rank];
+    return { rank, flipped: !!this.props.flipped, taken: own.map((k, i) => ({ rank: P[k][0], photo: P[k][1], x: SPOT[own.length][i][0], y: SPOT[own.length][i][1], lean: SPOT[own.length][i][2] })).reverse(),
+      d: { rate, place, cards, points, done, next, say: `${rank}ランク、レート ${rate}、順位 ${place}位。ランキングへ`, cardsSay: `カード ${cards}枚`, pointsSay: `お題 ${points}ポイント` } };
+  }
+}
+</script>
+</body>
+</html>
