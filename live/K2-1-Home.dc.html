@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ホーム（K2 箔のカード）</title>
+<script src="./parts-K2.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@700;800&family=Saira:ital,wdth,wght@1,100,800&display=swap" rel="stylesheet">
+<style>
+body { margin: 0 }
+.k2home-reset { margin: 0; padding: 0; border: 0; background: none; -webkit-appearance: none; appearance: none; font: inherit; color: inherit; text-decoration: none; cursor: pointer; text-align: left }
+.k2home-num { font-family: 'Saira', 'LINE Seed JP', sans-serif; font-style: italic; font-weight: 800; letter-spacing: -.01em }
+/* 札の中の、ラベルと数 */
+.k2home-stat { position: absolute; top: 10px; height: 61px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; color: #ffffff }
+.k2home-stat > span { font-size: 15px; line-height: 17px; color: #ffffff }
+.k2home-stat > b { height: 34px; font-size: 18px; line-height: 34px; font-weight: 800; white-space: nowrap; text-shadow: 0 2px 0 var(--k2-ui-edge) }
+.k2home-stat b.k2home-num, .k2home-stat i { font-size: 32px }
+/* カードの動き：浮く → 回る（押すと裏返る。横に滑らせると、指についてくる）の順に入れ子 */
+@keyframes k2home-float { from { transform: translateY(2px) } to { transform: translateY(-5px) } }
+.k2home-float { animation: k2home-float 3.6s ease-in-out infinite alternate }
+.k2home-grab { --k2x: 0; --k2y: 0; transform-style: preserve-3d; user-select: none; -webkit-user-select: none; transition: --k2x .5s ease-out }
+.k2home-flip { transform-style: preserve-3d; transition: transform .7s cubic-bezier(.3, 1.25, .5, 1) }
+.k2home-stage[data-drag="1"] .k2home-flip, .k2home-stage[data-drag="1"] .k2home-grab { transition: none }
+/* 表と裏は、紙の厚みの分だけ離す（同じ面に重なると、裏のボタンが押せなくなる） */
+.k2home-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden }
+.k2home-press:active { transform: translateY(2px) }
+@media (prefers-reduced-motion: reduce) { .k2home-float { animation: none } .k2home-flip, .k2home-grab { transition: none } }
+</style>
+</helmet>
+<div class="k2-{{ rank }}" style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #bfeefa; color: #06235e; font-family: 'LINE Seed JP', 'Hiragino Sans', sans-serif; font-weight: 800">
+  <dc-import name="K2-Theme" hint-size="0px,0px"></dc-import>
+  <dc-import name="K2-Scene" rank="{{ rank }}" hint-size="390px,844px"></dc-import>
+
+  <!-- カード -->
+  <div class="k2home-stage" ref="{{ stage }}" style="position: absolute; left: 25px; top: 139px; width: 340px; height: 498px;">
+    <!-- 水の底に落ちる影。カードと一緒に回る -->
+    <div style="position: absolute; inset: 0; perspective: 1100px"><div class="k2home-flip" style="position: absolute; inset: 0; transform: rotateY({{ turn }}deg)"><div aria-hidden="true" style="position: absolute; left: 12px; right: 12px; top: 60px; bottom: 14px; border-radius: 26px; box-shadow: 0 46px 12px 0 rgba(0, 40, 104, .5), 0 14px 44px 14px rgba(0, 84, 168, .4)"></div></div></div>
+    <div class="k2home-float" style="position: absolute; inset: 0; perspective: 1100px">
+      <div class="k2home-grab" ref="{{ grab }}" onPointerDown="{{ spin.down }}" onPointerMove="{{ spin.move }}" onPointerUp="{{ spin.up }}" onPointerCancel="{{ spin.up }}" onClickCapture="{{ spin.guard }}" style="position: absolute; inset: 0; touch-action: pan-y">
+        <div class="k2home-flip" style="position: absolute; inset: 0; transform: rotateY({{ turn }}deg)">
+          <div class="k2home-face" style="transform: translateZ(1px); pointer-events: {{ frontHit }}">
+            <button type="button" class="k2home-reset" onClick="{{ flip }}" tabindex="{{ frontTab }}" aria-label="カードを裏返す" style="display: block; width: 340px; height: 498px">
+              <dc-import name="K2-Card" rank="{{ rank }}" hint-size="340px,498px"></dc-import>
+            </button>
+          </div>
+          <div class="k2home-face" style="transform: rotateY(180deg) translateZ(1px); pointer-events: {{ backHit }}; visibility: {{ backSeen }}; transition: visibility 0s {{ backWait }}">
+            <!-- 裏の、ボタンでない所を押しても、表に戻る -->
+            <button type="button" class="k2home-reset" onClick="{{ flip }}" tabindex="-1" aria-hidden="true" style="position: absolute; inset: 0; width: 340px; height: 498px"></button>
+            <dc-import name="K2-Back" rank="{{ rank }}" hint-size="340px,498px"></dc-import>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 上の札：ランク・レート・順位。押すと、順位の画面 -->
+  <a href="K2-3-Ranking.dc.html" draggable="false" class="k2home-reset k2home-press" aria-label="{{ d.say }}" style="position: absolute; left: 10px; top: 54px; width: 312px; height: 78px">
+    <span style="position: absolute; left: 30px; top: 4px"><dc-import name="K2-Plate" w="{{ 282 }}" h="{{ 74 }}" r="{{ 19 }}" hint-size="282px,74px"></dc-import></span>
+    <span style="position: absolute; left: 225px; top: 20px; width: 1.5px; height: 42px; background: #8fd0ff; opacity: .7"></span>
+    <span class="k2home-stat" style="left: 108px; width: 116px"><span>レート</span><b class="k2home-num">{{ d.rate }}</b></span>
+    <span class="k2home-stat" style="left: 226px; width: 80px"><span>順位</span><b><i class="k2home-num">{{ d.place }}</i>位</b></span>
+    <span style="position: absolute; left: -10px; top: -22px"><dc-import name="K2-Badge" rank="{{ rank }}" size="{{ 122 }}" hint-size="122px,122px"></dc-import></span>
+  </a>
+
+  <!-- 設定 -->
+  <button type="button" class="k2home-reset k2home-press" aria-label="設定" style="position: absolute; left: 328px; top: 66px; width: 52px; height: 58px">
+    <span style="position: absolute; left: 1px; top: 0"><dc-import name="K2-Plate" w="{{ 50 }}" h="{{ 54 }}" r="{{ 16 }}" rich="{{ false }}" hint-size="50px,54px"></dc-import></span>
+    <svg viewBox="0 0 52 58" aria-hidden="true" style="position: absolute; inset: 0; width: 52px; height: 58px"><path transform="translate(12 12.5) scale(1.18)" fill="#ffffff" fill-rule="evenodd" d="{{ gear }}"></path></svg>
+  </button>
+
+  <!-- 裏返す／表に戻す -->
+  <button type="button" class="k2home-reset k2home-press" onClick="{{ flip }}" style="position: absolute; left: 113px; top: 625px; width: 164px; height: 46px; display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 23px; background: linear-gradient(180deg, #ffffff 0%, #dff3ff 100%); box-shadow: inset 0 -3px 0 #a9d6f8, 0 0 0 2px #0a3fa8, 0 6px 10px rgba(0, 60, 130, .35); color: #0a3aa0; font-size: 18px">
+    <svg viewBox="0 0 24 24" aria-hidden="true" style="width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round"><path d="M4 11A8 8 0 0 1 18.5 7M20 13A8 8 0 0 1 5.5 17M19 2.8V7.2H14.6M5 21.2V16.8H9.4"></path></svg>
+    <sc-if value="{{ isFront }}" hint-placeholder-val="{{ true }}"><span>裏返す</span></sc-if>
+    <sc-if value="{{ isBack }}" hint-placeholder-val="{{ false }}"><span>表に戻す</span></sc-if>
+  </button>
+
+  <div style="position: absolute; left: 0; top: 695px"><dc-import name="K2-Menu" current="ホーム" hint-size="390px,132px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"rank":{"editor":"enum","options":["S","A","B","C","D"],"default":"B"},"flipped":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+// 見本の人の、レートと順位（戦績は K2-Back、写真と名前は K2-Card）
+const DATA = { S: ['12,840', 1], A: ['6,630', 5], B: ['4,280', 12], C: ['1,640', 31], D: ['120', 58] };
+const GEAR = 'M10 1.5H14L14.6 4.4 16.9 5.4 19.4 3.8 22.2 6.6 20.6 9.1 21.5 11.3V12.7L20.6 14.9 22.2 17.4 19.4 20.2 16.9 18.6 14.6 19.6 14 22.5H10L9.4 19.6 7.1 18.6 4.6 20.2 1.8 17.4 3.4 14.9 2.5 12.7V11.3L3.4 9.1 1.8 6.6 4.6 3.8 7.1 5.4 9.4 4.4ZM12 8.2A3.8 3.8 0 1 0 12 15.8 3.8 3.8 0 0 0 12 8.2Z';
+
+// カードを、指で回す。K1〜K4 と L のホームで、同じもの（直すときは、全部）。押したときは、ふつうに裏返る。
+// 横に滑らせると、カードがついてきて、半分近くまで回すか、速くはじくと裏返る。足りなければ戻る。縦に滑らせたときは、ページが流れる。
+// マウスを乗せただけでは動かない（本番のスマホにない動きを、見せる画面だけに入れない）
+class Spin {
+  constructor(o) { this.o = o; this.hold = null; this.swallow = false; }  // o：rest()＝いまの角度、pose(角度, 滑らせている間か)、turn(角度)＝裏返った、grip(つかんだか)
+  down = (e) => {
+    if (e.button || this.hold) return;
+    const deg = this.o.rest(); this.hold = { id: e.pointerId, x: e.clientX, from: deg, deg, speed: 0, at: e.timeStamp, drag: false }; this.o.grip?.(true);
+  };
+  move = (e) => {
+    const h = this.hold; if (!h || e.pointerId !== h.id) return;
+    if (!h.drag) {
+      const dx = e.clientX - h.x; if (Math.abs(dx) < 8) return;
+      h.drag = true; h.x += Math.sign(dx) * 8; e.currentTarget.setPointerCapture(h.id);   // 動き出しで、飛ばないように
+    }
+    const deg = h.from + Math.max(-180, Math.min(180, (e.clientX - h.x) / 250 * 180)), dt = Math.max(1, e.timeStamp - h.at);
+    h.speed = h.speed * 0.4 + (deg - h.deg) / dt * 0.6; h.deg = deg; h.at = e.timeStamp;
+    this.o.pose(deg, true);
+  };
+  up = (e) => {
+    const h = this.hold; if (!h || e.pointerId !== h.id) return;
+    this.hold = null; this.o.grip?.(false); if (!h.drag) return;
+    this.swallow = true; setTimeout(() => { this.swallow = false; }, 60);
+    const gone = h.deg - h.from, speed = e.timeStamp - h.at > 80 ? 0 : h.speed;   // 止めてから離したら、はじいたことにしない
+    const over = e.type === 'pointerup' && (Math.abs(gone) > 80 || (Math.abs(speed) > 0.3 && speed * gone > 0)), to = over ? h.from + Math.sign(gone) * 180 : h.from;
+    this.o.pose(to, false); if (over) this.o.turn(to);
+  };
+  guard = (e) => { if (this.swallow) { this.swallow = false; e.stopPropagation(); e.preventDefault(); } };   // 滑らせたあとの「押した」は、数えない
+}
+const isBack = (deg) => Math.abs(deg / 180) % 2 === 1;
+class Component extends DCLogic {
+  state = { angle: null };
+  stage = { current: null };
+  grab = { current: null };
+  angle = () => this.state.angle ?? (this.props.flipped ? 180 : 0);
+  spin = new Spin({
+    rest: this.angle, turn: (angle) => this.setState({ angle }),
+    pose: (deg, drag) => {
+      const stage = this.stage.current, back = this.grab.current.firstElementChild.lastElementChild;
+      stage.dataset.drag = drag ? '1' : '0'; if (!drag) stage.offsetWidth;
+      stage.querySelectorAll('.k2home-flip').forEach((el) => { el.style.transform = `rotateY(${deg}deg)`; });   // カードと影
+      this.grab.current.style.setProperty('--k2x', drag ? Math.sin(deg * Math.PI / 180).toFixed(3) : 0);
+      if (drag) back.style.visibility = 'visible'; else setTimeout(() => { if (!this.spin.hold) back.style.visibility = isBack(this.angle()) ? 'visible' : 'hidden'; }, 720);
+    },
+  });
+  renderVals() {
+    const rank = this.props.rank ?? 'B', turn = this.angle(), back = isBack(turn), [rate, place] = DATA[rank];
+    return {
+      rank, isBack: back, isFront: !back, turn,
+      flip: () => this.setState({ angle: turn + (back ? -180 : 180) }),
+      frontHit: back ? 'none' : 'auto', frontTab: back ? -1 : 0, backHit: back ? 'auto' : 'none', backSeen: back ? 'visible' : 'hidden', backWait: back ? '0s' : '.7s',
+      d: { rate, place, say: `${rank}ランク、レート ${rate}、順位 ${place}位。順位の画面へ` },
+      stage: this.stage, grab: this.grab, spin: this.spin, gear: GEAR,
+    };
+  }
+}
+</script>
+</body>
+</html>

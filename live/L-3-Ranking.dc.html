@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ランキング（L）</title>
+<script src="./parts-L.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Kanit:ital,wght@1,800&family=M+PLUS+1:wght@800;900&display=swap" rel="stylesheet">
+<style>
+body { margin: 0 }
+.lrank-num { font-family: 'Kanit', 'M PLUS 1', sans-serif; font-style: italic; font-weight: 800; letter-spacing: -.02em }
+/* 上から順に、右から滑り込む。1回だけ */
+@keyframes lrank-in { from { opacity: 0; transform: translateX(90px) } to { opacity: 1; transform: none } }
+.lrank-in { animation: lrank-in .34s cubic-bezier(.2, .9, .3, 1) both }
+@media (prefers-reduced-motion: reduce) { .lrank-in { animation: none } }
+.lrank-list { scrollbar-width: none } .lrank-list::-webkit-scrollbar { display: none }
+.lrank-tab { position: absolute; top: 0; height: 46px; margin: 0; padding: 0; border: 0; background: none; -webkit-appearance: none; appearance: none; font: inherit; font-size: 17px; line-height: 46px; text-align: center; cursor: pointer; -webkit-tap-highlight-color: transparent }
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #0a4fe0; color: #ffffff; font-family: 'M PLUS 1', 'Hiragino Sans', sans-serif; font-weight: 900">
+  <dc-import name="L-Field" whole="{{ true }}" hint-size="390px,844px"></dc-import>
+
+  <!-- 一覧。上の人ほど、板も字も大きい -->
+  <div class="lrank-list" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; overflow-y: auto; overflow-x: hidden; box-sizing: border-box; padding: 122px 0 252px">
+    <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 9px">
+      <sc-for list="{{ rows }}" as="r" hint-placeholder-count="6">
+        <li class="lrank-in" style="position: relative; height: {{ r.h }}px; animation-delay: {{ r.wait }}s">
+          <span style="position: absolute; left: -14px; top: 0"><dc-import name="L-Bar" rank="{{ r.rank }}" w="{{ 398 }}" h="{{ r.h }}" rays="{{ r.top }}" hint-size="398px,76px"></dc-import></span>
+          <span class="lrank-num" style="position: absolute; left: 8px; top: 0; width: 46px; text-align: center; font-size: {{ r.big }}px; line-height: {{ r.h }}px; text-shadow: 0 3px 0 rgba(1, 10, 50, .55)">{{ r.place }}</span>
+          <span style="position: absolute; left: 60px; top: {{ r.cardY }}px; transform: rotate(-5deg)"><dc-import name="L-Card" rank="{{ r.rank }}" photo="{{ r.photo }}" name-text="{{ r.name }}" width="{{ r.card }}" hint-size="50px,74px"></dc-import></span>
+          <span style="position: absolute; left: {{ r.textX }}px; top: 0; height: {{ r.h }}px; display: flex; flex-direction: column; justify-content: center; white-space: nowrap; text-shadow: 0 2px 0 rgba(1, 10, 50, .55)"><span style="font-size: {{ r.nameSize }}px; line-height: 1.35">{{ r.name }}</span><span style="display: flex; align-items: baseline; gap: 6px; font-size: 14px; line-height: 1.05">レート<span class="lrank-num" style="font-size: {{ r.rateSize }}px">{{ r.rate }}</span></span></span>
+          <span style="position: absolute; right: {{ r.badgeX }}px; top: {{ r.badgeY }}px"><dc-import name="L-Badge" rank="{{ r.rank }}" size="{{ r.badge }}" hint-size="86px,86px"></dc-import></span>
+        </li>
+      </sc-for>
+    </ol>
+  </div>
+
+  <!-- 見出しと、切り替え。一覧は、この下をくぐる -->
+  <div style="position: absolute; left: 0; top: 0; width: 390px; height: 112px">
+    <svg viewBox="0 0 390 112" aria-hidden="true" style="position: absolute; inset: 0; width: 390px; height: 112px"><defs><linearGradient id="lrank-head" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a49e8"></stop><stop offset=".78" stop-color="#0b5df2"></stop><stop offset="1" stop-color="#0b5df2" stop-opacity="0"></stop></linearGradient></defs><rect width="390" height="112" fill="url(#lrank-head)"></rect></svg>
+    <svg viewBox="0 0 390 120" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 390px; height: 120px; pointer-events: none"><g transform="translate(14 90) rotate(-4) skewX(-10)" font-family="Dela Gothic One, Hiragino Sans, sans-serif" font-weight="400" font-size="32" stroke-linejoin="round"><text y="4" fill="#021348" stroke="#021348" stroke-width="11">ランキング</text><text fill="#021a6e" stroke="#021a6e" stroke-width="11">ランキング</text><text fill="#ffffff">ランキング</text></g></svg>
+  <h1 style="position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%)">ランキング</h1>
+    <div role="group" aria-label="順位の種類" style="position: absolute; left: 194px; top: 52px; width: 188px; height: 46px">
+      <svg viewBox="0 0 188 46" aria-hidden="true" style="position: absolute; inset: 0; width: 188px; height: 46px; overflow: visible"><path d="M10 0H188L178 46H0Z" transform="translate(0 4)" fill="#011048" opacity=".5"></path><path d="M10 0H188L178 46H0Z" fill="#bff2ff"></path><path d="M99 2.500H185L176 43.500H90Z" fill="#02165e"></path><path d="M12 2.500H97L88 43.500H3Z" fill="#ffffff"></path></svg>
+      <button type="button" class="lrank-tab" aria-pressed="true" style="left: 2px; width: 94px; color: #0a3aa0">レート</button>
+      <button type="button" class="lrank-tab" aria-pressed="false" style="left: 94px; width: 88px; color: #ffffff">ポイント</button>
+    </div>
+  </div>
+
+  <!-- 出口 -->
+  <div style="position: absolute; left: 0; top: 692px"><dc-import name="L-Exit" hint-size="390px,440px"></dc-import></div>
+
+  <!-- 自分。いつも、ここに見えている -->
+  <svg viewBox="0 0 390 150" aria-hidden="true" style="position: absolute; left: 0; top: 574px; width: 390px; height: 150px; pointer-events: none"><defs><linearGradient id="lrank-foot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d78f4" stop-opacity="0"></stop><stop offset=".32" stop-color="#0d78f4" stop-opacity=".94"></stop><stop offset=".72" stop-color="#0c6cf0" stop-opacity=".94"></stop><stop offset="1" stop-color="#0c6cf0" stop-opacity="0"></stop></linearGradient></defs><path d="M0 0H390V122L340 150H0Z" fill="url(#lrank-foot)"></path></svg>
+  <div class="lrank-in" style="position: absolute; left: 0; top: 612px; width: 390px; height: 92px; color: #06235e; animation-delay: .34s">
+    <span style="position: absolute; left: -16px; top: 0"><dc-import name="L-Bar" rank="B" own="{{ true }}" w="{{ 404 }}" h="{{ 92 }}" hint-size="404px,92px"></dc-import></span>
+    <span style="position: absolute; left: 10px; top: 0; font-size: 17px; line-height: 92px; white-space: nowrap"><span class="lrank-num" style="font-size: 38px">12</span>位</span>
+    <span style="position: absolute; left: 80px; top: 3px; transform: rotate(-5deg)"><dc-import name="L-Card" rank="B" width="58" hint-size="58px,86px"></dc-import></span>
+    <span style="position: absolute; left: 148px; top: 0; height: 92px; display: flex; flex-direction: column; justify-content: center; white-space: nowrap"><span style="font-size: 18px; line-height: 1.35">スプーンのヒロシ</span><span style="display: flex; align-items: baseline; gap: 6px; font-size: 14px; line-height: 1.05">レート<span class="lrank-num" style="font-size: 31px; color: #0a47d0">4,280</span></span></span>
+    <span style="position: absolute; right: -2px; top: 6px"><dc-import name="L-Badge" rank="B" size="{{ 80 }}" hint-size="80px,80px"></dc-import></span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+// 見本の人：[名前, レート, ランク, 写真]
+const PEOPLE = [
+  ['ミノーのタケ', '12,840', 'S', '../blob/18fce3ee.webp'],
+  ['クランク名人', '10,950', 'S', '../blob/e913056a.webp'],
+  ['大物ねらい', '8,720', 'A', '../blob/22ba9908.webp'],
+  ['朝イチ一番', '7,410', 'A', '../blob/fd7748e5.webp'],
+  ['トラウト女子ゆい', '6,630', 'A', '../blob/7827121a.webp'],
+  ['池のヌシ', '5,160', 'B', '../blob/bb0d810c.webp'],
+];
+// 1位・2位・3位から下で、大きさを変える
+const SIZE = [
+  { h: 116, card: 80, big: 62, nameSize: 22, rateSize: 33, badge: 104, textX: 148, badgeX: -4 },
+  { h: 94, card: 64, big: 50, nameSize: 20, rateSize: 31, badge: 96, textX: 136, badgeX: 0 },
+  { h: 78, card: 53, big: 40, nameSize: 18, rateSize: 26, badge: 80, textX: 126, badgeX: 6 },
+];
+class Component extends DCLogic {
+  renderVals() {
+    return { rows: PEOPLE.map(([name, rate, rank, photo], i) => { const s = SIZE[Math.min(i, 2)]; return { ...s, name, rate, rank, photo, place: i + 1, top: i === 0, wait: (i * 0.055).toFixed(3), cardY: Math.round((s.h - s.card * 482 / 326) / 2) - 1, badgeY: Math.round((s.h - s.badge) / 2) }; }) };
+  }
+}
+</script>
+</body>
+</html>

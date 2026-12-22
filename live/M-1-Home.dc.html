@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ホーム（M ステッカーだらけのタックルボックス）</title>
+<script src="./parts-M.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@900&family=Mochiy+Pop+One&family=Titan+One&display=swap" rel="stylesheet">
+<style>
+body { margin: 0 }
+.mhome-hit { margin: 0; padding: 0; border: 0; background: none; -webkit-appearance: none; appearance: none; font: inherit; color: inherit; text-decoration: none; cursor: pointer; text-align: left; -webkit-tap-highlight-color: transparent }
+.mhome-hit:active .mhome-press, .mhome-press.mhome-hit:active { transform: scale(.96) }
+.mhome-press { transition: transform .12s ease-out }
+.mhome-num { font-family: 'Titan One', 'M PLUS Rounded 1c', sans-serif; font-weight: 400 }
+/* 道具箱に貼る、黒いラベル。押せる所の名前は、これで書く */
+.mhome-label { box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 5px; border-radius: 7px; background: linear-gradient(180deg, #2a353f 0%, #141b22 46%, #0c1116 100%); box-shadow: 0 0 0 1px #05080b, inset 0 1.500px 0 rgba(255,255,255,.28), 0 3px 4px rgba(0, 30, 44, .5); color: #ffffff; white-space: nowrap }
+/* カード：ふたに貼りついている → つかむと、はがれて浮く → 回る（押すと裏返る。横に滑らせると、指についてくる） */
+.mhome-grab { transform-style: preserve-3d; touch-action: pan-y; user-select: none; -webkit-user-select: none; transition: transform .22s ease-out }
+.mhome-root[data-up="1"] .mhome-grab { transform: scale(1.035) }
+.mhome-turn { --lx: 0; transform-style: preserve-3d; transition: transform .6s cubic-bezier(.3, 1.25, .5, 1), --lx .6s ease-out }
+.mhome-root[data-drag="1"] .mhome-turn { transition: none }
+.mhome-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden }
+.mhome-air { opacity: 0; transition: opacity .22s ease-out }
+.mhome-root[data-up="1"] .mhome-air { opacity: .55 }
+@media (prefers-reduced-motion: reduce) { .mhome-grab, .mhome-turn, .mhome-air, .mhome-press { transition: none } }
+</style>
+</helmet>
+<div ref="{{ root }}" class="mhome-root" data-up="{{ up }}" style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #0b0f14; color: #ffffff; font-family: 'M PLUS Rounded 1c', 'Hiragino Maru Gothic ProN', sans-serif; font-weight: 900">
+  <dc-import name="M-Lid" box="{{ box }}" hint-size="390px,844px"></dc-import>
+  <dc-import name="M-Stickers" rank="{{ rank }}" hint-size="390px,844px"></dc-import>
+
+  <!-- 自分のカード。いちばん大きいステッカー -->
+  <div style="position: absolute; left: 47px; top: 112px; width: 300px; height: 424px; transform: rotate(-2.500deg)">
+    <div aria-hidden="true" class="mhome-air" style="position: absolute; inset: 0; perspective: 1100px; pointer-events: none"><div class="mhome-turn" style="position: absolute; inset: 0; transform: rotateY({{ turn }}deg)"><div style="position: absolute; left: 0; right: 0; top: 22px; bottom: 12px; border-radius: 24px; background: #00222f; filter: blur(14px)"></div></div></div>
+    <div style="position: absolute; inset: 0; perspective: 1100px">
+      <div class="mhome-grab" ref="{{ grab }}" onPointerDown="{{ spin.down }}" onPointerMove="{{ spin.move }}" onPointerUp="{{ spin.up }}" onPointerCancel="{{ spin.up }}" onClickCapture="{{ spin.guard }}" style="position: absolute; inset: 0">
+        <div class="mhome-turn" style="position: absolute; inset: 0; transform: rotateY({{ turn }}deg)">
+          <div class="mhome-face" style="transform: translateZ(1px); pointer-events: {{ frontHit }}">
+            <button type="button" class="mhome-hit" onClick="{{ flip }}" tabindex="{{ frontTab }}" aria-label="カードを裏返す" style="position: relative; display: block; width: 300px; height: 424px">
+              <dc-import name="M-Card" rank="{{ rank }}" hint-size="300px,424px"></dc-import>
+              <span style="position: absolute; right: 70px; top: 24px; height: 38px; padding: 0 13px 0 10px; display: flex; align-items: center; gap: 5px; border-radius: 19px; background: rgba(6, 18, 26, .8); font-size: 17px; white-space: nowrap"><svg viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round"><path d="M4 11A8 8 0 0 1 18.5 7M20 13A8 8 0 0 1 5.500 17M19 2.800V7.200H14.600M5 21.200V16.800H9.400"></path></svg>裏返す</span>
+            </button>
+          </div>
+          <div class="mhome-face" style="transform: rotateY(180deg) translateZ(1px); pointer-events: {{ backHit }}; visibility: {{ backSeen }}; transition: visibility 0s {{ backWait }}">
+            <button type="button" class="mhome-hit" onClick="{{ flip }}" tabindex="-1" aria-hidden="true" style="position: absolute; inset: 0; width: 300px; height: 424px"></button>
+            <div style="position: absolute; inset: 0; pointer-events: none"><dc-import name="M-Back" rank="{{ rank }}" flip="{{ flip }}" hint-size="300px,424px"></dc-import></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ランク・レート・順位。押すと、順位の画面。押せるのは、章と札の見えている所だけ（下の「裏返す」に、かぶせない） -->
+  <a href="M-3-Ranking.dc.html" draggable="false" class="mhome-hit" aria-label="{{ d.say }}" style="position: absolute; left: 4px; top: 46px; width: 304px; height: 108px; clip-path: polygon(-10px -20px, 320px -20px, 320px 82px, 122px 88px, 122px 130px, -10px 130px)">
+    <span class="mhome-press" style="position: absolute; inset: 0; display: block">
+      <span style="position: absolute; left: 58px; top: 6px; width: 246px; height: 68px; box-sizing: border-box; padding: 5px 13px 0 {{ d.left }}px; display: flex; justify-content: space-between; border: 5px solid #ffffff; border-radius: 16px; background: linear-gradient(180deg, #1d3440, #0a1a23); box-shadow: 0 1.500px 0 #a9bcc4, 0 5px 4px rgba(0, 42, 58, .45); transform: rotate(-1.500deg)">
+        <span style="display: block"><span style="display: block; font-size: 14px; line-height: 17px">レート</span><span class="mhome-num" style="display: block; height: 32px; font-size: {{ d.big }}px; line-height: 32px; color: #ffe04a">{{ d.rate }}</span></span>
+        <span style="display: block"><span style="display: block; font-size: 14px; line-height: 17px">順位</span><span style="display: flex; align-items: baseline; height: 32px; font-size: 16px; line-height: 32px"><span class="mhome-num" style="font-size: 28px">{{ d.place }}</span>位</span></span>
+      </span>
+      <span style="position: absolute; left: -2px; top: -6px; transform: rotate(-7deg)"><dc-import name="M-Rank" rank="{{ rank }}" size="{{ 118 }}" hint-size="118px,118px"></dc-import></span>
+    </span>
+  </a>
+  <button type="button" class="mhome-hit" style="position: absolute; right: 8px; top: 54px; width: 60px; height: 60px"><span class="mhome-label mhome-press" style="width: 60px; height: 60px; flex-direction: column; gap: 1px; font-size: 14px; line-height: 17px"><svg viewBox="0 0 24 24" aria-hidden="true" style="width: 27px; height: 27px; fill: currentColor"><path fill-rule="evenodd" d="M10 1.500H14L14.600 4.400 16.900 5.400 19.400 3.800 22.200 6.600 20.600 9.100 21.500 11.300V12.700L20.600 14.900 22.200 17.400 19.400 20.200 16.900 18.600 14.600 19.600 14 22.500H10L9.400 19.600 7.100 18.600 4.600 20.200 1.800 17.400 3.400 14.900 2.500 12.700V11.300L3.400 9.100 1.800 6.600 4.600 3.800 7.100 5.400 9.400 4.400ZM12 8.200A3.800 3.800 0 1 0 12 15.800 3.800 3.800 0 0 0 12 8.200Z"></path></svg>設定</span></button>
+
+  <!-- 奪ったカード（絵は M-Stickers）と、お題 -->
+  <button type="button" class="mhome-hit" style="position: absolute; left: 6px; top: 540px; width: 238px; height: 106px"><span class="mhome-label mhome-press" style="position: absolute; left: 50px; bottom: 4px; width: 138px; height: 40px; font-size: 20px; transform: rotate(-1.500deg)">カード<span style="margin-left: 3px"><span class="mhome-num" style="font-size: 25px; color: #ffe04a">{{ d.cards }}</span><span style="margin-left: 2px; font-size: 17px">枚</span></span></span></button>
+  <button type="button" class="mhome-hit" style="position: absolute; left: 238px; top: 520px; width: 148px; height: 126px"><span class="mhome-press" style="position: absolute; inset: 0; display: block"><span style="position: absolute; left: 20px; top: -8px; transform: rotate(7deg)"><dc-import name="M-Wheel" hint-size="120px,126px"></dc-import></span><span class="mhome-label" style="position: absolute; right: 0; bottom: 4px; width: 148px; height: 40px; gap: 0; font-size: 19px; transform: rotate(1.500deg)">お題<span class="mhome-num" style="margin: 0 3px 0 7px; font-size: {{ d.small }}px; color: #ffe04a">{{ d.points }}</span><span style="font-size: 14px; letter-spacing: -.1em">ポイント</span></span></span></button>
+
+  <!-- 留め具。対戦する -->
+  <div style="position: absolute; left: 26px; top: 652px"><dc-import name="M-Battle" tone="{{ tone }}" hint-size="338px,168px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"rank":{"editor":"enum","options":["S","A","B","C","D"],"default":"B"},"flipped":{"editor":"boolean","default":false},"box":{"editor":"enum","options":["青緑","黄","赤","青"],"default":"青緑"},"$preview":{"width":390,"height":844}}'>
+// 見本の人の、レート、順位、奪ったカードの枚数、お題のポイント（戦績は M-Back、写真と名前は M-Card、貼ってあるカードは M-Stickers）
+const DATA = { S: ['12,840', 1, 48, 350], A: ['6,630', 5, 21, 120], B: ['4,280', 12, 3, 86], C: ['1,640', 31, 2, 40], D: ['120', 58, 1, 10] };
+// 箱の色に合わせた、留め具の色
+const TONE = { '青緑': '朱', '黄': '黒', '赤': '黒', '青': '橙' };
+// カードを、指で回す。K1〜K4 と L と M のホームで、同じもの（直すときは、全部）。押したときは、ふつうに裏返る。
+// 横に滑らせると、カードがついてきて、半分近くまで回すか、速くはじくと裏返る。足りなければ戻る。縦に滑らせたときは、ページが流れる。
+// マウスを乗せただけでは動かない（本番のスマホにない動きを、見せる画面だけに入れない）
+class Spin {
+  constructor(o) { this.o = o; this.hold = null; this.swallow = false; }  // o：rest()＝いまの角度、pose(角度, 滑らせている間か)、turn(角度)＝裏返った、grip(つかんだか)
+  down = (e) => {
+    if (e.button || this.hold) return;
+    const deg = this.o.rest(); this.hold = { id: e.pointerId, x: e.clientX, from: deg, deg, speed: 0, at: e.timeStamp, drag: false }; this.o.grip?.(true);
+  };
+  move = (e) => {
+    const h = this.hold; if (!h || e.pointerId !== h.id) return;
+    if (!h.drag) {
+      const dx = e.clientX - h.x; if (Math.abs(dx) < 8) return;
+      h.drag = true; h.x += Math.sign(dx) * 8; e.currentTarget.setPointerCapture(h.id);   // 動き出しで、飛ばないように
+    }
+    const deg = h.from + Math.max(-180, Math.min(180, (e.clientX - h.x) / 250 * 180)), dt = Math.max(1, e.timeStamp - h.at);
+    h.speed = h.speed * 0.4 + (deg - h.deg) / dt * 0.6; h.deg = deg; h.at = e.timeStamp;
+    this.o.pose(deg, true);
+  };
+  up = (e) => {
+    const h = this.hold; if (!h || e.pointerId !== h.id) return;
+    this.hold = null; this.o.grip?.(false); if (!h.drag) return;
+    this.swallow = true; setTimeout(() => { this.swallow = false; }, 60);
+    const gone = h.deg - h.from, speed = e.timeStamp - h.at > 80 ? 0 : h.speed;   // 止めてから離したら、はじいたことにしない
+    const over = e.type === 'pointerup' && (Math.abs(gone) > 80 || (Math.abs(speed) > 0.3 && speed * gone > 0)), to = over ? h.from + Math.sign(gone) * 180 : h.from;
+    this.o.pose(to, false); if (over) this.o.turn(to);
+  };
+  guard = (e) => { if (this.swallow) { this.swallow = false; e.stopPropagation(); e.preventDefault(); } };   // 滑らせたあとの「押した」は、数えない
+}
+const isBack = (deg) => Math.abs(deg / 180) % 2 === 1;
+class Component extends DCLogic {
+  state = { angle: null };
+  root = { current: null };
+  grab = { current: null };
+  angle = () => this.state.angle ?? (this.props.flipped ? 180 : 0);
+  // はがれて浮いているか：つかんでいる間と、裏を見ている間。表に戻すと、また貼りつく
+  lift = (on) => { this.root.current.dataset.up = on || isBack(this.angle()) ? '1' : '0'; };
+  spin = new Spin({
+    rest: this.angle, turn: (angle) => this.setState({ angle }), grip: (on) => { if (on) this.lift(true); else setTimeout(() => { if (!this.spin.hold) this.lift(false); }, 420); },
+    pose: (deg, drag) => {
+      const card = this.grab.current.firstElementChild, back = card.lastElementChild;
+      this.root.current.dataset.drag = drag ? '1' : '0'; if (!drag) card.offsetWidth;
+      this.root.current.querySelectorAll('.mhome-turn').forEach((el) => { el.style.transform = `rotateY(${deg}deg)`; });   // カードと、影
+      card.style.setProperty('--lx', Math.sin(deg * Math.PI / 180).toFixed(3));
+      if (drag) back.style.visibility = 'visible'; else setTimeout(() => { if (!this.spin.hold) back.style.visibility = isBack(this.angle()) ? 'visible' : 'hidden'; }, 620);
+    },
+  });
+  flip = () => { const now = this.angle(); this.setState({ angle: now + (isBack(now) ? -180 : 180) }); };
+  renderVals() {
+    const rank = this.props.rank ?? 'B', box = this.props.box ?? '青緑', turn = this.angle(), back = isBack(turn), [rate, place, cards, points] = DATA[rank];
+    return { rank, box, tone: TONE[box], turn, up: back ? '1' : '0', flip: this.flip, spin: this.spin, root: this.root, grab: this.grab,
+      frontHit: back ? 'none' : 'auto', frontTab: back ? -1 : 0, backHit: back ? 'auto' : 'none', backSeen: back ? 'visible' : 'hidden', backWait: back ? '0s' : '.6s',
+      d: { rate, place, cards, points, big: rate.length > 5 ? 28 : 34, left: rank === 'S' ? 66 : 60, small: points > 99 ? 21 : 25, say: `${rank}ランク、レート ${rate}、順位 ${place}位。順位の画面へ` } };
+  }
+}
+</script>
+</body>
+</html>

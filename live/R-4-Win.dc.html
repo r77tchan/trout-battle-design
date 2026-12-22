@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>勝ちの結果（R　ネットですくう）</title>
+<script src="./parts-R.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+<style>
+body { margin: 0 }
+@property --lift { syntax: '<number>'; inherits: false; initial-value: 1 }
+/* 3.4秒ほどで、1回だけ。要素には終わりの形を書いて、動きの側に始まりの形を書く。
+   .1 勝ち！ → .6 ネットが、沈んでいる相手のカードの下へ入る → 1.3 水からすくい上げる → 1.85 奪った！ → 2.35 レート
+   波紋は、動きが始まったのを受けて出す（下の CUES） */
+@keyframes rwin-slap { 0% { opacity: 0; transform: scale(2.1) } 55% { opacity: 1; transform: scale(.93) } 100% { transform: none } }
+.rwin-kachi { transform-origin: 195px 92px; animation: rwin-slap .36s cubic-bezier(.5, 0, .7, 1) .1s both }
+.rwin-score { animation: rwin-slap .28s cubic-bezier(.5, 0, .7, 1) .38s both }
+.rwin-ubatta { animation: rwin-slap .32s cubic-bezier(.5, 0, .7, 1) 1.85s both }
+.rwin-beat { animation: rwin-slap .28s cubic-bezier(.5, 0, .7, 1) 2.12s both }
+.rwin-plus { animation: rwin-slap .3s cubic-bezier(.5, 0, .7, 1) 3.05s both }
+/* ネット：右下から水の中を進んで、カードの下へ → すくい上げる */
+@keyframes rwin-net { 0% { transform: translate(330px, 640px) rotate(26deg) scale(.9); animation-timing-function: cubic-bezier(.25, .5, .35, 1) } 40% { transform: translate(4px, 8px) rotate(3deg) scale(.9); animation-timing-function: ease-in-out } 58% { transform: translate(-2px, 14px) rotate(2deg) scale(.885); animation-timing-function: cubic-bezier(.3, 0, .25, 1) } 82% { transform: translate(0, -10px) rotate(-2.500deg) scale(1.07); animation-timing-function: ease-in-out } 100% { transform: none } }
+.rwin-net { transform-origin: 206px 262px; animation: rwin-net 1.15s linear .6s both }
+@keyframes rwin-shadow { 0% { transform: translate(342px, 658px) rotate(26deg) scale(.9); opacity: .5; animation-timing-function: cubic-bezier(.25, .5, .35, 1) } 40% { transform: translate(16px, 26px) rotate(3deg) scale(.9); opacity: .5; animation-timing-function: ease-in-out } 58% { transform: translate(10px, 32px) rotate(2deg) scale(.885); opacity: .5; animation-timing-function: cubic-bezier(.3, 0, .25, 1) } 82% { transform: translate(50px, 66px) rotate(-2.500deg) scale(1.1); opacity: .34; animation-timing-function: ease-in-out } 100% { transform: translate(40px, 56px) scale(1.04); opacity: .38 } }
+.rwin-shadow { transform-origin: 206px 262px; transform: translate(40px, 56px) scale(1.04); opacity: .38; animation: rwin-shadow 1.15s linear .6s both }
+/* 相手のカード：水に沈んでいて、すくわれて上がる */
+@keyframes rwin-card { 0%, 52% { transform: translateY(6px) rotate(7deg) scale(.86); --lift: .7; animation-timing-function: ease-in-out } 60% { transform: translateY(12px) rotate(6deg) scale(.845); --lift: .7; animation-timing-function: cubic-bezier(.3, 0, .25, 1) } 86% { transform: translateY(-12px) rotate(-6deg) scale(1.08); --lift: 2.900; animation-timing-function: ease-in-out } 100% { transform: rotate(-4deg); --lift: 2.400 } }
+.rwin-card { --lift: 2.400; transform: rotate(-4deg); animation: rwin-card 1.65s linear .1s both }
+@keyframes rwin-sunk { 0%, 74% { opacity: .62 } 100% { opacity: 0 } }
+.rwin-sunk { opacity: 0; animation: rwin-sunk 1.62s linear both }
+@keyframes rwin-gleam { from { transform: translateX(-260px) } to { transform: translateX(300px) } }
+.rwin-gleam { transform: translateX(300px); animation: rwin-gleam .7s ease-out 1.6s backwards }
+/* 水しぶき */
+@keyframes rwin-drop { 0% { transform: none; opacity: 0 } 6% { opacity: 1; animation-timing-function: cubic-bezier(.1, .7, .4, 1) } 55% { transform: translate(var(--dx), var(--dy)); opacity: 1; animation-timing-function: ease-in } 100% { transform: translate(calc(var(--dx) * 1.35), calc(var(--dy) + 90px)) scale(.6); opacity: 0 } }
+.rwin-drop { opacity: 0; animation: rwin-drop .8s linear 1.36s }
+@keyframes rwin-panel { from { opacity: 0; transform: translateY(70px) } to { opacity: 1; transform: none } }
+.rwin-panel { animation: rwin-panel .36s cubic-bezier(.2, .9, .3, 1) 2.35s both }
+.rwin-reel { position: relative; display: inline-block; height: 1em; line-height: 1em; vertical-align: -.12em; clip-path: inset(.05em -.1em 0); -webkit-text-fill-color: transparent }
+.rwin-reel > span { position: absolute; left: 0; top: 0; -webkit-text-fill-color: #1c2a1d; animation: rwin-reel .85s cubic-bezier(.3, .1, .2, 1) 2.5s backwards }
+.rwin-reel i { display: block; height: 1em; font-style: normal }
+@keyframes rwin-reel { from { transform: translateY(0) } }
+.rwin-bar { animation: rwin-bar .85s cubic-bezier(.3, .1, .2, 1) 2.5s backwards }
+@keyframes rwin-bar { from { transform: scaleX(.616) } }
+@media (prefers-reduced-motion: reduce) { .rwin-kachi, .rwin-score, .rwin-ubatta, .rwin-beat, .rwin-plus, .rwin-net, .rwin-shadow, .rwin-card, .rwin-sunk, .rwin-gleam, .rwin-drop, .rwin-panel, .rwin-reel > span, .rwin-bar { animation: none } }
+</style>
+</helmet>
+<div ref="{{ root }}" data-pond="1" class="rtext" onAnimationStart="{{ cue }}" onAnimationEnd="{{ drip }}" style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #39422a">
+  <dc-import name="R-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+  <dc-import name="R-Pond" rank="B" gem="A" floats="{{ floats }}" wide="{{ wide }}" hint-size="390px,844px"></dc-import>
+
+  <!-- ネットと、相手のカード。ネットの絵は、枠の真ん中が (206, 262) -->
+  <img src="../blob/fd5a2832.webp" alt="" aria-hidden="true" draggable="false" class="rwin-shadow" style="position: absolute; left: -9px; top: 122px; width: 440px; height: 744px">
+  <img src="../blob/eb5d2f57.webp" alt="" aria-hidden="true" draggable="false" class="rwin-net" style="position: absolute; left: -9px; top: 122px; width: 440px; height: 744px">
+  <div class="rwin-card" data-pond-float="0" style="position: absolute; left: 91px; top: 228px; width: 208px; height: 306px">
+    <dc-import name="R-Card" rank="A" width="{{ 208 }}" photo="../blob/005040f5.webp" name-text="ニジマスハンター" hint-size="208px,306px"></dc-import>
+    <div aria-hidden="true" style="position: absolute; inset: 0; border-radius: 19px; overflow: hidden"><div class="rwin-sunk" style="position: absolute; inset: 0; background: linear-gradient(160deg, #6f7f45, #33502f)"></div><div class="rwin-gleam" style="position: absolute; left: 0; top: -20px; width: 110px; height: 350px; background: linear-gradient(104deg, transparent, rgba(255,255,255,.7) 50%, transparent)"></div></div>
+  </div>
+  <svg viewBox="0 0 390 844" aria-hidden="true" style="position: absolute; inset: 0; width: 390px; height: 844px; pointer-events: none; overflow: visible"><defs><radialGradient id="rwin-bead" cx=".36" cy=".30" r=".8"><stop offset="0" stop-color="#ffffff"></stop><stop offset=".45" stop-color="#eaf6ee" stop-opacity=".92"></stop><stop offset="1" stop-color="#b9d3b4" stop-opacity=".78"></stop></radialGradient></defs><sc-for list="{{ drops }}" as="d" hint-placeholder-count="0"><circle class="rwin-drop" cx="{{ d.x }}" cy="{{ d.y }}" r="{{ d.r }}" fill="url(#rwin-bead)" style="{{ d.css }}"></circle></sc-for></svg>
+
+  <div class="rwin-ubatta" style="position: absolute; left: 76px; top: 424px; width: 238px; height: 66px"><div class="rplate is-red" style="position: relative; width: 238px; height: 66px; border-radius: 22px; overflow: hidden; display: flex; align-items: center; justify-content: center; padding-bottom: 3px; font-size: 44px; white-space: nowrap; transform: rotate(-5deg)"><svg viewBox="0 0 238 66" aria-hidden="true" style="position: absolute; inset: 0; width: 238px; height: 66px"><path d="{{ spots }}" fill="#4a0d1c" fill-opacity=".34"></path></svg><span style="position: relative">奪った！</span></div></div>
+  <div class="rwin-beat" style="position: absolute; left: 8px; top: 552px; width: 198px; height: 54px"><span class="rplate" style="position: absolute; left: 22px; top: 5px; width: 176px; height: 44px; border-radius: 16px; padding: 0 0 2px 41px; display: flex; align-items: center; font-size: 17px; white-space: nowrap">ランクに勝った！</span><span style="position: absolute; left: 0; top: -4px"><dc-import name="R-Stone" rank="A" size="{{ 62 }}" hint-size="62px,62px"></dc-import></span></div>
+
+  <!-- レート -->
+  <div class="rwin-panel" data-pond-float="1" style="position: absolute; left: 12px; top: 616px; width: 366px; height: 94px"><div class="rplate" style="position: absolute; inset: 0; border-radius: 24px"></div>
+    <span style="position: absolute; left: 20px; top: 8px; display: flex; align-items: baseline; gap: 8px; font-size: 15px; line-height: 44px; white-space: nowrap"><span style="color: #55634f">レート</span><span style="font-size: 23px; color: #55634f">3,795</span><svg viewBox="0 0 12 16" aria-hidden="true" style="width: 11px; height: 15px"><path d="M2 2 10 8 2 14Z" fill="#c62f48" stroke="#c62f48" stroke-width="2" stroke-linejoin="round"></path></svg><span role="text" aria-label="4,280" style="font-size: 39px"><span class="rwin-reel">4<span style="transform: translateY(-1em)"><i>3</i><i>4</i></span></span>,<span class="rwin-reel">2<span style="transform: translateY(-5em)"><i>7</i><i>8</i><i>9</i><i>0</i><i>1</i><i>2</i></span></span><span class="rwin-reel">8<span style="transform: translateY(-9em)"><i>9</i><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i></span></span><span class="rwin-reel">0<span style="transform: translateY(-15em)"><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>0</i></span></span></span></span>
+    <span style="position: absolute; left: 20px; top: 56px; font-size: 15px; line-height: 26px; white-space: nowrap">Aランクまで あと <span style="font-size: 21px; color: #bb2a43">1,720</span></span>
+    <span aria-hidden="true" style="position: absolute; left: 206px; top: 63px; width: 140px; height: 13px; border-radius: 7px; overflow: hidden; background: #dbe3ca"><span class="rwin-bar" style="display: block; width: 43%; height: 13px; border-radius: 7px; transform-origin: 0 50%; background: #1f58cf"></span></span>
+    <span class="rwin-plus" style="position: absolute; right: -2px; top: -16px; width: 116px; height: 54px; display: block"><span class="rplate is-red" style="display: flex; align-items: center; justify-content: center; width: 116px; height: 54px; padding-bottom: 3px; border-radius: 20px; font-size: 34px; transform: rotate(4deg)">+485</span></span>
+  </div>
+
+  <div style="position: absolute; left: 12px; top: 722px"><dc-import name="R-Exit" hint-size="366px,76px"></dc-import></div>
+
+  <!-- 勝ち！と、匹数 -->
+  <h1 style="position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%)">勝ち！ Aランクのニジマスハンターのカードを奪った！</h1>
+  <svg viewBox="0 0 390 170" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 390px; height: 170px; overflow: visible; pointer-events: none"><g class="rwin-kachi"><g transform="translate(206 122) rotate(-3)" font-family="'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', sans-serif" font-weight="900" font-size="96" text-anchor="middle" stroke-linejoin="round"><text fill="#14260f" stroke="#14260f" stroke-width="16" opacity=".42" transform="translate(4 9)">勝ち！</text><text fill="#c62f48" stroke="#c62f48" stroke-width="16">勝ち！</text><text fill="#ffffff">勝ち！</text></g></g></svg>
+  <div class="rwin-score" style="position: absolute; left: 66px; top: 146px; width: 258px; height: 48px"><span class="rplate" style="display: flex; align-items: center; justify-content: center; gap: 11px; width: 258px; height: 48px; padding-bottom: 3px; border-radius: 18px; font-size: 17px; white-space: nowrap"><span>自分 <span style="font-size: 30px; line-height: 30px; color: #bb2a43">7</span> 匹</span><span style="color: #55634f">対</span><span>相手 <span style="font-size: 25px; line-height: 30px">5</span> 匹</span></span></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+// 影を落とす物 [左, 上, 幅, 高さ, 角の丸み, 傾き]。はじめがカード（.rwin-card の動きに、影がついてくる）
+const FLOATS = [[91, 228, 208, 306, 19, -4], [12, 616, 366, 94, 24], [12, 722, 366, 76, 26]], WIDE = [10, 560, 370, 60];
+// 動きが始まったときの波紋 [遅れ（ミリ秒）, x, y, 強さ]
+const CUES = {
+  'rwin-kachi': [[180, 195, 95, .7]], 'rwin-net': [[0, 370, 620, .9], [130, 300, 520, .9], [270, 225, 420, .8], [720, 195, 380, 1.5], [780, 95, 300, .8], [800, 305, 460, .8], [860, 130, 520, .7], [900, 290, 260, .7]], 'rwin-ubatta': [[170, 195, 456, .6]],
+};
+const random = (seed) => () => (seed = seed * 16807 % 2147483647) / 2147483647;
+// 水しぶき：カードのふちから、外へ
+const DROPS = (() => { const r = random(23); return Array.from({ length: 30 }, (_, i) => { const a = i / 30 * 6.283 + r() * .3, c = Math.cos(a), s = Math.sin(a), far = 40 + r() * 70; return { x: +(195 + c * 96).toFixed(1), y: +(382 + s * 138).toFixed(1), r: +(2 + r() ** 2 * 6).toFixed(1), css: `--dx: ${(c * far).toFixed(0)}px; --dy: ${(s * far - 46).toFixed(0)}px; animation-delay: ${(1.34 + r() * .1).toFixed(2)}s` }; }); })();
+const SPOTS = (() => { const r = random(7); let d = ''; for (let i = 0; i < 60; i++) { const x = 6 + r() * 226, far = r() ** 1.7, y = i % 2 ? 4 + far * 15 : 60 - far * 14, s = .9 + r() * 1.2; d += `M${(x - s).toFixed(1)} ${y.toFixed(1)}a${s.toFixed(1)} ${s.toFixed(1)} 0 1 0 ${(2 * s).toFixed(1)} 0a${s.toFixed(1)} ${s.toFixed(1)} 0 1 0 ${(-2 * s).toFixed(1)} 0Z`; } return d; })();
+class Component extends DCLogic {
+  root = { current: null };
+  timers = [];
+  ring = ([wait, x, y, power], calm) => this.timers.push(setTimeout(() => this.root.current?.dispatchEvent(new CustomEvent('pond', { detail: { x, y, power, calm } })), wait));
+  cue = (e) => { const list = CUES[e.target.classList?.[0]] ?? CUES[[...(e.target.classList ?? [])].find((c) => CUES[c])]; if (list && e.animationName !== 'rwin-drop') list.forEach((c) => this.ring(c)); };
+  // すくい上げたあと、ネットから落ちるしずく。だんだん、間があく
+  drip = (e) => { if (e.animationName === 'rwin-net') [300, 700, 1300, 2100, 3200, 4800].forEach((wait, i) => this.ring([wait, 120 + (i * 67) % 170, 470 + (i * 41) % 110, .42 - i * .04], true)); };
+  componentWillUnmount() { this.timers.forEach(clearTimeout); }
+  renderVals() { return { root: this.root, cue: this.cue, drip: this.drip, floats: FLOATS, wide: WIDE, drops: DROPS, spots: SPOTS }; }
+}
+</script>
+</body>
+</html>

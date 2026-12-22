@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ホーム（L 画面の半分が対戦）</title>
+<script src="./parts-L.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Kanit:ital,wght@1,800&family=M+PLUS+1:wght@800;900&display=swap" rel="stylesheet">
+<style>
+body { margin: 0 }
+.lhome-hit { margin: 0; padding: 0; border: 0; background: none; -webkit-appearance: none; appearance: none; font: inherit; color: inherit; text-decoration: none; cursor: pointer; text-align: left; -webkit-tap-highlight-color: transparent }
+.lhome-num { font-family: 'Kanit', 'M PLUS 1', sans-serif; font-style: italic; font-weight: 800; letter-spacing: -.02em }
+/* 右上の、控えめな入口 */
+.lhome-side { position: absolute; top: 52px; width: 50px; height: 64px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 14px; line-height: 18px; color: #ffffff }
+.lhome-side svg { width: 29px; height: 29px; fill: currentColor; filter: drop-shadow(0 2px 0 #052a9a) }
+.lhome-side span { text-shadow: 0 2px 0 #052a9a }
+.lhome-side:active, .lhome-rate:active { transform: translateY(2px) }
+/* カード：投げ出された角度 → 浮く → つかむと少し持ち上がる → 回る（押すと裏返る。横に滑らせると、指についてくる） */
+@keyframes lhome-float { from { transform: translateY(3px) } to { transform: translateY(-5px) } }
+.lhome-float { animation: lhome-float 2.9s ease-in-out infinite alternate }
+.lhome-grab { transform-style: preserve-3d; touch-action: pan-y; user-select: none; -webkit-user-select: none; transition: transform .18s ease-out }
+.lhome-grab[data-hold="1"] { transform: scale(1.025) }
+.lhome-turn { --lx: 0; transform-style: preserve-3d; transition: transform .6s cubic-bezier(.3, 1.25, .5, 1), --lx .6s ease-out }
+.lhome-root[data-drag="1"] .lhome-turn { transition: none }
+.lhome-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden }
+@media (prefers-reduced-motion: reduce) { .lhome-float { animation: none } .lhome-grab, .lhome-turn { transition: none } }
+</style>
+</helmet>
+<div ref="{{ root }}" class="lhome-root" style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #06309c; color: #ffffff; font-family: 'M PLUS 1', 'Hiragino Sans', sans-serif; font-weight: 900">
+  <dc-import name="L-Field" hint-size="390px,844px"></dc-import>
+
+  <!-- 下半分：対戦する -->
+  <div style="position: absolute; left: 0; top: 398px; pointer-events: none"><dc-import name="L-Seam" hint-size="390px,440px"></dc-import></div>
+  <div style="position: absolute; left: 0; top: 398px"><dc-import name="L-Battle" hint-size="390px,440px"></dc-import></div>
+
+  <!-- カードの影：青い側には紺、橙の面には赤茶で落とす（1色だと、橙の上で濁る）。カードと一緒に回る（lhome-turn） -->
+  <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; clip-path: polygon(0 0, 390px 0, 390px 431px, 0 573px)"><div style="position: absolute; left: 32px; top: 143px; width: 326px; height: 482px; transform: rotate(-2.5deg)"><div style="position: absolute; inset: 0; perspective: 1100px"><div class="lhome-turn" style="position: absolute; inset: 0; transform: rotateY({{ turn }}deg)"><svg viewBox="0 0 326 482" style="position: absolute; inset: 0; width: 326px; height: 482px; overflow: visible; opacity: 0.75; filter: blur(11px)"><path d="M13 0H274L326 52V469Q326 482 313 482H52L0 430V13Q0 0 13 0Z" fill="#04208a"></path></svg></div></div></div></div>
+  <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; clip-path: path('M383 440V790Q383 806 350 806H40Q7 806 7 780V577Z')"><div style="position: absolute; left: 32px; top: 146px; width: 326px; height: 482px; transform: rotate(-2.5deg)"><div style="position: absolute; inset: 0; perspective: 1100px"><div class="lhome-turn" style="position: absolute; inset: 0; transform: rotateY({{ turn }}deg)"><svg viewBox="0 0 326 482" style="position: absolute; inset: 0; width: 326px; height: 482px; overflow: visible; opacity: 0.8; filter: blur(11px)"><path d="M13 0H274L326 52V469Q326 482 313 482H52L0 430V13Q0 0 13 0Z" fill="#a31a00"></path></svg></div></div></div></div>
+
+  <!-- 自分のカード -->
+  <div style="position: absolute; left: 32px; top: 127px; width: 326px; height: 482px; transform: rotate(-2.5deg)">
+    <div class="lhome-float" style="position: absolute; inset: 0; perspective: 1100px">
+      <div class="lhome-grab" ref="{{ grab }}" onPointerDown="{{ spin.down }}" onPointerMove="{{ spin.move }}" onPointerUp="{{ spin.up }}" onPointerCancel="{{ spin.up }}" onClickCapture="{{ spin.guard }}" style="position: absolute; inset: 0">
+        <div class="lhome-turn" style="position: absolute; inset: 0; transform: rotateY({{ turn }}deg)">
+          <div class="lhome-face" style="transform: translateZ(1px); pointer-events: {{ frontHit }}">
+            <button type="button" class="lhome-hit" onClick="{{ flip }}" tabindex="{{ frontTab }}" aria-label="カードを裏返す" style="position: relative; display: block; width: 326px; height: 482px">
+              <dc-import name="L-Card" rank="{{ rank }}" hint-size="326px,482px"></dc-import>
+              <span style="position: absolute; right: 60px; top: 19px; height: 38px; padding: 0 13px 0 10px; display: flex; align-items: center; gap: 5px; border-radius: 19px; background: rgba(2, 14, 62, .78); font-size: 17px; white-space: nowrap">
+                <svg viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round"><path d="M4 11A8 8 0 0 1 18.5 7M20 13A8 8 0 0 1 5.5 17M19 2.8V7.2H14.6M5 21.2V16.8H9.4"></path></svg>裏返す</span>
+            </button>
+          </div>
+          <div class="lhome-face" style="transform: rotateY(180deg) translateZ(1px); pointer-events: {{ backHit }}; visibility: {{ backSeen }}; transition: visibility 0s {{ backWait }}">
+            <button type="button" class="lhome-hit" onClick="{{ flip }}" tabindex="-1" aria-hidden="true" style="position: absolute; inset: 0; width: 326px; height: 482px"></button>
+            <div style="position: absolute; inset: 0; pointer-events: none"><dc-import name="L-Back" rank="{{ rank }}" flip="{{ flip }}" hint-size="326px,482px"></dc-import></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ランク・レート・順位。押すと、順位の画面 -->
+  <a href="L-3-Ranking.dc.html" draggable="false" class="lhome-hit lhome-rate" aria-label="{{ d.say }}" style="position: absolute; left: 0; top: 42px; width: 232px; height: 84px">
+    <!-- 札：字の後ろから出る、斜めの板 -->
+<svg viewBox="0 0 232 84" aria-hidden="true" style="position: absolute; inset: 0; width: 232px; height: 84px; overflow: visible"><defs><linearGradient id="lhome-bar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b3bb8"></stop><stop offset="1" stop-color="#02165e"></stop></linearGradient></defs><path d="M30 13H231L215 83H14Z" fill="#011048" opacity=".45"></path><path d="M30 7H231L215 77H14Z" fill="#bff2ff"></path><path d="M32 9.500H228L213.200 74.500H16Z" fill="url(#lhome-bar)"></path></svg>
+    <span style="position: absolute; left: -2px; top: -8px"><dc-import name="L-Badge" rank="{{ rank }}" size="{{ 100 }}" hint-size="100px,100px"></dc-import></span>
+    <span style="position: absolute; left: 97px; top: 11px; display: flex; flex-direction: column; white-space: nowrap">
+      <span style="display: flex; align-items: baseline; gap: 4px; font-size: 13px; line-height: 32px">レート<span class="lhome-num" style="font-size: {{ d.big }}px">{{ d.rate }}</span></span>
+      <span style="display: flex; align-items: baseline; gap: 4px; font-size: 13px; line-height: 26px">順位<span style="font-size: 15px"><span class="lhome-num" style="font-size: 25px">{{ d.place }}</span>位</span></span>
+    </span>
+  </a>
+  <nav aria-label="ほかの画面">
+    <svg viewBox="0 0 390 136" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 390px; height: 136px; pointer-events: none"><path d="M236.500 55H400V125H220.500Z" fill="#011048" opacity=".45"></path><path d="M236.500 49H400V119H220.500Z" fill="#bff2ff"></path><path d="M238.500 51.500H400V116.500H223.700Z" fill="url(#lhome-bar)"></path></svg>
+    <button type="button" class="lhome-hit lhome-side" style="left: 237px"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4.8 7.6 13.5 4.5 9.8 24.5 8.6 24.8A2 2 0 0 1 6 23.5L2.9 10.2A2.2 2.2 0 0 1 4.8 7.6Z" opacity=".75"></path><path fill-rule="evenodd" d="M15.6 3.3 27.2 5.4A2.2 2.2 0 0 1 29 8L26 26.6A2.2 2.2 0 0 1 23.5 28.4L11.9 26.3A2.2 2.2 0 0 1 10.1 23.7L13 5.1A2.2 2.2 0 0 1 15.6 3.3ZM14 17.6C16 14 20 12.9 22.8 14.7L25.3 12.8 25 19.2 22.2 17.5C19.6 19.7 16.2 19.7 14 17.6Z"></path></svg><span>カード</span></button>
+    <button type="button" class="lhome-hit lhome-side" style="left: 286px"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12.6 1.5H19.4L16 7.5Z"></path><path fill-rule="evenodd" d="M16 5.5a12.5 12.5 0 1 0 0 25 12.5 12.5 0 0 0 0-25ZM16 18 17.6 8.8A9.3 9.3 0 0 1 24.3 13.7ZM16 18 25.2 19.5A9.3 9.3 0 0 1 20.3 26.3ZM16 18 14.5 27.2A9.3 9.3 0 0 1 7.7 22.3ZM16 18 6.8 16.5A9.3 9.3 0 0 1 11.7 9.7Z"></path></svg><span>お題</span></button>
+    <button type="button" class="lhome-hit lhome-side" style="left: 336px"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M10 1.5H14L14.6 4.4 16.9 5.4 19.4 3.8 22.2 6.6 20.6 9.1 21.5 11.3V12.7L20.6 14.9 22.2 17.4 19.4 20.2 16.9 18.6 14.6 19.6 14 22.5H10L9.4 19.6 7.1 18.6 4.6 20.2 1.8 17.4 3.4 14.9 2.5 12.7V11.3L3.4 9.1 1.8 6.6 4.6 3.8 7.1 5.4 9.4 4.4ZM12 8.2A3.8 3.8 0 1 0 12 15.8 3.8 3.8 0 0 0 12 8.2Z"></path></svg><span>設定</span></button>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"rank":{"editor":"enum","options":["S","A","B","C","D"],"default":"B"},"flipped":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+// 見本の人の、レートと順位（戦績は L-Back、写真と名前は L-Card）
+const DATA = { S: ['12,840', 1], A: ['6,630', 5], B: ['4,280', 12], C: ['1,640', 31], D: ['120', 58] };
+// カードを、指で回す。K1〜K4 と L のホームで、同じもの（直すときは、全部）。押したときは、ふつうに裏返る。
+// 横に滑らせると、カードがついてきて、半分近くまで回すか、速くはじくと裏返る。足りなければ戻る。縦に滑らせたときは、ページが流れる。
+// マウスを乗せただけでは動かない（本番のスマホにない動きを、見せる画面だけに入れない）
+class Spin {
+  constructor(o) { this.o = o; this.hold = null; this.swallow = false; }  // o：rest()＝いまの角度、pose(角度, 滑らせている間か)、turn(角度)＝裏返った、grip(つかんだか)
+  down = (e) => {
+    if (e.button || this.hold) return;
+    const deg = this.o.rest(); this.hold = { id: e.pointerId, x: e.clientX, from: deg, deg, speed: 0, at: e.timeStamp, drag: false }; this.o.grip?.(true);
+  };
+  move = (e) => {
+    const h = this.hold; if (!h || e.pointerId !== h.id) return;
+    if (!h.drag) {
+      const dx = e.clientX - h.x; if (Math.abs(dx) < 8) return;
+      h.drag = true; h.x += Math.sign(dx) * 8; e.currentTarget.setPointerCapture(h.id);   // 動き出しで、飛ばないように
+    }
+    const deg = h.from + Math.max(-180, Math.min(180, (e.clientX - h.x) / 250 * 180)), dt = Math.max(1, e.timeStamp - h.at);
+    h.speed = h.speed * 0.4 + (deg - h.deg) / dt * 0.6; h.deg = deg; h.at = e.timeStamp;
+    this.o.pose(deg, true);
+  };
+  up = (e) => {
+    const h = this.hold; if (!h || e.pointerId !== h.id) return;
+    this.hold = null; this.o.grip?.(false); if (!h.drag) return;
+    this.swallow = true; setTimeout(() => { this.swallow = false; }, 60);
+    const gone = h.deg - h.from, speed = e.timeStamp - h.at > 80 ? 0 : h.speed;   // 止めてから離したら、はじいたことにしない
+    const over = e.type === 'pointerup' && (Math.abs(gone) > 80 || (Math.abs(speed) > 0.3 && speed * gone > 0)), to = over ? h.from + Math.sign(gone) * 180 : h.from;
+    this.o.pose(to, false); if (over) this.o.turn(to);
+  };
+  guard = (e) => { if (this.swallow) { this.swallow = false; e.stopPropagation(); e.preventDefault(); } };   // 滑らせたあとの「押した」は、数えない
+}
+const isBack = (deg) => Math.abs(deg / 180) % 2 === 1;
+class Component extends DCLogic {
+  state = { angle: null };
+  root = { current: null };
+  grab = { current: null };
+  angle = () => this.state.angle ?? (this.props.flipped ? 180 : 0);
+  spin = new Spin({
+    rest: this.angle, turn: (angle) => this.setState({ angle }), grip: (on) => { this.grab.current.dataset.hold = on ? '1' : '0'; },
+    pose: (deg, drag) => {
+      const card = this.grab.current.firstElementChild, back = card.lastElementChild;
+      this.root.current.dataset.drag = drag ? '1' : '0'; if (!drag) card.offsetWidth;
+      this.root.current.querySelectorAll('.lhome-turn').forEach((el) => { el.style.transform = `rotateY(${deg}deg)`; });   // カードと、2つの影
+      card.style.setProperty('--lx', Math.sin(deg * Math.PI / 180).toFixed(3));
+      if (drag) back.style.visibility = 'visible'; else setTimeout(() => { if (!this.spin.hold) back.style.visibility = isBack(this.angle()) ? 'visible' : 'hidden'; }, 620);
+    },
+  });
+  flip = () => { const now = this.angle(); this.setState({ angle: now + (isBack(now) ? -180 : 180) }); };
+  renderVals() {
+    const rank = this.props.rank ?? 'B', turn = this.angle(), back = isBack(turn), [rate, place] = DATA[rank];
+    return { rank, turn, flip: this.flip, spin: this.spin, root: this.root, grab: this.grab,
+      frontHit: back ? 'none' : 'auto', frontTab: back ? -1 : 0, backHit: back ? 'auto' : 'none', backSeen: back ? 'visible' : 'hidden', backWait: back ? '0s' : '.6s',
+      d: { rate, place, big: rate.length > 5 ? 27 : 31, say: `${rank}ランク、レート ${rate}、順位 ${place}位。順位の画面へ` } };
+  }
+}
+</script>
+</body>
+</html>

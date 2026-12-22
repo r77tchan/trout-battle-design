@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>カードの裏（N1）</title>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800;900&family=LINE+Seed+JP:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+body { margin: 0; background: #EDF0EE }
+a { color: inherit; text-decoration: none } a:hover { color: inherit }
+button { font: inherit; color: inherit; margin: 0; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent }
+.n1-num { font-family: 'Inter Tight', sans-serif }
+.n1-silver { background: linear-gradient(170deg, #FFFFFF 0%, #C3CCD6 40%, #F3F5F8 58%, #A3AEBB 82%, #E6EAEF 100%); -webkit-background-clip: text; background-clip: text; color: transparent }
+.n1-iri { background: linear-gradient(115deg, #FFB3C9 0%, #FFE59A 16%, #BFF3CB 33%, #9FE1FF 50%, #C9B3FF 67%, #FFB3D6 84%, #FFE59A 100%); background-size: 240% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: n1-iri 8s linear infinite }
+.n1-ring { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude }
+.n1-ring-silver { padding: 2px; background: linear-gradient(135deg, #F4F6F9 0%, #9DA9B7 30%, #FFFFFF 50%, #8E9AA8 72%, #E3E8EE 100%) }
+.n1-ring-iri { padding: 2.5px; background: linear-gradient(115deg, #FFB3C9 0%, #FFE59A 16%, #BFF3CB 33%, #9FE1FF 50%, #C9B3FF 67%, #FFB3D6 84%, #FFE59A 100%); background-size: 240% 100%; animation: n1-iri 8s linear infinite }
+@keyframes n1-iri { from { background-position: 0% 0 } to { background-position: 240% 0 } }
+@keyframes n1-flip { from { transform: perspective(1400px) rotateY(-80deg) scale(.86); opacity: .2 } to { transform: none; opacity: 1 } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important } }
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #EDF0EE; font-family: 'LINE Seed JP', sans-serif; color: #151A17">
+
+  <!-- カードの裏（大きくなって裏返った自分のカード） -->
+  <div style="position: absolute; left: 8px; right: 8px; top: 0; height: 724px; border-radius: 0 0 24px 24px; background: #2D6450; box-shadow: 0 16px 34px rgba(16,36,28,.26); color: #FFFFFF; transform-origin: 50% 40%; animation: n1-flip .7s cubic-bezier(.2,.8,.2,1) both">
+    <div style="position: absolute; left: 10px; right: 10px; top: 0; bottom: 10px; border-radius: 0 0 16px 16px; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.16)"></div>
+
+    <div style="position: absolute; left: 24px; right: 24px; top: 62px; display: flex; align-items: center; gap: 8px">
+      <img src="../blob/21c628da.webp" alt="" style="display: block; width: 30px; height: 30px; border-radius: 8px; object-fit: cover; box-shadow: 0 0 0 1.5px rgba(255,255,255,.5)">
+      <div style="font-weight: 800; font-size: 20px; line-height: 1">スプーンのヒロシ</div>
+    </div>
+
+    <!-- ランクの章 → ランク -->
+    <a href="N1-5-Ranks.dc.html" aria-label="Bランク。ランクの一覧を見る" style="position: absolute; left: 18px; right: 18px; top: 104px; height: 150px; border-radius: 18px; background: rgba(0,0,0,.14); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.34); display: block">
+      <div class="n1-num" style="position: absolute; left: 18px; top: 24px; font-weight: 900; font-size: 140px; line-height: .72; letter-spacing: -.05em; color: #FFFFFF">B</div>
+      <div style="position: absolute; left: 128px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; gap: 10px">
+        <div style="font-weight: 800; font-size: 30px; line-height: 1">Bランク</div>
+        <div style="display: flex; align-items: center; gap: 6px; height: 36px; padding: 0 10px 0 12px; border-radius: 18px; background: #FFFFFF; color: #1E4A3A; align-self: flex-start">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E4A3A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="display: block"><path d="M4 20h16"/><path d="M6 20v-5h4v5M10 20V9h4v11M14 20v-8h4v8"/></svg>
+          <div style="font-weight: 800; font-size: 18px; line-height: 1">ランクを見る</div>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#1E4A3A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: none"><path d="M9 5l7 7-7 7"/></svg>
+        </div>
+      </div>
+    </a>
+
+    <!-- レート -->
+    <div style="position: absolute; left: 26px; right: 26px; top: 282px; display: flex; flex-direction: column; gap: 12px">
+      <div style="font-weight: 700; font-size: 17px; line-height: 1; color: rgba(255,255,255,.84)">レート</div>
+      <div class="n1-num" style="font-weight: 900; font-size: 84px; line-height: .76; letter-spacing: -.035em">4,280</div>
+    </div>
+
+    <!-- 次のランク -->
+    <div style="position: absolute; left: 26px; right: 26px; top: 404px; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; align-items: baseline; gap: 4px">
+        <div style="font-weight: 700; font-size: 18px; line-height: 1">Aランクまで あと</div>
+        <div class="n1-num" style="font-weight: 900; font-size: 24px; line-height: .8">1,720</div>
+      </div>
+      <div style="position: relative; height: 12px; border-radius: 6px; background: rgba(255,255,255,.2); overflow: hidden"><div style="position: absolute; left: 0; top: 0; bottom: 0; width: 43%; border-radius: 6px; background: #FFFFFF"></div></div>
+      <div style="display: flex; justify-content: space-between">
+        <div style="display: flex; align-items: baseline; gap: 5px"><div class="n1-num" style="font-weight: 900; font-size: 18px; line-height: 1">B</div><div class="n1-num" style="font-weight: 800; font-size: 18px; line-height: 1; color: rgba(255,255,255,.84)">3,000</div></div>
+        <div style="display: flex; align-items: baseline; gap: 5px"><div class="n1-num n1-silver" style="font-weight: 900; font-size: 18px; line-height: 1">A</div><div class="n1-num" style="font-weight: 800; font-size: 18px; line-height: 1; color: rgba(255,255,255,.84)">6,000</div></div>
+      </div>
+    </div>
+
+    <div style="position: absolute; left: 26px; right: 26px; top: 508px; height: 1.5px; background: rgba(255,255,255,.2)"></div>
+
+    <!-- 戦績 -->
+    <div style="position: absolute; left: 26px; right: 26px; top: 540px; display: flex; justify-content: space-between; align-items: baseline">
+      <div style="display: flex; align-items: baseline; gap: 2px"><div class="n1-num" style="font-weight: 900; font-size: 40px; line-height: .8; letter-spacing: -.02em">39</div><div style="font-weight: 800; font-size: 20px; line-height: 1">戦</div></div>
+      <div style="display: flex; align-items: baseline; gap: 2px"><div class="n1-num" style="font-weight: 900; font-size: 40px; line-height: .8; letter-spacing: -.02em">21</div><div style="font-weight: 800; font-size: 20px; line-height: 1">勝</div></div>
+      <div style="display: flex; align-items: baseline; gap: 2px"><div class="n1-num" style="font-weight: 900; font-size: 40px; line-height: .8; letter-spacing: -.02em">16</div><div style="font-weight: 800; font-size: 20px; line-height: 1">敗</div></div>
+      <div style="display: flex; align-items: baseline; gap: 2px"><div class="n1-num" style="font-weight: 900; font-size: 40px; line-height: .8; letter-spacing: -.02em">2</div><div style="font-weight: 800; font-size: 20px; line-height: 1">分</div></div>
+    </div>
+
+    <!-- 勝率 -->
+    <div style="position: absolute; left: 26px; right: 26px; top: 606px; display: flex; flex-direction: column; gap: 14px">
+      <div style="display: flex; align-items: baseline; gap: 10px">
+        <div style="font-weight: 700; font-size: 18px; line-height: 1; color: rgba(255,255,255,.84)">勝率</div>
+        <div style="display: flex; align-items: baseline"><div class="n1-num" style="font-weight: 900; font-size: 52px; line-height: .78; letter-spacing: -.02em">54</div><div class="n1-num" style="font-weight: 900; font-size: 26px; line-height: 1">%</div></div>
+      </div>
+      <div style="display: flex; height: 12px; border-radius: 6px; overflow: hidden; gap: 2px">
+        <div style="flex: 21; background: #FFFFFF"></div>
+        <div style="flex: 2; background: rgba(255,255,255,.5)"></div>
+        <div style="flex: 16; background: rgba(255,255,255,.2)"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- カードの外：対戦履歴・閉じる -->
+  <div style="position: absolute; left: 16px; right: 16px; top: 742px; height: 64px; display: flex; gap: 10px">
+    <button type="button" style="flex: 1; border-radius: 18px; background: #FFFFFF; box-shadow: inset 0 0 0 1.5px #B3BAB5; display: flex; align-items: center; justify-content: center; gap: 8px">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#151A17" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display: block"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4v4.5H8"/><path d="M12 7.5V12l3 2"/></svg>
+      <div style="font-weight: 800; font-size: 19px; line-height: 1">対戦履歴</div>
+    </button>
+    <a href="N1-1-Home.dc.html" style="flex: 1; border-radius: 18px; background: #FFFFFF; box-shadow: inset 0 0 0 1.5px #B3BAB5; display: flex; align-items: center; justify-content: center; gap: 8px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#151A17" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="display: block"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      <div style="font-weight: 800; font-size: 19px; line-height: 1">閉じる</div>
+    </a>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

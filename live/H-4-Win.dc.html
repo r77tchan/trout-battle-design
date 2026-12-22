@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>勝ちの結果（H）</title>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+1:wght@500;700;800;900&family=Roboto+Slab:wght@700;800&display=swap" rel="stylesheet">
+<style>
+body { margin: 0; background: #EEEBE4 }
+a { color: inherit; text-decoration: none } a:hover { color: inherit }
+button { font: inherit; color: inherit; border: 0; padding: 0; background: none; cursor: pointer }
+.h-num { font-family: 'Roboto Slab', serif; font-variant-numeric: lining-nums }
+/* カードの枠：刺繍の枠の画像を 9 分割で伸ばす。中は透けていて、下に敷いた写真が見える */
+.h-frame-s { border-style: solid; border-image: url(../blob/12c83f63.webp) 142 132 stretch }
+.h-frame-a { border-style: solid; border-image: url(../blob/fc8be34c.webp) 142 132 stretch }
+.h-frame-b { border-style: solid; border-image: url(../blob/05a66eec.webp) 142 132 stretch }
+.h-frame-c { border-style: solid; border-image: url(../blob/b12b16b0.webp) 142 132 stretch }
+.h-frame-d { border-style: solid; border-image: url(../blob/252d76f2.webp) 142 132 stretch }
+/* 縫い目：これから縫う所（点線の糸） */
+.h-seam { background: repeating-linear-gradient(90deg, #B4AC9E 0 7px, rgba(0,0,0,0) 7px 12px) }
+.h-seam-v { background: repeating-linear-gradient(180deg, #B4AC9E 0 7px, rgba(0,0,0,0) 7px 12px) }
+.h-red { background-color: #A3121D; background-image: radial-gradient(120% 70% at 50% 46%, rgba(255,120,90,.30), rgba(255,120,90,0) 60%), repeating-linear-gradient(45deg, rgba(0,0,0,.07) 0 1px, rgba(0,0,0,0) 1px 3.5px), repeating-linear-gradient(-45deg, rgba(255,255,255,.035) 0 1px, rgba(0,0,0,0) 1px 3.5px) }
+@keyframes h-pop { 0% { transform: scale(1.35); opacity: 0 } 60% { transform: scale(.96); opacity: 1 } 100% { transform: scale(1); opacity: 1 } }
+@keyframes h-fish { from { transform: translateX(-8px) scale(.6); opacity: 0 } to { transform: translateX(0) scale(1); opacity: 1 } }
+@keyframes h-drop { 0% { transform: translateY(-40px) rotate(-14deg) scale(1.08); opacity: 0 } 100% { transform: translateY(0) rotate(4deg) scale(1); opacity: 1 } }
+@keyframes h-stamp { 0% { transform: rotate(9deg) scale(1.9); opacity: 0 } 70% { transform: rotate(9deg) scale(.94); opacity: 1 } 100% { transform: rotate(9deg) scale(1); opacity: 1 } }
+@keyframes h-gain { from { transform: scaleX(0) } to { transform: scaleX(1) } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important }
+}
+</style>
+</helmet>
+
+<div class="h-red" style="position: relative; width: 390px; height: 844px; overflow: hidden; font-family: 'M PLUS 1', sans-serif; color: #F7F0E2">
+
+  <!-- 1. 勝ち！（B の章の文字と同じ、生成りの字に紺のふち） -->
+  <div style="position: absolute; left: 0; right: 0; top: 50px; display: flex; justify-content: center; animation: h-pop .55s cubic-bezier(.2,.9,.3,1.3) both">
+    <div style="font-weight: 900; font-size: 90px; line-height: 1.1; letter-spacing: .02em; color: #F7F0E2; -webkit-text-stroke: 9px #1F2B57; paint-order: stroke fill; text-shadow: 0 6px 0 #1F2B57, 0 12px 18px rgba(40,0,0,.35)">勝ち！</div>
+  </div>
+
+  <!-- 2. 2人の数（釣った匹数を、魚の数で） -->
+  <div style="position: absolute; left: 16px; right: 16px; top: 164px; display: flex; flex-direction: column; gap: 2px">
+    <div style="display: flex; align-items: center; gap: 8px; height: 46px">
+      <div style="width: 40px; flex: none; font-weight: 900; font-size: 18px; color: #F7F0E2">自分</div>
+      <div style="flex: 1; display: flex; gap: 2px; align-items: center"><svg width="33" height="12" viewBox="1 15.5 47 17" style="display: block; flex: none; animation: h-fish .3s ease-out 0.45s both"><path d="M11.5 24 L2 16.5 L5.2 24 L2 31.5 Z" fill="#F7F0E2"/><path d="M10 24 C16 19.8 25 18.3 34 19.3 C39 19.9 43 21.8 46.5 24 C43 26.2 39 28.1 34 28.7 C25 29.7 16 28.2 10 24 Z" fill="#F7F0E2"/><circle cx="41" cy="23.2" r="1.6" fill="#A3121D"/></svg><svg width="33" height="12" viewBox="1 15.5 47 17" style="display: block; flex: none; animation: h-fish .3s ease-out 0.52s both"><path d="M11.5 24 L2 16.5 L5.2 24 L2 31.5 Z" fill="#F7F0E2"/><path d="M10 24 C16 19.8 25 18.3 34 19.3 C39 19.9 43 21.8 46.5 24 C43 26.2 39 28.1 34 28.7 C25 29.7 16 28.2 10 24 Z" fill="#F7F0E2"/><circle cx="41" cy="23.2" r="1.6" fill="#A3121D"/></svg><svg width="33" height="12" viewBox="1 15.5 47 17" style="display: block; flex: none; animation: h-fish .3s ease-out 0.59s both"><path d="M11.5 24 L2 16.5 L5.2 24 L2 31.5 Z" fill="#F7F0E2"/><path d="M10 24 C16 19.8 25 18.3 34 19.3 C39 19.9 43 21.8 46.5 24 C43 26.2 39 28.1 34 28.7 C25 29.7 16 28.2 10 24 Z" fill="#F7F0E2"/><circle cx="41" cy="23.2" r="1.6" fill="#A3121D"/></svg><svg width="33" height="12" viewBox="1 15.5 47 17" style="display: block; flex: none; animation: h-fish .3s ease-out 0.66s both"><path d="M11.5 24 L2 16.5 L5.2 24 L2 31.5 Z" fill="#F7F0E2"/><path d="M10 24 C16 19.8 25 18.3 34 19.3 C39 19.9 43 21.8 46.5 24 C43 26.2 39 28.1 34 28.7 C25 29.7 16 28.2 10 24 Z" fill="#F7F0E2"/><circle cx="41" cy="23.2" r="1.6" fill="#A3121D"/></svg><svg width="33" height="12" viewBox="1 15.5 47 17" style="display: block; flex: none; animation: h-fish .3s ease-out 0.73s both"><path d="M11.5 24 L2 16.5 L5.2 24 L2 31.5 Z" fill="#F7F0E2"/><path d="M10 24 C16 19.8 25 18.3 34 19.3 C39 19.9 43 21.8 46.5 24 C43 26.2 39 28.1 34 28.7 C25 29.7 16 28.2 10 24 Z" fill="#F7F0E2"/><circle cx="41" cy="23.2" r="1.6" fill="#A3121D"/></svg><svg width="33" height="12" viewBox="1 15.5 47 17" style="display: block; flex: none; animation: h-fish .3s ease-out 0.80s both"><path d="M11.5 24 L2 16.5 L5.2 24 L2 31.5 Z" fill="#F7F0E2"/><path d="M10 24 C16 19.8 25 18.3 34 19.3 C39 19.9 43 21.8 46.5 24 C43 26.2 39 28.1 34 28.7 C25 29.7 16 28.2 10 24 Z" fill="#F7F0E2"/><circle cx="41" cy="23.2" r="1.6" fill="#A3121D"/></svg><svg width="33" height="12" viewBox="1 15.5 47 17" style="display: block; flex: none; animation: h-fish .3s ease-out 0.87s both"><path d="M11.5 24 L2 16.5 L5.2 24 L2 31.5 Z" fill="#F7F0E2"/><path d="M10 24 C16 19.8 25 18.3 34 19.3 C39 19.9 43 21.8 46.5 24 C43 26.2 39 28.1 34 28.7 C25 29.7 16 28.2 10 24 Z" fill="#F7F0E2"/><circle cx="41" cy="23.2" r="1.6" fill="#A3121D"/></svg></div>
+      <div style="display: flex; align-items: baseline; gap: 1px; color: #FFFFFF"><div class="h-num" style="font-weight: 800; font-size: 42px; line-height: 1">7</div><div style="font-weight: 900; font-size: 18px">匹</div></div>
+    </div>
+    <div style="height: 2px; margin: 0 2px; background: repeating-linear-gradient(90deg, rgba(247,240,226,.35) 0 7px, rgba(0,0,0,0) 7px 12px)"></div>
+    <div style="display: flex; align-items: center; gap: 8px; height: 46px">
+      <div style="width: 40px; flex: none; font-weight: 900; font-size: 18px; color: #F7F0E2">相手</div>
+      <div style="flex: 1; display: flex; gap: 2px; align-items: center"><svg width="33" height="12" viewBox="1 15.5 47 17" style="display: block; flex: none; animation: h-fish .3s ease-out 0.65s both"><path d="M11.5 24 L2 16.5 L5.2 24 L2 31.5 Z" fill="rgba(247,240,226,.42)"/><path d="M10 24 C16 19.8 25 18.3 34 19.3 C39 19.9 43 21.8 46.5 24 C43 26.2 39 28.1 34 28.7 C25 29.7 16 28.2 10 24 Z" fill="rgba(247,240,226,.42)"/><circle cx="41" cy="23.2" r="1.6" fill="#A3121D"/></svg><svg width="33" height="12" viewBox="1 15.5 47 17" style="display: block; flex: none; animation: h-fish .3s ease-out 0.72s both"><path d="M11.5 24 L2 16.5 L5.2 24 L2 31.5 Z" fill="rgba(247,240,226,.42)"/><path d="M10 24 C16 19.8 25 18.3 34 19.3 C39 19.9 43 21.8 46.5 24 C43 26.2 39 28.1 34 28.7 C25 29.7 16 28.2 10 24 Z" fill="rgba(247,240,226,.42)"/><circle cx="41" cy="23.2" r="1.6" fill="#A3121D"/></svg><svg width="33" height="12" viewBox="1 15.5 47 17" style="display: block; flex: none; animation: h-fish .3s ease-out 0.79s both"><path d="M11.5 24 L2 16.5 L5.2 24 L2 31.5 Z" fill="rgba(247,240,226,.42)"/><path d="M10 24 C16 19.8 25 18.3 34 19.3 C39 19.9 43 21.8 46.5 24 C43 26.2 39 28.1 34 28.7 C25 29.7 16 28.2 10 24 Z" fill="rgba(247,240,226,.42)"/><circle cx="41" cy="23.2" r="1.6" fill="#A3121D"/></svg><svg width="33" height="12" viewBox="1 15.5 47 17" style="display: block; flex: none; animation: h-fish .3s ease-out 0.86s both"><path d="M11.5 24 L2 16.5 L5.2 24 L2 31.5 Z" fill="rgba(247,240,226,.42)"/><path d="M10 24 C16 19.8 25 18.3 34 19.3 C39 19.9 43 21.8 46.5 24 C43 26.2 39 28.1 34 28.7 C25 29.7 16 28.2 10 24 Z" fill="rgba(247,240,226,.42)"/><circle cx="41" cy="23.2" r="1.6" fill="#A3121D"/></svg><svg width="33" height="12" viewBox="1 15.5 47 17" style="display: block; flex: none; animation: h-fish .3s ease-out 0.93s both"><path d="M11.5 24 L2 16.5 L5.2 24 L2 31.5 Z" fill="rgba(247,240,226,.42)"/><path d="M10 24 C16 19.8 25 18.3 34 19.3 C39 19.9 43 21.8 46.5 24 C43 26.2 39 28.1 34 28.7 C25 29.7 16 28.2 10 24 Z" fill="rgba(247,240,226,.42)"/><circle cx="41" cy="23.2" r="1.6" fill="#A3121D"/></svg></div>
+      <div style="display: flex; align-items: baseline; gap: 1px; color: rgba(255,255,255,.75)"><div class="h-num" style="font-weight: 800; font-size: 42px; line-height: 1">5</div><div style="font-weight: 900; font-size: 18px">匹</div></div>
+    </div>
+  </div>
+
+  <!-- 3. 奪ったカード（A の銀の刺繍の枠） -->
+  <div style="position: absolute; left: 104px; top: 284px; width: 182px; height: 255px; animation: h-drop .6s cubic-bezier(.2,.9,.3,1.15) .9s both; transform: rotate(4deg)">
+    <div style="position: absolute; left: -40px; right: -40px; top: -30px; bottom: -30px; background: radial-gradient(closest-side, rgba(255,240,210,.45), rgba(255,240,210,0))"></div>
+    <div style="position: absolute; inset: 3px; border-radius: 12px; box-shadow: 0 22px 30px rgba(40,0,0,.45), 0 4px 8px rgba(40,0,0,.3)"></div>
+    <img src="../blob/005040f5.webp" alt="" style="position: absolute; left: 12px; top: 12px; width: 158px; height: 231px; object-fit: cover; display: block">
+    <div class="h-frame-a" style="position: absolute; inset: 0; border-width: 23px 22px"></div>
+    <div style="position: absolute; left: 8px; right: 8px; bottom: 12px"><div style="position: relative; height: 40px; padding: 0 8px; border-radius: 3px; background: #F7F0E2; box-shadow: 0 2px 3px rgba(0,0,0,.22); display: flex; align-items: center; justify-content: center; white-space: nowrap"><div style="position: absolute; inset: 3px; border: 1.5px dashed rgba(31,43,87,.35); border-radius: 2px"></div><div style="position: relative; font-weight: 900; font-size: 18px; color: #1B2F86">ニジマスハンター</div></div></div>
+    <img src="../blob/1e30f453.webp" alt="Aランク" style="position: absolute; left: -16px; top: -16px; width: 60px; height: 60px; transform: rotate(-8deg); filter: drop-shadow(0 3px 3px rgba(0,0,0,.35))">
+  </div>
+  <div style="position: absolute; left: 222px; top: 268px; animation: h-stamp .45s cubic-bezier(.2,.9,.3,1.2) 1.35s both; transform: rotate(9deg)">
+    <div style="position: relative; height: 54px; padding: 0 18px; border-radius: 4px; background: #F7F0E2; box-shadow: 0 6px 12px rgba(40,0,0,.4); display: flex; align-items: center; white-space: nowrap">
+      <div style="position: absolute; inset: 4px; border: 2px dashed rgba(163,18,29,.45); border-radius: 2px"></div>
+      <div style="position: relative; font-weight: 900; font-size: 30px; color: #A3121D; letter-spacing: .02em">奪った！</div>
+    </div>
+  </div>
+
+  <!-- 4. レート（布の名札の上に） -->
+  <div style="position: absolute; left: 16px; right: 16px; top: 562px; height: 168px; border-radius: 6px; background: #F7F0E2; box-shadow: 0 8px 18px rgba(40,0,0,.35); color: #1D1B18">
+    <div style="position: absolute; inset: 5px; border: 2px dashed rgba(31,43,87,.28); border-radius: 3px"></div>
+    <div style="position: absolute; left: 18px; right: 16px; top: 16px; display: flex; flex-direction: column; gap: 8px">
+      <div style="display: flex; align-items: baseline; gap: 8px; white-space: nowrap">
+        <div style="font-weight: 800; font-size: 16px; color: #6B655B">レート</div>
+        <div class="h-num" style="font-weight: 700; font-size: 22px; color: #6B655B">3,795</div>
+        <svg width="20" height="14" viewBox="0 0 20 14" fill="none" stroke="#1D1B18" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="display: block; align-self: flex-end; margin-bottom: 6px"><path d="M2 7 L17 7"/><path d="M12 2 L17 7 L12 12"/></svg>
+        <div class="h-num" style="font-weight: 800; font-size: 40px; line-height: 1">4,280</div>
+        <div class="h-num" style="margin-left: auto; font-weight: 800; font-size: 28px; line-height: 1; color: #A3121D">+485</div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 6px; justify-content: flex-end; margin-top: -4px">
+        <img src="../blob/1e30f453.webp" alt="" style="width: 26px; height: 26px">
+        <div style="font-weight: 900; font-size: 17px; color: #1B2F86">Aランクに勝った！</div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 6px; margin-top: 2px">
+        <img src="../blob/8a9778d9.webp" alt="" style="width: 30px; height: 30px; flex: none">
+        <div style="position: relative; flex: 1; height: 12px">
+          <div class="h-seam" style="position: absolute; left: 0; right: 0; top: 4px; height: 4px; border-radius: 2px"></div>
+          <div style="position: absolute; left: 0; top: 1px; width: 26.5%; height: 10px; border-radius: 5px 0 0 5px; background: #8E1019"></div>
+          <div style="position: absolute; left: 26.5%; top: 1px; width: 16.5%; height: 10px; border-radius: 0 5px 5px 0; background: #F0434E; box-shadow: 0 0 0 2px rgba(240,67,78,.25); transform-origin: left center; animation: h-gain .7s ease-out 1.7s both"></div>
+        </div>
+        <svg width="30" height="30" viewBox="0 0 34 34" style="display: block; flex: none"><circle cx="17" cy="17" r="15.5" fill="rgba(29,27,24,.03)" stroke="#A39B8C" stroke-width="1.8" stroke-dasharray="4 3.5"/><text x="17" y="24" text-anchor="middle" font-family="Roboto Slab, serif" font-weight="800" font-size="20" fill="#B8B0A2">A</text></svg>
+      </div>
+      <div style="display: flex; justify-content: space-between; align-items: baseline; white-space: nowrap; margin-top: -2px">
+        <div style="display: flex; align-items: baseline"><div class="h-num" style="font-weight: 800; font-size: 20px">B</div><div style="font-weight: 900; font-size: 16px">ランク</div></div>
+        <div style="display: flex; align-items: baseline; gap: 3px"><div style="font-weight: 800; font-size: 16px">Aランクまで あと</div><div class="h-num" style="font-weight: 800; font-size: 20px; color: #A3121D">1,720</div></div>
+      </div>
+    </div>
+  </div>
+
+  <a href="H-1-Home.dc.html" style="position: absolute; left: 16px; right: 16px; top: 746px; height: 60px; display: flex; align-items: center; justify-content: center; gap: 10px; border-radius: 20px; background: #1D1B18; color: #FFFFFF; box-shadow: 0 8px 16px rgba(40,0,0,.3)">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="display: block"><path d="M3.5 11 L12 4 L20.5 11"/><path d="M6 9.5 L6 20 L18 20 L18 9.5"/><path d="M10 20 L10 14.5 L14 14.5 L14 20"/></svg>
+    <div style="font-weight: 900; font-size: 22px">ホームへ</div>
+  </a>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

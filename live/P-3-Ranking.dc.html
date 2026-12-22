@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ランキング（P　川を下る）</title>
+<script src="./parts-P.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,900&family=Murecho:wght@800;900&display=swap" rel="stylesheet">
+<style>
+body { margin: 0 }
+/* 川上から順に、流れてくる。1回だけ */
+@keyframes prank-in { from { opacity: 0; transform: translateY(-40px) } to { opacity: 1; transform: none } }
+.prank-in { animation: prank-in .4s cubic-bezier(.2, .9, .3, 1) both }
+@media (prefers-reduced-motion: reduce) { .prank-in { animation: none } }
+.prank-list { scrollbar-width: none } .prank-list::-webkit-scrollbar { display: none }
+button.prank-tab { height: 38px; font-size: 16px; line-height: 38px; text-align: center; color: #ffffff }
+button.prank-tab[aria-pressed="true"] { background: #ffffff; color: #06305c; clip-path: polygon(7px 0, calc(100% - 7px) 0, 100% 7px, 100% calc(100% - 7px), calc(100% - 7px) 100%, 7px 100%, 0 calc(100% - 7px), 0 7px) }
+</style>
+</helmet>
+<div class="ptext" style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #0878cc; color: #06305c">
+  <dc-import name="P-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+  <!-- 川上（S の雪の源流）から、川下へ。上の人ほど大きい -->
+  <div class="prank-list" style="position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden"><div style="position: relative; height: 900px; overflow: hidden">
+    <div style="position: absolute; left: 0; top: 542px; width: 390px; height: 460px"><dc-import name="P-Scene" view="list3" rank="B" hint-size="390px,460px"></dc-import></div>
+    <div style="position: absolute; left: 0; top: 302px; width: 390px; height: 240px"><dc-import name="P-Scene" view="list2" rank="A" hint-size="390px,240px"></dc-import></div>
+    <div style="position: absolute; left: 0; top: 0; width: 390px; height: 302px"><dc-import name="P-Scene" view="list1" rank="S" hint-size="390px,302px"></dc-import></div>
+    <ol style="margin: 0; padding: 0; list-style: none">
+      <sc-for list="{{ rows }}" as="r" hint-placeholder-count="6">
+        <li class="prank-in" style="position: absolute; left: {{ r.x }}px; top: {{ r.y }}px; width: {{ r.w }}px; height: {{ r.h }}px; animation-delay: {{ r.wait }}s">
+          <dc-import name="P-Plate" w="{{ r.w }}" h="{{ r.h }}" cut="{{ 13 }}" edge="{{ 4 }}" deep="{{ 5 }}" hint-size="350px,72px"></dc-import>
+          <span class="pnum" style="position: absolute; left: 8px; top: 0; width: 42px; text-align: center; font-size: {{ r.big }}px; line-height: {{ r.h }}px; color: #0b63b8">{{ r.place }}</span>
+          <span style="position: absolute; left: 54px; top: {{ r.cardY }}px; transform: rotate(-4deg)"><dc-import name="P-Card" mini="{{ true }}" rank="{{ r.rank }}" photo="{{ r.photo }}" name-text="{{ r.name }}" width="{{ r.card }}" hint-size="60px,79px"></dc-import></span>
+          <span style="position: absolute; left: {{ r.textX }}px; top: 0; height: {{ r.h }}px; display: flex; flex-direction: column; justify-content: center; white-space: nowrap"><span style="font-size: {{ r.nameSize }}px; line-height: 1.3">{{ r.name }}</span><span style="display: flex; align-items: baseline; gap: 6px; font-size: 14px; line-height: 1.1">レート<span class="pnum" style="font-size: {{ r.rateSize }}px">{{ r.rate }}</span></span></span>
+          <span style="position: absolute; right: {{ r.badgeX }}px; bottom: {{ r.badgeY }}px"><dc-import name="P-Rank" rank="{{ r.rank }}" size="{{ r.badge }}" hint-size="86px,86px"></dc-import></span>
+        </li>
+      </sc-for>
+    </ol>
+  </div></div>
+
+  <!-- 見出しと、切り替え -->
+  <h1 style="position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%)">ランキング</h1>
+  <svg viewBox="0 0 390 120" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 390px; height: 120px; pointer-events: none; overflow: visible"><g transform="translate(16 86)" font-family="'Murecho', 'Hiragino Sans', sans-serif" font-weight="900" font-size="31" stroke-linejoin="round"><text fill="#06305c" stroke="#06305c" stroke-width="11" transform="translate(0 3)">ランキング</text><text fill="#06305c" stroke="#06305c" stroke-width="11">ランキング</text><text fill="#ffffff">ランキング</text></g></svg>
+  <div role="group" aria-label="順位の種類" style="position: absolute; left: 198px; top: 51px; width: 182px; height: 54px"><dc-import name="P-Plate" tone="紺" w="{{ 182 }}" h="{{ 48 }}" cut="{{ 10 }}" edge="{{ 3 }}" deep="{{ 4 }}" hint-size="182px,48px"></dc-import>
+    <div style="position: absolute; left: 5px; top: 5px; width: 172px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr))"><button type="button" class="phit prank-tab" aria-pressed="true">レート</button><button type="button" class="phit prank-tab" aria-pressed="false">ポイント</button></div>
+  </div>
+
+  <!-- 自分。いつも、ここに見えている。自分の札は、どの画面でも紺 -->
+  <div class="prank-in" style="position: absolute; left: 8px; top: 610px; width: 374px; height: 90px; color: #ffffff; animation-delay: .5s">
+    <dc-import name="P-Plate" tone="紺" w="{{ 374 }}" h="{{ 86 }}" cut="{{ 16 }}" edge="{{ 6 }}" deep="{{ 7 }}" hint-size="374px,86px"></dc-import>
+    <span style="position: absolute; left: 16px; top: 0; font-size: 16px; line-height: 84px; white-space: nowrap"><span class="pnum" style="margin-right: 2px; font-size: 38px; color: #ffe257">12</span>位</span>
+    <span style="position: absolute; left: 88px; top: 4px; transform: rotate(-4deg)"><dc-import name="P-Card" mini="{{ true }}" rank="B" width="{{ 58 }}" hint-size="58px,76px"></dc-import></span>
+    <span style="position: absolute; left: 156px; top: 0; height: 84px; display: flex; flex-direction: column; justify-content: center; white-space: nowrap"><span style="font-size: 18px; line-height: 1.4">スプーンのヒロシ</span><span style="display: flex; align-items: baseline; gap: 6px; font-size: 14px; line-height: 1.1">レート<span class="pnum" style="font-size: 28px; color: #ffe257">4,280</span></span></span>
+    <span style="position: absolute; right: -4px; bottom: 5px"><dc-import name="P-Rank" rank="B" size="{{ 76 }}" hint-size="76px,76px"></dc-import></span>
+  </div>
+
+  <div style="position: absolute; left: 14px; top: 716px"><dc-import name="P-Exit" hint-size="362px,82px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const LIST = [
+  ['ミノーのタケ', '12,840', 'S', '../blob/18fce3ee.webp'], ['クランク名人', '10,950', 'S', '../blob/e913056a.webp'], ['大物ねらい', '8,720', 'A', '../blob/22ba9908.webp'],
+  ['朝イチ一番', '7,410', 'A', '../blob/fd7748e5.webp'], ['トラウト女子ゆい', '6,630', 'A', '../blob/7827121a.webp'], ['池のヌシ', '5,160', 'B', '../blob/bb0d810c.webp'],
+];
+const SIZE = { 1: { h: 88, w: 362, big: 48, card: 66, nameSize: 21, rateSize: 28, badge: 88 }, S: { h: 74, w: 346, big: 40, card: 56, nameSize: 19, rateSize: 25, badge: 78 }, A: { h: 64, w: 330, big: 33, card: 48, nameSize: 18, rateSize: 23, badge: 68 }, B: { h: 62, w: 318, big: 31, card: 46, nameSize: 18, rateSize: 22, badge: 66 } };
+const TOP = [114, 216, 306, 386, 466, 546], SIDE = [.5, .25, .8, .2, .75, .4];   // 左右にゆれながら下る
+const ROWS = LIST.map(([name, rate, rank, photo], i) => { const z = SIZE[i ? rank : 1]; return { ...z, name, rate, rank, photo, place: i + 1, x: Math.round(6 + (378 - z.w) * SIDE[i]), y: TOP[i], cardY: (z.h - z.card * 1.317) / 2 - 1, textX: 54 + z.card + 11, badgeX: i ? -3 : -7, badgeY: 5, wait: .05 + i * .08 }; });
+class Component extends DCLogic { renderVals() { return { rows: ROWS }; } }
+</script>
+</body>
+</html>

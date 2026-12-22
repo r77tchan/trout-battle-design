@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ランキング（N3）</title>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Zen+Kaku+Gothic+Antique:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+body { margin: 0; background: #F3F1EB }
+a { color: inherit; text-decoration: none } a:hover { color: inherit }
+button { font: inherit; color: inherit; border: 0; background: none; padding: 0; margin: 0; cursor: pointer; text-align: left }
+.n3-num { font-family: 'Archivo', sans-serif; font-variation-settings: 'wdth' 100 }
+/* ランクの章（丸いシール）。上のランクほど、要素が1つずつ増える。
+   D 墨の線 → C 塗り → B 塗り＋線1本 → A 塗り＋線2本 → S ニジマスの肌＋線2本。
+   色はニジマスから取る：D 斑点の墨、C 背の鋼色、B 背のオリーブ、A 側線のばら色、S 全部（肌） */
+.n3-ch { position: relative; flex: none; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Archivo', sans-serif; font-weight: 900; font-variation-settings: 'wdth' 78; line-height: 1; color: #fff }
+.n3-ch-d { background: #fff; color: #15181B; box-shadow: inset 0 0 0 2.5px #15181B, 0 0 0 3px #fff, 0 2px 6px rgba(20,20,10,.22) }
+.n3-ch-c { background: #3F6E8C; box-shadow: 0 0 0 3px #fff, 0 2px 6px rgba(20,20,10,.22) }
+.n3-ch-b { background: #5B6B2A; box-shadow: inset 0 0 0 4px #5B6B2A, inset 0 0 0 6px #fff, 0 0 0 3px #fff, 0 2px 6px rgba(20,20,10,.22) }
+.n3-ch-a { background: #D2355A; box-shadow: inset 0 0 0 3px #D2355A, inset 0 0 0 5px #fff, inset 0 0 0 7px #D2355A, inset 0 0 0 9px #fff, 0 0 0 3px #fff, 0 2px 6px rgba(20,20,10,.22) }
+.n3-ch-s { overflow: hidden; box-shadow: 0 0 0 3px #fff, 0 3px 10px rgba(20,20,10,.32); text-shadow: 0 1px 3px rgba(40,10,20,.55) }
+/* S：ニジマスの肌（背のオリーブと斑点、ばら色の帯、銀白の腹） */
+.n3-trout { background-image: url(../blob/b0af4f34.webp); background-repeat: no-repeat; background-size: 125% auto; background-position: 50% 100% }
+.n3-trout-card { background-image: url(../blob/b0af4f34.webp); background-repeat: no-repeat; background-size: 186% auto; background-position: 50% 100% }
+/* 小さい章（26px 以下）は、肌の質感の代わりに3本の帯（背のオリーブ・ばら色・銀白） */
+.n3-trout-mini { background: linear-gradient(180deg, #66762E 0 27%, #D2355A 27% 77%, #E4E5E0 77% 100%) }
+/* S にだけ、ときどき光が走る */
+@keyframes n3-sheen { 0%, 62% { background-position: 160% 0 } 100% { background-position: -60% 0 } }
+.n3-sheen { background: linear-gradient(105deg, rgba(255,255,255,0) 38%, rgba(255,255,255,.55) 50%, rgba(255,255,255,0) 62%); background-size: 260% 100%; background-repeat: no-repeat; animation: n3-sheen 4.5s ease-in-out infinite }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important } }
+</style>
+</helmet>
+
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #F3F1EB; font-family: 'Zen Kaku Gothic Antique', sans-serif; color: #15181B">
+
+  <div style="position: absolute; left: 20px; top: 56px; font-weight: 900; font-size: 30px; line-height: 40px">ランキング</div>
+
+  <!-- 切り替え（レートを選んだ状態） -->
+  <div style="position: absolute; left: 16px; top: 104px; width: 358px; height: 64px; border-radius: 32px; background: #E6E2D9; display: flex; padding: 4px; box-sizing: border-box">
+    <button style="flex: 1; border-radius: 28px; background: #15181B; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 20px">レート</button>
+    <button style="flex: 1; border-radius: 28px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 20px; color: #4A4F54">ポイント</button>
+  </div>
+
+  <div style="position: absolute; left: 24px; right: 24px; top: 180px; display: flex; justify-content: space-between; font-weight: 700; font-size: 14px; color: #5C6268"><span>順位</span><span>レート</span></div>
+
+  <!-- 一覧（縦に流れる。6位は途中で切れる） -->
+  <div style="position: absolute; left: 16px; top: 204px; width: 358px; height: 446px; overflow: hidden; border-radius: 20px; background: #fff; box-shadow: inset 0 0 0 1.5px #E4E0D7">
+    <div style="position: absolute; left: 0; right: 0; top: 0px; height: 114px; display: flex; align-items: center; gap: 10px; padding: 0 16px 0 10px; box-sizing: border-box">
+      <span class="n3-num" style="flex: none; width: 30px; text-align: center; font-weight: 900; font-size: 44px; line-height: 1; font-variation-settings: 'wdth' 70; color: #15181B">1</span>
+      <div class="n3-trout-card" style="position: relative; flex: none; width: 68px; height: 94px; border-radius: 6px; overflow: hidden; box-shadow: 0 1px 1px rgba(20,20,10,.12), 0 4px 10px rgba(20,20,10,.18)"><img src="../blob/18fce3ee.webp" alt="" style="position: absolute; left: 4px; top: 4px; width: 60px; height: 78px; object-fit: cover; border-radius: 2px; box-shadow: 0 0 0 1.5px #fff"><div class="n3-sheen" style="position: absolute; inset: 0"></div></div>
+      <div style="flex: 1; min-width: 0; white-space: nowrap">
+        <div style="font-weight: 900; font-size: 22px; line-height: 26px">ミノーのタケ</div>
+        <div style="display: flex; align-items: center; gap: 6px; margin-top: 3px"><span class="n3-ch n3-trout-mini" style="width: 28px; height: 28px; font-size: 16px; box-shadow: 0 0 0 1.5px #fff, 0 1px 3px rgba(20,20,10,.3); text-shadow: 0 1px 2px rgba(60,0,20,.45)"><span style="position: absolute; inset: 2.5px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px #fff"></span><span style="position: relative">S</span></span><span style="font-weight: 700; font-size: 15px; color: #5C6268">Sランク</span></div>
+        <div style="display: flex; align-items: baseline; gap: 6px; margin-top: 4px"><span style="font-weight: 700; font-size: 14px; color: #5C6268">レート</span><span class="n3-num" style="font-weight: 800; font-size: 32px; line-height: 36px; letter-spacing: -0.5px">12,840</span></div>
+      </div>
+      
+    </div>
+    <div style="position: absolute; left: 0; right: 0; top: 114px; height: 86px; display: flex; align-items: center; gap: 10px; padding: 0 16px 0 10px; box-sizing: border-box; border-top: 1.5px solid #EEEAE2">
+      <span class="n3-num" style="flex: none; width: 30px; text-align: center; font-weight: 900; font-size: 34px; line-height: 1; font-variation-settings: 'wdth' 70; color: #15181B">2</span>
+      <div class="n3-trout-card" style="position: relative; flex: none; width: 50px; height: 70px; border-radius: 6px; overflow: hidden; box-shadow: 0 1px 1px rgba(20,20,10,.12), 0 4px 10px rgba(20,20,10,.18)"><img src="../blob/e913056a.webp" alt="" style="position: absolute; left: 4px; top: 4px; width: 42px; height: 54px; object-fit: cover; border-radius: 2px; box-shadow: 0 0 0 1.5px #fff"><div class="n3-sheen" style="position: absolute; inset: 0"></div></div>
+      <div style="flex: 1; min-width: 0; white-space: nowrap">
+        <div style="font-weight: 900; font-size: 19px; line-height: 26px">クランク名人</div>
+        <div style="display: flex; align-items: center; gap: 6px; margin-top: 3px"><span class="n3-ch n3-trout-mini" style="width: 26px; height: 26px; font-size: 15px; box-shadow: 0 0 0 1.5px #fff, 0 1px 3px rgba(20,20,10,.3); text-shadow: 0 1px 2px rgba(60,0,20,.45)"><span style="position: absolute; inset: 2.5px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px #fff"></span><span style="position: relative">S</span></span><span style="font-weight: 700; font-size: 15px; color: #5C6268">Sランク</span></div>
+        
+      </div>
+      <span class="n3-num" style="flex: none; font-weight: 800; font-size: 25px; letter-spacing: -0.3px">10,950</span>
+    </div>
+    <div style="position: absolute; left: 0; right: 0; top: 200px; height: 76px; display: flex; align-items: center; gap: 10px; padding: 0 16px 0 10px; box-sizing: border-box; border-top: 1.5px solid #EEEAE2">
+      <span class="n3-num" style="flex: none; width: 30px; text-align: center; font-weight: 900; font-size: 34px; line-height: 1; font-variation-settings: 'wdth' 70; color: #15181B">3</span>
+      <div style="position: relative; flex: none; width: 44px; height: 62px; border-radius: 6px; background: #D2355A; box-shadow: 0 1px 1px rgba(20,20,10,.12), 0 4px 10px rgba(20,20,10,.16)"><img src="../blob/22ba9908.webp" alt="" style="position: absolute; left: 3.5px; top: 3.5px; width: 37px; height: 47px; object-fit: cover; border-radius: 2px; box-shadow: 0 0 0 1.5px #fff"></div>
+      <div style="flex: 1; min-width: 0; white-space: nowrap">
+        <div style="font-weight: 900; font-size: 18px; line-height: 26px">大物ねらい</div>
+        <div style="display: flex; align-items: center; gap: 6px; margin-top: 3px"><span class="n3-ch n3-ch-a" style="width: 26px; height: 26px; font-size: 15px; box-shadow: inset 0 0 0 2px #D2355A, inset 0 0 0 3.5px #fff, inset 0 0 0 5px #D2355A, inset 0 0 0 6.5px #fff, 0 0 0 1.5px #fff"><span style="position: relative">A</span></span><span style="font-weight: 700; font-size: 15px; color: #5C6268">Aランク</span></div>
+        
+      </div>
+      <span class="n3-num" style="flex: none; font-weight: 800; font-size: 23px; letter-spacing: -0.3px">8,720</span>
+    </div>
+    <div style="position: absolute; left: 0; right: 0; top: 276px; height: 76px; display: flex; align-items: center; gap: 10px; padding: 0 16px 0 10px; box-sizing: border-box; border-top: 1.5px solid #EEEAE2">
+      <span class="n3-num" style="flex: none; width: 30px; text-align: center; font-weight: 900; font-size: 28px; line-height: 1; font-variation-settings: 'wdth' 70; color: #5C6268">4</span>
+      <div style="position: relative; flex: none; width: 44px; height: 62px; border-radius: 6px; background: #D2355A; box-shadow: 0 1px 1px rgba(20,20,10,.12), 0 4px 10px rgba(20,20,10,.16)"><img src="../blob/fd7748e5.webp" alt="" style="position: absolute; left: 3.5px; top: 3.5px; width: 37px; height: 47px; object-fit: cover; border-radius: 2px; box-shadow: 0 0 0 1.5px #fff"></div>
+      <div style="flex: 1; min-width: 0; white-space: nowrap">
+        <div style="font-weight: 900; font-size: 18px; line-height: 26px">朝イチ一番</div>
+        <div style="display: flex; align-items: center; gap: 6px; margin-top: 3px"><span class="n3-ch n3-ch-a" style="width: 26px; height: 26px; font-size: 15px; box-shadow: inset 0 0 0 2px #D2355A, inset 0 0 0 3.5px #fff, inset 0 0 0 5px #D2355A, inset 0 0 0 6.5px #fff, 0 0 0 1.5px #fff"><span style="position: relative">A</span></span><span style="font-weight: 700; font-size: 15px; color: #5C6268">Aランク</span></div>
+        
+      </div>
+      <span class="n3-num" style="flex: none; font-weight: 800; font-size: 23px; letter-spacing: -0.3px">7,410</span>
+    </div>
+    <div style="position: absolute; left: 0; right: 0; top: 352px; height: 76px; display: flex; align-items: center; gap: 10px; padding: 0 16px 0 10px; box-sizing: border-box; border-top: 1.5px solid #EEEAE2">
+      <span class="n3-num" style="flex: none; width: 30px; text-align: center; font-weight: 900; font-size: 28px; line-height: 1; font-variation-settings: 'wdth' 70; color: #5C6268">5</span>
+      <div style="position: relative; flex: none; width: 44px; height: 62px; border-radius: 6px; background: #D2355A; box-shadow: 0 1px 1px rgba(20,20,10,.12), 0 4px 10px rgba(20,20,10,.16)"><img src="../blob/7827121a.webp" alt="" style="position: absolute; left: 3.5px; top: 3.5px; width: 37px; height: 47px; object-fit: cover; border-radius: 2px; box-shadow: 0 0 0 1.5px #fff"></div>
+      <div style="flex: 1; min-width: 0; white-space: nowrap">
+        <div style="font-weight: 900; font-size: 18px; line-height: 26px">トラウト女子ゆい</div>
+        <div style="display: flex; align-items: center; gap: 6px; margin-top: 3px"><span class="n3-ch n3-ch-a" style="width: 26px; height: 26px; font-size: 15px; box-shadow: inset 0 0 0 2px #D2355A, inset 0 0 0 3.5px #fff, inset 0 0 0 5px #D2355A, inset 0 0 0 6.5px #fff, 0 0 0 1.5px #fff"><span style="position: relative">A</span></span><span style="font-weight: 700; font-size: 15px; color: #5C6268">Aランク</span></div>
+        
+      </div>
+      <span class="n3-num" style="flex: none; font-weight: 800; font-size: 23px; letter-spacing: -0.3px">6,630</span>
+    </div>
+    <div style="position: absolute; left: 0; right: 0; top: 428px; height: 76px; display: flex; align-items: center; gap: 10px; padding: 0 16px 0 10px; box-sizing: border-box; border-top: 1.5px solid #EEEAE2">
+      <span class="n3-num" style="flex: none; width: 30px; text-align: center; font-weight: 900; font-size: 28px; line-height: 1; font-variation-settings: 'wdth' 70; color: #5C6268">6</span>
+      <div style="position: relative; flex: none; width: 42px; height: 60px; border-radius: 6px; background: #5B6B2A; box-shadow: 0 1px 1px rgba(20,20,10,.12), 0 4px 10px rgba(20,20,10,.16)"><img src="../blob/bb0d810c.webp" alt="" style="position: absolute; left: 3px; top: 3px; width: 36px; height: 46px; object-fit: cover; border-radius: 3px; box-shadow: 0 0 0 1px #fff"></div>
+      <div style="flex: 1; min-width: 0; white-space: nowrap">
+        <div style="font-weight: 900; font-size: 18px; line-height: 26px">池のヌシ</div>
+        <div style="display: flex; align-items: center; gap: 6px; margin-top: 3px"><span class="n3-ch n3-ch-b" style="width: 26px; height: 26px; font-size: 15px; box-shadow: inset 0 0 0 2.5px #5B6B2A, inset 0 0 0 4px #fff"><span style="position: relative">B</span></span><span style="font-weight: 700; font-size: 15px; color: #5C6268">Bランク</span></div>
+        
+      </div>
+      <span class="n3-num" style="flex: none; font-weight: 800; font-size: 23px; letter-spacing: -0.3px">5,160</span>
+    </div>
+    <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 40px; background: linear-gradient(180deg, rgba(255,255,255,0), #fff)"></div>
+  </div>
+
+  <!-- 自分の行（下に固定） -->
+  <div style="position: absolute; left: 16px; top: 664px; width: 358px; height: 72px; border-radius: 20px; background: #fff; box-shadow: inset 0 0 0 2.5px #15181B, 0 -6px 16px rgba(243,241,235,.9); display: flex; align-items: center; gap: 12px; padding: 0 18px 0 12px; box-sizing: border-box">
+    <span class="n3-num" style="flex: none; width: 34px; text-align: center; font-weight: 900; font-size: 28px; line-height: 1; font-variation-settings: 'wdth' 70">12</span>
+    <div style="position: relative; flex: none; width: 40px; height: 56px; border-radius: 6px; background: #5B6B2A; box-shadow: 0 1px 1px rgba(20,20,10,.12), 0 4px 10px rgba(20,20,10,.16)"><img src="../blob/21c628da.webp" alt="" style="position: absolute; left: 3px; top: 3px; width: 34px; height: 42px; object-fit: cover; border-radius: 3px; box-shadow: 0 0 0 1px #fff"></div>
+    <div style="flex: 1; min-width: 0; white-space: nowrap">
+      <div style="font-weight: 900; font-size: 18px; line-height: 24px">スプーンのヒロシ</div>
+      <div style="display: flex; align-items: center; gap: 6px; margin-top: 3px"><span class="n3-ch n3-ch-b" style="width: 26px; height: 26px; font-size: 15px; box-shadow: inset 0 0 0 2.5px #5B6B2A, inset 0 0 0 4px #fff"><span style="position: relative">B</span></span><span style="font-weight: 700; font-size: 15px; color: #5C6268">Bランク</span></div>
+    </div>
+    <span class="n3-num" style="flex: none; font-weight: 800; font-size: 24px">4,280</span>
+  </div>
+  <div style="position: absolute; left: 30px; top: 652px; height: 24px; padding: 0 10px; border-radius: 12px; background: #15181B; color: #fff; font-weight: 900; font-size: 14px; line-height: 24px">自分</div>
+
+  <!-- ホームへ -->
+  <a href="N3-1-Home.dc.html" style="position: absolute; left: 16px; top: 748px; width: 358px; height: 60px; border-radius: 18px; background: #fff; box-shadow: inset 0 0 0 1.5px #DEDAD1; display: flex; align-items: center; justify-content: center; gap: 10px">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#15181B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11L12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/></svg>
+    <span style="font-weight: 900; font-size: 22px; letter-spacing: 1px">ホームへ</span>
+  </a>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

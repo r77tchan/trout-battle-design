@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ランク（N2）</title>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@100;400;700;800&display=swap" rel="stylesheet">
+<style>
+body { margin: 0; background: #F3F1EB }
+a { color: inherit; text-decoration: none } a:hover { color: inherit }
+button { font: inherit; color: inherit; border: 0; background: none; padding: 0; margin: 0; text-align: left; cursor: pointer }
+/* S だけの素材：黒に、斜めの虹色の光（ニジマスの体の横の虹） */
+.n2-foil { background-image: linear-gradient(118deg, #161616 0%, #161616 36%, #3a2d3f 42%, #c97f98 47.5%, #f3dccd 50%, #8fd0c4 53.5%, #33465e 58%, #161616 64%, #161616 100%); background-size: 220% 100%; background-position: 50% 0 }
+.n2-pearl { background-image: linear-gradient(118deg, #cfc9bd 0%, #f1ece3 28%, #f1ece3 38%, #e6a9bd 45%, #fff6ee 50%, #9fd8cd 55%, #b9b3ea 62%, #f1ece3 72%, #cfc9bd 100%); background-size: 220% 100%; background-position: 50% 0 }
+.n2-foil-text { -webkit-background-clip: text; background-clip: text; color: transparent }
+@keyframes n2-glint { 0%, 55% { background-position: 50% 0 } 80% { background-position: 0% 0 } 81% { background-position: 100% 0 } 100% { background-position: 50% 0 } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important }
+}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #F3F1EB; font-family: 'LINE Seed JP', sans-serif; color: #171614">
+
+  <div style="position: absolute; left: 20px; top: 62px; font-size: 30px; font-weight: 800">ランク</div>
+
+  <!-- S -->
+  <div style="position: absolute; left: 0; top: 106px; width: 390px; height: 162px; background: #161616; color: #FFFFFF; overflow: hidden">
+    <div class="n2-pearl n2-foil-text" style="position: absolute; right: -12px; top: 0px; padding: 14px 0; font-size: 200px; font-weight: 800; line-height: 0.74; letter-spacing: -0.05em; animation: n2-glint 6s ease-in-out 1s infinite">S</div>
+    <div class="n2-pearl" style="position: absolute; left: 16px; top: 18px; width: 100px; height: 125px; border-radius: 9px; padding: 4px; box-sizing: border-box; animation: n2-glint 6s ease-in-out 1s infinite">
+      <img src="../blob/18fce3ee.webp" style="width: 92px; height: 117px; object-fit: cover; border-radius: 6px; display: block">
+    </div>
+    <div style="position: absolute; left: 132px; top: 30px">
+      <div style="font-size: 32px; font-weight: 800; letter-spacing: -0.01em">Sランク</div>
+      <div style="font-size: 18px; font-weight: 700; margin-top: 10px"><span style="color: #B9B4AA">レート</span> 10,000〜</div>
+      <div style="font-size: 18px; font-weight: 700; margin-top: 8px; color: #D9D5CA">ミノーのタケ</div>
+    </div>
+  </div>
+
+  <!-- A -->
+  <div style="position: absolute; left: 0; top: 268px; width: 390px; height: 124px; border-bottom: 1.5px solid #D9D5CA; box-sizing: border-box">
+    <div style="position: absolute; right: 12px; top: 16px; font-size: 132px; font-weight: 800; line-height: 0.74; letter-spacing: -0.05em; color: #6A2CB0">A</div>
+    <div style="position: absolute; left: 16px; top: 14px; width: 84px; height: 105px; border-radius: 8px; background: #6A2CB0; padding: 4px; box-sizing: border-box">
+      <img src="../blob/7827121a.webp" style="width: 76px; height: 97px; object-fit: cover; border-radius: 5px; display: block">
+    </div>
+    <div style="position: absolute; left: 116px; top: 18px">
+      <div style="font-size: 28px; font-weight: 800; color: #6A2CB0">Aランク</div>
+      <div style="font-size: 18px; font-weight: 700; margin-top: 8px"><span style="color: #67635A">レート</span> 6,000〜</div>
+      <div style="font-size: 18px; font-weight: 700; margin-top: 6px; color: #67635A">トラウト女子ゆい</div>
+    </div>
+  </div>
+
+  <!-- B（自分） -->
+  <div style="position: absolute; left: 0; top: 392px; width: 390px; height: 150px; background: #E3E8F6">
+    <div style="position: absolute; right: 14px; top: 16px; font-size: 122px; font-weight: 700; line-height: 0.74; letter-spacing: -0.05em; color: #2552D0">B</div>
+    <div style="position: absolute; left: 16px; top: 14px; width: 72px; height: 90px; border-radius: 7px; background: #2552D0; padding: 4px; box-sizing: border-box">
+      <img src="../blob/21c628da.webp" style="width: 64px; height: 82px; object-fit: cover; border-radius: 4px; display: block">
+    </div>
+    <div style="position: absolute; left: 104px; top: 14px">
+      <div style="display: flex; align-items: center; gap: 8px"><span style="font-size: 25px; font-weight: 800; color: #2552D0">Bランク</span><span style="font-size: 15px; font-weight: 800; color: #FFFFFF; background: #2552D0; border-radius: 6px; padding: 4px 7px 3px">自分</span></div>
+      <div style="font-size: 18px; font-weight: 700; margin-top: 6px"><span style="color: #67635A">レート</span> 3,000〜</div>
+      <div style="font-size: 18px; font-weight: 700; margin-top: 4px; color: #67635A">スプーンのヒロシ</div>
+    </div>
+    <div style="position: absolute; left: 16px; right: 16px; top: 114px; display: flex; align-items: center; gap: 10px; white-space: nowrap">
+      <span style="font-size: 15px; font-weight: 700; color: #4F5A78">レート</span><span style="font-size: 22px; font-weight: 800; margin-left: -4px">4,280</span>
+      <div style="flex: 1; height: 8px; border-radius: 4px; background: #C6CEE6; overflow: hidden"><div style="width: 43%; height: 100%; background: #2552D0"></div></div>
+      <span style="font-size: 14px; font-weight: 700; color: #4F5A78">Aランクまで あと<span style="font-size: 18px; font-weight: 800; color: #171614">1,720</span></span>
+    </div>
+  </div>
+
+  <!-- C -->
+  <div style="position: absolute; left: 0; top: 542px; width: 390px; height: 104px; border-bottom: 1.5px solid #D9D5CA; box-sizing: border-box">
+    <div style="position: absolute; right: 16px; top: 18px; font-size: 98px; font-weight: 400; line-height: 0.74; letter-spacing: -0.04em; color: #277A4C">C</div>
+    <div style="position: absolute; left: 16px; top: 14px; width: 58px; height: 72px; border-radius: 6px; background: #277A4C; padding: 3px; box-sizing: border-box">
+      <img src="../blob/daa31ed5.webp" style="width: 52px; height: 66px; object-fit: cover; border-radius: 4px; display: block">
+    </div>
+    <div style="position: absolute; left: 88px; top: 12px">
+      <div style="font-size: 22px; font-weight: 800; color: #277A4C">Cランク</div>
+      <div style="font-size: 18px; font-weight: 700; margin-top: 4px"><span style="color: #67635A">レート</span> 1,000〜</div>
+      <div style="font-size: 18px; font-weight: 700; margin-top: 2px; color: #67635A">日曜アングラー</div>
+    </div>
+  </div>
+
+  <!-- D -->
+  <div style="position: absolute; left: 0; top: 646px; width: 390px; height: 92px">
+    <div style="position: absolute; right: 18px; top: 16px; font-size: 80px; font-weight: 100; line-height: 0.74; letter-spacing: -0.02em; color: #8E897E">D</div>
+    <div style="position: absolute; left: 16px; top: 14px; width: 50px; height: 63px; border-radius: 5px; background: #A39E93; padding: 3px; box-sizing: border-box">
+      <img src="../blob/1ac70184.webp" style="width: 44px; height: 57px; object-fit: cover; border-radius: 3px; display: block">
+    </div>
+    <div style="position: absolute; left: 80px; top: 10px">
+      <div style="font-size: 20px; font-weight: 800; color: #67635A">Dランク</div>
+      <div style="font-size: 18px; font-weight: 700; margin-top: 1px"><span style="color: #67635A">レート</span> 0〜</div>
+      <div style="font-size: 18px; font-weight: 700; margin-top: 1px; color: #67635A">はじめてのレン</div>
+    </div>
+  </div>
+
+  <!-- 戻る → カードの裏 -->
+  <a href="N2-2-CardBack.dc.html" style="position: absolute; left: 0; top: 738px; width: 390px; height: 72px; background: #171614; color: #FFFFFF; display: flex; align-items: center; gap: 12px; padding: 0 22px; box-sizing: border-box">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5"/><path d="M11 5l-7 7 7 7"/></svg>
+    <span style="font-size: 26px; font-weight: 800">戻る</span>
+  </a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

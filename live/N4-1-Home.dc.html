@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ホーム（N4）</title>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,800..900&family=LINE+Seed+JP:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+body { margin: 0; background: #0D0F0E }
+a { color: inherit; text-decoration: none } a:hover { color: inherit }
+button { font: inherit; color: inherit; border: 0; padding: 0; margin: 0; background: none; cursor: pointer; text-align: left; -webkit-appearance: none; appearance: none }
+/* S はホログラムの箔（ニジマスの体側のような虹）。ゆっくり流れる */
+.n4-holo { background-image: linear-gradient(rgba(255,255,255,.26), rgba(255,255,255,.26)), url(../blob/d78ff15d.webp); background-size: 100% 100%, 320% 320%; background-position: 0 0, 20% 20%; animation: n4-sheen 8s ease-in-out infinite alternate }
+.n4-holo-text { background-image: linear-gradient(rgba(255,255,255,.3), rgba(255,255,255,.3)), url(../blob/d78ff15d.webp); background-size: 100% 100%, 260% 260%; background-position: 0 0, 20% 20%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: n4-sheen 8s ease-in-out infinite alternate }
+/* A と S だけ、ときどき光がよぎる（上のランクほど凄く見えるように）。止めても絵は欠けない */
+.n4-glint { animation: n4-glint 6s ease-in-out infinite }
+@keyframes n4-sheen { from { background-position: 0 0, 20% 20% } to { background-position: 0 0, 80% 80% } }
+@keyframes n4-glint { 0%, 70% { transform: translateX(-160%) skewX(-14deg) } 100% { transform: translateX(260%) skewX(-14deg) } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important } }
+</style>
+</helmet>
+
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #0D0F0E; color: #F5F6F4; font-family: 'LINE Seed JP', sans-serif">
+<!-- 自分のカード：押すと裏返る（カードの裏へ） -->
+<a href="N4-2-CardBack.dc.html" aria-label="自分のカード。押すと裏返る" style="position: absolute; left: 16px; top: 66px; width: 258px; height: 322.5px; display: block">
+  <div style="position: relative; width: 100%; height: 100%; border-radius: 18px; padding: 4px; box-sizing: border-box; background: linear-gradient(180deg, #7CC0FB, #3A92E8)">
+    <div style="position: relative; width: 100%; height: 100%; border-radius: 15px; overflow: hidden; background: #222">
+      <img src="../blob/21c628da.webp" alt="" style="display: block; width: 100%; height: 100%; object-fit: cover">
+      <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 42%; background: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.8))"></div>
+      <div style="position: absolute; left: 12px; top: 12px"><div style="width: 38px; height: 38px; border-radius: 10.6px; display: flex; align-items: center; justify-content: center; flex: none; position: relative; box-sizing: border-box; font-family: Archivo, sans-serif; font-stretch: 125%; font-weight: 900; font-size: 21.3px; line-height: 1; background: linear-gradient(180deg, #7CC0FB, #3A92E8); color: #061A2E"><div style="position: absolute; inset: 2.7px; border-radius: 7.9px; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.45)"></div>B</div></div>
+      <div style="position: absolute; right: 10px; top: 12px; height: 42px; padding: 0 14px 0 11px; border-radius: 21px; background: rgba(10,12,11,.74); display: flex; align-items: center; gap: 6px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: none; color: #ffffff"><path d="M4.5 10.5 A7.5 7.5 0 0 1 18 7"/><path d="M18.5 3 V7.5 H14"/><path d="M19.5 13.5 A7.5 7.5 0 0 1 6 17"/><path d="M5.5 21 V16.5 H10"/></svg><div style="font-weight: 700; font-size: 18px; color: #ffffff">裏返す</div></div>
+      <div style="position: absolute; left: 16px; right: 16px; bottom: 15px; font-weight: 800; font-size: 25px; line-height: 1.2; color: #ffffff; white-space: nowrap">スプーンのヒロシ</div>
+    </div>
+  </div>
+</a>
+
+<!-- 奪ったカード：3枚（いちばん上のランクから） -->
+<button type="button" aria-label="奪ったカードを見る" style="position: absolute; left: 284px; top: 66px; width: 90px; height: 322.5px; border-radius: 22px; background: #1E2220; box-shadow: inset 0 0 0 1px rgba(255,255,255,.07); display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 14px 0 12px; box-sizing: border-box">
+  <div style="font-weight: 800; font-size: 18px; line-height: 1">奪った</div>
+  <div style="display: flex; flex-direction: column; gap: 8px"><div style="position: relative; width: 58px; height: 72.5px; border-radius: 6px; padding: 3.5px; box-sizing: border-box; flex: none; background: linear-gradient(150deg, #FFB070 0%, #FF6A3D 45%, #E0402A 100%); box-shadow: 0 0 22px rgba(255,106,61,.32)"><div style="position: relative; width: 100%; height: 100%; border-radius: 3.9px; overflow: hidden; background: #222"><img src="../blob/005040f5.webp" alt="" style="display: block; width: 100%; height: 100%; object-fit: cover"><div style="position: absolute; left: 5px; bottom: 5px"><div style="width: 26px; height: 26px; border-radius: 7.3px; display: flex; align-items: center; justify-content: center; flex: none; position: relative; box-sizing: border-box; font-family: Archivo, sans-serif; font-stretch: 125%; font-weight: 900; font-size: 14.6px; line-height: 1; background: linear-gradient(150deg, #FFB070 0%, #FF6A3D 45%, #E0402A 100%); color: #2A0A02; box-shadow: 0 0 10px rgba(255,106,61,0.45)"><div style="position: absolute; inset: 2px; border-radius: 5.3px; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.5)"></div>A</div></div></div><div style="position: absolute; inset: 0; border-radius: 6px; overflow: hidden; pointer-events: none"><div class="n4-glint" style="position: absolute; top: -20%; bottom: -20%; left: 0; width: 60%; background: linear-gradient(100deg, rgba(255,255,255,0), rgba(255,255,255,.38), rgba(255,255,255,0)); transform: translateX(-160%) skewX(-14deg)"></div></div></div><div style="position: relative; width: 58px; height: 72.5px; border-radius: 6px; padding: 2.5px; box-sizing: border-box; flex: none; background: #74C47F"><div style="position: relative; width: 100%; height: 100%; border-radius: 4.5px; overflow: hidden; background: #222"><img src="../blob/daa31ed5.webp" alt="" style="display: block; width: 100%; height: 100%; object-fit: cover"><div style="position: absolute; left: 5px; bottom: 5px"><div style="width: 26px; height: 26px; border-radius: 7.3px; display: flex; align-items: center; justify-content: center; flex: none; position: relative; box-sizing: border-box; font-family: Archivo, sans-serif; font-stretch: 125%; font-weight: 900; font-size: 14.6px; line-height: 1; background: #74C47F; color: #0D0F0E">C</div></div></div></div><div style="position: relative; width: 58px; height: 72.5px; border-radius: 6px; padding: 2px; box-sizing: border-box; flex: none; background: #8E918C"><div style="position: relative; width: 100%; height: 100%; border-radius: 4.8px; overflow: hidden; background: #222"><img src="../blob/1ac70184.webp" alt="" style="display: block; width: 100%; height: 100%; object-fit: cover"><div style="position: absolute; left: 5px; bottom: 5px"><div style="width: 26px; height: 26px; border-radius: 7.3px; display: flex; align-items: center; justify-content: center; flex: none; position: relative; box-sizing: border-box; font-family: Archivo, sans-serif; font-stretch: 125%; font-weight: 900; font-size: 14.6px; line-height: 1; box-shadow: inset 0 0 0 2px #8E918C; color: #8E918C; background: rgba(13,15,14,.78)">D</div></div></div></div></div>
+  <div style="display: flex; align-items: center; gap: 2px"><div style="font-family: Archivo, sans-serif; font-stretch: 78%; font-weight: 800; font-size: 28px; line-height: 1">3</div><div style="font-weight: 800; font-size: 18px; line-height: 1">枚</div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B4BAB6" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: none; color: #B4BAB6"><path d="M9 5 L16 12 L9 19"/></svg></div>
+</button>
+
+<!-- ランクとレートと順位：ランキングへ -->
+<a href="N4-3-Ranking.dc.html" aria-label="ランキングを見る" style="position: absolute; left: 16px; right: 16px; top: 422.5px; display: flex; align-items: flex-end">
+  <div style="display: flex; flex-direction: column; gap: 18px">
+    <div style="display: flex; align-items: center; gap: 10px"><div style="width: 40px; height: 40px; border-radius: 11.2px; display: flex; align-items: center; justify-content: center; flex: none; position: relative; box-sizing: border-box; font-family: Archivo, sans-serif; font-stretch: 125%; font-weight: 900; font-size: 22.4px; line-height: 1; background: linear-gradient(180deg, #7CC0FB, #3A92E8); color: #061A2E"><div style="position: absolute; inset: 2.8px; border-radius: 8.4px; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.45)"></div>B</div><div style="font-size: 26px; line-height: 1"><span style="font-weight: 800; color: #4EA6F5">Bランク</span></div></div>
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <div style="font-weight: 700; font-size: 17px; line-height: 1; color: #B4BAB6">レート</div>
+      <div style="font-family: Archivo, sans-serif; font-stretch: 78%; font-weight: 800; font-size: 86px; line-height: .78; letter-spacing: -.015em">4,280</div>
+    </div>
+  </div>
+  <div style="margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 12px">
+    <div style="display: flex; align-items: center; gap: 6px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B4BAB6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: none; color: #B4BAB6"><path d="M3 20.5 H21"/><rect x="9" y="6" width="6" height="14.5" rx="1"/><rect x="3" y="11" width="6" height="9.5" rx="1"/><rect x="15" y="13.5" width="6" height="7" rx="1"/></svg><div style="font-weight: 700; font-size: 18px; line-height: 1; color: #B4BAB6">ランキング</div></div>
+    <div style="display: flex; align-items: baseline; gap: 3px"><div style="font-family: Archivo, sans-serif; font-stretch: 78%; font-weight: 800; font-size: 56px; line-height: .78">12</div><div style="font-weight: 800; font-size: 22px; line-height: 1">位</div><div style="margin-left: 2px; align-self: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#B4BAB6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: none; color: #B4BAB6"><path d="M9 5 L16 12 L9 19"/></svg></div></div>
+  </div>
+</a>
+
+<!-- 次のランクまで（3,000〜6,000 のうち 4,280 ＝ 43%） -->
+<div style="position: absolute; left: 16px; right: 16px; top: 604.5px">
+  <div style="height: 8px; border-radius: 4.0px; background: rgba(255,255,255,.12); overflow: hidden"><div style="width: 43%; height: 100%; border-radius: 4.0px; background: #4EA6F5"></div></div>
+  <div style="margin-top: 11px; font-size: 16px; line-height: 1.2; color: #B4BAB6">Aランクまで あと<span style="font-family: Archivo, sans-serif; font-stretch: 78%; font-weight: 800; font-size: 20px; color: #F5F6F4; margin-left: 4px">1,720</span></div>
+</div>
+
+<!-- 下の段：対戦する（いちばん大事）・お題 -->
+<div style="position: absolute; left: 16px; right: 16px; top: 684px; height: 118px; display: flex; gap: 10px">
+  <button type="button" style="flex: 1; border-radius: 28px; background: #F5F6F4; color: #0D0F0E; display: flex; align-items: center; justify-content: center; gap: 14px">
+    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#0D0F0E" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: none; color: #0D0F0E"><path d="M1.8 12.4 C4.4 8.4 8.6 6.6 12.6 7 C15.6 7.3 17.8 9.2 19.4 11.6 L22.4 8.4 L21.6 12.4 L22.4 16.4 L19.4 13.2 C17.8 15.6 15.6 17.3 12.6 17.6 C8.6 18 4.4 16.4 1.8 12.4 Z"/><path d="M9.4 7.4 L11.2 4.8 L13.6 7.1"/><circle cx="5.6" cy="11.4" r="1.05" fill="currentColor" stroke="none"/></svg>
+    <div style="font-weight: 800; font-size: 34px; line-height: 1; letter-spacing: .02em">対戦する</div>
+  </button>
+  <button type="button" aria-label="お題を引く" style="width: 100px; border-radius: 24px; background: #1E2220; box-shadow: inset 0 0 0 1px rgba(255,255,255,.07); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F5F6F4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: none; color: #F5F6F4"><circle cx="12" cy="13.5" r="8"/><path d="M12 13.5 L12 5.5 M12 13.5 L18.9 17.5 M12 13.5 L5.1 17.5"/><path d="M9.6 1.8 H14.4 L12 5 Z" fill="currentColor" stroke="none"/></svg>
+    <div style="font-weight: 800; font-size: 18px; line-height: 1.2">お題</div>
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 2px"><div style="font-family: Archivo, sans-serif; font-stretch: 78%; font-weight: 800; font-size: 24px; line-height: 1">86</div><div style="font-weight: 700; font-size: 14px; line-height: 1.2; color: #B4BAB6">ポイント</div></div>
+  </button>
+</div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

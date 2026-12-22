@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>勝ち（水の境目）</title>
+<script src="./parts-K1.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@700;800&family=Racing+Sans+One&display=swap" rel="stylesheet">
+<style>
+body { margin: 0 }
+a { color: inherit } a:hover { color: inherit }
+.k1win-num { font-family: 'Racing Sans One', 'LINE Seed JP', sans-serif; font-weight: 400 }
+.k1win-ink { color: #fff; -webkit-text-stroke: 6px #052067; paint-order: stroke fill }
+.k1win-turn { position: absolute; left: 0; top: 0; width: 314px; height: 468px; transform-style: preserve-3d; }
+.k1win-spin { position: absolute; left: 0; top: 0; width: 314px; height: 468px; transform-style: preserve-3d }
+.k1win-face { position: absolute; left: 0; top: 0; width: 314px; height: 468px; -webkit-backface-visibility: hidden; backface-visibility: hidden }
+/* 時刻表（読み込みから）
+   0.05 勝ち！ → 0.45 匹数。同時に、水の中を魚の影が上がる → 0.95 カードが水を割って飛び出す（回りながら）・しぶき・虹 →
+   1.75 奪った！ → 2.05 レートの板 → 2.35 Aランクに勝った！・+485 → 2.45 棒が伸びる → 2.7 ホームへ */
+@keyframes k1win-slam { 0% { transform: scale(2.5) rotate(5deg); opacity: 0 } 45% { opacity: 1 } 62% { transform: scale(.93) rotate(0deg); opacity: 1 } 80% { transform: scale(1.04) } 100% { transform: scale(1) rotate(0deg); opacity: 1 } }
+@keyframes k1win-pop { 0% { transform: scale(.4); opacity: 0 } 60% { transform: scale(1.1); opacity: 1 } 100% { transform: scale(1); opacity: 1 } }
+@keyframes k1win-panel { 0% { transform: translateY(110px); opacity: 0 } 60% { transform: translateY(-6px); opacity: 1 } 100% { transform: translateY(0); opacity: 1 } }
+@keyframes k1win-shadow { 0% { transform: translate(-34px, 210px) rotate(16deg) scale(.42); opacity: 0 } 30% { opacity: .5 } 88% { opacity: .85 } 100% { transform: translate(0, -110px) rotate(0deg) scale(1.05); opacity: 0 } }
+@keyframes k1win-leap { 0% { transform: translateY(430px) rotate(16deg); animation-timing-function: cubic-bezier(.12, .7, .35, 1) } 50% { transform: translateY(-44px) rotate(-9deg); animation-timing-function: cubic-bezier(.5, 0, .7, .6) } 76% { transform: translateY(12px) rotate(-2.5deg); animation-timing-function: ease-out } 90% { transform: translateY(-4px) rotate(-4.6deg) } 100% { transform: translateY(0) rotate(-4deg) } }
+@keyframes k1win-spin { from { transform: rotateY(-540deg) } to { transform: rotateY(0deg) } }
+@keyframes k1win-burst { 0% { transform: scale(.5, 0); opacity: 0 } 10% { opacity: 1 } 42% { transform: scale(1.06, 1.24); opacity: 1 } 70% { transform: scale(.99, .88) } 100% { transform: scale(1, 1); opacity: 1 } }
+@keyframes k1win-drop { 0% { transform: translate(0, 0); opacity: 0 } 6% { opacity: 1 } 48% { transform: translate(calc(var(--dx) * .55), var(--dy)); animation-timing-function: cubic-bezier(.5, 0, .9, .6) } 92% { opacity: 1 } 100% { transform: translate(var(--dx), 20px); opacity: 0 } }
+@keyframes k1win-fade { from { opacity: 0 } to { opacity: 1 } }
+@keyframes k1win-grow { from { transform: scaleX(.616) } to { transform: scaleX(1) } }
+@keyframes k1win-bob { from { transform: translateY(-3px) rotate(-.5deg) } to { transform: translateY(4px) rotate(.6deg) } }
+@keyframes k1win-breathe { from { transform: scaleY(1) } to { transform: scaleY(.93) } }
+/* 押すと、もう一度跳ねる（A と B は同じ動き。名前が変わると、頭から始まる） */
+@keyframes k1win-hopA { 0% { transform: translateY(0) rotate(-4deg) } 26% { transform: translateY(150px) rotate(5deg); animation-timing-function: cubic-bezier(.12, .7, .35, 1) } 62% { transform: translateY(-34px) rotate(-8deg); animation-timing-function: cubic-bezier(.5, 0, .7, .6) } 84% { transform: translateY(8px) rotate(-3deg) } 100% { transform: translateY(0) rotate(-4deg) } }
+@keyframes k1win-hopB { 0% { transform: translateY(0) rotate(-4deg) } 26% { transform: translateY(150px) rotate(5deg); animation-timing-function: cubic-bezier(.12, .7, .35, 1) } 62% { transform: translateY(-34px) rotate(-8deg); animation-timing-function: cubic-bezier(.5, 0, .7, .6) } 84% { transform: translateY(8px) rotate(-3deg) } 100% { transform: translateY(0) rotate(-4deg) } }
+@keyframes k1win-spinA { from { transform: rotateY(-360deg) } to { transform: rotateY(0deg) } }
+@keyframes k1win-spinB { from { transform: rotateY(-360deg) } to { transform: rotateY(0deg) } }
+@keyframes k1win-burstA { 0% { transform: scale(1, 1) } 22% { transform: scale(.96, .3) } 58% { transform: scale(1.06, 1.2) } 80% { transform: scale(.99, .9) } 100% { transform: scale(1, 1) } }
+@keyframes k1win-burstB { 0% { transform: scale(1, 1) } 22% { transform: scale(.96, .3) } 58% { transform: scale(1.06, 1.2) } 80% { transform: scale(.99, .9) } 100% { transform: scale(1, 1) } }
+.k1win-slam { animation: k1win-slam .5s cubic-bezier(.3, .6, .4, 1) .05s both }
+.k1win-took { animation: k1win-slam .46s cubic-bezier(.3, .6, .4, 1) 1.75s both }
+.k1win-score { animation: k1win-pop .4s ease-out .45s both }
+.k1win-shadow { animation: k1win-shadow .6s cubic-bezier(.5, .1, .8, .6) .42s both }
+.k1win-leap { animation: k1win-leap 1s .95s both }
+.k1win-leapA { animation: k1win-hopA .95s ease-in both } .k1win-leapB { animation: k1win-hopB .95s ease-in both }
+.k1win-roll { animation: k1win-spin .95s cubic-bezier(.2, .55, .3, 1) .95s both }
+.k1win-rollA { animation: k1win-spinA .8s cubic-bezier(.3, .5, .3, 1) .16s both } .k1win-rollB { animation: k1win-spinB .8s cubic-bezier(.3, .5, .3, 1) .16s both }
+.k1win-burst { animation: k1win-burst .95s ease-out .98s both }
+.k1win-burstA { animation: k1win-burstA .95s ease-out both } .k1win-burstB { animation: k1win-burstB .95s ease-out both }
+.k1win-drop { opacity: 0; animation: k1win-drop 1.05s cubic-bezier(.15, .6, .5, 1) 1s both }
+.k1win-late { animation: k1win-fade .7s ease-out 1.25s both }
+.k1win-panel { animation: k1win-panel .5s ease-out 2.05s both }
+.k1win-tag { animation: k1win-pop .38s ease-out 2.35s both }
+.k1win-plus { animation: k1win-pop .42s ease-out 2.5s both }
+.k1win-grow { transform-origin: 0 50%; animation: k1win-grow .7s cubic-bezier(.3, .7, .3, 1) 2.45s both }
+.k1win-home { animation: k1win-panel .45s ease-out 2.7s both }
+.k1win-bob { animation: k1win-bob 3s ease-in-out infinite alternate }
+.k1win-breathe { transform-origin: 50% 100%; animation: k1win-breathe 1.9s ease-in-out infinite alternate }
+.k1win-btn:active { transform: translateY(2px) scale(.98) }
+.k1win-btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; border-radius: 24px }
+@media (prefers-reduced-motion: reduce) { .k1win-slam, .k1win-took, .k1win-score, .k1win-shadow, .k1win-leap, .k1win-leapA, .k1win-leapB, .k1win-roll, .k1win-rollA, .k1win-rollB, .k1win-burst, .k1win-burstA, .k1win-burstB, .k1win-drop, .k1win-late, .k1win-panel, .k1win-tag, .k1win-plus, .k1win-grow, .k1win-home, .k1win-bob, .k1win-breathe { animation: none } .k1win-shadow { opacity: 0 } .k1win-leap, .k1win-leapA, .k1win-leapB { transform: rotate(-4deg) } }
+</style>
+</helmet>
+<!-- 水面は y=556。奪ったカードは、水の後ろから飛び出す（後ろの水柱 → カード → 手前の冠 → 水 の順に重なる） -->
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #1C92E4; color: #fff; font-family: 'LINE Seed JP', 'Hiragino Sans', sans-serif; font-weight: 800">
+<dc-import name="K1-Sky" level="{{ 556 }}" hint-size="390px,844px"></dc-import>
+
+<!-- しぶきに出来た虹と、カードの後ろの光 -->
+<svg aria-hidden="true" class="k1win-late" width="390" height="400" viewBox="0 200 390 400" style="position: absolute; left: 0; top: 200px; display: block"><g fill="none" stroke-width="9.5" opacity=".62"><circle cx="195" cy="590" r="312" stroke="#FF6A86"></circle><circle cx="195" cy="590" r="303" stroke="#FFB05A"></circle><circle cx="195" cy="590" r="294" stroke="#FFF07E"></circle><circle cx="195" cy="590" r="285" stroke="#7FEBA0"></circle><circle cx="195" cy="590" r="276" stroke="#6CCBFF"></circle><circle cx="195" cy="590" r="267" stroke="#A79BFF"></circle></g></svg>
+<div aria-hidden="true" class="k1win-late" style="position: absolute; left: -5px; top: 150px; width: 400px; height: 420px; background: radial-gradient(closest-side, rgba(255, 255, 255, .95) 30%, rgba(255, 250, 214, .55) 58%, rgba(255, 255, 255, 0) 100%)"></div>
+
+<!-- 後ろの水柱 -->
+<div class="{{ take.burst }}" style="position: absolute; left: -5px; top: 262px; width: 400px; height: 300px; transform-origin: 50% 100%"><div class="k1win-breathe"><dc-import name="K1-Splash" part="back" hint-size="400px,300px"></dc-import></div></div>
+
+<!-- 奪ったカード（押すと、もう一度跳ねる） -->
+<div class="{{ take.leap }}" style="position: absolute; left: 38px; top: 216px; width: 314px; height: 296px; transform: rotate(-4deg); transform-origin: 50% 60%"><div class="k1win-bob" style="position: absolute; left: 0; top: 0; right: 0; bottom: 0">
+<div style="position: absolute; left: 0; top: 0; width: 314px; height: 468px; transform: scale(.63); transform-origin: 50% 0; perspective: 1100px; touch-action: pan-y">
+<div class="k1win-turn"><div class="{{ take.roll }}">
+<div class="k1win-face"><dc-import name="K1-Card" rank="A" photo="../blob/005040f5.webp" person="ニジマスハンター" hint-size="314px,468px"></dc-import><div style="position: absolute; left: -84px; top: -58px"><dc-import name="K1-Badge" rank="A" size="214" hint-size="214px,214px"></dc-import></div></div>
+<div class="k1win-face" style="transform: rotateY(180deg)"><dc-import name="K1-Card" rank="A" back="{{ true }}" hint-size="314px,468px"></dc-import></div>
+</div></div>
+<button type="button" aria-label="カードをもう一度跳ねさせる" onClick="{{ again }}" style="position: absolute; left: 0; top: 0; width: 314px; height: 468px; margin: 0; padding: 0; border: 0; background: none; -webkit-appearance: none; appearance: none; cursor: pointer; -webkit-tap-highlight-color: transparent"></button>
+</div>
+</div></div>
+
+<!-- 手前の水の冠と、飛ぶしずく -->
+<div class="{{ take.burst }}" style="position: absolute; left: -5px; top: 262px; width: 400px; height: 300px; transform-origin: 50% 100%; pointer-events: none"><div class="k1win-breathe" style="animation-delay: -.9s"><dc-import name="K1-Splash" part="front" hint-size="400px,300px"></dc-import></div></div>
+<sc-for list="{{ drops }}" as="d" hint-placeholder-count="14"><div aria-hidden="true" class="k1win-drop" style="{{ d }}"></div></sc-for>
+
+<dc-import name="K1-Water" level="{{ 556 }}" fish="far" hint-size="390px,844px"></dc-import>
+<!-- 飛び出す前に、水の中を上がってくる魚の影（これが、カードになって飛び出す） -->
+<div aria-hidden="true" style="position: absolute; left: 0; top: 562px; width: 390px; height: 282px; overflow: hidden; pointer-events: none"><div class="k1win-shadow" style="position: absolute; left: 75px; top: 48px; width: 240px; height: 80px; opacity: 0"><div style="transform: rotate(-74deg)"><dc-import name="K1-Trout" w="240" far="{{ true }}" ink="#053A8C" hint-size="240px,80px"></dc-import></div></div></div>
+
+<!-- 1. 勝ち！ -->
+<h1 class="k1win-slam" style="position: absolute; left: 20px; top: 30px; margin: 0"><dc-import name="K1-Shout" word="勝ち！" w="350" hint-size="350px,149px"></dc-import></h1>
+<div class="k1win-score" style="position: absolute; left: 60px; top: 158px; width: 270px; height: 48px">
+<dc-import name="K1-Plate" tone="blue" r="17" hint-size="270px,48px"></dc-import>
+<div style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; display: grid; grid-template-columns: 1fr 1fr; align-items: center; justify-items: center; font-size: 18px; line-height: 1; text-shadow: 0 2px 0 #052067"><span>自分 <span class="k1win-num" style="font-size: 36px; color: #FFE45C">7</span>匹</span><span>相手 <span class="k1win-num" style="font-size: 30px">5</span>匹</span></div>
+<div style="position: absolute; left: 134px; top: 11px; width: 2px; height: 26px; background: rgba(191, 239, 255, .6)"></div>
+</div>
+
+<!-- 2. 奪った！ -->
+<div class="k1win-took" style="position: absolute; left: 33px; top: 463px; pointer-events: none"><dc-import name="K1-Shout" word="奪った！" w="324" hint-size="324px,138px"></dc-import></div>
+
+<!-- 3. レート -->
+<div class="k1win-panel" style="position: absolute; left: 14px; top: 606px; width: 362px; height: 138px">
+<dc-import name="K1-Plate" tone="ice" r="22" hint-size="362px,138px"></dc-import>
+<div style="position: absolute; left: 20px; right: 20px; top: 28px; color: #06225E">
+<div style="display: flex; align-items: center; gap: 12px; height: 40px"><span style="font-size: 18px; line-height: 1">レート</span><span class="k1win-num" style="font-size: 28px; line-height: 1; color: #33539E">3,795</span><svg aria-hidden="true" width="18" height="22" viewBox="0 0 18 22" style="display: block"><path d="M4 3L14 11L4 19" fill="none" stroke="#E04A00" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="k1win-num" style="margin-left: auto; font-size: 46px; line-height: 1">4,280</span></div>
+<div style="display: flex; align-items: baseline; justify-content: space-between; margin-top: 4px; font-size: 18px; line-height: 26px"><span>Aランクまで</span><span>あと<span class="k1win-num" style="font-size: 25px; color: #C23A00; margin-left: 4px">1,720</span></span></div>
+<div style="position: relative; height: 14px; margin-top: 4px; border-radius: 7px; background: #0A2C74; box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px #052067; overflow: hidden"><div class="k1win-grow" style="position: absolute; left: 0; top: 0; bottom: 0; width: 43%; border-radius: 7px; background: linear-gradient(180deg, #E8FFFF 0%, #6FE6FF 30%, #1FA8F6 70%, #7FEBFF 100%)"></div></div>
+</div>
+</div>
+<div class="k1win-tag" style="position: absolute; left: 22px; top: 592px; width: 196px; height: 38px"><dc-import name="K1-Plate" tone="A" r="14" hint-size="196px,38px"></dc-import><span style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: center; font-size: 18px; line-height: 1; white-space: nowrap; text-shadow: 0 2px 0 #4A0A12">Aランクに勝った！</span></div>
+<div class="k1win-plus k1win-num" style="position: absolute; right: 14px; top: 568px; padding: 10px; font-size: 50px; line-height: 1; color: #FFE45C; -webkit-text-stroke: 9px #7A1E00; paint-order: stroke fill">+485</div>
+
+<!-- 出口 -->
+<div class="k1win-home" style="position: absolute; left: 30px; top: 754px; width: 330px; height: 60px"><a href="K1-1-Home.dc.html" class="k1win-btn" style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: center; gap: 10px; text-decoration: none; -webkit-tap-highlight-color: transparent">
+<dc-import name="K1-Plate" tone="sun" r="24" hint-size="330px,60px"></dc-import>
+<svg aria-hidden="true" width="30" height="28" viewBox="0 0 34 32" style="position: relative; display: block; overflow: visible"><path d="M17 2.2L32 15.2C33 16.2 32.3 17.8 30.9 17.8H28.6V27.6C28.6 28.9 27.6 29.8 26.4 29.8H20.6V21.2H13.4V29.8H7.6C6.4 29.8 5.4 28.9 5.4 27.6V17.8H3.1C1.7 17.8 1 16.2 2 15.2L6 11.7V4.4H11V7.4Z" fill="#fff" stroke="#8A2400" stroke-width="5" stroke-linejoin="round" paint-order="stroke"></path></svg>
+<span style="position: relative; font-size: 26px; line-height: 1; color: #fff; -webkit-text-stroke: 6px #8A2400; paint-order: stroke fill">ホームへ</span></a></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+state = { n: 0 };
+again = () => { this.setState({ n: this.state.n + 1 }); };
+renderVals() {
+  const n = this.state.n, t = n ? (n % 2 ? 'A' : 'B') : '';
+  // しずく：[出る所の x, 大きさ, 横へ飛ぶ量, 上がる高さ, 遅れ（秒）]
+  const drops = [[92, 9, -84, 210, 0], [80, 6, -58, 262, .05], [104, 5, -30, 300, .1], [70, 11, -66, 150, .08], [116, 7, -96, 330, .02], [98, 4, -120, 240, .12], [88, 6, -40, 180, .16],
+    [298, 9, 80, 220, .03], [310, 6, 62, 270, 0], [286, 5, 34, 310, .09], [320, 11, 58, 160, .1], [274, 7, 100, 336, .05], [292, 4, 118, 250, .14], [302, 6, 36, 190, .18]];
+  return {
+    take: { leap: 'k1win-leap' + t, roll: 'k1win-spin k1win-roll' + t, burst: 'k1win-burst' + t },
+    again: this.again, 
+    drops: drops.map(([x, r, dx, up, wait]) => ({ position: 'absolute', left: x - r / 2 + 'px', top: 540 - r / 2 + 'px', width: r + 'px', height: r * 1.15 + 'px', borderRadius: '50%', background: 'radial-gradient(circle at 34% 30%, #fff 34%, #A4EAFB 62%, #35B4EC 100%)', '--dx': dx + 'px', '--dy': -up + 'px', animationDelay: 1 + wait + 's', pointerEvents: 'none' })),
+  };
+}
+}
+</script>
+</body>
+</html>

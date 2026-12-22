@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ランク（L）</title>
+<script src="./parts-L.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Kanit:ital,wght@1,800&family=M+PLUS+1:wght@800;900&display=swap" rel="stylesheet">
+<style>
+body { margin: 0 }
+.lranks-num { font-family: 'Kanit', 'M PLUS 1', sans-serif; font-style: italic; font-weight: 800; letter-spacing: -.02em }
+/* 下のランクから順に、積み上がる。1回だけ */
+@keyframes lranks-in { from { opacity: 0; transform: translateX(90px) } to { opacity: 1; transform: none } }
+.lranks-in { animation: lranks-in .34s cubic-bezier(.2, .9, .3, 1) both }
+@media (prefers-reduced-motion: reduce) { .lranks-in { animation: none } }
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #0a4fe0; color: #ffffff; font-family: 'M PLUS 1', 'Hiragino Sans', sans-serif; font-weight: 900">
+  <dc-import name="L-Field" whole="{{ true }}" hint-size="390px,844px"></dc-import>
+  <svg viewBox="0 0 390 120" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 390px; height: 120px; pointer-events: none"><g transform="translate(18 90) rotate(-4) skewX(-10)" font-family="Dela Gothic One, Hiragino Sans, sans-serif" font-weight="400" font-size="36" stroke-linejoin="round"><text y="4" fill="#021348" stroke="#021348" stroke-width="11">ランク</text><text fill="#021a6e" stroke="#021a6e" stroke-width="11">ランク</text><text fill="#ffffff">ランク</text></g></svg>
+  <h1 style="position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%)">ランク</h1>
+
+  <!-- 出口 -->
+  <div style="position: absolute; left: 0; top: 692px"><dc-import name="L-Exit" back="{{ true }}" hint-size="390px,440px"></dc-import></div>
+
+  <!-- 上のランクほど、板も字もカードも大きい -->
+  <ol style="position: absolute; left: 0; top: 118px; width: 390px; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px">
+    <sc-for list="{{ tiers }}" as="t" hint-placeholder-count="5">
+      <li class="lranks-in" style="position: relative; height: {{ t.h }}px; color: {{ t.ink }}; animation-delay: {{ t.wait }}s">
+        <span style="position: absolute; left: -16px; top: 0"><dc-import name="L-Bar" rank="{{ t.rank }}" own="{{ t.own }}" w="{{ t.w }}" h="{{ t.h }}" rays="{{ t.top }}" hint-size="398px,100px"></dc-import></span>
+        <span style="position: absolute; left: {{ t.badgeX }}px; top: {{ t.badgeY }}px"><dc-import name="L-Badge" rank="{{ t.rank }}" size="{{ t.badge }}" hint-size="100px,100px"></dc-import></span>
+        <span style="position: absolute; left: 134px; top: 0; height: {{ t.line }}px; display: flex; flex-direction: column; justify-content: center; white-space: nowrap; text-shadow: {{ t.shade }}">
+          <span style="font-size: {{ t.big }}px; line-height: 1.2">{{ t.rank }}ランク</span>
+          <span style="display: flex; align-items: baseline; gap: 5px; font-size: 14px; line-height: 1.15">レート<span class="lranks-num" style="font-size: {{ t.rateSize }}px">{{ t.from }}</span>〜</span>
+          <span style="font-size: 14px; line-height: 1.35">{{ t.name }}</span>
+        </span>
+        <span style="position: absolute; right: {{ t.cardX }}px; top: {{ t.cardY }}px; transform: rotate(4deg)"><dc-import name="L-Card" rank="{{ t.rank }}" width="{{ t.card }}" hint-size="60px,89px"></dc-import></span>
+        <sc-if value="{{ t.own }}" hint-placeholder-val="{{ false }}">
+          <span style="position: absolute; left: 226px; top: 9px; padding: 0 9px; border-radius: 5px; background: #ff7a0a; color: #ffffff; font-size: 14px; line-height: 23px; transform: skewX(-12deg)">今のランク</span>
+          <span style="position: absolute; left: 16px; right: 34px; top: 92px; display: flex; align-items: baseline; justify-content: space-between; font-size: 14px; line-height: 26px; white-space: nowrap"><span>レート <span class="lranks-num" style="font-size: 23px; color: #0a47d0">4,280</span></span><span>Aランクまで あと<span class="lranks-num" style="margin-left: 4px; font-size: 23px; color: #d63a00">1,720</span></span></span>
+          <span aria-hidden="true" style="position: absolute; left: 15px; right: 36px; top: 121px; height: 12px; border-radius: 3px; transform: skewX(-12deg); overflow: hidden; background: #0a2f8f"><span style="display: block; width: 43%; height: 12px; background: linear-gradient(180deg, #fff3a0 0%, #ffc21f 45%, #ff8a10 100%)"></span></span>
+        </sc-if>
+      </li>
+    </sc-for>
+  </ol>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+// 上から S・A・B・C・D。line は、字をおさめる高さ（自分の段は、下に進み具合が入る）
+const TIERS = [
+  { rank: 'S', from: '10,000', name: 'ミノーのタケ', h: 138, w: 424, badge: 138, badgeX: -4, big: 31, rateSize: 27, card: 88, cardX: 14 },
+  { rank: 'A', from: '6,000', name: 'トラウト女子ゆい', h: 108, w: 400, badge: 112, badgeX: 6, big: 27, rateSize: 23, card: 70, cardX: 26 },
+  { rank: 'B', from: '3,000', name: 'スプーンのヒロシ', h: 146, w: 404, line: 92, badge: 94, badgeX: 14, big: 24, rateSize: 21, card: 56, cardX: 20, own: true },
+  { rank: 'C', from: '1,000', name: '日曜アングラー', h: 82, w: 366, badge: 82, badgeX: 20, big: 22, rateSize: 19, card: 50, cardX: 58 },
+  { rank: 'D', from: '0', name: 'はじめてのレン', h: 74, w: 344, badge: 70, badgeX: 26, big: 20, rateSize: 18, card: 45, cardX: 80 },
+];
+class Component extends DCLogic {
+  renderVals() {
+    return { tiers: TIERS.map((t, i) => { const line = t.line ?? t.h, tall = t.card * 482 / 326; return { ...t, own: !!t.own, line, top: i === 0, wait: ((4 - i) * 0.07).toFixed(2), badgeY: Math.round((line - t.badge) / 2), cardY: Math.round((line - tall) / 2) + (t.own ? 2 : 0), ink: t.own ? '#06235e' : '#ffffff', shade: t.own ? 'none' : '0 2px 0 rgba(1, 10, 50, .55)' }; }) };
+  }
+}
+</script>
+</body>
+</html>

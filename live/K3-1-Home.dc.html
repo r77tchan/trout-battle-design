@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ホーム（K3）</title>
+<script src="./parts-K3.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+1:wght@900&family=Rubik:ital,wght@1,900&display=swap" rel="stylesheet">
+<style>
+body { margin: 0 }
+a { color: inherit } a:hover { color: inherit }
+/* カード：stage をつかんで、flip が回る。--k3x（-1〜1）で、ガラスの光が流れる */
+.k3home-stage { position: absolute; left: 31px; top: 148px; width: 328px; height: 503px; perspective: 1100px; touch-action: pan-y; user-select: none; -webkit-user-select: none }
+.k3home-tilt { position: absolute; inset: 0; transform-style: preserve-3d }
+.k3home-flip { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .68s cubic-bezier(.5, .05, .3, 1.28) }
+.k3home-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden }
+.k3home-card { display: block; padding: 0; border: 0; background: none; cursor: pointer; text-align: left; -webkit-tap-highlight-color: transparent; transition: transform .1s ease-out }
+.k3home-card:active { transform: translateY(6px) scale(.992) }
+.k3home-card:focus-visible { outline: 4px solid #fff; outline-offset: 6px }
+.k3home-stage[data-drag="1"] .k3home-flip { transition: none }
+@media (prefers-reduced-motion: reduce) { .k3home-flip { transition: none } }
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; font-family: 'M PLUS 1', sans-serif; font-weight: 900; color: #0A1745">
+  <div style="position: absolute; left: 0; top: 0"><dc-import name="K3-Scene" hint-size="390px,844px"></dc-import></div>
+  <!-- カードのうしろの光 -->
+  <svg aria-hidden="true" width="390" height="844" viewBox="0 0 390 844" style="position: absolute; left: 0; top: 0; display: block">
+    <defs><radialGradient id="k3home-glow" gradientUnits="userSpaceOnUse" cx="195" cy="420" r="380"><stop offset=".45" stop-color="#C9F6FF" stop-opacity=".38"></stop><stop offset="1" stop-color="#C9F6FF" stop-opacity="0"></stop></radialGradient></defs>
+    <rect width="390" height="844" fill="url(#k3home-glow)"></rect>
+    <!-- 釣り糸：左の外から、対戦のスプーンへ -->
+    <path d="M-10 636C36 712 126 700 188 675" fill="none" stroke="#0A1745" stroke-width="7.500"></path>
+    <path d="M-10 636C36 712 126 700 188 675" fill="none" stroke="#fff" stroke-width="3"></path>
+  </svg>
+
+  <!-- 自分のカード -->
+  <div class="k3home-stage" ref="{{ stage }}" onPointerDown="{{ spin.down }}" onPointerMove="{{ spin.move }}" onPointerUp="{{ spin.up }}" onPointerCancel="{{ spin.up }}" onClickCapture="{{ spin.guard }}">
+    <div class="k3home-tilt">
+      <div class="k3home-flip" style="transform: {{ turn }}">
+        <!-- 表 -->
+        <div class="k3home-face" style="visibility: {{ frontVis }}; transition: visibility 0s {{ frontWait }}">
+          <button type="button" class="k3home-card" onClick="{{ flip }}" aria-label="カードを裏返す">
+            <dc-import name="K3-Card" rank="{{ rank }}" crest="{{ false }}" room="0" hint-size="328px,503px"></dc-import>
+          </button>
+        </div>
+        <!-- 裏 -->
+        <div class="k3home-face" style="transform: rotateY(180deg); visibility: {{ backVis }}; transition: visibility 0s {{ backWait }}">
+          <!-- 何もない所を押しても、表に戻る -->
+          <button type="button" class="k3home-card" onClick="{{ flip }}" tabindex="-1" aria-hidden="true">
+            <dc-import name="K3-Frame" rank="{{ rank }}" side="back" crest="{{ false }}" room="0" hint-size="328px,503px"></dc-import>
+          </button>
+          <a href="K3-5-Ranks.dc.html" class="k3key" style="position: absolute; left: 20px; top: 32px; width: 288px; height: 104px">
+            <span style="position: absolute; left: 138px; top: 24px"><dc-import name="K3-Key" room="0" w="{{ 138 }}" h="{{ 54 }}" tone="white" hint-size="138px,54px"></dc-import></span>
+            <span class="k3key-cap" style="position: absolute; left: 0; top: 0; width: 288px; height: 104px">
+              <span style="position: absolute; left: 12px; top: 0"><dc-import name="K3-Badge" rank="{{ rank }}" size="{{ 100 }}" room="0" hint-size="100px,100px"></dc-import></span>
+              <span style="position: absolute; left: 138px; top: 24px; width: 138px; height: 54px; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 23px; line-height: 1; white-space: nowrap"><span>{{ rank }}ランク</span><svg aria-hidden="true" width="12" height="18" viewBox="0 0 12 18"><path d="M2.500 2L9.500 9L2.500 16" fill="none" stroke="#0A1745" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+            </span>
+          </a>
+          <div style="position: absolute; left: 36px; top: 168px; width: 256px; pointer-events: none; display: flex; flex-direction: column">
+            <!-- 次のランクまで -->
+            <sc-if value="{{ hasNext }}" hint-placeholder-val="{{ true }}">
+              <div style="display: flex; align-items: baseline; justify-content: space-between; height: 30px; white-space: nowrap; line-height: 1"><span style="font-size: 18px">{{ next }}ランクまで</span><span style="display: flex; align-items: baseline; gap: 6px"><span style="font-size: 18px">あと</span><span style="font-family: Rubik, sans-serif; font-style: italic; font-size: 28px; color: #D5125C">{{ left }}</span></span></div>
+            </sc-if>
+            <sc-if value="{{ isTop }}" hint-placeholder-val="{{ false }}">
+              <div style="height: 30px; display: flex; align-items: baseline; justify-content: center; font-size: 24px; line-height: 1">最高ランク</div>
+            </sc-if>
+            <svg aria-hidden="true" width="256" height="26" viewBox="0 0 256 26" style="display: block; overflow: visible; margin-top: 4px">
+              <defs><clipPath id="k3home-bar"><path d="M9 3H247L253 8V18L247 23H9L3 18V8Z"></path></clipPath></defs>
+              <path d="M9 3H247L253 8V18L247 23H9L3 18V8Z" fill="#0A1745" stroke="#0A1745" stroke-width="7" stroke-linejoin="round"></path>
+              <g clip-path="url(#k3home-bar)"><path d="M0 0H256V26H0Z" fill="#24408F"></path><path d="{{ barFill }}" fill="{{ barColor }}" stroke="#0A1745" stroke-width="3"></path><path d="{{ barShine }}" fill="#fff" opacity=".62"></path></g>
+            </svg>
+            <sc-if value="{{ hasNext }}" hint-placeholder-val="{{ true }}">
+              <div style="display: flex; justify-content: space-between; margin-top: 7px; font-family: Rubik, sans-serif; font-style: italic; font-size: 16px; line-height: 1; color: #33488A"><span>{{ from }}</span><span>{{ to }}</span></div>
+            </sc-if>
+          </div>
+          <!-- 戦績 -->
+          <div style="position: absolute; left: 36px; top: 262px; width: 256px; pointer-events: none; display: flex; justify-content: space-between; align-items: baseline; line-height: 1; white-space: nowrap">
+            <span style="display: flex; align-items: baseline; gap: 3px"><span style="font-family: Rubik, sans-serif; font-style: italic; font-size: 32px">{{ games }}</span><span style="font-size: 20px">戦</span></span>
+            <span style="display: flex; align-items: baseline; gap: 6px"><span style="font-size: 18px">勝率</span><span style="font-family: Rubik, sans-serif; font-style: italic; font-size: 32px">{{ rate }}<span style="font-size: 22px">%</span></span></span>
+          </div>
+          <div style="position: absolute; left: 36px; top: 304px; width: 256px; pointer-events: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; line-height: 1; white-space: nowrap">
+            <span style="height: 50px; display: flex; align-items: center; justify-content: center; gap: 3px; background: #FFD93A; clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 6px, 100% 44px, calc(100% - 10px) 100%, 10px 100%, 0 44px, 0 6px)"><span style="font-family: Rubik, sans-serif; font-style: italic; font-size: 25px">{{ win }}</span><span style="font-size: 18px">勝</span></span>
+            <span style="height: 50px; display: flex; align-items: center; justify-content: center; gap: 3px; background: #C9DDF8; clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 6px, 100% 44px, calc(100% - 10px) 100%, 10px 100%, 0 44px, 0 6px)"><span style="font-family: Rubik, sans-serif; font-style: italic; font-size: 25px">{{ lose }}</span><span style="font-size: 18px">敗</span></span>
+            <span style="height: 50px; display: flex; align-items: center; justify-content: center; gap: 3px; background: #C9DDF8; clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 6px, 100% 44px, calc(100% - 10px) 100%, 10px 100%, 0 44px, 0 6px)"><span style="font-family: Rubik, sans-serif; font-style: italic; font-size: 25px">{{ draw }}</span><span style="font-size: 18px">分</span></span>
+          </div>
+          <button type="button" class="k3key" style="position: absolute; left: 40px; top: 386px; width: 248px; height: 66px">
+            <dc-import name="K3-Key" room="0" w="{{ 248 }}" h="{{ 58 }}" tone="blue" hint-size="248px,58px"></dc-import>
+            <span class="k3key-cap" style="position: absolute; left: 0; top: 0; width: 248px; height: 58px; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 24px; line-height: 1; color: #FFFFFF; white-space: nowrap"><svg aria-hidden="true" width="26" height="24" viewBox="0 0 26 24" fill="none" stroke="#fff" stroke-width="3.600" stroke-linecap="round"><path d="M10 4H23M10 12H23M10 20H23"></path><path d="M3 4h.1M3 12h.1M3 20h.1" stroke-width="5"></path></svg><span>対戦履歴</span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ランク・レート・順位 -->
+  <a href="K3-3-Ranking.dc.html" class="k3key" style="position: absolute; left: 10px; top: 45px; width: 304px; height: 97px">
+    <span style="position: absolute; left: 36px; top: 18px"><dc-import name="K3-Key" room="0" w="{{ 266 }}" h="{{ 61 }}" tone="blue" hint-size="266px,61px"></dc-import></span>
+    <span class="k3key-cap" style="position: absolute; left: 0; top: 0; width: 304px; height: 97px">
+      <svg aria-hidden="true" width="266" height="61" viewBox="0 0 266 61" style="position: absolute; left: 36px; top: 18px; display: block"><path d="M196 3.500H248.500L262.500 11.500V49.500L248.500 57.500H181Z" fill="#F7FBFF"></path><path d="M187.500 35L262.500 31V49.500L248.500 57.500H181Z" fill="#DCE9FB"></path></svg>
+      <span style="position: absolute; left: 119px; top: 25px; width: 104px; display: flex; flex-direction: column; align-items: center; gap: 5px; line-height: 1; color: #FFFFFF; white-space: nowrap"><span style="font-size: 15px">レート</span><span style="font-family: Rubik, sans-serif; font-style: italic; font-size: {{ rateSize }}; letter-spacing: -.6px">{{ rating }}</span></span>
+      <span style="position: absolute; left: 226px; top: 25px; width: 74px; display: flex; flex-direction: column; align-items: center; gap: 5px; line-height: 1; white-space: nowrap"><span style="font-size: 15px">順位</span><span style="display: flex; align-items: baseline; gap: 2px"><span style="font-family: Rubik, sans-serif; font-style: italic; font-size: 28px; letter-spacing: -.6px">{{ place }}</span><span style="font-size: 17px">位</span></span></span>
+      <span style="position: absolute; left: 9px; top: 3px"><dc-import name="K3-Badge" rank="{{ rank }}" size="{{ 90 }}" room="0" hint-size="90px,90px"></dc-import></span>
+      <span style="position: absolute; left: 23.500px; top: 75px; width: 61px; height: 24px; background: #0A1745; clip-path: polygon(7px 0, 54px 0, 100% 50%, 54px 100%, 7px 100%, 0 50%)"></span>
+      <span style="position: absolute; left: 26.500px; top: 77px; width: 55px; height: 20px; background: #FFFFFF; clip-path: polygon(6px 0, 49px 0, 100% 50%, 49px 100%, 6px 100%, 0 50%); display: flex; align-items: center; justify-content: center; font-size: 14px; line-height: 1; white-space: nowrap; color: #0A1745">ランク</span>
+    </span>
+  </a>
+
+  <!-- 設定 -->
+  <button type="button" class="k3key" aria-label="設定" style="position: absolute; left: 323px; top: 62px; width: 56px; height: 72px">
+    <dc-import name="K3-Key" room="0" w="{{ 56 }}" h="{{ 64 }}" shape="hex" tone="white" hint-size="56px,64px"></dc-import>
+    <svg class="k3key-cap" aria-hidden="true" width="56" height="64" viewBox="-28 -32 56 64" style="position: absolute; left: 0; top: 0; display: block"><path d="M-3.600 -16H3.600L4.600 -11.200L8.700 -13.900L13.900 -8.700L11.200 -4.600L16 -3.600V3.600L11.200 4.600L13.900 8.700L8.700 13.900L4.600 11.200L3.600 16H-3.600L-4.600 11.200L-8.700 13.900L-13.900 8.700L-11.200 4.600L-16 3.600V-3.600L-11.200 -4.600L-13.900 -8.700L-8.700 -13.900L-4.600 -11.200Z" fill="#0A1745" stroke="#0A1745" stroke-width="2" stroke-linejoin="round"></path><circle r="5" fill="#EAF2FD"></circle></svg>
+  </button>
+
+  <!-- 裏返す・表に戻す（同じ場所） -->
+  <button type="button" class="k3key" onClick="{{ flip }}" style="position: absolute; right: 16px; top: 634px; height: 52px">
+    <sc-if value="{{ isFront }}" hint-placeholder-val="{{ true }}">
+      <dc-import name="K3-Key" room="0" w="{{ 122 }}" h="{{ 46 }}" tone="white" hint-size="122px,46px"></dc-import>
+      <span class="k3key-cap" style="position: absolute; left: 0; top: 0; width: 122px; height: 46px; display: flex; align-items: center; justify-content: center; gap: 7px; font-size: 20px; line-height: 1; white-space: nowrap"><svg aria-hidden="true" width="24" height="24" viewBox="-12 -12 24 24" fill="none" stroke="#0A1745" stroke-width="3.600" stroke-linecap="round" stroke-linejoin="round"><path d="M-9 -2A9.500 9.500 0 0 1 7 -6.500M9 2A9.500 9.500 0 0 1 -7 6.500M8.500 -11V-5.500H3M-8.500 11V5.500H-3"></path></svg><span>裏返す</span></span>
+    </sc-if>
+    <sc-if value="{{ isBack }}" hint-placeholder-val="{{ false }}">
+      <dc-import name="K3-Key" room="0" w="{{ 142 }}" h="{{ 46 }}" tone="white" hint-size="142px,46px"></dc-import>
+      <span class="k3key-cap" style="position: absolute; left: 0; top: 0; width: 142px; height: 46px; display: flex; align-items: center; justify-content: center; gap: 7px; font-size: 20px; line-height: 1; white-space: nowrap"><svg aria-hidden="true" width="24" height="24" viewBox="-12 -12 24 24" fill="none" stroke="#0A1745" stroke-width="3.600" stroke-linecap="round" stroke-linejoin="round"><path d="M-9 -2A9.500 9.500 0 0 1 7 -6.500M9 2A9.500 9.500 0 0 1 -7 6.500M8.500 -11V-5.500H3M-8.500 11V5.500H-3"></path></svg><span>表に戻す</span></span>
+    </sc-if>
+  </button>
+
+  <!-- 下のメニュー -->
+  <div style="position: absolute; left: 0; top: 656px; pointer-events: none"><dc-import name="K3-Menu" current="home" hint-size="390px,188px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"rank":{"editor":"enum","options":["S","A","B","C","D"],"default":"B"},"flipped":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+// 見本の人の数。bar は、次のランクまでの進み（0〜1）。名前と写真は K3-Card の SAMPLE
+const SAMPLE = {
+  S: { rating: '12,840', place: '1', games: '212', win: '158', lose: '49', draw: '5', rate: '75', bar: 1 },
+  A: { rating: '6,630', place: '5', games: '88', win: '52', lose: '33', draw: '3', rate: '59', next: 'S', left: '3,370', from: '6,000', to: '10,000', bar: .16 },
+  B: { rating: '4,280', place: '12', games: '39', win: '21', lose: '16', draw: '2', rate: '54', next: 'A', left: '1,720', from: '3,000', to: '6,000', bar: .43 },
+  C: { rating: '1,640', place: '31', games: '26', win: '11', lose: '14', draw: '1', rate: '42', next: 'B', left: '1,360', from: '1,000', to: '3,000', bar: .32 },
+  D: { rating: '120', place: '58', games: '5', win: '1', lose: '4', draw: '0', rate: '20', next: 'C', left: '880', from: '0', to: '1,000', bar: .12 },
+};
+
+// カードを、指で回す。K1〜K4 と L のホームで、同じもの（直すときは、全部）。押したときは、ふつうに裏返る。
+// 横に滑らせると、カードがついてきて、半分近くまで回すか、速くはじくと裏返る。足りなければ戻る。縦に滑らせたときは、ページが流れる。
+// マウスを乗せただけでは動かない（本番のスマホにない動きを、見せる画面だけに入れない）
+class Spin {
+  constructor(o) { this.o = o; this.hold = null; this.swallow = false; }  // o：rest()＝いまの角度、pose(角度, 滑らせている間か)、turn(角度)＝裏返った、grip(つかんだか)
+  down = (e) => {
+    if (e.button || this.hold) return;
+    const deg = this.o.rest(); this.hold = { id: e.pointerId, x: e.clientX, from: deg, deg, speed: 0, at: e.timeStamp, drag: false }; this.o.grip?.(true);
+  };
+  move = (e) => {
+    const h = this.hold; if (!h || e.pointerId !== h.id) return;
+    if (!h.drag) {
+      const dx = e.clientX - h.x; if (Math.abs(dx) < 8) return;
+      h.drag = true; h.x += Math.sign(dx) * 8; e.currentTarget.setPointerCapture(h.id);   // 動き出しで、飛ばないように
+    }
+    const deg = h.from + Math.max(-180, Math.min(180, (e.clientX - h.x) / 250 * 180)), dt = Math.max(1, e.timeStamp - h.at);
+    h.speed = h.speed * 0.4 + (deg - h.deg) / dt * 0.6; h.deg = deg; h.at = e.timeStamp;
+    this.o.pose(deg, true);
+  };
+  up = (e) => {
+    const h = this.hold; if (!h || e.pointerId !== h.id) return;
+    this.hold = null; this.o.grip?.(false); if (!h.drag) return;
+    this.swallow = true; setTimeout(() => { this.swallow = false; }, 60);
+    const gone = h.deg - h.from, speed = e.timeStamp - h.at > 80 ? 0 : h.speed;   // 止めてから離したら、はじいたことにしない
+    const over = e.type === 'pointerup' && (Math.abs(gone) > 80 || (Math.abs(speed) > 0.3 && speed * gone > 0)), to = over ? h.from + Math.sign(gone) * 180 : h.from;
+    this.o.pose(to, false); if (over) this.o.turn(to);
+  };
+  guard = (e) => { if (this.swallow) { this.swallow = false; e.stopPropagation(); e.preventDefault(); } };   // 滑らせたあとの「押した」は、数えない
+}
+const isBack = (deg) => Math.abs(deg / 180) % 2 === 1;
+class Component extends DCLogic {
+  state = { angle: null };
+  el = null;
+  stage = (el) => { this.el = el; };
+  angle = () => this.state.angle ?? (this.props.flipped ? 180 : 0);
+  flip = () => { const now = this.angle(); this.setState({ angle: now + (isBack(now) ? -180 : 180) }); };
+  spin = new Spin({
+    rest: this.angle, turn: (angle) => this.setState({ angle }),
+    pose: (deg, drag) => {
+      const card = this.el.querySelector('.k3home-flip'), faces = [...card.querySelectorAll('.k3home-face')];
+      this.el.dataset.drag = drag ? '1' : '0'; if (!drag) card.offsetWidth;
+      card.style.transform = `rotateY(${deg}deg)`; this.el.style.setProperty('--k3x', drag ? Math.sin(deg * Math.PI / 180).toFixed(3) : 0);
+      if (drag) faces.forEach((f) => { f.style.visibility = 'visible'; });
+      else setTimeout(() => { if (!this.spin.hold) faces.forEach((f, i) => { f.style.visibility = isBack(this.angle()) === !!i ? 'visible' : 'hidden'; }); }, 700);
+    },
+  });
+
+  renderVals() {
+    const rank = this.props.rank ?? 'B', d = SAMPLE[rank] ?? SAMPLE.B;
+    const angle = this.angle(), back = isBack(angle);
+    const x = Math.round(3 + 250 * d.bar);
+    return {
+      ...d, rank, stage: this.stage, flip: this.flip, spin: this.spin,
+      isFront: !back, isBack: back, turn: `rotateY(${angle}deg)`,
+      frontVis: back ? 'hidden' : 'visible', backVis: back ? 'visible' : 'hidden',
+      frontWait: back ? '.6s' : '0s', backWait: back ? '0s' : '.6s',  // 見えなくなる面は、回り終わってから消す（押せなくするため）
+      rateSize: d.rating.length > 5 ? '25px' : '29px',
+      hasNext: !!d.next, isTop: !d.next,
+      barFill: 'M-4 -4H' + (d.next ? x + 5 : 262) + 'L' + (d.next ? x - 5 : 262) + ' 30H-4Z', barShine: 'M0 5.500H' + (d.next ? x : 256) + 'L' + (d.next ? x - 1.500 : 256) + ' 10H0Z',
+      barColor: d.next ? '#FF3D86' : '#FFC21F',
+    };
+  }
+}
+</script>
+</body>
+</html>

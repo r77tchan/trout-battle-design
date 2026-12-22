@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ランク（水の境目）</title>
+<script src="./parts-K1.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@700;800&family=Racing+Sans+One&display=swap" rel="stylesheet">
+<style>
+body { margin: 0 }
+a { color: inherit } a:hover { color: inherit }
+.k1ranks-num { font-family: 'Racing Sans One', 'LINE Seed JP', sans-serif; font-weight: 400 }
+.k1ranks-ink { color: #fff; -webkit-text-stroke: 5.5px #052067; paint-order: stroke fill }
+/* 底の D から順に浮かび上がり、最後に S が水面を破る */
+@keyframes k1ranks-rise { 0% { transform: translateY(90px); opacity: 0 } 55% { transform: translateY(-7px); opacity: 1 } 80% { transform: translateY(2px) } 100% { transform: translateY(0); opacity: 1 } }
+@keyframes k1ranks-top { 0% { transform: translateY(190px) scale(.7); opacity: 0 } 25% { opacity: 1 } 58% { transform: translateY(-16px) scale(1.05) } 80% { transform: translateY(4px) scale(.99) } 100% { transform: translateY(0) scale(1); opacity: 1 } }
+@keyframes k1ranks-burst { 0% { transform: scale(.4, 0); opacity: 0 } 12% { opacity: 1 } 45% { transform: scale(1, 1); opacity: 1 } 75% { transform: scale(1.12, .35); opacity: .9 } 100% { transform: scale(1.2, 0); opacity: 0 } }
+@keyframes k1ranks-fade { from { opacity: 0 } to { opacity: 1 } }
+@keyframes k1ranks-grow { from { transform: scaleX(0) } to { transform: scaleX(1) } }
+@keyframes k1ranks-bob { from { transform: translateY(-2px) } to { transform: translateY(3px) } }
+@keyframes k1ranks-bubble { 0% { transform: translate(0, 0); opacity: 0 } 8% { opacity: .85 } 50% { transform: translate(7px, -200px) } 92% { opacity: .85 } 100% { transform: translate(0, -400px); opacity: 0 } }
+.k1ranks-row { animation: k1ranks-rise .75s cubic-bezier(.3, .6, .4, 1) both }
+.k1ranks-top { animation: k1ranks-top .9s cubic-bezier(.3, .6, .4, 1) .75s both }
+.k1ranks-burst { opacity: 0; transform-origin: 50% 100%; animation: k1ranks-burst .9s ease-out .86s both }
+.k1ranks-late { animation: k1ranks-fade .8s ease-out 1.3s both }
+.k1ranks-grow { transform-origin: 0 50%; animation: k1ranks-grow .8s cubic-bezier(.3, .7, .3, 1) .9s both }
+.k1ranks-bob { animation: k1ranks-bob 3.4s ease-in-out infinite alternate }
+.k1ranks-bubble { position: absolute; box-sizing: border-box; border: 1.3px solid #DDFBFF; border-radius: 50%; background: rgba(221, 251, 255, .25); animation: k1ranks-bubble 9s linear infinite }
+.k1ranks-back:active { transform: translateY(2px) scale(.97) }
+.k1ranks-back:focus-visible { outline: 3px solid #fff; outline-offset: 2px; border-radius: 18px }
+@media (prefers-reduced-motion: reduce) { .k1ranks-row, .k1ranks-top, .k1ranks-late, .k1ranks-grow, .k1ranks-bob, .k1ranks-burst, .k1ranks-bubble { animation: none } .k1ranks-bubble { opacity: .7 } }
+</style>
+</helmet>
+<!-- 1枚の水の断面。水面（y=246）の上に S、水の中を、A から底の D まで。深いほど暗い。自分のランクだけ、白い板に載る -->
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #1C92E4; color: #fff; font-family: 'LINE Seed JP', 'Hiragino Sans', sans-serif; font-weight: 800">
+<dc-import name="K1-Sky" level="{{ 246 }}" hint-size="390px,844px"></dc-import>
+<div aria-hidden="true" class="k1ranks-late" style="position: absolute; left: -60px; top: 30px; width: 300px; height: 300px; background: radial-gradient(closest-side, rgba(255, 255, 255, .95) 24%, rgba(255, 246, 196, .6) 52%, rgba(255, 255, 255, 0) 100%)"></div>
+<dc-import name="K1-Water" level="{{ 246 }}" fish="none" hint-size="390px,844px"></dc-import>
+<!-- 深い所にいるマス（影だけ）と、上へのぼる泡 -->
+<div aria-hidden="true" class="k1ranks-bob" style="position: absolute; left: 206px; top: 480px; opacity: .3"><dc-import name="K1-Trout" w="150" far="{{ true }}" flip="{{ true }}" hint-size="150px,50px"></dc-import></div>
+<div aria-hidden="true" class="k1ranks-bubble" style="left: 150px; top: 668px; width: 8px; height: 8px"></div><div aria-hidden="true" class="k1ranks-bubble" style="left: 288px; top: 676px; width: 6px; height: 6px; animation-delay: -3s; animation-duration: 11s"></div><div aria-hidden="true" class="k1ranks-bubble" style="left: 160px; top: 690px; width: 5px; height: 5px; animation-delay: -5.6s"></div><div aria-hidden="true" class="k1ranks-bubble" style="left: 296px; top: 660px; width: 9px; height: 9px; animation-delay: -7.4s; animation-duration: 12s"></div>
+
+<!-- 戻ると見出し -->
+<a href="K1-2-CardBack.dc.html" class="k1ranks-back" style="position: absolute; left: 10px; top: 56px; width: 104px; height: 56px; display: flex; align-items: center; justify-content: center; gap: 7px; text-decoration: none; z-index: 2; -webkit-tap-highlight-color: transparent">
+<dc-import name="K1-Plate" tone="blue" r="18" hint-size="104px,56px"></dc-import>
+<svg aria-hidden="true" width="13" height="20" viewBox="0 0 12 20" style="position: relative; display: block"><path d="M9.5 2.5L2.5 10L9.5 17.5" fill="none" stroke="#fff" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"></path></svg><span style="position: relative; font-size: 20px; line-height: 1; text-shadow: 0 2px 0 #052067">戻る</span></a>
+<h1 style="position: absolute; left: 126px; top: 56px; height: 56px; margin: 0; display: flex; align-items: center; font-weight: 800; font-size: 30px; line-height: 1; color: #fff; -webkit-text-stroke: 7px #052067; paint-order: stroke fill; transform: skewX(-6deg); z-index: 2">ランク</h1>
+
+<!-- S が水面を破る、しぶき（1回だけ） -->
+<div aria-hidden="true" class="k1ranks-burst" style="position: absolute; left: -116px; top: 146px; width: 400px; height: 110px"><div style="position: absolute; left: 0; bottom: 0; transform: scale(.62, .5); transform-origin: 50% 100%"><dc-import name="K1-Splash" part="back" hint-size="400px,300px"></dc-import></div></div>
+
+<!-- 今のランクの板 -->
+<div class="k1ranks-row" style="position: absolute; left: 8px; top: 362px; width: 374px; height: 152px; animation-delay: .24s">
+<dc-import name="K1-Plate" tone="ice" r="24" hint-size="374px,152px"></dc-import>
+<div style="position: absolute; left: 20px; right: 20px; bottom: 15px; color: #06225E">
+<div style="display: flex; align-items: baseline; justify-content: space-between; font-size: 16px; line-height: 26px; white-space: nowrap"><span>レート <span class="k1ranks-num" style="font-size: 25px">4,280</span></span><span>Aランクまで あと <span class="k1ranks-num" style="font-size: 25px; color: #C23A00">1,720</span></span></div>
+<div style="position: relative; height: 14px; margin-top: 4px; border-radius: 7px; background: #0A2C74; box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px #052067; overflow: hidden"><div class="k1ranks-grow" style="position: absolute; left: 0; top: 0; bottom: 0; width: 43%; border-radius: 7px; background: linear-gradient(180deg, #E8FFFF 0%, #6FE6FF 30%, #1FA8F6 70%, #7FEBFF 100%)"></div></div>
+</div>
+</div>
+
+<!-- 5つのランク -->
+<sc-for list="{{ ranks }}" as="r" hint-placeholder-count="5">
+<div class="{{ r.enter }}" style="{{ r.box }}"><div class="k1ranks-bob" style="{{ r.bob }}">
+<div style="{{ r.badgeBox }}"><dc-import name="K1-Badge" rank="{{ r.rank }}" size="{{ r.badge }}" hint-size="160px,160px"></dc-import></div>
+<div style="{{ r.text }}">
+<span style="{{ r.title }}">{{ r.label }}</span>
+<span style="display: flex; align-items: baseline; gap: 5px; white-space: nowrap"><span style="font-size: 14px; line-height: 1">レート</span><span class="k1ranks-num" style="font-size: 22px; line-height: 1; letter-spacing: -.3px">{{ r.from }}</span></span>
+<span style="font-size: 18px; line-height: 1; white-space: nowrap; letter-spacing: -.3px">{{ r.name }}</span>
+</div>
+<div style="{{ r.cardBox }}"><div style="{{ r.cardScale }}"><dc-import name="K1-Card" rank="{{ r.rank }}" photo="{{ r.photo }}" person="" hint-size="314px,468px"></dc-import></div></div>
+</div></div>
+</sc-for>
+
+<!-- 今のランクの印 -->
+<div class="k1ranks-row" style="position: absolute; left: 22px; top: 349px; width: 124px; height: 30px; animation-delay: .24s"><dc-import name="K1-Plate" tone="sun" r="12" hint-size="124px,30px"></dc-import><span style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: center; font-size: 16px; line-height: 1; white-space: nowrap; color: #fff; -webkit-text-stroke: 4.5px #8A2400; paint-order: stroke fill">今のランク</span></div>
+
+<div style="position: absolute; left: 8px; top: 692px"><dc-import name="K1-Menu" current="home" hint-size="374px,128px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+  // [ランク, 境目, 名前, 写真, 真ん中の y, 章の大きさ, カードの大きさ, 見出しの字, 出てくる遅れ（秒）]
+  const list = [
+    ['S', '10,000〜', 'ミノーのタケ', '../blob/18fce3ee.webp', 175, 172, 0.228, 28, 0],
+    ['A', '6,000〜', 'トラウト女子ゆい', '../blob/7827121a.webp', 301, 150, 0.2, 26, 0.36],
+    ['B', '3,000〜', 'スプーンのヒロシ', '../blob/21c628da.webp', 410, 128, 0.16, 24, 0.24],
+    ['C', '1,000〜', '日曜アングラー', '../blob/daa31ed5.webp', 561, 128, 0.166, 23, 0.12],
+    ['D', '0〜', 'はじめてのレン', '../blob/1ac70184.webp', 643, 122, 0.154, 22, 0],
+  ];
+  const abs = { position: 'absolute' };
+  return { ranks: list.map(([rank, from, name, photo, y, badge, s, size, wait]) => {
+    const me = rank === 'B', ink = me ? { color: '#06225E' } : { color: '#fff', WebkitTextStroke: '5.5px #052067', paintOrder: 'stroke fill' };
+    return {
+      rank, from, name, badge, label: rank + 'ランク', photo, enter: rank === 'S' ? 'k1ranks-top' : 'k1ranks-row',
+      box: { ...abs, left: 0, top: y + 'px', width: '390px', height: 0, ...(rank === 'S' ? {} : { animationDelay: wait + 's' }) },
+      bob: { ...abs, left: 0, top: 0, width: '390px', height: 0, ...(me ? { animation: 'none' } : { animationDelay: -y / 90 + 's' }) },
+      badgeBox: { ...abs, left: (rank === 'S' ? 82 : 84) - badge / 2 + 'px', top: (me ? 12 : 0) - badge / 2 + 'px' },
+      text: { ...abs, left: rank === 'S' ? '166px' : '158px', top: '-60px', height: '120px', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: me ? '6px' : '7px', ...ink },
+      title: { fontSize: size + 'px', lineHeight: 1 },
+      cardBox: { ...abs, left: (rank === 'S' ? 343 : 340) - 157 * s + 'px', top: -234 * s + 'px', width: 314 * s + 'px', height: 468 * s + 'px' },
+      cardScale: { ...abs, left: 0, top: 0, width: '314px', height: '468px', transform: `scale(${s})`, transformOrigin: '0 0' },
+    };
+  }) };
+}
+}
+</script>
+</body>
+</html>

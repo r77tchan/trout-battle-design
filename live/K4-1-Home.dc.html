@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ホーム（K4）</title>
+<script src="./parts-K4.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@800&display=swap" rel="stylesheet">
+<style>
+body { margin: 0 }
+a { color: inherit; text-decoration: none } a:hover { color: inherit }
+.k4-press { transition: transform .12s ease-out; -webkit-tap-highlight-color: transparent }
+.k4-press:active { transform: scale(.96) }
+/* 裏返る動き。見えない方の面は、回り終わったあとに消える（裏にいるとき、表を押せないように） */
+.k4home-flip { transition: transform .7s cubic-bezier(.3, 1.3, .5, 1) }
+.k4home-face { transition: visibility .7s linear }
+/* 指（マウス）の方へ、少し傾く */
+.k4home-grab { user-select: none; -webkit-user-select: none }
+.k4home-grab[data-drag="1"] .k4home-flip { transition: none }
+@media (prefers-reduced-motion: reduce) { .k4-press, .k4home-flip, .k4home-face { transition: none } }
+</style>
+</helmet>
+<div class="k4-{{ rank }}" style="position: relative; width: 390px; height: 844px; overflow: hidden; background: var(--k4-light-2); color: var(--k4-ink); font-family: 'LINE Seed JP', 'Hiragino Sans', sans-serif; font-weight: 800">
+  <dc-import name="K4-Theme" hint-size="0px,0px"></dc-import>
+  <div style="position: absolute; left: 0; top: 0"><dc-import name="K4-Scene" rank="{{ rank }}" hint-size="390px,844px"></dc-import></div>
+
+  <!-- カードの後ろの光（ランクで強さが変わる） -->
+  <div style="position: absolute; left: -65px; top: 72px; width: 520px; height: 640px; background: radial-gradient(closest-side, var(--k4-halo) 45%, transparent)"></div>
+
+  <!-- ランク・レート・順位（押すと、順位の画面） -->
+  <a class="k4-press" href="K4-3-Ranking.dc.html" aria-label="{{ summary }}" style="position: absolute; left: 12px; top: 58px; width: 306px; height: 72px;">
+    <span style="position: absolute; left: 6px; top: 8px; width: 294px; height: 64px; border-radius: 24px; box-shadow: 0 8px 16px rgba(4,40,120,.38)"></span>
+    <span style="position: absolute; left: 0; top: 0"><dc-import name="K4-Slab" w="{{ 306 }}" h="{{ 72 }}" r="{{ 24 }}" b="{{ 1.8 }}" tone="white" hint-size="306px,72px"></dc-import></span>
+    <span style="position: absolute; left: 8px; top: -10px"><dc-import name="K4-Badge" rank="{{ rank }}" size="{{ 88 }}" hint-size="88px,88px"></dc-import></span>
+    <span style="position: absolute; left: 119px; top: 9px; font-size: 15px; line-height: 18px; color: var(--k4-sub)">レート</span>
+    <span style="position: absolute; left: 118px; top: 28px; font-size: {{ ratingSize }}px; line-height: 36px; letter-spacing: -.02em">{{ rating }}</span>
+    <span style="position: absolute; left: 233px; top: 14px; width: 2px; height: 44px; background: var(--k4-line)"></span>
+    <span style="position: absolute; left: 242px; top: 9px; font-size: 15px; line-height: 18px; color: var(--k4-sub)">順位</span>
+    <span style="position: absolute; left: 242px; top: 28px; font-size: {{ placeSize }}px; line-height: 36px; letter-spacing: -.02em; white-space: nowrap">{{ place }}<span style="font-size: 17px; margin-left: 1px">位</span></span>
+  </a>
+  <button type="button" class="k4-press" aria-label="設定" style="position: absolute; left: 323px; top: 64px; width: 60px; height: 60px; padding: 0; border: 0; background: none; cursor: pointer">
+    <span style="position: absolute; left: 7px; top: 10px; width: 46px; height: 48px; border-radius: 22px; box-shadow: 0 8px 14px rgba(4,40,120,.38)"></span>
+    <span style="position: absolute; left: 3px; top: 2px"><dc-import name="K4-Slab" w="{{ 54 }}" h="{{ 56 }}" r="{{ 22 }}" b="{{ 1.8 }}" tone="white" hint-size="54px,56px"></dc-import></span>
+    <svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" style="position: absolute; left: 14px; top: 14px"><path style="fill: var(--k4-icon)" fill-rule="evenodd" d="M10.1 1.5h3.8l.6 2.9 1.7.7 2.5-1.6 2.7 2.7-1.6 2.5.7 1.7 2.9.6v3.8l-2.9.6-.7 1.7 1.6 2.5-2.7 2.7-2.5-1.6-1.7.7-.6 2.9h-3.8l-.6-2.9-1.7-.7-2.5 1.6-2.7-2.7 1.6-2.5-.7-1.7-2.9-.6v-3.8l2.9-.6.7-1.7-1.6-2.5 2.7-2.7 2.5 1.6 1.7-.7ZM12 8.2a3.8 3.8 0 1 0 0 7.6a3.8 3.8 0 1 0 0-7.6Z"></path></svg>
+  </button>
+
+  <!-- カード -->
+  <div style="position: absolute; left: 31px; top: 146px; width: 328px; height: 492px; perspective: 1100px">
+    <div class="k4home-grab" ref="{{ card }}" onPointerDown="{{ spin.down }}" onPointerMove="{{ spin.move }}" onPointerUp="{{ spin.up }}" onPointerCancel="{{ spin.up }}" onClickCapture="{{ spin.guard }}" style="position: absolute; left: 0; top: 0; width: 328px; height: 492px; transform-style: preserve-3d; touch-action: pan-y">
+      <div class="k4home-flip" style="position: absolute; left: 0; top: 0; width: 328px; height: 492px; transform-style: preserve-3d; transform: {{ turn }}">
+        <button type="button" class="k4home-face" aria-label="カードを裏返す" onClick="{{ flip }}" style="position: absolute; left: 0; top: 0; width: 328px; height: 492px; padding: 0; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; backface-visibility: hidden; -webkit-backface-visibility: hidden; visibility: {{ front }}"><span style="position: absolute; left: 10px; top: 24px; width: 308px; height: 468px; border-radius: 34px; box-shadow: 0 18px 30px rgba(3,35,110,.5), 0 4px 10px rgba(3,35,110,.35)"></span><span style="position: absolute; left: 0; top: 0"><dc-import name="K4-Card" rank="{{ rank }}" photo="{{ photo }}" who="{{ who }}" hint-size="328px,492px"></dc-import></span></button>
+        <div class="k4home-face" style="position: absolute; left: 0; top: 0; width: 328px; height: 492px; transform: rotateY(180deg); backface-visibility: hidden; -webkit-backface-visibility: hidden; visibility: {{ back }}"><span style="position: absolute; left: 10px; top: 24px; width: 308px; height: 468px; border-radius: 34px; box-shadow: 0 18px 30px rgba(3,35,110,.5), 0 4px 10px rgba(3,35,110,.35)"></span><div style="position: absolute; left: 0; top: 0"><dc-import name="K4-Back" rank="{{ rank }}" data="{{ record }}" hint-size="328px,492px"></dc-import></div></div>
+      </div>
+    </div>
+  </div>
+  <button type="button" class="k4-press" onClick="{{ flip }}" style="position: absolute; left: 238px; top: 610px; width: 142px; height: 60px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: 18px; cursor: pointer">
+    <span style="position: absolute; left: 10px; top: 14px; width: 122px; height: 40px; border-radius: 24px; box-shadow: 0 6px 12px rgba(4,40,120,.4)"></span>
+    <span style="position: absolute; left: 4px; top: 6px"><dc-import name="K4-Slab" w="{{ 134 }}" h="{{ 48 }}" r="{{ 24 }}" b="{{ 1.6 }}" tone="white" hint-size="134px,48px"></dc-import></span>
+    <span style="position: absolute; left: 4px; top: 6px; width: 134px; height: 48px; display: flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22"><path d="M18.6 9A8 8 0 0 0 4 6.8M3.4 13A8 8 0 0 0 18 15.2" style="fill: none; stroke: var(--k4-hot); stroke-width: 3; stroke-linecap: round"></path><path d="M2.6 2.2V8.6H9ZM19.4 19.8V13.4H13Z" style="fill: var(--k4-hot)"></path></svg><sc-if value="{{ notFlipped }}" hint-placeholder-val="{{ true }}"><span>裏返す</span></sc-if><sc-if value="{{ flipped }}" hint-placeholder-val="{{ false }}"><span>表に戻す</span></sc-if></span>
+  </button>
+
+  <div style="position: absolute; left: 0; top: 686px"><dc-import name="K4-Menu" current="ホーム" hint-size="390px,158px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"rank":{"editor":"enum","options":["S","A","B","C","D"],"default":"B"},"flipped":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+// 見本の人。left＝次のランクまで、pct＝棒の割合、from・to＝棒の両端
+const PEOPLE = {
+  S: { who: 'ミノーのタケ', photo: '../blob/18fce3ee.webp', rating: '12,840', place: 1, record: { next: '', pct: 100, from: '10,000', to: '', games: 212, win: 158, lose: 49, draw: 5, rate: 75 } },
+  A: { who: 'トラウト女子ゆい', photo: '../blob/7827121a.webp', rating: '6,630', place: 5, record: { next: 'S', left: '3,370', pct: 16, from: '6,000', to: '10,000', games: 88, win: 52, lose: 33, draw: 3, rate: 59 } },
+  B: { who: 'スプーンのヒロシ', photo: '../blob/21c628da.webp', rating: '4,280', place: 12, record: { next: 'A', left: '1,720', pct: 43, from: '3,000', to: '6,000', games: 39, win: 21, lose: 16, draw: 2, rate: 54 } },
+  C: { who: '日曜アングラー', photo: '../blob/daa31ed5.webp', rating: '1,640', place: 31, record: { next: 'B', left: '1,360', pct: 32, from: '1,000', to: '3,000', games: 26, win: 11, lose: 14, draw: 1, rate: 42 } },
+  D: { who: 'はじめてのレン', photo: '../blob/1ac70184.webp', rating: '120', place: 58, record: { next: 'C', left: '880', pct: 12, from: '0', to: '1,000', games: 5, win: 1, lose: 4, draw: 0, rate: 20 } },
+};
+// カードを、指で回す。K1〜K4 と L のホームで、同じもの（直すときは、全部）。押したときは、ふつうに裏返る。
+// 横に滑らせると、カードがついてきて、半分近くまで回すか、速くはじくと裏返る。足りなければ戻る。縦に滑らせたときは、ページが流れる。
+// マウスを乗せただけでは動かない（本番のスマホにない動きを、見せる画面だけに入れない）
+class Spin {
+  constructor(o) { this.o = o; this.hold = null; this.swallow = false; }  // o：rest()＝いまの角度、pose(角度, 滑らせている間か)、turn(角度)＝裏返った、grip(つかんだか)
+  down = (e) => {
+    if (e.button || this.hold) return;
+    const deg = this.o.rest(); this.hold = { id: e.pointerId, x: e.clientX, from: deg, deg, speed: 0, at: e.timeStamp, drag: false }; this.o.grip?.(true);
+  };
+  move = (e) => {
+    const h = this.hold; if (!h || e.pointerId !== h.id) return;
+    if (!h.drag) {
+      const dx = e.clientX - h.x; if (Math.abs(dx) < 8) return;
+      h.drag = true; h.x += Math.sign(dx) * 8; e.currentTarget.setPointerCapture(h.id);   // 動き出しで、飛ばないように
+    }
+    const deg = h.from + Math.max(-180, Math.min(180, (e.clientX - h.x) / 250 * 180)), dt = Math.max(1, e.timeStamp - h.at);
+    h.speed = h.speed * 0.4 + (deg - h.deg) / dt * 0.6; h.deg = deg; h.at = e.timeStamp;
+    this.o.pose(deg, true);
+  };
+  up = (e) => {
+    const h = this.hold; if (!h || e.pointerId !== h.id) return;
+    this.hold = null; this.o.grip?.(false); if (!h.drag) return;
+    this.swallow = true; setTimeout(() => { this.swallow = false; }, 60);
+    const gone = h.deg - h.from, speed = e.timeStamp - h.at > 80 ? 0 : h.speed;   // 止めてから離したら、はじいたことにしない
+    const over = e.type === 'pointerup' && (Math.abs(gone) > 80 || (Math.abs(speed) > 0.3 && speed * gone > 0)), to = over ? h.from + Math.sign(gone) * 180 : h.from;
+    this.o.pose(to, false); if (over) this.o.turn(to);
+  };
+  guard = (e) => { if (this.swallow) { this.swallow = false; e.stopPropagation(); e.preventDefault(); } };   // 滑らせたあとの「押した」は、数えない
+}
+const isBack = (deg) => Math.abs(deg / 180) % 2 === 1;
+class Component extends DCLogic {
+  state = { angle: null }; // まだ裏返していないあいだは、つまみ（flipped）に従う
+  card = { current: null };
+  angle = () => this.state.angle ?? (this.props.flipped ? 180 : 0);
+  spin = new Spin({
+    rest: this.angle, turn: (angle) => this.setState({ angle }),
+    // 重くならないよう、画面は描き直さず、CSS だけ書き換える
+    pose: (deg, drag) => {
+      const el = this.card.current, flip = el.querySelector('.k4home-flip'), faces = [...flip.querySelectorAll('.k4home-face')], lean = Math.sin(deg * Math.PI / 180);
+      el.dataset.drag = drag ? '1' : '0'; if (!drag) flip.offsetWidth;
+      flip.style.transform = `rotateY(${deg}deg)`; el.style.setProperty('--k4x', (lean * 160).toFixed(1)); el.style.setProperty('--k4on', drag ? Math.abs(lean).toFixed(2) : 0);
+      if (drag) faces.forEach((f) => { f.style.visibility = 'visible'; });
+      else setTimeout(() => { if (!this.spin.hold) faces.forEach((f, i) => { f.style.visibility = isBack(this.angle()) === !!i ? 'visible' : 'hidden'; }); }, 720);
+    },
+  });
+  renderVals() {
+    const rank = this.props.rank ?? 'B', P = PEOPLE[rank], angle = this.angle(), flipped = isBack(angle);
+    return {
+      rank, ...P,
+      // けたが増えたら、札からはみ出さないように小さくする
+      ratingSize: P.rating.length > 5 ? 30 : 31, placeSize: P.place > 99 ? 22 : 28,
+      flipped, notFlipped: !flipped, summary: `${rank}ランク　レート ${P.rating}　${P.place}位`,
+      turn: `rotateY(${angle}deg)`, front: flipped ? 'hidden' : 'visible', back: flipped ? 'visible' : 'hidden',
+      card: this.card, spin: this.spin,
+      flip: () => this.setState({ angle: angle + (flipped ? -180 : 180) }),
+    };
+  }
+}
+</script>
+</body>
+</html>

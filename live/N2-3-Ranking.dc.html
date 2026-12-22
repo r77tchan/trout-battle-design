@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ランキング（N2）</title>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@100;400;700;800&display=swap" rel="stylesheet">
+<style>
+body { margin: 0; background: #F3F1EB }
+a { color: inherit; text-decoration: none } a:hover { color: inherit }
+button { font: inherit; color: inherit; border: 0; background: none; padding: 0; margin: 0; text-align: left; cursor: pointer }
+/* S だけの素材（暗い地の上）：真珠のような虹色 */
+.n2-pearl { background-image: linear-gradient(118deg, #cfc9bd 0%, #f1ece3 28%, #f1ece3 38%, #e6a9bd 45%, #fff6ee 50%, #9fd8cd 55%, #b9b3ea 62%, #f1ece3 72%, #cfc9bd 100%); background-size: 220% 100%; background-position: 50% 0 }
+.n2-clip { -webkit-background-clip: text; background-clip: text; color: transparent }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important }
+}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #F3F1EB; font-family: 'LINE Seed JP', sans-serif; color: #171614">
+
+  <div style="position: absolute; left: 20px; top: 62px; font-size: 30px; font-weight: 800">ランキング</div>
+
+  <!-- レート／ポイント -->
+  <div style="position: absolute; left: 16px; right: 16px; top: 108px; height: 56px; border-radius: 28px; border: 2px solid #171614; box-sizing: border-box; display: flex; padding: 3px">
+    <button style="flex: 1; border-radius: 24px; background: #171614; color: #FFFFFF; font-size: 20px; font-weight: 800; text-align: center">レート</button>
+    <button style="flex: 1; border-radius: 24px; font-size: 20px; font-weight: 800; text-align: center">ポイント</button>
+  </div>
+
+  <!-- 一覧 -->
+  <div style="position: absolute; left: 0; top: 180px; width: 390px">
+
+    <!-- 1 S -->
+    <div style="position: relative; height: 92px; background: #161616; color: #FFFFFF; display: flex; align-items: center; gap: 12px; padding: 0 16px; box-sizing: border-box; overflow: hidden">
+      <div style="width: 40px; font-size: 34px; font-weight: 800; text-align: center">1</div>
+      <div class="n2-pearl" style="width: 52px; height: 65px; border-radius: 6px; padding: 3px; box-sizing: border-box; flex: none"><img src="../blob/18fce3ee.webp" style="width: 46px; height: 59px; object-fit: cover; border-radius: 4px; display: block"></div>
+      <div style="flex: 1; min-width: 0">
+        <div style="font-size: 20px; font-weight: 800; white-space: nowrap">ミノーのタケ</div>
+        <div style="margin-top: 2px; white-space: nowrap"><span style="font-size: 14px; font-weight: 700; color: #B9B4AA">レート</span> <span style="font-size: 24px; font-weight: 800; letter-spacing: -0.01em">12,840</span></div>
+      </div>
+      <div class="n2-pearl n2-clip" style="width: 58px; text-align: center; padding: 8px 0; font-size: 66px; font-weight: 800; line-height: 0.74; letter-spacing: -0.04em">S</div>
+    </div>
+    <!-- 2 S -->
+    <div style="position: relative; height: 92px; background: #161616; color: #FFFFFF; display: flex; align-items: center; gap: 12px; padding: 0 16px; box-sizing: border-box; overflow: hidden; border-top: 1.5px solid #3A3936">
+      <div style="width: 40px; font-size: 34px; font-weight: 800; text-align: center">2</div>
+      <div class="n2-pearl" style="width: 52px; height: 65px; border-radius: 6px; padding: 3px; box-sizing: border-box; flex: none"><img src="../blob/e913056a.webp" style="width: 46px; height: 59px; object-fit: cover; border-radius: 4px; display: block"></div>
+      <div style="flex: 1; min-width: 0">
+        <div style="font-size: 20px; font-weight: 800; white-space: nowrap">クランク名人</div>
+        <div style="margin-top: 2px; white-space: nowrap"><span style="font-size: 14px; font-weight: 700; color: #B9B4AA">レート</span> <span style="font-size: 24px; font-weight: 800; letter-spacing: -0.01em">10,950</span></div>
+      </div>
+      <div class="n2-pearl n2-clip" style="width: 58px; text-align: center; padding: 8px 0; font-size: 66px; font-weight: 800; line-height: 0.74; letter-spacing: -0.04em">S</div>
+    </div>
+    <!-- 3 A -->
+    <div style="position: relative; height: 84px; display: flex; align-items: center; gap: 12px; padding: 0 16px; box-sizing: border-box; border-bottom: 1.5px solid #D9D5CA">
+      <div style="width: 40px; font-size: 34px; font-weight: 800; text-align: center">3</div>
+      <div style="width: 52px; height: 65px; border-radius: 6px; background: #6A2CB0; padding: 3px; box-sizing: border-box; flex: none"><img src="../blob/22ba9908.webp" style="width: 46px; height: 59px; object-fit: cover; border-radius: 4px; display: block"></div>
+      <div style="flex: 1; min-width: 0">
+        <div style="font-size: 20px; font-weight: 800; white-space: nowrap">大物ねらい</div>
+        <div style="margin-top: 2px; white-space: nowrap"><span style="font-size: 14px; font-weight: 700; color: #67635A">レート</span> <span style="font-size: 24px; font-weight: 800; letter-spacing: -0.01em">8,720</span></div>
+      </div>
+      <div style="width: 58px; text-align: center; font-size: 56px; font-weight: 800; line-height: 0.74; letter-spacing: -0.04em; color: #6A2CB0">A</div>
+    </div>
+    <!-- 4 A -->
+    <div style="position: relative; height: 84px; display: flex; align-items: center; gap: 12px; padding: 0 16px; box-sizing: border-box; border-bottom: 1.5px solid #D9D5CA">
+      <div style="width: 40px; font-size: 28px; font-weight: 800; text-align: center">4</div>
+      <div style="width: 52px; height: 65px; border-radius: 6px; background: #6A2CB0; padding: 3px; box-sizing: border-box; flex: none"><img src="../blob/fd7748e5.webp" style="width: 46px; height: 59px; object-fit: cover; border-radius: 4px; display: block"></div>
+      <div style="flex: 1; min-width: 0">
+        <div style="font-size: 20px; font-weight: 800; white-space: nowrap">朝イチ一番</div>
+        <div style="margin-top: 2px; white-space: nowrap"><span style="font-size: 14px; font-weight: 700; color: #67635A">レート</span> <span style="font-size: 24px; font-weight: 800; letter-spacing: -0.01em">7,410</span></div>
+      </div>
+      <div style="width: 58px; text-align: center; font-size: 56px; font-weight: 800; line-height: 0.74; letter-spacing: -0.04em; color: #6A2CB0">A</div>
+    </div>
+    <!-- 5 A -->
+    <div style="position: relative; height: 84px; display: flex; align-items: center; gap: 12px; padding: 0 16px; box-sizing: border-box; border-bottom: 1.5px solid #D9D5CA">
+      <div style="width: 40px; font-size: 28px; font-weight: 800; text-align: center">5</div>
+      <div style="width: 52px; height: 65px; border-radius: 6px; background: #6A2CB0; padding: 3px; box-sizing: border-box; flex: none"><img src="../blob/7827121a.webp" style="width: 46px; height: 59px; object-fit: cover; border-radius: 4px; display: block"></div>
+      <div style="flex: 1; min-width: 0">
+        <div style="font-size: 20px; font-weight: 800; white-space: nowrap">トラウト女子ゆい</div>
+        <div style="margin-top: 2px; white-space: nowrap"><span style="font-size: 14px; font-weight: 700; color: #67635A">レート</span> <span style="font-size: 24px; font-weight: 800; letter-spacing: -0.01em">6,630</span></div>
+      </div>
+      <div style="width: 58px; text-align: center; font-size: 56px; font-weight: 800; line-height: 0.74; letter-spacing: -0.04em; color: #6A2CB0">A</div>
+    </div>
+    <!-- 6 B -->
+    <div style="position: relative; height: 84px; display: flex; align-items: center; gap: 12px; padding: 0 16px; box-sizing: border-box; border-bottom: 1.5px solid #D9D5CA">
+      <div style="width: 40px; font-size: 28px; font-weight: 800; text-align: center">6</div>
+      <div style="width: 52px; height: 65px; border-radius: 6px; background: #2552D0; padding: 3px; box-sizing: border-box; flex: none"><img src="../blob/bb0d810c.webp" style="width: 46px; height: 59px; object-fit: cover; border-radius: 4px; display: block"></div>
+      <div style="flex: 1; min-width: 0">
+        <div style="font-size: 20px; font-weight: 800; white-space: nowrap">池のヌシ</div>
+        <div style="margin-top: 2px; white-space: nowrap"><span style="font-size: 14px; font-weight: 700; color: #67635A">レート</span> <span style="font-size: 24px; font-weight: 800; letter-spacing: -0.01em">5,160</span></div>
+      </div>
+      <div style="width: 58px; text-align: center; font-size: 52px; font-weight: 700; line-height: 0.74; letter-spacing: -0.04em; color: #2552D0">B</div>
+    </div>
+  </div>
+
+  <!-- 自分の行（下に固定） -->
+  <div style="position: absolute; left: 0; top: 650px; width: 390px; height: 88px; background: #E3E8F6; border-top: 3px solid #2552D0; box-sizing: border-box; box-shadow: 0 -10px 24px rgba(23,22,20,.14); display: flex; align-items: center; gap: 12px; padding: 0 16px">
+    <div style="width: 40px; text-align: center; font-size: 28px; font-weight: 800; line-height: 1">12<div style="font-size: 14px; font-weight: 800; color: #2552D0; margin-top: 2px">自分</div></div>
+    <div style="width: 52px; height: 65px; border-radius: 6px; background: #2552D0; padding: 3px; box-sizing: border-box; flex: none"><img src="../blob/21c628da.webp" style="width: 46px; height: 59px; object-fit: cover; border-radius: 4px; display: block"></div>
+    <div style="flex: 1; min-width: 0">
+      <div style="font-size: 20px; font-weight: 800; white-space: nowrap">スプーンのヒロシ</div>
+      <div style="margin-top: 2px; white-space: nowrap"><span style="font-size: 14px; font-weight: 700; color: #4F5A78">レート</span> <span style="font-size: 24px; font-weight: 800; letter-spacing: -0.01em">4,280</span></div>
+    </div>
+    <div style="width: 58px; text-align: center; font-size: 52px; font-weight: 700; line-height: 0.74; letter-spacing: -0.04em; color: #2552D0">B</div>
+  </div>
+
+  <!-- ホームへ -->
+  <a href="N2-1-Home.dc.html" style="position: absolute; left: 0; top: 738px; width: 390px; height: 72px; background: #171614; color: #FFFFFF; display: flex; align-items: center; gap: 12px; padding: 0 22px; box-sizing: border-box">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11L12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5.5h4V20"/></svg>
+    <span style="font-size: 26px; font-weight: 800">ホームへ</span>
+  </a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

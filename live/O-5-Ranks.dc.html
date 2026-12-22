@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ランク（O）</title>
+<script src="./parts-O.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@800&family=Saira+Condensed:wght@900&display=swap" rel="stylesheet">
+<style>
+body { margin: 0 }
+/* D から S へ、下の棚から順に置かれていく。1回だけ */
+@keyframes oranks-put { 0% { opacity: 0; transform: translateY(-34px); animation-timing-function: cubic-bezier(.5, 0, .9, .6) } 30% { opacity: 1 } 62% { transform: translateY(0); animation-timing-function: ease-out } 80% { transform: translateY(-5px); animation-timing-function: ease-in } 100% { transform: none } }
+.oranks-put { animation: oranks-put .42s linear both }
+@media (prefers-reduced-motion: reduce) { .oranks-put { animation: none } }
+</style>
+</helmet>
+<div class="otext" style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #ffd014; color: #102a66">
+  <dc-import name="O-Scene" floor="{{ 0 }}" hint-size="390px,844px"></dc-import>
+  <h1 style="position: absolute; left: 16px; top: 46px; margin: 0; font-size: 31px; line-height: 40px; white-space: nowrap">ランク</h1>
+
+  <!-- 上の棚ほど、ランクの字も、水かさも大きい -->
+  <ol style="position: absolute; left: 0; top: 90px; width: 390px; margin: 0; padding: 0; list-style: none">
+    <sc-for list="{{ rows }}" as="r" hint-placeholder-count="5">
+      <li style="position: relative; height: {{ r.h }}px">
+        <sc-if value="{{ r.me }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; bottom: 11px; background: #ffffff; box-shadow: inset 0 4px 0 #ff3358"></span></sc-if>
+        <span class="oshelf"></span>
+        <div class="oranks-put" style="position: absolute; left: 0; right: 0; top: 0; height: {{ r.head }}px; animation-delay: {{ r.wait }}s">
+          <span style="position: absolute; left: {{ r.badgeX }}px; bottom: 5px"><dc-import name="O-Digits" value="{{ r.rank }}" width="{{ r.bw }}" height="{{ r.bh }}" hint-size="70px,80px"></dc-import></span>
+          <span style="position: absolute; left: 104px; bottom: {{ r.nameY }}px; display: flex; align-items: baseline; gap: 9px; white-space: nowrap"><span style="font-size: {{ r.title }}px; line-height: 1.2">{{ r.rank }}ランク</span></span>
+          <span style="position: absolute; left: 104px; bottom: {{ r.whoY }}px; font-size: 18px; line-height: 22px; white-space: nowrap">{{ r.name }}</span>
+          <span style="position: absolute; left: 104px; bottom: 5px; display: flex; align-items: flex-end; gap: 4px"><dc-import name="O-Digits" value="{{ r.min }}" rank="{{ r.rank }}" still="{{ true }}" left="{{ true }}" fit="{{ true }}" width="{{ 150 }}" height="{{ r.dh }}" hint-size="150px,50px"></dc-import><span style="display: flex; flex-direction: column; font-size: 20px; line-height: 21px; white-space: nowrap"><span style="font-size: 14px; line-height: 16px">レート</span>〜</span></span>
+          <span style="position: absolute; right: {{ r.cardX }}px; bottom: 4px; display: flex; flex-direction: column; align-items: center"><dc-import name="O-Card" mini="{{ true }}" rank="{{ r.rank }}" width="{{ r.card }}" hint-size="60px,78px"></dc-import></span>
+        </div>
+        <sc-if value="{{ r.me }}" hint-placeholder-val="{{ false }}">
+          <span style="position: absolute; left: 7px; top: -13px; height: 26px; padding: 0 8px; border-radius: 9px; background: #ff3358; box-shadow: 0 0 0 2.500px #ffffff, 0 4px 0 2px #7a0424; color: #ffffff; font-size: 15px; line-height: 26px">今のランク</span>
+          <span style="position: absolute; left: 14px; right: 14px; bottom: 41px; display: flex; align-items: baseline; justify-content: space-between; font-size: 15px; line-height: 26px; white-space: nowrap"><span>レート <span class="onum" style="font-size: 25px; color: #f41c46">4,280</span></span><span>Aランクまで あと <span class="onum" style="font-size: 25px; color: #f41c46">1,720</span></span></span>
+          <span aria-hidden="true" style="position: absolute; left: 12px; right: 12px; bottom: 21px; height: 18px; box-sizing: border-box; border: 3px solid #14306f; border-radius: 9px; overflow: hidden; background: #e4fbff"><span style="display: block; width: 43%; height: 12px; background: linear-gradient(180deg, #5cecff, #0c8ce6); border-right: 3px solid #ffffff"></span></span>
+        </sc-if>
+      </li>
+    </sc-for>
+  </ol>
+
+  <div style="position: absolute; left: 14px; top: 722px"><dc-import name="O-Exit" back="{{ true }}" hint-size="362px,80px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const LIST = [
+  { rank: 'S', min: '10,000', name: 'ミノーのタケ', h: 142, bw: 82, bh: 106, title: 28, dh: 60, card: 76 },
+  { rank: 'A', min: '6,000', name: 'トラウト女子ゆい', h: 116, bw: 70, bh: 86, title: 24, dh: 50, card: 68 },
+  { rank: 'B', min: '3,000', name: 'スプーンのヒロシ', h: 172, bw: 58, bh: 66, title: 22, dh: 41, card: 58, me: true },
+  { rank: 'C', min: '1,000', name: '日曜アングラー', h: 97, bw: 50, bh: 58, title: 20, dh: 35, card: 54 },
+  { rank: 'D', min: '0', name: 'はじめてのレン', h: 91, bw: 44, bh: 50, title: 19, dh: 31, card: 49 },
+];
+const ROWS = LIST.map((r, i) => ({ ...r, me: !!r.me, head: r.me ? 100 : r.h - 11, whoY: r.dh + 11, nameY: r.dh + 32, badgeX: 52 - r.bw / 2, cardX: 50 - r.card / 2, wait: .05 + (4 - i) * .11 }));
+class Component extends DCLogic { renderVals() { return { rows: ROWS }; } }
+</script>
+</body>
+</html>

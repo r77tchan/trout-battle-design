@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ランキング（N1）</title>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800;900&family=LINE+Seed+JP:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+body { margin: 0; background: #EDF0EE }
+a { color: inherit; text-decoration: none } a:hover { color: inherit }
+button { font: inherit; color: inherit; margin: 0; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent }
+.n1-num { font-family: 'Inter Tight', sans-serif }
+.n1-silver { background: linear-gradient(170deg, #FFFFFF 0%, #C3CCD6 40%, #F3F5F8 58%, #A3AEBB 82%, #E6EAEF 100%); -webkit-background-clip: text; background-clip: text; color: transparent }
+.n1-iri { background: linear-gradient(115deg, #FFB3C9 0%, #FFE59A 16%, #BFF3CB 33%, #9FE1FF 50%, #C9B3FF 67%, #FFB3D6 84%, #FFE59A 100%); background-size: 240% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: n1-iri 8s linear infinite }
+.n1-ring { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude }
+.n1-ring-silver { padding: 2px; background: linear-gradient(135deg, #F4F6F9 0%, #9DA9B7 30%, #FFFFFF 50%, #8E9AA8 72%, #E3E8EE 100%) }
+.n1-ring-iri { padding: 2.5px; background: linear-gradient(115deg, #FFB3C9 0%, #FFE59A 16%, #BFF3CB 33%, #9FE1FF 50%, #C9B3FF 67%, #FFB3D6 84%, #FFE59A 100%); background-size: 240% 100%; animation: n1-iri 8s linear infinite }
+@keyframes n1-iri { from { background-position: 0% 0 } to { background-position: 240% 0 } }
+@keyframes n1-rise { from { transform: translateY(18px); opacity: 0 } to { transform: none; opacity: 1 } }
+@keyframes n1-glint { 0%, 55% { transform: translateX(-120%) skewX(-18deg) } 85%, 100% { transform: translateX(520%) skewX(-18deg) } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important } }
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #EDF0EE; font-family: 'LINE Seed JP', sans-serif; color: #151A17">
+
+  <div style="position: absolute; left: 22px; right: 20px; top: 60px; height: 40px; display: flex; align-items: center">
+    <div style="font-weight: 800; font-size: 30px; line-height: 1; letter-spacing: .02em">ランキング</div>
+  </div>
+
+  <!-- レート／ポイント -->
+  <div style="position: absolute; left: 16px; right: 16px; top: 112px; height: 56px; border-radius: 16px; background: #FFFFFF; box-shadow: inset 0 0 0 1.5px #B3BAB5; display: flex; padding: 5px; box-sizing: border-box; gap: 4px">
+    <button type="button" aria-pressed="true" style="flex: 1; border-radius: 12px; background: #1E2522; color: #FFFFFF; display: flex; align-items: center; justify-content: center; gap: 6px">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="display: block"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+      <div style="font-weight: 800; font-size: 19px; line-height: 1">レート</div>
+    </button>
+    <button type="button" aria-pressed="false" style="flex: 1; border-radius: 12px; display: flex; align-items: center; justify-content: center">
+      <div style="font-weight: 800; font-size: 19px; line-height: 1; color: #3E4440">ポイント</div>
+    </button>
+  </div>
+
+  <div style="position: absolute; left: 26px; right: 28px; top: 184px; display: flex; justify-content: space-between; font-weight: 700; font-size: 14px; line-height: 1; color: #56605A">
+    <div>順位</div><div>レート</div>
+  </div>
+  <div style="position: absolute; left: 10px; right: 10px; top: 204px; height: 72px; border-radius: 16px; background: #111214; box-shadow: 0 3px 8px rgba(10,20,15,.10); animation: n1-rise .5s cubic-bezier(.2,.8,.2,1) 0.05s both; display: flex; align-items: center; gap: 12px; padding: 0 16px 0 12px; box-sizing: border-box; color: #FFFFFF; white-space: nowrap">
+    <div style="position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(115deg, #FFB3C9 0%, #FFE59A 16%, #BFF3CB 33%, #9FE1FF 50%, #C9B3FF 67%, #FFB3D6 84%, #FFE59A 100%); opacity: .09"></div>
+    <div class="n1-ring n1-ring-iri"></div>
+    <div style="position: relative; width: 40px; display: flex; align-items: baseline; justify-content: center; flex: none"><div class="n1-num" style="font-weight: 900; font-size: 30px; line-height: .8; letter-spacing: -.02em">1</div><div style="font-weight: 800; font-size: 15px; line-height: 1; color: #D9DCE2">位</div></div>
+    <div style="position: relative"><div style="position: relative; width: 46px; height: 58px; flex: none; border-radius: 8px; background: #111214; box-shadow: 0 6px 14px rgba(10,20,15,.22)">
+        <div class="n1-ring n1-ring-iri"></div>
+        <img src="../blob/18fce3ee.webp" alt="" style="position: absolute; left: 3px; right: 3px; top: 3px; width: 40px; height: 42px; border-radius: 4px; object-fit: cover; object-position: center 45%; display: block">
+        <div class="n1-num n1-iri" style="position: absolute; left: 5px; bottom: 2px; font-weight: 900; font-size: 10px; line-height: .8; ">S</div>
+      </div></div>
+    <div style="position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 7px">
+      <div style="font-weight: 800; font-size: 18px; line-height: 1.1; overflow: hidden; text-overflow: ellipsis">ミノーのタケ</div>
+      <div style="display: flex; align-items: baseline; gap: 1px"><div class="n1-num n1-iri" style="font-weight: 900; font-size: 18px; line-height: .8; ">S</div><div style="font-weight: 700; font-size: 15px; line-height: 1; color: #D9DCE2">ランク</div></div>
+    </div>
+    <div class="n1-num" style="position: relative; font-weight: 900; font-size: 26px; line-height: .8; letter-spacing: -.02em">12,840</div>
+  </div>
+  <div style="position: absolute; left: 10px; right: 10px; top: 282px; height: 72px; border-radius: 16px; background: #111214; box-shadow: 0 3px 8px rgba(10,20,15,.10); animation: n1-rise .5s cubic-bezier(.2,.8,.2,1) 0.11s both; display: flex; align-items: center; gap: 12px; padding: 0 16px 0 12px; box-sizing: border-box; color: #FFFFFF; white-space: nowrap">
+    <div style="position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(115deg, #FFB3C9 0%, #FFE59A 16%, #BFF3CB 33%, #9FE1FF 50%, #C9B3FF 67%, #FFB3D6 84%, #FFE59A 100%); opacity: .09"></div>
+    <div class="n1-ring n1-ring-iri"></div>
+    <div style="position: relative; width: 40px; display: flex; align-items: baseline; justify-content: center; flex: none"><div class="n1-num" style="font-weight: 900; font-size: 30px; line-height: .8; letter-spacing: -.02em">2</div><div style="font-weight: 800; font-size: 15px; line-height: 1; color: #D9DCE2">位</div></div>
+    <div style="position: relative"><div style="position: relative; width: 46px; height: 58px; flex: none; border-radius: 8px; background: #111214; box-shadow: 0 6px 14px rgba(10,20,15,.22)">
+        <div class="n1-ring n1-ring-iri"></div>
+        <img src="../blob/e913056a.webp" alt="" style="position: absolute; left: 3px; right: 3px; top: 3px; width: 40px; height: 42px; border-radius: 4px; object-fit: cover; object-position: center 30%; display: block">
+        <div class="n1-num n1-iri" style="position: absolute; left: 5px; bottom: 2px; font-weight: 900; font-size: 10px; line-height: .8; ">S</div>
+      </div></div>
+    <div style="position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 7px">
+      <div style="font-weight: 800; font-size: 18px; line-height: 1.1; overflow: hidden; text-overflow: ellipsis">クランク名人</div>
+      <div style="display: flex; align-items: baseline; gap: 1px"><div class="n1-num n1-iri" style="font-weight: 900; font-size: 18px; line-height: .8; ">S</div><div style="font-weight: 700; font-size: 15px; line-height: 1; color: #D9DCE2">ランク</div></div>
+    </div>
+    <div class="n1-num" style="position: relative; font-weight: 900; font-size: 26px; line-height: .8; letter-spacing: -.02em">10,950</div>
+  </div>
+  <div style="position: absolute; left: 10px; right: 10px; top: 360px; height: 72px; border-radius: 16px; background: #1C2F4E; box-shadow: 0 3px 8px rgba(10,20,15,.10); animation: n1-rise .5s cubic-bezier(.2,.8,.2,1) 0.17s both; display: flex; align-items: center; gap: 12px; padding: 0 16px 0 12px; box-sizing: border-box; color: #FFFFFF; white-space: nowrap">
+    
+    <div class="n1-ring n1-ring-silver"></div>
+    <div style="position: relative; width: 40px; display: flex; align-items: baseline; justify-content: center; flex: none"><div class="n1-num" style="font-weight: 900; font-size: 30px; line-height: .8; letter-spacing: -.02em">3</div><div style="font-weight: 800; font-size: 15px; line-height: 1; color: #C9D3DF">位</div></div>
+    <div style="position: relative"><div style="position: relative; width: 46px; height: 58px; flex: none; border-radius: 8px; background: #1C2F4E; box-shadow: 0 6px 14px rgba(10,20,15,.22)">
+        <div class="n1-ring n1-ring-silver"></div>
+        <img src="../blob/22ba9908.webp" alt="" style="position: absolute; left: 3px; right: 3px; top: 3px; width: 40px; height: 42px; border-radius: 4px; object-fit: cover; object-position: center 50%; display: block">
+        <div class="n1-num n1-silver" style="position: absolute; left: 5px; bottom: 2px; font-weight: 900; font-size: 10px; line-height: .8; ">A</div>
+      </div></div>
+    <div style="position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 7px">
+      <div style="font-weight: 800; font-size: 18px; line-height: 1.1; overflow: hidden; text-overflow: ellipsis">大物ねらい</div>
+      <div style="display: flex; align-items: baseline; gap: 1px"><div class="n1-num n1-silver" style="font-weight: 900; font-size: 18px; line-height: .8; ">A</div><div style="font-weight: 700; font-size: 15px; line-height: 1; color: #C9D3DF">ランク</div></div>
+    </div>
+    <div class="n1-num" style="position: relative; font-weight: 900; font-size: 26px; line-height: .8; letter-spacing: -.02em">8,720</div>
+  </div>
+  <div style="position: absolute; left: 10px; right: 10px; top: 438px; height: 72px; border-radius: 16px; background: #1C2F4E; box-shadow: 0 3px 8px rgba(10,20,15,.10); animation: n1-rise .5s cubic-bezier(.2,.8,.2,1) 0.23s both; display: flex; align-items: center; gap: 12px; padding: 0 16px 0 12px; box-sizing: border-box; color: #FFFFFF; white-space: nowrap">
+    
+    <div class="n1-ring n1-ring-silver"></div>
+    <div style="position: relative; width: 40px; display: flex; align-items: baseline; justify-content: center; flex: none"><div class="n1-num" style="font-weight: 900; font-size: 30px; line-height: .8; letter-spacing: -.02em">4</div><div style="font-weight: 800; font-size: 15px; line-height: 1; color: #C9D3DF">位</div></div>
+    <div style="position: relative"><div style="position: relative; width: 46px; height: 58px; flex: none; border-radius: 8px; background: #1C2F4E; box-shadow: 0 6px 14px rgba(10,20,15,.22)">
+        <div class="n1-ring n1-ring-silver"></div>
+        <img src="../blob/fd7748e5.webp" alt="" style="position: absolute; left: 3px; right: 3px; top: 3px; width: 40px; height: 42px; border-radius: 4px; object-fit: cover; object-position: center 50%; display: block">
+        <div class="n1-num n1-silver" style="position: absolute; left: 5px; bottom: 2px; font-weight: 900; font-size: 10px; line-height: .8; ">A</div>
+      </div></div>
+    <div style="position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 7px">
+      <div style="font-weight: 800; font-size: 18px; line-height: 1.1; overflow: hidden; text-overflow: ellipsis">朝イチ一番</div>
+      <div style="display: flex; align-items: baseline; gap: 1px"><div class="n1-num n1-silver" style="font-weight: 900; font-size: 18px; line-height: .8; ">A</div><div style="font-weight: 700; font-size: 15px; line-height: 1; color: #C9D3DF">ランク</div></div>
+    </div>
+    <div class="n1-num" style="position: relative; font-weight: 900; font-size: 26px; line-height: .8; letter-spacing: -.02em">7,410</div>
+  </div>
+  <div style="position: absolute; left: 10px; right: 10px; top: 516px; height: 72px; border-radius: 16px; background: #1C2F4E; box-shadow: 0 3px 8px rgba(10,20,15,.10); animation: n1-rise .5s cubic-bezier(.2,.8,.2,1) 0.29s both; display: flex; align-items: center; gap: 12px; padding: 0 16px 0 12px; box-sizing: border-box; color: #FFFFFF; white-space: nowrap">
+    
+    <div class="n1-ring n1-ring-silver"></div>
+    <div style="position: relative; width: 40px; display: flex; align-items: baseline; justify-content: center; flex: none"><div class="n1-num" style="font-weight: 900; font-size: 30px; line-height: .8; letter-spacing: -.02em">5</div><div style="font-weight: 800; font-size: 15px; line-height: 1; color: #C9D3DF">位</div></div>
+    <div style="position: relative"><div style="position: relative; width: 46px; height: 58px; flex: none; border-radius: 8px; background: #1C2F4E; box-shadow: 0 6px 14px rgba(10,20,15,.22)">
+        <div class="n1-ring n1-ring-silver"></div>
+        <img src="../blob/7827121a.webp" alt="" style="position: absolute; left: 3px; right: 3px; top: 3px; width: 40px; height: 42px; border-radius: 4px; object-fit: cover; object-position: center 22%; display: block">
+        <div class="n1-num n1-silver" style="position: absolute; left: 5px; bottom: 2px; font-weight: 900; font-size: 10px; line-height: .8; ">A</div>
+      </div></div>
+    <div style="position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 7px">
+      <div style="font-weight: 800; font-size: 18px; line-height: 1.1; overflow: hidden; text-overflow: ellipsis">トラウト女子ゆい</div>
+      <div style="display: flex; align-items: baseline; gap: 1px"><div class="n1-num n1-silver" style="font-weight: 900; font-size: 18px; line-height: .8; ">A</div><div style="font-weight: 700; font-size: 15px; line-height: 1; color: #C9D3DF">ランク</div></div>
+    </div>
+    <div class="n1-num" style="position: relative; font-weight: 900; font-size: 26px; line-height: .8; letter-spacing: -.02em">6,630</div>
+  </div>
+  <div style="position: absolute; left: 10px; right: 10px; top: 594px; height: 72px; border-radius: 16px; background: #2D6450; box-shadow: 0 3px 8px rgba(10,20,15,.10); animation: n1-rise .5s cubic-bezier(.2,.8,.2,1) 0.35s both; display: flex; align-items: center; gap: 12px; padding: 0 16px 0 12px; box-sizing: border-box; color: #FFFFFF; white-space: nowrap">
+    
+    
+    <div style="position: relative; width: 40px; display: flex; align-items: baseline; justify-content: center; flex: none"><div class="n1-num" style="font-weight: 900; font-size: 30px; line-height: .8; letter-spacing: -.02em">6</div><div style="font-weight: 800; font-size: 15px; line-height: 1; color: rgba(255,255,255,.84)">位</div></div>
+    <div style="position: relative"><div style="position: relative; width: 46px; height: 58px; flex: none; border-radius: 8px; background: #2D6450; box-shadow: 0 6px 14px rgba(10,20,15,.22)">
+        
+        <img src="../blob/bb0d810c.webp" alt="" style="position: absolute; left: 3px; right: 3px; top: 3px; width: 40px; height: 42px; border-radius: 4px; object-fit: cover; object-position: center 22%; display: block">
+        <div class="n1-num" style="position: absolute; left: 5px; bottom: 2px; font-weight: 900; font-size: 10px; line-height: .8; color: #FFFFFF">B</div>
+      </div></div>
+    <div style="position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 7px">
+      <div style="font-weight: 800; font-size: 18px; line-height: 1.1; overflow: hidden; text-overflow: ellipsis">池のヌシ</div>
+      <div style="display: flex; align-items: baseline; gap: 1px"><div class="n1-num" style="font-weight: 900; font-size: 18px; line-height: .8; color: #FFFFFF">B</div><div style="font-weight: 700; font-size: 15px; line-height: 1; color: rgba(255,255,255,.84)">ランク</div></div>
+    </div>
+    <div class="n1-num" style="position: relative; font-weight: 900; font-size: 26px; line-height: .8; letter-spacing: -.02em">5,160</div>
+  </div>
+
+  <!-- 自分の行（下に固定） -->
+  <div style="position: absolute; left: 0; right: 0; top: 626px; bottom: 0; background: linear-gradient(rgba(237,240,238,0), #EDF0EE 30px)"></div>
+  <div style="position: absolute; left: 10px; right: 10px; top: 660px; height: 76px; border-radius: 16px; background: #2D6450; box-shadow: 0 0 0 3px #FF5B4A, 0 8px 18px rgba(10,20,15,.18); display: flex; align-items: center; gap: 12px; padding: 0 16px 0 12px; box-sizing: border-box; color: #FFFFFF; white-space: nowrap">
+    
+    
+    <div style="position: relative; width: 40px; display: flex; align-items: baseline; justify-content: center; flex: none"><div class="n1-num" style="font-weight: 900; font-size: 26px; line-height: .8; letter-spacing: -.02em">12</div><div style="font-weight: 800; font-size: 15px; line-height: 1; color: rgba(255,255,255,.84)">位</div></div>
+    <div style="position: relative"><div style="position: relative; width: 46px; height: 58px; flex: none; border-radius: 8px; background: #2D6450; box-shadow: 0 6px 14px rgba(10,20,15,.22)">
+        
+        <img src="../blob/21c628da.webp" alt="" style="position: absolute; left: 3px; right: 3px; top: 3px; width: 40px; height: 42px; border-radius: 4px; object-fit: cover; object-position: center 40%; display: block">
+        <div class="n1-num" style="position: absolute; left: 5px; bottom: 2px; font-weight: 900; font-size: 10px; line-height: .8; color: #FFFFFF">B</div>
+      </div></div>
+    <div style="position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 7px">
+      <div style="font-weight: 800; font-size: 18px; line-height: 1.1; overflow: hidden; text-overflow: ellipsis">スプーンのヒロシ</div>
+      <div style="display: flex; align-items: baseline; gap: 1px"><div class="n1-num" style="font-weight: 900; font-size: 18px; line-height: .8; color: #FFFFFF">B</div><div style="font-weight: 700; font-size: 15px; line-height: 1; color: rgba(255,255,255,.84)">ランク</div></div>
+    </div>
+    <div class="n1-num" style="position: relative; font-weight: 900; font-size: 26px; line-height: .8; letter-spacing: -.02em">4,280</div>
+  </div>
+
+  <a href="N1-1-Home.dc.html" style="position: absolute; left: 16px; right: 16px; top: 748px; height: 58px; border-radius: 18px; background: #FFFFFF; box-shadow: inset 0 0 0 1.5px #B3BAB5; display: flex; align-items: center; justify-content: center; gap: 8px">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#151A17" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: none"><path d="M3.5 11L12 4l8.5 7"/><path d="M6 9.5V20h4.5v-5.5h3V20H18V9.5"/></svg>
+    <div style="font-weight: 800; font-size: 20px; line-height: 1">ホームへ</div>
+  </a>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

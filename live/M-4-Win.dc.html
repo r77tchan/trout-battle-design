@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>勝ちの結果（M　剥がして、自分の箱に貼る）</title>
+<script src="./parts-M.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@900&family=Mochiy+Pop+One&family=Titan+One&display=swap" rel="stylesheet">
+<style>
+body { margin: 0 }
+.mwin-num { font-family: 'Titan One', 'M PLUS Rounded 1c', sans-serif; font-weight: 400 }
+/* 3.6秒ほどで、1回だけ。要素には終わりの形を書いて、動きの側に始まりの形を書く。
+   .1 勝ち！ → .55 相手の箱から剥がす（M-Peel）→ 1.35 相手の箱が退く → 1.5 空中で表に返る → 2.05 貼る → 2.3 奪った！ → 2.6 レート */
+@keyframes mwin-slap { 0% { opacity: 0; transform: scale(2.5) } 55% { opacity: 1; transform: scale(.92) } 100% { transform: none } }
+.mwin-kachi { animation: mwin-slap .34s cubic-bezier(.5, 0, .7, 1) .1s both }
+.mwin-score { animation: mwin-slap .28s cubic-bezier(.5, 0, .7, 1) .36s both }
+.mwin-ubatta { animation: mwin-slap .3s cubic-bezier(.5, 0, .7, 1) 2.3s both }
+.mwin-panel { animation: mwin-slap .3s cubic-bezier(.5, 0, .7, 1) 2.6s both }
+.mwin-plus { animation: mwin-slap .3s cubic-bezier(.5, 0, .7, 1) 3.3s both }
+/* 相手の箱。剥がされたら、右へ退く。終わりの形には、いない */
+@keyframes mwin-away { 0% { transform: none; visibility: visible; animation-timing-function: cubic-bezier(.6, 0, .8, .5) } 99% { visibility: visible } 100% { transform: translate(470px, 30px) rotate(9deg); visibility: hidden } }
+.mwin-away { visibility: hidden; transform: translate(470px, 30px) rotate(9deg); transform-origin: 50% 100%; animation: mwin-away .42s linear 1.36s both }
+@keyframes mwin-tug { 0%, 100% { transform: none } 30% { transform: translate(2px, -3px) } 60% { transform: translate(-2px, 2px) } }
+.mwin-tug { animation: mwin-tug .12s linear .78s 3 }
+@keyframes mwin-gone { from { visibility: visible } to { visibility: hidden } }
+.mwin-peel { visibility: hidden; animation: mwin-gone 1.6s step-end both }
+/* 奪ったカード。左下から大きく舞い上がり、表に返りながら、自分の箱に貼りつく */
+@keyframes mwin-fly { 0% { transform: translate(-250px, 330px) rotate(-64deg) scale(1.1); visibility: hidden; animation-timing-function: cubic-bezier(.15, .7, .4, 1) } 1% { visibility: visible } 66% { transform: translate(6px, -26px) rotate(9deg) scale(1.42); animation-timing-function: cubic-bezier(.7, 0, .9, .6) } 100% { transform: rotate(2.500deg); visibility: visible } }
+.mwin-fly { transform: rotate(2.500deg); animation: mwin-fly .62s linear 1.44s both }
+@keyframes mwin-turn { from { transform: rotateY(-200deg) } to { transform: rotateY(0) } }
+.mwin-turn { transform-style: preserve-3d; animation: mwin-turn .46s cubic-bezier(.3, .2, .3, 1) 1.46s both }
+.mwin-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden }
+@keyframes mwin-air { 0%, 20% { opacity: 0; transform: translateY(60px) } 60% { opacity: .5; transform: translateY(46px) } 100% { opacity: 0; transform: none } }
+.mwin-air { opacity: 0; animation: mwin-air .62s linear 1.44s backwards }
+@keyframes mwin-press { 0% { transform: scale(1) } 25% { transform: scale(.955) } 60% { transform: scale(1.018) } 100% { transform: none } }
+.mwin-press { animation: mwin-press .3s ease-out 2.05s }
+@keyframes mwin-shake { 0%, 100% { transform: none } 15% { transform: translate(0, 11px) } 38% { transform: translate(-3px, -6px) } 62% { transform: translate(2px, 3px) } }
+.mwin-shake { animation: mwin-shake .32s linear 2.06s }
+@keyframes mwin-burst { 0% { opacity: 0; transform: scale(.72) } 12% { opacity: 1 } 60% { opacity: 1 } 100% { opacity: 0; transform: scale(1.22) } }
+.mwin-burst { opacity: 0; transform-origin: 195px 340px; animation: mwin-burst .42s cubic-bezier(.1, .7, .3, 1) 2.05s }
+/* 数字が1桁ずつ回る。幅は、下に敷いた最後の数字（見えない）で決まる */
+.mwin-reel { position: relative; display: inline-block; height: 1em; line-height: 1em; vertical-align: -.12em; clip-path: inset(0 -.1em); -webkit-text-fill-color: transparent }
+.mwin-reel > span { position: absolute; left: 0; top: 0; -webkit-text-fill-color: #ffe04a; animation: mwin-reel .9s cubic-bezier(.3, .1, .2, 1) 2.7s backwards }
+.mwin-reel i { display: block; height: 1em; font-style: normal }
+@keyframes mwin-reel { from { transform: translateY(0) } }
+.mwin-bar { animation: mwin-bar .9s cubic-bezier(.3, .1, .2, 1) 2.7s backwards }
+@keyframes mwin-bar { from { transform: scaleX(.616) } }
+@media (prefers-reduced-motion: reduce) { .mwin-kachi, .mwin-score, .mwin-ubatta, .mwin-panel, .mwin-plus, .mwin-away, .mwin-tug, .mwin-peel, .mwin-fly, .mwin-turn, .mwin-air, .mwin-press, .mwin-shake, .mwin-burst, .mwin-reel > span, .mwin-bar { animation: none } }
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #0b0f14; color: #ffffff; font-family: 'M PLUS Rounded 1c', 'Hiragino Maru Gothic ProN', sans-serif; font-weight: 900">
+  <!-- 自分の箱。貼った衝撃で、箱ごと揺れる -->
+  <div class="mwin-shake" style="position: absolute; inset: 0">
+    <dc-import name="M-Lid" hint-size="390px,844px"></dc-import>
+    <dc-import name="M-Stickers" set="勝ち" hint-size="390px,844px"></dc-import>
+    <div style="position: absolute; left: 64px; top: 712px"><dc-import name="M-Exit" hint-size="262px,98px"></dc-import></div>
+    <!-- レート -->
+    <div class="mwin-panel" style="position: absolute; left: 14px; top: 578px; width: 362px; height: 126px">
+      <div style="position: absolute; inset: 0; box-sizing: border-box; border: 5px solid #ffffff; border-radius: 18px; background: linear-gradient(180deg, #1d3440, #0a1a23); box-shadow: 0 1.500px 0 #a9bcc4, 0 6px 5px rgba(0, 42, 58, .45)"></div>
+      <span style="position: absolute; left: 62px; top: 14px; font-size: 19px; line-height: 28px; white-space: nowrap">ランクに勝った！</span>
+      <span style="position: absolute; left: -2px; top: -14px; transform: rotate(-8deg)"><dc-import name="M-Rank" rank="A" size="{{ 68 }}" hint-size="68px,68px"></dc-import></span>
+      <span style="position: absolute; left: 18px; top: 46px; display: flex; align-items: baseline; gap: 8px; font-size: 15px; line-height: 40px; white-space: nowrap">レート<span class="mwin-num" style="font-size: 22px; color: #a9c4d0">3,795</span><svg viewBox="0 0 14 18" aria-hidden="true" style="width: 13px; height: 17px"><path d="M1 1 13 9 1 17Z" fill="#ff5a33"></path></svg><span class="mwin-num" role="text" aria-label="4,280" style="font-size: 38px; color: #ffe04a"><span class="mwin-reel">4<span style="transform: translateY(-1em)"><i>3</i><i>4</i></span></span>,<span class="mwin-reel">2<span style="transform: translateY(-5em)"><i>7</i><i>8</i><i>9</i><i>0</i><i>1</i><i>2</i></span></span><span class="mwin-reel">8<span style="transform: translateY(-9em)"><i>9</i><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i></span></span><span class="mwin-reel">0<span style="transform: translateY(-15em)"><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>0</i></span></span></span></span>
+      <span style="position: absolute; left: 18px; top: 89px; font-size: 15px; line-height: 22px; white-space: nowrap">Aランクまで あと<span class="mwin-num" style="margin-left: 4px; font-size: 18px; color: #ffe04a">1,720</span></span>
+      <span aria-hidden="true" style="position: absolute; left: 212px; top: 93px; width: 130px; height: 15px; box-sizing: border-box; border: 2.500px solid #ffffff; border-radius: 8px; overflow: hidden; background: #0a1a23"><span class="mwin-bar" style="display: block; width: 43%; height: 10px; transform-origin: 0 50%; background: #ff4a25"></span></span>
+      <span class="mwin-plus" style="position: absolute; right: -6px; top: -31px; display: block"><span style="display: block; transform: rotate(8deg)"><dc-import name="M-Word" word="+485" hint-size="128px,92px"></dc-import></span></span>
+    </div>
+    <svg viewBox="0 0 390 844" aria-hidden="true" style="position: absolute; inset: 0; width: 390px; height: 844px; pointer-events: none"><path class="mwin-burst" d="M219.4 137.1L220.2 54.6L203.1 135.3ZM276.3 165.7L309.0 90.0L261.1 157.2ZM298.7 189.3L336.9 130.7L285.3 178.0ZM334.7 263.2L414.6 222.5L330.4 253.2ZM345.0 328.2L403.4 315.5L343.7 313.9ZM337.8 401.3L386.2 408.8L341.0 390.0ZM316.7 457.8L396.9 499.9L325.5 444.3ZM283.8 504.1L340.8 567.0L292.5 497.2ZM226.0 540.3L243.7 591.3L235.7 537.9ZM166.5 541.7L163.5 599.6L178.1 543.5ZM115.1 514.8L76.6 594.3L125.7 520.9ZM75.7 467.0L25.3 520.0L85.7 478.7ZM58.9 429.2L-18.1 478.9L66.1 442.9ZM45.0 335.0L-44.1 341.7L45.0 347.4ZM50.5 286.3L-4.9 278.7L47.9 297.2ZM69.7 229.1L12.7 203.9L62.2 241.9ZM103.5 178.8L47.8 122.2L93.8 187.0ZM158.0 141.8L126.5 61.9L144.8 145.9Z" fill="#ffffff"></path></svg>
+  </div>
+
+  <!-- 相手の箱 -->
+  <div class="mwin-away" aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none">
+    <dc-import name="M-Lid" box="赤" hint-size="390px,844px"></dc-import>
+    <dc-import name="M-Stickers" set="相手" hint-size="390px,844px"></dc-import>
+    <!-- 剥がした跡。日に焼けていない色と、残ったのり -->
+    <div style="position: absolute; left: 79px; top: 186px; width: 232px; height: 292px; transform: rotate(-2deg)"><svg viewBox="0 0 232 292" style="position: absolute; inset: 0; width: 232px; height: 292px; overflow: visible"><rect x="4" y="4" width="224" height="284" rx="16" fill="#ff9d84" opacity=".5"></rect><rect x="4" y="4" width="224" height="284" rx="16" fill="none" stroke="#ffe3d8" stroke-width="2" stroke-dasharray="26 9 7 12" opacity=".8"></rect><path d="M8 250Q26 246 30 262T50 284L18 285Q7 284 7 272ZM188 6Q196 20 210 20T225 38V18Q225 7 212 6Z" fill="#ffffff" opacity=".85"></path></svg></div>
+    <div style="position: absolute; left: 26px; top: 652px"><dc-import name="M-Latch" tone="黒" word="none" hint-size="338px,168px"></dc-import></div>
+  </div>
+  <div class="mwin-peel" aria-hidden="true" style="position: absolute; left: 79px; top: 182px; width: 232px; height: 328px; pointer-events: none"><div class="mwin-tug" style="position: absolute; inset: 0"><div style="position: absolute; left: 0; top: 0; width: 300px; height: 424px; transform: rotate(-2deg) scale(.7734); transform-origin: 0 0"><dc-import name="M-Peel" play="{{ true }}" hint-size="300px,424px"></dc-import></div></div></div>
+
+  <!-- 奪ったカード -->
+  <div class="mwin-air" aria-hidden="true" style="position: absolute; left: 79px; top: 194px; width: 232px; height: 290px; border-radius: 24px; background: #00222f; filter: blur(16px)"></div>
+  <div class="mwin-fly" style="position: absolute; left: 79px; top: 182px; width: 232px; height: 328px">
+    <div class="mwin-press" style="position: absolute; inset: 0; perspective: 1000px">
+      <div class="mwin-turn" style="position: absolute; inset: 0">
+        <div class="mwin-face" style="transform: translateZ(1px)"><dc-import name="M-Card" rank="A" flat="{{ true }}" width="{{ 232 }}" photo="../blob/005040f5.webp" name-text="ニジマスハンター" hint-size="232px,328px"></dc-import></div>
+        <div class="mwin-face" aria-hidden="true" style="transform: rotateY(180deg) translateZ(1px)"><dc-import name="M-Card" rank="A" flat="{{ true }}" back="{{ true }}" width="{{ 232 }}" hint-size="232px,328px"></dc-import></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 勝ち！・匹数・奪った！ -->
+  <h1 style="position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%)">勝ち！ Aランクのニジマスハンターのカードを奪った！</h1>
+  <div class="mwin-kachi" style="position: absolute; left: 20px; top: 14px"><div style="transform: rotate(-4deg)"><dc-import name="M-Word" word="勝ち！" hint-size="350px,150px"></dc-import></div></div>
+  <div class="mwin-score" style="position: absolute; left: 65px; top: 146px; width: 260px; height: 48px"><div style="position: absolute; inset: 0; box-sizing: border-box; padding: 0 4px; display: flex; align-items: center; justify-content: center; gap: 10px; border: 5px solid #ffffff; border-radius: 15px; background: linear-gradient(180deg, #1d3440, #0a1a23); box-shadow: 0 1.500px 0 #a9bcc4, 0 5px 4px rgba(0, 42, 58, .45); transform: rotate(-1.500deg); font-size: 16px; line-height: 38px; white-space: nowrap"><span>自分 <span class="mwin-num" style="font-size: 29px; color: #ffe04a">7</span> 匹</span><span style="color: #a9c4d0">対</span><span>相手 <span class="mwin-num" style="font-size: 25px">5</span> 匹</span></div></div>
+  <div class="mwin-ubatta" style="position: absolute; left: 45px; top: 490px"><div style="transform: rotate(-5deg)"><dc-import name="M-Word" word="奪った！" hint-size="300px,90px"></dc-import></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

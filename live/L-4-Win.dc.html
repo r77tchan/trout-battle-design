@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>勝ちの結果（L 陣地を取る）</title>
+<script src="./parts-L.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Kanit:ital,wght@1,800&family=M+PLUS+1:wght@800;900&display=swap" rel="stylesheet">
+<style>
+body { margin: 0 }
+/* 3.5秒ほどで、1回だけ。始まりに一拍（.35s）おく。どれも、要素には終わりの形を書いて、動きの側に始まりの形を書く */
+@keyframes lwin-push { 0%, 23.5% { transform: translateY(-294px); animation-timing-function: cubic-bezier(.3, 0, .7, .6) } 32% { transform: translateY(30px); animation-timing-function: ease-out } 38%, 100% { transform: translateY(0) } }
+.lwin-push { animation: lwin-push 2.6s 0.35s linear both }
+@keyframes lwin-flash { 0%, 25% { opacity: 0 } 28% { opacity: .5 } 38%, 100% { opacity: 0 } }
+.lwin-flash { opacity: 0; animation: lwin-flash 2.6s 0.35s linear both }
+@keyframes lwin-shake { 0%, 24% { transform: none } 26% { transform: translate(0, 12px) } 29% { transform: translate(-4px, -7px) } 32% { transform: translate(3px, 4px) } 35%, 58% { transform: none } 60% { transform: translate(0, 7px) } 63% { transform: translate(0, -3px) } 66%, 100% { transform: none } }
+.lwin-shake { animation: lwin-shake 2.6s 0.35s linear both }
+/* 自分のカード：引いて、橙へぶつかる → 手前へ抜けて消える（終わりの形には、いない） */
+@keyframes lwin-hit { 0%, 11% { transform: rotate(-4deg); opacity: 1; animation-timing-function: ease-out } 19% { transform: translateY(-58px) rotate(-11deg) scale(.96); opacity: 1; animation-timing-function: cubic-bezier(.7, 0, .9, .5) } 25% { transform: translateY(150px) rotate(3deg) scale(1.1); opacity: 1; animation-timing-function: linear } 28% { transform: translateY(210px) rotate(3deg) scale(1.12); opacity: 1; animation-timing-function: ease-out } 38%, 100% { transform: translateY(80px) rotate(-3deg) scale(2); opacity: 0 } }
+.lwin-hit { opacity: 0; animation: lwin-hit 2.6s 0.35s linear both }
+/* 相手のカード：橙の上に裏で乗っている → 橙ごと押されて沈む → 跳ね上がって、空中で返る → 収まる */
+@keyframes lwin-jump { 0%, 23.5% { transform: translate(6px, 350px) rotate(-9deg) scale(.66); animation-timing-function: cubic-bezier(.3, 0, .7, .6) } 32% { transform: translate(6px, 660px) rotate(-16deg) scale(.66) } 38% { transform: translate(0, 660px) rotate(-22deg) scale(.62); animation-timing-function: cubic-bezier(.1, .7, .3, 1) } 54% { transform: translate(0, -46px) rotate(9deg) scale(1.16); animation-timing-function: cubic-bezier(.6, 0, .9, .6) } 61% { transform: translate(0, 10px) rotate(2deg) scale(.97); animation-timing-function: ease-out } 68%, 100% { transform: rotate(3deg) } }
+.lwin-jump { transform: rotate(3deg); animation: lwin-jump 2.6s 0.35s linear both }
+@keyframes lwin-spin { 0%, 36% { transform: rotateY(-214deg); animation-timing-function: ease-out } 47% { transform: rotateY(-168deg); animation-timing-function: cubic-bezier(.5, 0, .3, 1) } 57%, 100% { transform: rotateY(0) } }
+.lwin-spin { transform-style: preserve-3d; animation: lwin-spin 2.6s 0.35s linear both }
+.lwin-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden }
+@keyframes lwin-drop { 0% { transform: translate(0, 0) rotate(var(--turn)); opacity: 1; animation-timing-function: cubic-bezier(.1, .7, .4, 1) } 55% { transform: translate(var(--dx), var(--dy)) rotate(var(--turn)); opacity: 1; animation-timing-function: ease-in } 100% { transform: translate(calc(var(--dx) * 1.25), calc(var(--dy) * .55)) rotate(calc(var(--turn) * 2)); opacity: 0 } }
+.lwin-drop { opacity: 0; fill: #c9f6ff; stroke: #0a49c8; stroke-width: 1; animation: lwin-drop .85s linear 1.40s }
+@keyframes lwin-rays { from { opacity: 0; transform: scale(.3) rotate(-20deg) } to { opacity: 1; transform: none } }
+.lwin-rays { transform-origin: 195px 350px; animation: lwin-rays .5s cubic-bezier(.2, .8, .3, 1) 1.75s both }
+@keyframes lwin-slam { 0% { opacity: 0; transform: scale(2.6) } 60% { opacity: 1; transform: scale(.93) } 100% { transform: none } }
+.lwin-kachi { animation: lwin-slam .32s cubic-bezier(.5, 0, .7, 1) 1.09s both }
+.lwin-ubatta { animation: lwin-slam .3s cubic-bezier(.5, 0, .7, 1) 2.13s both }
+@keyframes lwin-in { from { opacity: 0; transform: translateX(-60px) } to { opacity: 1; transform: none } }
+.lwin-score { animation: lwin-in .3s ease-out 1.37s both }
+.lwin-panel { animation: lwin-in .34s cubic-bezier(.2, .9, .3, 1) 2.40s both }
+@keyframes lwin-pop { 0% { opacity: 0; transform: scale(.2) } 65% { opacity: 1; transform: scale(1.18) } 100% { transform: none } }
+.lwin-plus { transform-origin: 100% 60%; animation: lwin-pop .36s ease-out 2.75s both }
+/* 数字が1桁ずつ回る。幅は、下に敷いた最後の数字（見えない）で決まる */
+.lwin-reel { position: relative; display: inline-block; height: 1em; line-height: 1em; vertical-align: -.12em; clip-path: inset(0 -.3em); -webkit-text-fill-color: transparent }
+.lwin-reel > span { position: absolute; left: 0; top: 0; -webkit-text-fill-color: #ffffff; animation: lwin-reel .95s cubic-bezier(.3, .1, .2, 1) 2.60s backwards }
+.lwin-reel i { display: block; height: 1em; font-style: inherit }
+@keyframes lwin-reel { from { transform: translateY(0) } }
+.lwin-bar { animation: lwin-bar .95s cubic-bezier(.3, .1, .2, 1) 2.60s backwards }
+@keyframes lwin-bar { from { transform: scaleX(.616) } }
+/* 終わったあとも、カードはゆっくり浮く */
+@keyframes lwin-float { from { transform: translateY(3px) } to { transform: translateY(-4px) } }
+.lwin-float { animation: lwin-float 2.9s ease-in-out 2.15s infinite alternate }
+.lwin-num { font-family: 'Kanit', 'M PLUS 1', sans-serif; font-style: italic; font-weight: 800; letter-spacing: -.02em }
+@media (prefers-reduced-motion: reduce) { .lwin-hit, .lwin-push, .lwin-flash, .lwin-shake, .lwin-jump, .lwin-spin, .lwin-drop, .lwin-rays, .lwin-kachi, .lwin-ubatta, .lwin-score, .lwin-panel, .lwin-plus, .lwin-reel > span, .lwin-bar, .lwin-float { animation: none } }
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #0a4fe0; color: #ffffff; font-family: 'M PLUS 1', 'Hiragino Sans', sans-serif; font-weight: 900">
+<div class="lwin-shake" style="position: absolute; inset: 0">
+  <!-- 自分の側。画面の全部を取った形 -->
+  <dc-import name="L-Field" whole="{{ true }}" hint-size="390px,844px"></dc-import>
+  <svg viewBox="0 0 390 844" aria-hidden="true" style="position: absolute; inset: 0; width: 390px; height: 844px">
+    <defs><radialGradient id="lwin-ray" gradientUnits="userSpaceOnUse" cx="195" cy="350" r="430"><stop offset=".2" stop-color="#ffffff" stop-opacity=".95"></stop><stop offset=".6" stop-color="#8ff0ff" stop-opacity=".5"></stop><stop offset="1" stop-color="#5fd8ff" stop-opacity="0"></stop></radialGradient></defs>
+    <g class="lwin-rays"><path d="M195 350L750.8 281.8L750.8 418.2ZM195 350L704.6 582.2L662.0 659.1ZM195 350L601.2 735.5L535.9 794.3ZM195 350L386.5 876.2L253.5 906.9ZM195 350L180.3 909.8L92.9 900.6ZM195 350L-89.2 832.5L-161.2 782.1ZM195 350L-214.6 731.9L-294.8 621.5ZM195 350L-353.8 461.6L-364.5 374.4ZM195 350L-360.2 276.9L-341.9 191.0ZM195 350L-269.3 36.9L-179.7 -66.2ZM195 350L-122.2 -111.5L-46.1 -155.4ZM195 350L141.3 -207.4L229.2 -209.0ZM195 350L301.9 -199.7L431.7 -157.5ZM195 350L573.3 -62.9L633.3 1.4ZM195 350L687.1 82.8L722.9 163.1Z" fill="url(#lwin-ray)"></path></g>
+  </svg>
+
+  <!-- 相手の側。下へ押しのけられて、残った角が「ホームへ」 -->
+  <div class="lwin-push" style="position: absolute; left: 0; top: 692px; width: 390px; height: 440px">
+    <dc-import name="L-Exit" late="{{ true }}" hint-size="390px,440px"></dc-import>
+  </div>
+
+  <!-- しぶき。カードが跳ね上がる間だけ -->
+  <svg viewBox="0 0 390 844" aria-hidden="true" style="position: absolute; inset: 0; width: 390px; height: 844px; pointer-events: none"><g transform="translate(195 742) scale(2.04)"><path class="lwin-drop" style="--dx: -74px; --dy: -123px; --turn: -31deg" d="M0 -9C3 -4 5.500 -1 5.500 3A5.500 5.500 0 0 1 -5.500 3C-5.500 -1 -3 -4 0 -9Z"></path></g><g transform="translate(195 742) scale(1.36)"><path class="lwin-drop" style="--dx: -82px; --dy: -243px; --turn: -19deg" d="M0 -9C3 -4 5.500 -1 5.500 3A5.500 5.500 0 0 1 -5.500 3C-5.500 -1 -3 -4 0 -9Z"></path></g><g transform="translate(195 742) scale(1.78)"><path class="lwin-drop" style="--dx: -39px; --dy: -218px; --turn: -10deg" d="M0 -9C3 -4 5.500 -1 5.500 3A5.500 5.500 0 0 1 -5.500 3C-5.500 -1 -3 -4 0 -9Z"></path></g><g transform="translate(195 742) scale(1.19)"><path class="lwin-drop" style="--dx: -25px; --dy: -252px; --turn: -6deg" d="M0 -9C3 -4 5.500 -1 5.500 3A5.500 5.500 0 0 1 -5.500 3C-5.500 -1 -3 -4 0 -9Z"></path></g><g transform="translate(195 742) scale(1.95)"><path class="lwin-drop" style="--dx: 14px; --dy: -215px; --turn: 4deg" d="M0 -9C3 -4 5.500 -1 5.500 3A5.500 5.500 0 0 1 -5.500 3C-5.500 -1 -3 -4 0 -9Z"></path></g><g transform="translate(195 742) scale(1.27)"><path class="lwin-drop" style="--dx: 52px; --dy: -259px; --turn: 11deg" d="M0 -9C3 -4 5.500 -1 5.500 3A5.500 5.500 0 0 1 -5.500 3C-5.500 -1 -3 -4 0 -9Z"></path></g><g transform="translate(195 742) scale(1.70)"><path class="lwin-drop" style="--dx: 64px; --dy: -218px; --turn: 16deg" d="M0 -9C3 -4 5.500 -1 5.500 3A5.500 5.500 0 0 1 -5.500 3C-5.500 -1 -3 -4 0 -9Z"></path></g><g transform="translate(195 742) scale(1.36)"><path class="lwin-drop" style="--dx: 107px; --dy: -199px; --turn: 28deg" d="M0 -9C3 -4 5.500 -1 5.500 3A5.500 5.500 0 0 1 -5.500 3C-5.500 -1 -3 -4 0 -9Z"></path></g><g transform="translate(195 742) scale(1.02)"><path class="lwin-drop" style="--dx: 173px; --dy: -324px; --turn: 28deg" d="M0 -9C3 -4 5.500 -1 5.500 3A5.500 5.500 0 0 1 -5.500 3C-5.500 -1 -3 -4 0 -9Z"></path></g><g transform="translate(195 742) scale(1.02)"><path class="lwin-drop" style="--dx: -175px; --dy: -176px; --turn: -45deg" d="M0 -9C3 -4 5.500 -1 5.500 3A5.500 5.500 0 0 1 -5.500 3C-5.500 -1 -3 -4 0 -9Z"></path></g></svg>
+
+  <!-- 奪ったカード -->
+  <div class="lwin-jump" style="position: absolute; left: 81px; top: 180px; width: 228px; height: 337px">
+    <div class="lwin-float" style="position: absolute; inset: 0; perspective: 1000px">
+      <div class="lwin-spin" style="position: absolute; inset: 0">
+        <div class="lwin-face" style="transform: translateZ(1px)">
+          <div aria-hidden="true" style="position: absolute; left: 12px; right: 10px; top: 30px; bottom: 4px; border-radius: 26px; box-shadow: 0 18px 26px 4px rgba(2, 24, 110, .6)"></div>
+          <dc-import name="L-Card" rank="A" width="228" photo="../blob/005040f5.webp" name-text="ニジマスハンター" hint-size="228px,337px"></dc-import>
+        </div>
+        <div class="lwin-face" style="transform: rotateY(180deg) translateZ(1px)" aria-hidden="true">
+          <dc-import name="L-Card" rank="A" width="228" back="{{ true }}" hint-size="228px,337px"></dc-import>
+          <span style="position: absolute; left: 29px; top: 84px"><dc-import name="L-Badge" rank="A" size="{{ 170 }}" hint-size="170px,170px"></dc-import></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 自分のカード。はじめに、橙へぶつかる -->
+  <div class="lwin-hit" aria-hidden="true" style="position: absolute; left: 77px; top: 132px; width: 236px; height: 349px; pointer-events: none"><dc-import name="L-Card" rank="B" width="236" hint-size="236px,349px"></dc-import></div>
+
+  <!-- 勝ち！・奪った！ -->
+  <svg viewBox="0 0 390 844" role="img" aria-label="勝ち！ ニジマスハンターのカードを奪った！" style="position: absolute; inset: 0; width: 390px; height: 844px; pointer-events: none">
+    <defs>
+      <linearGradient id="lwin-gold" x1="0" y1="0" x2="0" y2="1"><stop offset=".15" stop-color="#fffbe0"></stop><stop offset=".56" stop-color="#ffe03a"></stop><stop offset=".58" stop-color="#ffb800"></stop><stop offset=".95" stop-color="#ff8a00"></stop></linearGradient>
+      <linearGradient id="lwin-word" x1="0" y1="0" x2="0" y2="1"><stop offset=".2" stop-color="#ffffff"></stop><stop offset=".62" stop-color="#ffffff"></stop><stop offset=".64" stop-color="#ffeeb8"></stop><stop offset="1" stop-color="#ffd978"></stop></linearGradient>
+    </defs>
+    <g class="lwin-kachi" style="transform-origin: 200px 92px"><g transform="translate(200 92) rotate(-7) skewX(-10)" font-family="Dela Gothic One, Hiragino Sans, sans-serif" font-weight="400" font-size="98" text-anchor="middle" stroke-linejoin="round"><text x="10" y="46" fill="#021348" stroke="#021348" stroke-width="24">勝ち<tspan dx="-24">！</tspan></text><text x="10" y="35" fill="#021a6e" stroke="#021a6e" stroke-width="24">勝ち<tspan dx="-24">！</tspan></text><text x="10" y="35" fill="#ffffff" stroke="#ffffff" stroke-width="13">勝ち<tspan dx="-24">！</tspan></text><text x="10" y="40" fill="#d64a00" stroke="#d64a00" stroke-width="5">勝ち<tspan dx="-24">！</tspan></text><text x="10" y="35" fill="url(#lwin-gold)">勝ち<tspan dx="-24">！</tspan></text></g></g>
+    <g class="lwin-ubatta" style="transform-origin: 196px 563px"><g transform="translate(196 563) rotate(-5) skewX(-10)" font-family="Dela Gothic One, Hiragino Sans, sans-serif" font-weight="400" font-size="64" text-anchor="middle" stroke-linejoin="round"><text x="6" y="31" fill="#5a0d00" stroke="#5a0d00" stroke-width="18">奪った<tspan dx="-15">！</tspan></text><text x="6" y="23" fill="#8f1a00" stroke="#8f1a00" stroke-width="18">奪った<tspan dx="-15">！</tspan></text><text x="6" y="26" fill="#ff9a1a" stroke="#ff9a1a" stroke-width="3">奪った<tspan dx="-15">！</tspan></text><text x="6" y="23" fill="url(#lwin-word)">奪った<tspan dx="-15">！</tspan></text></g></g>
+  </svg>
+
+  <!-- 匹数。青が自分、橙が相手 -->
+  <div class="lwin-score" style="position: absolute; left: 62px; top: 148px; width: 266px; height: 40px">
+    <svg viewBox="0 0 266 40" aria-hidden="true" style="position: absolute; inset: 0; width: 266px; height: 40px; overflow: visible"><path d="M12 0H266L254 40H0Z" transform="translate(0 4)" fill="#021348" opacity=".5"></path><path d="M12 0H266L254 40H0Z" fill="#ffffff"></path><path d="M14.500 2.500H147L135.700 37.500H3.500Z" fill="#0b3bb8"></path><path d="M150 2.500H262.500L251.500 37.500H138.700Z" fill="#f04a06"></path></svg>
+    <span style="position: absolute; left: 6px; top: 0; width: 136px; text-align: center; font-size: 16px; line-height: 38px">自分 <span class="lwin-num" style="font-size: 31px; color: #ffe54f">7</span> 匹</span>
+    <span style="position: absolute; left: 144px; top: 0; width: 112px; text-align: center; font-size: 15px; line-height: 38px">相手 <span class="lwin-num" style="font-size: 25px">5</span> 匹</span>
+  </div>
+
+  <!-- レート -->
+  <div class="lwin-panel" style="position: absolute; left: 0; top: 600px; width: 374px; height: 124px">
+    <svg viewBox="0 0 374 124" aria-hidden="true" style="position: absolute; inset: 0; width: 374px; height: 124px; overflow: visible"><defs><linearGradient id="lwin-plate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b3bb8"></stop><stop offset="1" stop-color="#02165e"></stop></linearGradient></defs><path d="M-6 6H374L347 130H-6Z" fill="#011048" opacity=".45"></path><path d="M-6 0H374L347 124H-6Z" fill="#bff2ff"></path><path d="M-6 2.500H371L345 121.500H-6Z" fill="url(#lwin-plate)"></path></svg>
+    <span style="position: absolute; left: 16px; top: 13px; height: 32px; display: flex; align-items: center; padding: 0 14px 0 40px; background: linear-gradient(180deg, #e0203c, #a30a22); border-radius: 6px; font-size: 17px; white-space: nowrap">ランクに勝った！<span style="position: absolute; left: -4px; top: -8px"><dc-import name="L-Badge" rank="A" size="{{ 46 }}" hint-size="46px,46px"></dc-import></span></span>
+    <span class="lwin-num lwin-plus" style="position: absolute; right: 24px; top: -16px; font-size: 52px; line-height: 62px; color: #ffe54f; -webkit-text-stroke: 9px #02165e; paint-order: stroke fill">+485</span>
+    <span style="position: absolute; left: 18px; top: 48px; display: flex; align-items: baseline; gap: 9px; font-size: 16px; line-height: 40px; white-space: nowrap">レート<span class="lwin-num" style="font-size: 25px; color: #a9d2ff">3,795</span><svg viewBox="0 0 14 18" aria-hidden="true" style="width: 13px; height: 17px"><path d="M1 1 13 9 1 17Z" fill="#ffc21f"></path></svg><span class="lwin-num" role="text" aria-label="4,280" style="font-size: 40px"><span class="lwin-reel">4<span style="transform: translateY(-1em)"><i>3</i><i>4</i></span></span>,<span class="lwin-reel">2<span style="transform: translateY(-5em)"><i>7</i><i>8</i><i>9</i><i>0</i><i>1</i><i>2</i></span></span><span class="lwin-reel">8<span style="transform: translateY(-9em)"><i>9</i><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i></span></span><span class="lwin-reel">0<span style="transform: translateY(-15em)"><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>0</i></span></span></span></span>
+    <span style="position: absolute; left: 18px; top: 91px; font-size: 14px; line-height: 20px; white-space: nowrap">Aランクまで あと<span class="lwin-num" style="margin-left: 4px; font-size: 19px; color: #ffe54f">1,720</span></span>
+    <span aria-hidden="true" style="position: absolute; left: 200px; top: 95px; width: 142px; height: 13px; border-radius: 3px; transform: skewX(-12deg); overflow: hidden; background: rgba(0, 6, 40, .7)"><span class="lwin-bar" style="display: block; width: 43%; height: 13px; transform-origin: 0 50%; background: linear-gradient(180deg, #fff3a0 0%, #ffc21f 45%, #ff8a10 100%)"></span></span>
+  </div>
+</div>
+  <!-- 青が広がった瞬間の光 -->
+  <div class="lwin-flash" aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: #e6fbff"></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ランキング（H）</title>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+1:wght@500;700;800;900&family=Roboto+Slab:wght@700;800&display=swap" rel="stylesheet">
+<style>
+body { margin: 0; background: #EEEBE4 }
+a { color: inherit; text-decoration: none } a:hover { color: inherit }
+button { font: inherit; color: inherit; border: 0; padding: 0; background: none; cursor: pointer }
+.h-num { font-family: 'Roboto Slab', serif; font-variant-numeric: lining-nums }
+/* カードの枠：刺繍の枠の画像を 9 分割で伸ばす。中は透けていて、下に敷いた写真が見える */
+.h-frame-s { border-style: solid; border-image: url(../blob/12c83f63.webp) 142 132 stretch }
+.h-frame-a { border-style: solid; border-image: url(../blob/fc8be34c.webp) 142 132 stretch }
+.h-frame-b { border-style: solid; border-image: url(../blob/05a66eec.webp) 142 132 stretch }
+.h-frame-c { border-style: solid; border-image: url(../blob/b12b16b0.webp) 142 132 stretch }
+.h-frame-d { border-style: solid; border-image: url(../blob/252d76f2.webp) 142 132 stretch }
+/* 縫い目：これから縫う所（点線の糸） */
+.h-seam { background: repeating-linear-gradient(90deg, #B4AC9E 0 7px, rgba(0,0,0,0) 7px 12px) }
+.h-seam-v { background: repeating-linear-gradient(180deg, #B4AC9E 0 7px, rgba(0,0,0,0) 7px 12px) }
+@keyframes h-rise { from { transform: translateY(14px); opacity: .0 } to { transform: translateY(0); opacity: 1 } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important }
+}
+</style>
+</helmet>
+
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #EEEBE4; font-family: 'M PLUS 1', sans-serif; color: #1D1B18">
+
+  <div style="position: absolute; left: 20px; top: 58px; font-weight: 900; font-size: 30px; line-height: 1.2">ランキング</div>
+
+  <!-- 切り替え：レート／ポイント（レートを選んだ状態） -->
+  <div style="position: absolute; left: 16px; right: 16px; top: 106px; height: 58px; display: flex; padding: 4px; box-sizing: border-box; border-radius: 18px; background: #FBF7EF; box-shadow: inset 0 0 0 2px #1D1B18">
+    <button type="button" aria-pressed="true" style="flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 14px; background: #1D1B18; color: #FFFFFF">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="display: block"><path d="M3 18 L9 12 L13 15 L21 7"/><path d="M15 7 L21 7 L21 13"/></svg>
+      <div style="font-weight: 900; font-size: 20px">レート</div>
+    </button>
+    <button type="button" aria-pressed="false" style="flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 14px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1D1B18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: block"><circle cx="12" cy="13.4" r="8.4"/><path d="M12 5 L12 21.8 M4.73 9.2 L19.27 17.6 M4.73 17.6 L19.27 9.2"/><path d="M9.9 1.8 L14.1 1.8 L12 5 Z" fill="#1D1B18"/></svg>
+      <div style="font-weight: 900; font-size: 20px">ポイント</div>
+    </button>
+  </div>
+
+  <!-- 一覧（縦にスクロールする）。行のあいだは縫い目 -->
+  <div style="position: absolute; left: 16px; right: 16px; top: 178px; display: flex; flex-direction: column">
+    <div style="height: 80px; display: flex; align-items: center; gap: 12px; padding: 0 2px 0 4px; animation: h-rise .4s ease-out 0.00s both">
+      <div class="h-num" style="width: 34px; flex: none; text-align: center; font-weight: 800; font-size: 32px; line-height: 1">1</div>
+      <div style="position: relative; width: 46px; height: 64px; flex: none; border-radius: 4px; box-shadow: 0 2px 5px rgba(60,30,20,.22)"><img src="../blob/18fce3ee.webp" alt="" style="position: absolute; inset: 4px; width: 38px; height: 56px; object-fit: cover; display: block"><div class="h-frame-s" style="position: absolute; inset: 0; border-width: 7px 7px"></div></div>
+      <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+        <div style="font-weight: 900; font-size: 19px; line-height: 1.2; white-space: nowrap">ミノーのタケ</div>
+        <div style="display: flex; align-items: baseline; gap: 6px; white-space: nowrap"><div style="font-weight: 800; font-size: 14px; color: #6B655B">レート</div><div class="h-num" style="font-weight: 800; font-size: 24px; line-height: 1.05">12,840</div></div>
+      </div>
+      <img src="../blob/cce6c827.webp" alt="Sランク" style="width: 58px; height: 58px; flex: none; filter: drop-shadow(0 1px 1px rgba(60,30,20,.3)) drop-shadow(0 4px 5px rgba(60,30,20,.16))">
+    </div>
+    <div class="h-seam" style="height: 2px; margin: 0 4px; opacity: .7"></div>
+    <div style="height: 80px; display: flex; align-items: center; gap: 12px; padding: 0 2px 0 4px; animation: h-rise .4s ease-out 0.05s both">
+      <div class="h-num" style="width: 34px; flex: none; text-align: center; font-weight: 800; font-size: 32px; line-height: 1">2</div>
+      <div style="position: relative; width: 46px; height: 64px; flex: none; border-radius: 4px; box-shadow: 0 2px 5px rgba(60,30,20,.22)"><img src="../blob/e913056a.webp" alt="" style="position: absolute; inset: 4px; width: 38px; height: 56px; object-fit: cover; display: block"><div class="h-frame-s" style="position: absolute; inset: 0; border-width: 7px 7px"></div></div>
+      <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+        <div style="font-weight: 900; font-size: 19px; line-height: 1.2; white-space: nowrap">クランク名人</div>
+        <div style="display: flex; align-items: baseline; gap: 6px; white-space: nowrap"><div style="font-weight: 800; font-size: 14px; color: #6B655B">レート</div><div class="h-num" style="font-weight: 800; font-size: 24px; line-height: 1.05">10,950</div></div>
+      </div>
+      <img src="../blob/cce6c827.webp" alt="Sランク" style="width: 58px; height: 58px; flex: none; filter: drop-shadow(0 1px 1px rgba(60,30,20,.3)) drop-shadow(0 4px 5px rgba(60,30,20,.16))">
+    </div>
+    <div class="h-seam" style="height: 2px; margin: 0 4px; opacity: .7"></div>
+    <div style="height: 80px; display: flex; align-items: center; gap: 12px; padding: 0 2px 0 4px; animation: h-rise .4s ease-out 0.10s both">
+      <div class="h-num" style="width: 34px; flex: none; text-align: center; font-weight: 800; font-size: 32px; line-height: 1">3</div>
+      <div style="position: relative; width: 46px; height: 64px; flex: none; border-radius: 4px; box-shadow: 0 2px 5px rgba(60,30,20,.22)"><img src="../blob/22ba9908.webp" alt="" style="position: absolute; inset: 4px; width: 38px; height: 56px; object-fit: cover; display: block"><div class="h-frame-a" style="position: absolute; inset: 0; border-width: 7px 7px"></div></div>
+      <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+        <div style="font-weight: 900; font-size: 19px; line-height: 1.2; white-space: nowrap">大物ねらい</div>
+        <div style="display: flex; align-items: baseline; gap: 6px; white-space: nowrap"><div style="font-weight: 800; font-size: 14px; color: #6B655B">レート</div><div class="h-num" style="font-weight: 800; font-size: 24px; line-height: 1.05">8,720</div></div>
+      </div>
+      <img src="../blob/1e30f453.webp" alt="Aランク" style="width: 58px; height: 58px; flex: none; filter: drop-shadow(0 1px 1px rgba(60,30,20,.3)) drop-shadow(0 4px 5px rgba(60,30,20,.16))">
+    </div>
+    <div class="h-seam" style="height: 2px; margin: 0 4px; opacity: .7"></div>
+    <div style="height: 80px; display: flex; align-items: center; gap: 12px; padding: 0 2px 0 4px; animation: h-rise .4s ease-out 0.15s both">
+      <div class="h-num" style="width: 34px; flex: none; text-align: center; font-weight: 800; font-size: 26px; line-height: 1">4</div>
+      <div style="position: relative; width: 46px; height: 64px; flex: none; border-radius: 4px; box-shadow: 0 2px 5px rgba(60,30,20,.22)"><img src="../blob/fd7748e5.webp" alt="" style="position: absolute; inset: 4px; width: 38px; height: 56px; object-fit: cover; display: block"><div class="h-frame-a" style="position: absolute; inset: 0; border-width: 7px 7px"></div></div>
+      <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+        <div style="font-weight: 900; font-size: 19px; line-height: 1.2; white-space: nowrap">朝イチ一番</div>
+        <div style="display: flex; align-items: baseline; gap: 6px; white-space: nowrap"><div style="font-weight: 800; font-size: 14px; color: #6B655B">レート</div><div class="h-num" style="font-weight: 800; font-size: 24px; line-height: 1.05">7,410</div></div>
+      </div>
+      <img src="../blob/1e30f453.webp" alt="Aランク" style="width: 58px; height: 58px; flex: none; filter: drop-shadow(0 1px 1px rgba(60,30,20,.3)) drop-shadow(0 4px 5px rgba(60,30,20,.16))">
+    </div>
+    <div class="h-seam" style="height: 2px; margin: 0 4px; opacity: .7"></div>
+    <div style="height: 80px; display: flex; align-items: center; gap: 12px; padding: 0 2px 0 4px; animation: h-rise .4s ease-out 0.20s both">
+      <div class="h-num" style="width: 34px; flex: none; text-align: center; font-weight: 800; font-size: 26px; line-height: 1">5</div>
+      <div style="position: relative; width: 46px; height: 64px; flex: none; border-radius: 4px; box-shadow: 0 2px 5px rgba(60,30,20,.22)"><img src="../blob/7827121a.webp" alt="" style="position: absolute; inset: 4px; width: 38px; height: 56px; object-fit: cover; display: block"><div class="h-frame-a" style="position: absolute; inset: 0; border-width: 7px 7px"></div></div>
+      <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+        <div style="font-weight: 900; font-size: 19px; line-height: 1.2; white-space: nowrap">トラウト女子ゆい</div>
+        <div style="display: flex; align-items: baseline; gap: 6px; white-space: nowrap"><div style="font-weight: 800; font-size: 14px; color: #6B655B">レート</div><div class="h-num" style="font-weight: 800; font-size: 24px; line-height: 1.05">6,630</div></div>
+      </div>
+      <img src="../blob/1e30f453.webp" alt="Aランク" style="width: 58px; height: 58px; flex: none; filter: drop-shadow(0 1px 1px rgba(60,30,20,.3)) drop-shadow(0 4px 5px rgba(60,30,20,.16))">
+    </div>
+    <div class="h-seam" style="height: 2px; margin: 0 4px; opacity: .7"></div>
+    <div style="height: 80px; display: flex; align-items: center; gap: 12px; padding: 0 2px 0 4px; animation: h-rise .4s ease-out 0.25s both">
+      <div class="h-num" style="width: 34px; flex: none; text-align: center; font-weight: 800; font-size: 26px; line-height: 1">6</div>
+      <div style="position: relative; width: 46px; height: 64px; flex: none; border-radius: 4px; box-shadow: 0 2px 5px rgba(60,30,20,.22)"><img src="../blob/bb0d810c.webp" alt="" style="position: absolute; inset: 4px; width: 38px; height: 56px; object-fit: cover; display: block"><div class="h-frame-b" style="position: absolute; inset: 0; border-width: 7px 7px"></div></div>
+      <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+        <div style="font-weight: 900; font-size: 19px; line-height: 1.2; white-space: nowrap">池のヌシ</div>
+        <div style="display: flex; align-items: baseline; gap: 6px; white-space: nowrap"><div style="font-weight: 800; font-size: 14px; color: #6B655B">レート</div><div class="h-num" style="font-weight: 800; font-size: 24px; line-height: 1.05">5,160</div></div>
+      </div>
+      <img src="../blob/8a9778d9.webp" alt="Bランク" style="width: 58px; height: 58px; flex: none; filter: drop-shadow(0 1px 1px rgba(60,30,20,.3)) drop-shadow(0 4px 5px rgba(60,30,20,.16))">
+    </div>
+  </div>
+  <div style="position: absolute; left: 0; right: 0; top: 600px; height: 70px; background: linear-gradient(180deg, rgba(238,235,228,0), #EEEBE4 80%)"></div>
+
+  <!-- 自分の行（下に固定）。自分のランクの刺繍の枠で囲む -->
+  <div style="position: absolute; left: 12px; right: 12px; top: 650px; height: 86px">
+    <div style="position: absolute; inset: 3px; border-radius: 12px; box-shadow: 0 10px 20px rgba(60,30,20,.22)"></div>
+    <div style="position: absolute; inset: 6px; background: #F7F0E2"></div>
+    <div class="h-frame-b" style="position: absolute; inset: 0; border-width: 16px 15px"></div>
+    <div style="position: absolute; left: 14px; right: 14px; top: 0; bottom: 0; display: flex; align-items: center; gap: 10px">
+      <div style="width: 40px; flex: none; display: flex; align-items: baseline; justify-content: center"><div class="h-num" style="font-weight: 800; font-size: 28px; line-height: 1">12</div><div style="font-weight: 900; font-size: 15px">位</div></div>
+      <div style="position: relative; width: 42px; height: 58px; flex: none; border-radius: 4px; box-shadow: 0 2px 5px rgba(60,30,20,.22)"><img src="../blob/21c628da.webp" alt="" style="position: absolute; inset: 4px; width: 34px; height: 50px; object-fit: cover; display: block"><div class="h-frame-b" style="position: absolute; inset: 0; border-width: 7px 7px"></div></div>
+      <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+        <div style="font-weight: 900; font-size: 19px; line-height: 1.2; white-space: nowrap; color: #1F2B57">スプーンのヒロシ</div>
+        <div style="display: flex; align-items: baseline; gap: 6px; white-space: nowrap"><div style="font-weight: 800; font-size: 14px; color: #6B655B">レート</div><div class="h-num" style="font-weight: 800; font-size: 24px; line-height: 1.05">4,280</div></div>
+      </div>
+      <img src="../blob/8a9778d9.webp" alt="Bランク" style="width: 54px; height: 54px; flex: none; filter: drop-shadow(0 1px 1px rgba(60,30,20,.3))">
+    </div>
+    <div style="position: absolute; left: 22px; top: -14px"><div style="position: relative; height: 28px; padding: 0 10px; border-radius: 3px; background: #F7F0E2; box-shadow: 0 2px 3px rgba(0,0,0,.22); display: flex; align-items: center; justify-content: center; white-space: nowrap"><div style="position: absolute; inset: 3px; border: 1.5px dashed rgba(31,43,87,.35); border-radius: 2px"></div><div style="position: relative; font-weight: 900; font-size: 15px; color: #1F2B57">自分</div></div></div>
+  </div>
+
+  <a href="H-1-Home.dc.html" style="position: absolute; left: 16px; right: 16px; top: 748px; height: 60px; display: flex; align-items: center; justify-content: center; gap: 10px; border-radius: 20px; background: #FBF7EF; box-shadow: inset 0 0 0 2px #1D1B18">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1D1B18" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="display: block"><path d="M3.5 11 L12 4 L20.5 11"/><path d="M6 9.5 L6 20 L18 20 L18 9.5"/><path d="M10 20 L10 14.5 L14 14.5 L14 20"/></svg>
+    <div style="font-weight: 900; font-size: 22px">ホームへ</div>
+  </a>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>勝ちの結果（N2）</title>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@100;400;700;800&display=swap" rel="stylesheet">
+<style>
+body { margin: 0; background: #F3F1EB }
+a { color: inherit; text-decoration: none } a:hover { color: inherit }
+button { font: inherit; color: inherit; border: 0; background: none; padding: 0; margin: 0; text-align: left; cursor: pointer }
+/* 出てくる順：勝ち！ → 数 → 奪ったカード → 奪った！ → レート。止めても、最後の形がそのまま出る */
+@keyframes n2-rise { from { transform: translateY(36px) scale(.92); opacity: 0 } to { transform: none; opacity: 1 } }
+@keyframes n2-slide { from { transform: translateX(80px); opacity: 0 } to { transform: none; opacity: 1 } }
+@keyframes n2-flipin { from { transform: perspective(1100px) rotateY(180deg) scale(.8); opacity: 0 } 30% { opacity: 1 } to { transform: perspective(1100px) rotateY(0deg) scale(1); opacity: 1 } }
+@keyframes n2-stamp { from { transform: rotate(-4deg) scale(1.9); opacity: 0 } 60% { transform: rotate(-4deg) scale(.94); opacity: 1 } to { transform: rotate(-4deg) scale(1); opacity: 1 } }
+@keyframes n2-pop { from { transform: scale(.4); opacity: 0 } 70% { transform: scale(1.12); opacity: 1 } to { transform: scale(1); opacity: 1 } }
+@keyframes n2-fill { from { width: 26.5% } to { width: 43% } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important }
+}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #F3F1EB; font-family: 'LINE Seed JP', sans-serif; color: #171614">
+
+  <!-- 1. 勝ち！ -->
+  <div style="position: absolute; left: 8px; top: 58px; font-size: 128px; font-weight: 800; line-height: 1; letter-spacing: -0.05em; white-space: nowrap; animation: n2-rise .5s cubic-bezier(.2,.9,.2,1) both">勝ち！</div>
+
+  <!-- 2人の数 -->
+  <div style="position: absolute; left: 20px; top: 192px; display: flex; align-items: flex-end; gap: 14px; animation: n2-rise .45s ease-out .25s both">
+    <div><div style="font-size: 14px; font-weight: 700; color: #67635A">自分</div><div style="font-size: 56px; font-weight: 800; line-height: 1; letter-spacing: -0.02em">7<span style="font-size: 22px">匹</span></div></div>
+    <div style="font-size: 24px; font-weight: 800; color: #67635A; padding-bottom: 6px">対</div>
+    <div style="color: #67635A"><div style="font-size: 14px; font-weight: 700">相手</div><div style="font-size: 40px; font-weight: 800; line-height: 1">5<span style="font-size: 18px">匹</span></div></div>
+  </div>
+
+  <!-- 2. 奪ったカード：相手のランクの大きい文字の前に、相手のカード -->
+  <div style="position: absolute; right: -18px; top: 286px; font-size: 290px; font-weight: 800; line-height: 0.74; letter-spacing: -0.05em; color: #6A2CB0; animation: n2-slide .6s cubic-bezier(.2,.9,.2,1) .45s both">A</div>
+  <div style="position: absolute; left: 252px; top: 512px; animation: n2-slide .6s cubic-bezier(.2,.9,.2,1) .55s both">
+    <div style="font-size: 22px; font-weight: 800; color: #6A2CB0">Aランク</div>
+  </div>
+  <div style="position: absolute; left: 16px; top: 280px; width: 214px; height: 296px; border-radius: 14px; background: #6A2CB0; box-shadow: 0 0 0 4px #F3F1EB, 0 18px 34px rgba(23,22,20,.24); animation: n2-flipin .8s cubic-bezier(.2,.8,.2,1) .55s both">
+    <img src="../blob/005040f5.webp" style="position: absolute; left: 7px; top: 7px; width: 200px; height: 234px; object-fit: cover; border-radius: 8px; display: block">
+    <div style="position: absolute; left: 14px; bottom: 16px; color: #FFFFFF; font-size: 20px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap">ニジマスハンター</div>
+  </div>
+  <div style="position: absolute; left: 150px; top: 262px; padding: 8px 16px 7px; border-radius: 10px; background: #171614; color: #FFFFFF; font-size: 32px; font-weight: 800; letter-spacing: -0.01em; transform: rotate(-4deg); box-shadow: 0 6px 16px rgba(23,22,20,.25); animation: n2-stamp .5s cubic-bezier(.3,.9,.3,1) 1.25s both">奪った！</div>
+
+  <!-- 3. レート -->
+  <div style="position: absolute; left: 20px; right: 20px; top: 594px; animation: n2-rise .45s ease-out 1.5s both">
+    <div style="display: flex; align-items: baseline; gap: 10px; white-space: nowrap">
+      <span style="font-size: 16px; font-weight: 700; color: #67635A">レート</span>
+      <span style="font-size: 22px; font-weight: 800; color: #8E897E">3,795</span>
+      <svg width="24" height="18" viewBox="0 0 24 18" fill="none" stroke="#67635A" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9h19M15 3l6 6-6 6"/></svg>
+      <span style="font-size: 50px; font-weight: 800; letter-spacing: -0.02em; line-height: 1">4,280</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 10px; margin-top: 10px; white-space: nowrap">
+      <span style="padding: 6px 10px 5px; border-radius: 8px; background: #2552D0; color: #FFFFFF; font-size: 26px; font-weight: 800; animation: n2-pop .45s cubic-bezier(.3,.9,.3,1) 1.8s both">+485</span>
+      <span style="font-size: 20px; font-weight: 800">格上のAランクに勝った！</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 10px; margin-top: 14px; white-space: nowrap">
+      <span style="font-size: 18px; font-weight: 800; color: #2552D0">Bランク</span>
+      <div style="flex: 1; height: 8px; border-radius: 4px; background: #DCD8CD; overflow: hidden"><div style="width: 43%; height: 100%; background: #2552D0; animation: n2-fill .9s cubic-bezier(.2,.8,.2,1) 1.9s both"></div></div>
+      <span style="font-size: 14px; font-weight: 700; color: #67635A">Aランクまで あと<span style="font-size: 18px; font-weight: 800; color: #171614">1,720</span></span>
+    </div>
+  </div>
+
+  <!-- ホームへ -->
+  <a href="N2-1-Home.dc.html" style="position: absolute; left: 0; top: 738px; width: 390px; height: 72px; background: #171614; color: #FFFFFF; display: flex; align-items: center; gap: 12px; padding: 0 22px; box-sizing: border-box">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11L12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5.5h4V20"/></svg>
+    <span style="font-size: 26px; font-weight: 800">ホームへ</span>
+  </a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

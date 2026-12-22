@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ランキング（K4）</title>
+<script src="./parts-K4.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@800&display=swap" rel="stylesheet">
+<style>
+body { margin: 0 }
+a { color: inherit; text-decoration: none } a:hover { color: inherit }
+.k4-press { transition: transform .12s ease-out; -webkit-tap-highlight-color: transparent }
+.k4-press:active { transform: scale(.96) }
+/* 行が、下から1つずつ上がってくる。自分の行は最後 */
+@keyframes k4rank-in { from { opacity: 0; transform: translateY(46px) scale(.94) } }
+.k4rank-in { animation: k4rank-in .5s cubic-bezier(.2, 1.35, .4, 1) both }
+/* 出そろったあと、光が章を上から順に渡っていく */
+@keyframes k4rank-flash { 0%, 12%, 100% { transform: translateX(-110px) } 9% { transform: translateX(420px) } }
+.k4rank-flash { transform: translateX(-110px); animation: k4rank-flash 7s ease-in-out infinite }
+@media (prefers-reduced-motion: reduce) { .k4-press { transition: none } .k4rank-in, .k4rank-flash { animation: none } }
+</style>
+</helmet>
+<div class="k4-B" style="position: relative; width: 390px; height: 844px; overflow: hidden; background: var(--k4-light-2); color: var(--k4-ink); font-family: 'LINE Seed JP', 'Hiragino Sans', sans-serif; font-weight: 800">
+  <dc-import name="K4-Theme" hint-size="0px,0px"></dc-import>
+  <div style="position: absolute; left: 0; top: 0"><dc-import name="K4-Scene" rank="B" hint-size="390px,844px"></dc-import></div>
+
+  <h1 style="position: absolute; left: 0; top: 56px; width: 390px; margin: 0; text-align: center; font-size: 30px; line-height: 40px; color: #FFFFFF; text-shadow: 0 2px 0 var(--k4-blue-deep), 0 0 12px rgba(4,50,150,.55)">ランキング</h1>
+
+  <!-- 切り替え -->
+  <div style="position: absolute; left: 65px; top: 104px; width: 260px; height: 56px; border-radius: 24px; box-shadow: 0 6px 14px rgba(4,40,120,.32)">
+    <span style="position: absolute; left: 0px; top: 0px"><dc-import name="K4-Slab" w="{{ 260 }}" h="{{ 56 }}" r="{{ 24 }}" b="{{ 1.8 }}" tone="white" hint-size="260px,56px"></dc-import></span>
+    <span style="position: absolute; left: 5px; top: 5px"><dc-import name="K4-Slab" w="{{ 126 }}" h="{{ 46 }}" r="{{ 19 }}" b="{{ 1.6 }}" tone="blue" hint-size="126px,46px"></dc-import></span>
+    <button type="button" aria-pressed="true" style="position: absolute; left: 0; top: 0; width: 130px; height: 56px; padding: 0; border: 0; background: none; color: #FFFFFF; font: inherit; font-size: 20px; text-shadow: 0 2px 0 var(--k4-blue-deep); cursor: pointer">レート</button>
+    <button type="button" aria-pressed="false" style="position: absolute; left: 130px; top: 0; width: 130px; height: 56px; padding: 0; border: 0; background: none; color: var(--k4-icon); font: inherit; font-size: 20px; cursor: pointer">ポイント</button>
+  </div>
+
+  <!-- 一覧（縦に流れる） -->
+  <ol class="k4rank-list" style="position: absolute; left: 0; top: 168px; width: 390px; height: 440px; margin: 0; padding: 4px 0 30px; box-sizing: border-box; list-style: none; overflow-y: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(#000 93%, transparent); mask-image: linear-gradient(#000 93%, transparent)">
+    <sc-for list="{{ rows }}" as="p" hint-placeholder-count="6">
+      <li class="k4-{{ p.rank }} k4rank-in" style="position: relative; width: 366px; height: 76px; margin: 0 12px 7px; animation-delay: {{ p.at }}s">
+        <div style="position: absolute; left: 6px; top: 12px; width: 354px; height: 64px; border-radius: 22px; box-shadow: 0 6px 12px rgba(4,40,120,.32)"></div>
+        <div style="position: absolute; left: 0; top: 0"><dc-import name="K4-Slab" w="{{ 366 }}" h="{{ 76 }}" r="{{ 22 }}" b="{{ 1.8 }}" tone="white" rim="{{ p.metal }}" hint-size="366px,76px"></dc-import></div>
+        <div style="position: absolute; left: 3px; top: 3px; width: 360px; height: 70px; border-radius: 19px; overflow: hidden">
+          <div style="position: absolute; left: 0; top: 0; width: 78px; height: 70px; background: var(--k4-plate); clip-path: polygon(0 0, 78px 0, 52px 100%, 0 100%)"></div>
+          <div style="position: absolute; left: 0; top: 0; width: 78px; height: 70px; background: rgba(255,255,255,.2); clip-path: polygon(0 0, 42px 0, 0 100%)"></div>
+          <div class="k4rank-flash" style="position: absolute; left: 0; top: -10px; width: 60px; height: 90px; background: linear-gradient(105deg, rgba(255,255,255,0) 12%, rgba(255,255,255,.85) 45%, rgba(255,255,255,.85) 55%, rgba(255,255,255,0) 88%); animation-delay: {{ p.flash }}s"></div>
+        </div>
+        <div style="position: absolute; left: 3px; top: 0; width: 54px; height: 76px; display: flex; align-items: center; justify-content: center; font-size: 34px; color: #FFFFFF; text-shadow: 0 2px 0 var(--k4-deep), 0 0 6px var(--k4-deep)">{{ p.place }}</div>
+        <div style="position: absolute; left: 77px; top: 5px"><dc-import name="K4-Card" rank="{{ p.rank }}" photo="{{ p.photo }}" who="" w="{{ 44 }}" still="{{ true }}" hint-size="44px,66px"></dc-import></div>
+        <div style="position: absolute; left: 129px; top: 11px; font-size: 19px; line-height: 26px; white-space: nowrap">{{ p.who }}</div>
+        <div style="position: absolute; left: 129px; top: 37px; display: flex; align-items: baseline; gap: 7px; line-height: 30px; white-space: nowrap"><span style="font-size: 14px; color: var(--k4-sub)">レート</span><span style="font-size: 25px">{{ p.rating }}</span></div>
+        <div style="position: absolute; left: 299px; top: 11px"><dc-import name="K4-Badge" rank="{{ p.rank }}" size="{{ 54 }}" hint-size="54px,54px"></dc-import></div>
+      </li>
+    </sc-for>
+  </ol>
+
+  <!-- メニュー。自分の行は、その光に白まないように、後（上）に置く -->
+  <div style="position: absolute; left: 0; top: 686px"><dc-import name="K4-Menu" current="順位" hint-size="390px,158px"></dc-import></div>
+
+  <!-- 自分の行 -->
+  <div class="k4rank-in" style="position: absolute; left: 8px; top: 608px; width: 374px; height: 78px; color: #FFFFFF; animation-delay: .62s">
+    <div style="position: absolute; left: 4px; top: 6px; width: 366px; height: 70px; border-radius: 24px; box-shadow: 0 0 0 3px rgba(255,255,255,.55), 0 0 22px 6px rgba(255,255,255,.7), 0 10px 18px rgba(4,40,120,.45)"></div>
+    <div style="position: absolute; left: 0; top: 0"><dc-import name="K4-Panel" rank="B" w="{{ 374 }}" h="{{ 78 }}" r="{{ 24 }}" hint-size="374px,78px"></dc-import></div>
+    <div style="position: absolute; left: 4px; top: 0; width: 72px; height: 78px; display: flex; align-items: baseline; justify-content: center; line-height: 78px; font-size: 33px; letter-spacing: -.02em; white-space: nowrap; text-shadow: 0 2px 0 var(--k4-deep)">12<span style="font-size: 18px; margin-left: 1px">位</span></div>
+    <div style="position: absolute; left: 81px; top: 6px"><dc-import name="K4-Card" rank="B" photo="../blob/21c628da.webp" who="" w="{{ 44 }}" still="{{ true }}" hint-size="44px,66px"></dc-import></div>
+    <div style="position: absolute; left: 133px; top: 12px; font-size: 19px; line-height: 26px; white-space: nowrap; text-shadow: 0 1.5px 0 var(--k4-deep)">スプーンのヒロシ</div>
+    <div style="position: absolute; left: 133px; top: 38px; display: flex; align-items: baseline; gap: 7px; line-height: 30px; white-space: nowrap; text-shadow: 0 1.5px 0 var(--k4-deep)"><span style="font-size: 14px">レート</span><span style="font-size: 25px">4,280</span></div>
+    <div style="position: absolute; left: 303px; top: 12px"><dc-import name="K4-Badge" rank="B" size="{{ 54 }}" hint-size="54px,54px"></dc-import></div>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const ROWS = [
+  { who: 'ミノーのタケ', rating: '12,840', rank: 'S', photo: '../blob/18fce3ee.webp' },
+  { who: 'クランク名人', rating: '10,950', rank: 'S', photo: '../blob/e913056a.webp' },
+  { who: '大物ねらい', rating: '8,720', rank: 'A', photo: '../blob/22ba9908.webp' },
+  { who: '朝イチ一番', rating: '7,410', rank: 'A', photo: '../blob/fd7748e5.webp' },
+  { who: 'トラウト女子ゆい', rating: '6,630', rank: 'A', photo: '../blob/7827121a.webp' },
+  { who: '池のヌシ', rating: '5,160', rank: 'B', photo: '../blob/bb0d810c.webp' },
+];
+const METAL = { D: 'steel', C: 'copper', B: 'silver', A: 'gold', S: 'gold' };
+class Component extends DCLogic {
+  renderVals() {
+    return { rows: ROWS.map((p, i) => ({ ...p, place: i + 1, metal: METAL[p.rank], at: (0.08 + i * 0.08).toFixed(2), flash: (1.5 + i * 0.14).toFixed(2) })) };
+  }
+}
+</script>
+</body>
+</html>

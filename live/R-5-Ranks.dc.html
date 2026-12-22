@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ランク（R　川の石）</title>
+<script src="./parts-R.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+<style>
+body { margin: 0 }
+/* 下の D から順に、浮かんでくる。1回だけ */
+@keyframes rranks-in { from { opacity: 0; transform: translateY(26px) scale(.94) } to { opacity: 1; transform: none } }
+.rranks-in { animation: rranks-in .42s cubic-bezier(.2, .9, .3, 1) both }
+@media (prefers-reduced-motion: reduce) { .rranks-in { animation: none } }
+</style>
+</helmet>
+<div data-pond="1" class="rtext" style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #39422a">
+  <dc-import name="R-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+  <dc-import name="R-Pond" rank="B" gem="S" floats="{{ floats }}" hint-size="390px,844px"></dc-import>
+  <h1 style="position: absolute; left: 18px; top: 48px; margin: 0; font-size: 33px; line-height: 46px; font-weight: 900; color: #ffffff; text-shadow: 0 2px 3px rgba(10, 24, 10, .75), 0 0 16px rgba(10, 24, 10, .8)">ランク</h1>
+  <ol style="margin: 0; padding: 0; list-style: none">
+    <sc-for list="{{ rows }}" as="r" hint-placeholder-count="5">
+      <li class="rranks-in" data-pond-float="{{ r.at }}" style="position: absolute; left: 12px; top: {{ r.y }}px; width: 366px; height: {{ r.h }}px; animation-delay: {{ r.wait }}s; color: {{ r.ink }}">
+        <dc-import name="R-Strip" rank="{{ r.rank }}" h="{{ r.h }}" dark="{{ r.me }}" hint-size="366px,90px"></dc-import>
+        <span style="position: absolute; left: {{ r.badgeX }}px; top: {{ r.badgeY }}px"><dc-import name="R-Stone" rank="{{ r.rank }}" size="{{ r.badge }}" hint-size="90px,90px"></dc-import></span>
+        <span style="position: absolute; left: 124px; top: 0; height: {{ r.head }}px; display: flex; flex-direction: column; justify-content: center; white-space: nowrap"><span style="font-size: {{ r.title }}px; line-height: 1.2">{{ r.rank }}ランク</span><span style="display: flex; align-items: baseline; gap: 5px; font-size: 14px; line-height: 1.15"><span style="color: {{ r.soft }}">レート</span><span style="font-size: {{ r.num }}px">{{ r.min }}</span><span style="font-size: 16px">〜</span></span><span style="font-size: 18px; line-height: 1.32">{{ r.name }}</span></span>
+        <span style="position: absolute; right: {{ r.cardX }}px; top: {{ r.cardY }}px"><dc-import name="R-Card" mini="{{ true }}" rank="{{ r.rank }}" width="{{ r.card }}" hint-size="60px,78px"></dc-import></span>
+        <sc-if value="{{ r.me }}" hint-placeholder-val="{{ false }}">
+          <span style="position: absolute; left: 206px; top: -12px; height: 28px; padding: 0 12px; border-radius: 14px; background: #ffffff; box-shadow: 0 1px 3px rgba(12,28,14,.6); color: #1c2a1d; font-size: 15px; line-height: 27px; white-space: nowrap">今のランク</span>
+          <span style="position: absolute; left: 24px; right: 24px; bottom: 34px; display: flex; align-items: baseline; justify-content: space-between; font-size: 15px; line-height: 24px; white-space: nowrap"><span>レート <span style="font-size: 21px">4,280</span></span><span>Aランクまで あと <span style="font-size: 21px">1,720</span></span></span>
+          <span aria-hidden="true" style="position: absolute; left: 22px; right: 22px; bottom: 20px; height: 12px; border-radius: 6px; overflow: hidden; background: #0f1f0e"><span style="display: block; width: 43%; height: 12px; border-radius: 6px; background: #4b8cff"></span></span>
+        </sc-if>
+      </li>
+    </sc-for>
+  </ol>
+  <div style="position: absolute; left: 12px; top: 722px"><dc-import name="R-Exit" back="{{ true }}" hint-size="366px,76px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+// 上のランクほど、帯も石も大きい。自分のランクだけ、濃い緑の帯（自分の帯は、どの画面でも濃い緑）
+const LIST = [
+  { rank: 'S', min: '10,000', name: 'ミノーのタケ', y: 100, h: 126, badge: 108, title: 29, num: 25, card: 72 },
+  { rank: 'A', min: '6,000', name: 'トラウト女子ゆい', y: 236, h: 100, badge: 86, title: 24, num: 22, card: 56 },
+  { rank: 'B', min: '3,000', name: 'スプーンのヒロシ', y: 350, h: 162, badge: 82, title: 23, num: 21, card: 54, me: true },
+  { rank: 'C', min: '1,000', name: '日曜アングラー', y: 522, h: 92, badge: 76, title: 21, num: 20, card: 50 },
+  { rank: 'D', min: '0', name: 'はじめてのレン', y: 624, h: 88, badge: 70, title: 20, num: 19, card: 48 },
+];
+const ROWS = LIST.map((r, i) => { const me = !!r.me, head = me ? 98 : r.h; return { ...r, at: i, me, head, ink: me ? '#ffffff' : '#1c2a1d', soft: me ? '#cfdcc4' : '#55634f', badgeX: 66 - r.badge / 2, badgeY: (head - r.badge) / 2 + (me ? 2 : 0), cardX: 56 - r.card / 2, cardY: (head - r.card * 1.291) / 2 + (me ? 3 : 0), wait: .05 + (4 - i) * .09 }; });
+const FLOATS = [...LIST.map((r) => [12, r.y, 366, r.h, 22]), [12, 722, 366, 76, 26]];
+class Component extends DCLogic { renderVals() { return { rows: ROWS, floats: FLOATS }; } }
+</script>
+</body>
+</html>

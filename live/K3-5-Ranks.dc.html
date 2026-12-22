@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ランク（K3）</title>
+<script src="./parts-K3.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+1:wght@900&family=Rubik:ital,wght@1,900&display=swap" rel="stylesheet">
+<style>
+body { margin: 0 }
+a { color: inherit } a:hover { color: inherit }
+/* 下の D から、上の S へ、順に出てくる（1回だけ）。章は、段が着いたあとに跳ねる */
+.k3ranks-step { animation: k3ranks-in .48s cubic-bezier(.2, .9, .3, 1.2) backwards }
+@keyframes k3ranks-in { from { transform: translateX(-400px) } }
+.k3ranks-badge { animation: k3ranks-pop .5s cubic-bezier(.3, 1.9, .5, 1) backwards }
+@keyframes k3ranks-pop { from { transform: scale(.2) rotate(-24deg) } }
+/* S の章だけ、静かに泳ぐ */
+.k3ranks-swim { animation: k3ranks-swim 5s ease-in-out 1.6s infinite }
+@keyframes k3ranks-swim { 0%, 100% { transform: rotate(0) } 25% { transform: rotate(-3deg) } 75% { transform: rotate(3deg) } }
+@media (prefers-reduced-motion: reduce) { .k3ranks-step, .k3ranks-badge, .k3ranks-swim { animation: none } }
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; font-family: 'M PLUS 1', sans-serif; font-weight: 900; color: #0A1745">
+  <div style="position: absolute; left: 0; top: 0"><dc-import name="K3-Scene" hint-size="390px,844px"></dc-import></div>
+  <svg aria-hidden="true" width="390" height="844" viewBox="0 0 390 844" style="position: absolute; left: 0; top: 0; display: block">
+    <path d="M-10 636C36 712 126 700 188 675" fill="none" stroke="#0A1745" stroke-width="7.500"></path>
+    <path d="M-10 636C36 712 126 700 188 675" fill="none" stroke="#fff" stroke-width="3"></path>
+  </svg>
+
+  <a href="K3-2-CardBack.dc.html" class="k3key" style="position: absolute; left: 14px; top: 54px; width: 104px; height: 56px">
+    <dc-import name="K3-Key" room="0" w="{{ 104 }}" h="{{ 48 }}" tone="white" hint-size="104px,48px"></dc-import>
+    <span class="k3key-cap" style="position: absolute; left: 0; top: 0; width: 104px; height: 48px; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 20px; line-height: 1; white-space: nowrap"><svg aria-hidden="true" width="12" height="18" viewBox="0 0 12 18"><path d="M9.500 2L2.500 9L9.500 16" fill="none" stroke="#0A1745" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>戻る</span></span>
+  </a>
+  <div style="position: absolute; left: 136px; top: 53px; height: 52px; display: flex; align-items: center; font-size: 33px; line-height: 1; white-space: nowrap; color: #FFFFFF; -webkit-text-stroke: 8px #0A1745; paint-order: stroke fill; transform: skewX(-7deg)">ランク</div>
+
+  <!-- 上が S、下が D -->
+  <sc-for list="{{ steps }}" as="r" hint-placeholder-count="5">
+    <div class="k3ranks-step" style="position: absolute; left: {{ r.x }}px; top: {{ r.y }}px; width: {{ r.w }}px; height: {{ r.h }}px; animation-delay: {{ r.delay }}">
+      <dc-import name="K3-Plate" w="{{ r.w }}" h="{{ r.h }}" tone="rank" rank="{{ r.rank }}" room="0" hint-size="362px,90px"></dc-import>
+      <!-- 今のランク：下に、白い段が付く -->
+      <sc-if value="{{ r.mine }}" hint-placeholder-val="{{ false }}">
+        <svg aria-hidden="true" width="{{ r.w }}" height="{{ r.h }}" viewBox="{{ r.vb }}" style="position: absolute; left: 0; top: 0; display: block"><path d="M3.500 66L366.500 60V107.500L352.500 116.500H17.500L3.500 107.500Z" fill="#0A1745"></path><path d="M3.500 70L366.500 64V107.500L352.500 116.500H17.500L3.500 107.500Z" fill="#F7FBFF"></path></svg>
+        <div style="position: absolute; left: 19px; top: 71px; width: 332px; display: flex; justify-content: space-between; align-items: baseline; line-height: 1; white-space: nowrap">
+          <span style="display: flex; align-items: baseline; gap: 5px"><span style="font-size: 16px">レート</span><span style="font-family: Rubik, sans-serif; font-style: italic; font-size: 22px">4,280</span></span>
+          <span style="display: flex; align-items: baseline; gap: 5px"><span style="font-size: 15px">Aランクまで</span><span style="font-size: 15px">あと</span><span style="font-family: Rubik, sans-serif; font-style: italic; font-size: 22px; color: #D5125C">1,720</span></span>
+        </div>
+        <svg aria-hidden="true" width="332" height="16" viewBox="0 0 332 16" style="position: absolute; left: 19px; top: 97px; overflow: visible; display: block">
+          <defs><clipPath id="k3ranks-bar"><path d="M6 2H326L330 5V11L326 14H6L2 11V5Z"></path></clipPath></defs>
+          <path d="M6 2H326L330 5V11L326 14H6L2 11V5Z" fill="#0A1745" stroke="#0A1745" stroke-width="6" stroke-linejoin="round"></path>
+          <g clip-path="url(#k3ranks-bar)"><path d="M0 0H332V16H0Z" fill="#24408F"></path><path d="M-4 -4H147L139 20H-4Z" fill="#FF3D86" stroke="#0A1745" stroke-width="3"></path><path d="M0 3.500H143L142 6.500H0Z" fill="#fff" opacity=".62"></path></g>
+        </svg>
+      </sc-if>
+      <!-- 言葉：S と A は3行、下の3つは、名前とレートの境目を1行に -->
+      <div style="position: absolute; left: {{ r.textX }}px; top: {{ r.textY }}px; height: {{ r.top }}px; display: flex; flex-direction: column; justify-content: center; gap: {{ r.gap }}px; line-height: 1; white-space: nowrap; color: #FFFFFF; -webkit-text-stroke: 6px #0A1745; paint-order: stroke fill">
+        <sc-if value="{{ r.tall }}" hint-placeholder-val="{{ true }}">
+          <span style="font-size: {{ r.titleSize }}">{{ r.rank }}ランク</span>
+          <span style="display: flex; align-items: baseline; gap: 4px"><span style="font-size: 16px">レート</span><span style="font-family: Rubik, sans-serif; font-style: italic; font-size: 21px">{{ r.from }}</span><span style="font-size: 17px">〜</span></span>
+        </sc-if>
+        <sc-if value="{{ r.low }}" hint-placeholder-val="{{ false }}">
+          <span style="display: flex; align-items: baseline; gap: 3px"><span style="font-size: 20px; margin-right: 1px">{{ r.rank }}ランク</span><span style="font-size: 14px">レート</span><span style="font-family: Rubik, sans-serif; font-style: italic; font-size: 17px">{{ r.from }}</span><span style="font-size: 14px">〜</span></span>
+        </sc-if>
+        <span style="font-size: {{ r.nameSize }}">{{ r.person }}</span>
+      </div>
+      <!-- 章とカード -->
+      <div style="position: absolute; left: {{ r.badgeX }}px; top: {{ r.badgeY }}px"><div class="k3ranks-badge" style="animation-delay: {{ r.pop }}"><div class="{{ r.swim }}"><dc-import name="K3-Badge" rank="{{ r.rank }}" size="{{ r.badge }}" room="0" hint-size="90px,90px"></dc-import></div></div></div>
+      <div style="position: absolute; right: {{ r.cardX }}px; top: {{ r.cardY }}px; width: {{ r.cardW }}px; height: {{ r.cardH }}px; transform: rotate(4deg)"><div style="width: 328px; transform: scale({{ r.scale }}); transform-origin: 0 0"><dc-import name="K3-Card" rank="{{ r.rank }}" fins="{{ false }}" shine="{{ r.shine }}" room="0" hint-size="328px,503px"></dc-import></div></div>
+      <sc-if value="{{ r.mine }}" hint-placeholder-val="{{ false }}">
+        <div style="position: absolute; left: 108px; top: -24px; width: 104px; height: 30px"><dc-import name="K3-Plate" w="{{ 104 }}" h="{{ 25 }}" tone="yellow" room="0" hint-size="104px,25px"></dc-import><div style="position: absolute; left: 0; top: 0; width: 104px; height: 25px; display: flex; align-items: center; justify-content: center; font-size: 15px; line-height: 1; white-space: nowrap">今のランク</div></div>
+      </sc-if>
+    </div>
+  </sc-for>
+
+  <div style="position: absolute; left: 0; top: 656px; pointer-events: none"><dc-import name="K3-Menu" current="home" hint-size="390px,188px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+// 上から順に。h＝段の高さ、badge＝章の大きさ（六角の部分）、scale＝カードの大きさ、gapUp＝上の段との間
+const STEPS = [
+  { rank: 'S', from: '10,000', person: 'ミノーのタケ', h: 120, badge: 98, scale: .212, title: 32, textX: 129, gapUp: 0 },
+  { rank: 'A', from: '6,000', person: 'トラウト女子ゆい', h: 98, badge: 78, scale: .2, title: 28, textX: 121, gapUp: 12 },
+  { rank: 'B', from: '3,000', person: 'スプーンのヒロシ', h: 120, badge: 62, scale: .142, textX: 101, gapUp: 26, mine: true },
+  { rank: 'C', from: '1,000', person: '日曜アングラー', h: 64, badge: 56, scale: .138, textX: 97, gapUp: 12 },
+  { rank: 'D', from: '0', person: 'はじめてのレン', h: 64, badge: 54, scale: .138, textX: 97, gapUp: 12 },
+];
+
+class Component extends DCLogic {
+  renderVals() {
+    let y = 118;
+    const steps = STEPS.map((s, i) => {
+      const top = s.mine ? 66 : s.h, wide = s.mine ? 370 : 358, tall = !!s.title, order = STEPS.length - 1 - i;
+      const cardW = Math.round(328 * s.scale), cardH = Math.round(503 * s.scale);
+      y += s.gapUp;
+      const r = {
+        ...s, y, w: wide, x: (390 - wide) / 2, top, vb: '0 0 ' + wide + ' ' + s.h, tall, low: !tall, mine: !!s.mine, gap: tall ? 9 : 8, titleSize: s.title + 'px', nameSize: s.rank === 'S' ? '20px' : '18px',
+        // 章は、ひれの分だけ、六角を上下にずらす
+        badgeX: Math.round((s.rank === 'S' ? 64 : s.rank === 'A' ? 60 : s.mine ? 56 : 50) - s.badge / 2), badgeY: Math.round(top / 2 - s.badge / 2 + (s.rank === 'S' ? 4 : s.rank === 'A' ? -6 : 0)),
+        textY: s.mine ? 3 : 0, cardW, cardH, cardX: tall ? 6 : 8, cardY: Math.round(top / 2 - cardH / 2) - (s.mine ? 5 : 0), shine: s.rank === 'S', swim: s.rank === 'S' ? 'k3ranks-swim' : '',
+        delay: (.05 + order * .13).toFixed(2) + 's', pop: (.35 + order * .13).toFixed(2) + 's',
+      };
+      y += s.h;
+      return r;
+    });
+    return { steps };
+  }
+}
+</script>
+</body>
+</html>

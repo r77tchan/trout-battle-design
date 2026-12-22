@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ホーム（A）</title>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=M+PLUS+Rounded+1c:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+body { margin: 0 }
+a { color: inherit; text-decoration: none } a:hover { color: inherit }
+.bg { background-image: url(../blob/ca2f1d91.webp); background-size: cover; background-position: center top }
+.holo { background-image: url(../blob/d78ff15d.webp); background-size: cover; background-position: center }
+.rays {
+  background: repeating-conic-gradient(from 0deg, rgba(255, 255, 255, 0.5) 0deg 6deg, rgba(255, 255, 255, 0) 6deg 15deg);
+  -webkit-mask-image: radial-gradient(circle closest-side, #000 15%, transparent 100%);
+  mask-image: radial-gradient(circle closest-side, #000 15%, transparent 100%);
+  animation: spin 60s linear infinite;
+}
+.bob { animation: bob 3.6s ease-in-out infinite }
+.tw1 { animation: tw 2s ease-in-out infinite }
+.tw2 { animation: tw 3s ease-in-out infinite }
+.sweep { animation: sweep 4s ease-in-out infinite }
+.sway1 { animation: sway 4s ease-in-out infinite }
+.sway2 { animation: sway 5s ease-in-out infinite reverse }
+.pop { animation: pop 2s ease-in-out infinite }
+@keyframes spin { to { transform: rotate(360deg) } }
+@keyframes bob { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-7px) } }
+@keyframes tw { 0%, 100% { transform: scale(1); opacity: 1 } 50% { transform: scale(0.5); opacity: 0.4 } }
+@keyframes sway { 0%, 100% { transform: translateY(0) rotate(0deg) } 50% { transform: translateY(10px) rotate(24deg) } }
+@keyframes pop { 0%, 100% { transform: scale(1) } 50% { transform: scale(1.05) } }
+@keyframes sweep { 0% { transform: translateX(-140px) skewX(-20deg) } 40%, 100% { transform: translateX(480px) skewX(-20deg) } }
+@media (prefers-reduced-motion: reduce) {
+  .rays, .bob, .tw1, .tw2, .sweep, .sway1, .sway2, .pop { animation: none }
+}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #2A7BE0; color: #10285A; font-family: 'M PLUS Rounded 1c', 'Hiragino Maru Gothic ProN', 'Hiragino Sans', sans-serif">
+<svg aria-hidden="true" style="position: absolute; width: 0; height: 0; overflow: hidden">
+<defs>
+<linearGradient id="rkb-rim" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#FFF8D4"></stop><stop offset="0.3" stop-color="#FFD640"></stop><stop offset="0.52" stop-color="#DB9A0A"></stop><stop offset="0.72" stop-color="#FFE98C"></stop><stop offset="1" stop-color="#AA7004"></stop></linearGradient>
+<radialGradient id="rkb-field" cx="0.5" cy="0.3" r="0.8"><stop offset="0" stop-color="#F2B01A"></stop><stop offset="1" stop-color="#8A5300"></stop></radialGradient>
+<linearGradient id="rkb-let" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset="0.55" stop-color="#FFF3B8"></stop><stop offset="1" stop-color="#FFD650"></stop></linearGradient>
+<linearGradient id="rkb-wing" x1="1" y1="0.2" x2="0" y2="0.8"><stop offset="0" stop-color="#DB9A0A"></stop><stop offset="0.55" stop-color="#FFD640"></stop><stop offset="1" stop-color="#FFF8D4"></stop></linearGradient>
+<linearGradient id="i-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3A8"></stop><stop offset="0.5" stop-color="#FFCB2E"></stop><stop offset="1" stop-color="#E8930A"></stop></linearGradient>
+<linearGradient id="i-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9BE0FF"></stop><stop offset="1" stop-color="#3F9BF5"></stop></linearGradient>
+<radialGradient id="i-medal" cx="0.4" cy="0.3" r="0.8"><stop offset="0" stop-color="#2E6BE0"></stop><stop offset="1" stop-color="#0B2463"></stop></radialGradient>
+<linearGradient id="i-rod" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3A6CD8"></stop><stop offset="1" stop-color="#10285A"></stop></linearGradient>
+<symbol id="emb-B" viewBox="-14 -6 148 114"><g><path d="M35 32 C25 26 13 24 3 28 C9 31 12 33 14 35 C8 37 5 40 3 44 C10 44 15 45 18 47 C13 50 11 53 11 57 C19 54 27 54 34 56 Z" fill="url(#rkb-wing)" stroke="#674000" stroke-width="1.8" stroke-linejoin="round"></path><path d="M33 40 L14 35 M33 51 L18 47" fill="none" stroke="#674000" stroke-opacity="0.45" stroke-width="1.3" stroke-linecap="round"></path></g><g transform="translate(120 0) scale(-1 1)"><path d="M35 32 C25 26 13 24 3 28 C9 31 12 33 14 35 C8 37 5 40 3 44 C10 44 15 45 18 47 C13 50 11 53 11 57 C19 54 27 54 34 56 Z" fill="url(#rkb-wing)" stroke="#674000" stroke-width="1.8" stroke-linejoin="round"></path><path d="M33 40 L14 35 M33 51 L18 47" fill="none" stroke="#674000" stroke-opacity="0.45" stroke-width="1.3" stroke-linecap="round"></path></g><path d="M60 18 L88 27 C88.6 40 88.6 48 88 56 C86 76 74 88 60 96 C46 88 34 76 32 56 C31.4 48 31.4 40 32 27 Z" fill="url(#rkb-rim)" stroke="#674000" stroke-width="2" stroke-linejoin="round"></path><path d="M60 25 L82 32 C82.4 42 82.4 49 82 56 C80.5 72 71 82 60 88.5 C49 82 39.5 72 38 56 C37.6 49 37.6 42 38 32 Z" fill="url(#rkb-field)" stroke="#674000" stroke-opacity="0.6" stroke-width="1"></path><path d="M60 25 L82 32 C82.3 39 82.4 44 82.3 48 C70 43 52 43 37.8 50 C37.6 44 37.6 38 38 32 Z" fill="#FFFFFF" fill-opacity="0.16"></path><text x="60" y="77" text-anchor="middle" font-family="Lilita One, M PLUS Rounded 1c, sans-serif" font-size="56" stroke-linejoin="round" transform="translate(0 3)" fill="#674000" stroke="#674000" stroke-width="7">B</text><text x="60" y="77" text-anchor="middle" font-family="Lilita One, M PLUS Rounded 1c, sans-serif" font-size="56" stroke-linejoin="round" fill="url(#rkb-let)" stroke="#674000" stroke-width="5" paint-order="stroke">B</text><path d="M57.5 20.8 L34.2 28.6 C33.8 38 33.8 46 34.3 54" fill="none" stroke="#FFFFFF" stroke-opacity="0.75" stroke-width="1.6" stroke-linecap="round"></path><path d="M60.0 7.0 L62.6 13.4 L69.5 13.9 L64.2 18.4 L65.9 25.1 L60.0 21.4 L54.1 25.1 L55.8 18.4 L50.5 13.9 L57.4 13.4 Z" fill="url(#rkb-rim)" stroke="#674000" stroke-width="1.6" stroke-linejoin="round"></path></symbol>
+</defs>
+</svg>
+<img src="../blob/ca2f1d91.webp" alt="" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; object-fit: cover; object-position: center top">
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 360px; background: linear-gradient(0deg, rgba(2, 40, 100, 0.55) 0%, rgba(2, 40, 100, 0) 100%)"></div>
+<div style="position: relative; height: 844px; box-sizing: border-box; padding: 60px 16px 34px; display: flex; flex-direction: column; gap: 14px">
+<a href="A-3-Ranking.dc.html" aria-label="ランキングを見る" style="position: relative; flex: none; height: 100px; margin: 0 0 5px; box-sizing: border-box; padding: 0 10px 0 114px; display: flex; align-items: center; gap: 8px; border-radius: 26px; background: linear-gradient(180deg, #FFFFFF 0%, #F0F8FF 50%, #D9EDFF 100%); box-shadow: inset 0 2px 0 #FFFFFF, inset 0 -5px 0 rgba(110, 170, 235, 0.45), 0 0 0 2px #2F6CC8, 0 5px 0 #1D4C98, 0 12px 22px rgba(4, 28, 80, 0.4); color: #10285A">
+<span style="position: absolute; left: 4px; top: 1px; width: 108px; display: flex; flex-direction: column; align-items: center">
+<span style="display: flex; filter: drop-shadow(0 3px 4px rgba(120, 70, 0, 0.35))"><svg viewBox="-14 -6 148 114" aria-hidden="true" style="width: 104px; height: 80px; flex: none; overflow: visible"><use href="#emb-B"></use></svg></span>
+<span style="margin-top: -17px"><span style="position: relative; display: flex; filter: drop-shadow(0 0 0.6px #674000) drop-shadow(0 0 0.6px #674000) drop-shadow(0 2px 0 #674000)"><span style="height: 26px; box-sizing: border-box; padding: 1px 14px 0; display: flex; align-items: center; background: linear-gradient(180deg, #FFF7C8 0%, #FFD446 55%, #EBA912 100%); clip-path: polygon(0 0, 100% 0, calc(100% - 7px) 50%, 100% 100%, 0 100%, 7px 50%); color: #3A2400; font-size: 18px; font-weight: 900; line-height: 1; white-space: nowrap"><span style="display: inline-flex; align-items: baseline; gap: 1px; white-space: nowrap"><span style="font-family: 'Lilita One', 'M PLUS Rounded 1c', sans-serif; font-size: 23px; font-weight: 400; line-height: 0.8">B</span><span style="font-size: 18px; font-weight: 900; line-height: 1">ランク</span></span></span></span></span>
+</span>
+<span style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px">
+<span style="display: flex; align-items: center; gap: 6px; white-space: nowrap">
+<span style="font-size: 18px; font-weight: 900; line-height: 1; color: #35548A">レート</span>
+<span style="font-family: 'Lilita One', 'M PLUS Rounded 1c', sans-serif; font-size: 12px; line-height: 1; letter-spacing: 0.16em; color: #7C95C2">RATE</span>
+</span>
+<span style="font-family: 'Lilita One', 'M PLUS Rounded 1c', sans-serif; font-size: 47px; line-height: 0.8; background: linear-gradient(180deg, #2A62D6 0%, #0E2458 100%); -webkit-background-clip: text; background-clip: text; color: transparent; white-space: nowrap">4,280</span>
+</span>
+<span style="flex: none; width: 66px; height: 74px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; border-radius: 18px; background: linear-gradient(180deg, #3D94FF 0%, #1D5FD8 100%); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.45), inset 0 -3px 0 rgba(10, 40, 120, 0.5), 0 0 0 1.5px #0B2A6E; color: #FFFFFF">
+<span style="font-size: 18px; font-weight: 800; line-height: 1">順位</span>
+<span style="display: flex; align-items: baseline; gap: 1px"><span style="font-family: 'Lilita One', 'M PLUS Rounded 1c', sans-serif; font-size: 32px; line-height: 0.8">12</span><span style="font-size: 18px; font-weight: 900; line-height: 1">位</span></span>
+</span>
+<svg viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px; flex: none; fill: none; stroke: #2F6CC8; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round"><path d="M9 5 L16 12 L9 19"></path></svg>
+</a>
+<div style="position: relative; flex: 1 1 0; min-height: 0; display: flex; align-items: center; justify-content: center">
+<div class="rays" aria-hidden="true" style="position: absolute; left: 50%; top: 50%; width: 460px; height: 460px; margin: -230px 0 0 -230px; border-radius: 50%"></div>
+<div aria-hidden="true" style="position: absolute; left: 50%; top: 50%; width: 340px; height: 340px; margin: -170px 0 0 -170px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 240, 170, 0.85) 0%, rgba(255, 222, 110, 0.4) 38%, rgba(255, 222, 110, 0) 70%)"></div>
+<svg class="tw1" viewBox="0 0 24 24" aria-hidden="true" style="position: absolute; left: 18px; top: 40px; width: 34px; height: 34px; filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.95))"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z" fill="#FFFFFF"></path></svg>
+<svg class="tw2" viewBox="0 0 24 24" aria-hidden="true" style="position: absolute; left: 30px; top: 250px; width: 22px; height: 22px; filter: drop-shadow(0 0 5px rgba(255, 220, 100, 1))"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z" fill="#FFF3B0"></path></svg>
+<svg class="tw2" viewBox="0 0 24 24" aria-hidden="true" style="position: absolute; right: 22px; top: 70px; width: 24px; height: 24px; filter: drop-shadow(0 0 6px rgba(255, 220, 100, 1))"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z" fill="#FFF3B0"></path></svg>
+<svg class="tw1" viewBox="0 0 24 24" aria-hidden="true" style="position: absolute; right: 16px; top: 210px; width: 36px; height: 36px; filter: drop-shadow(0 0 9px rgba(255, 255, 255, 0.95))"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z" fill="#FFFFFF"></path></svg>
+<div aria-hidden="true" style="position: absolute; left: 50%; bottom: 2px; width: 250px; height: 56px; margin-left: -125px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 246, 200, 0.95) 0%, rgba(255, 214, 90, 0.55) 45%, rgba(255, 214, 90, 0) 100%)"></div>
+<div aria-hidden="true" style="position: absolute; left: 50%; bottom: 14px; width: 196px; height: 30px; margin-left: -98px; box-sizing: border-box; border-radius: 50%; border: 2px solid rgba(255, 236, 150, 0.95); box-shadow: 0 0 14px rgba(255, 220, 100, 0.9), inset 0 0 12px rgba(255, 236, 150, 0.8)"></div>
+<a href="A-2-CardBack.dc.html" aria-label="カードを裏返す" style="position: relative; display: block">
+<div class="bob">
+<div style="transform: perspective(900px) rotateY(-13deg) rotateX(4deg) rotate(-3deg)">
+<div style="position: relative; width: 224px; box-sizing: border-box; padding: 8px; display: flex; flex-direction: column; gap: 5px; border-radius: 20px; background: linear-gradient(145deg, #FFF7CC 0%, #FFD43F 20%, #D99A0B 42%, #FFEC98 58%, #C48506 80%, #FFD95A 100%); box-shadow: 0 0 0 2px #674000, inset 0 1.5px 0 rgba(255, 255, 255, 0.85), inset 0 -2px 0 rgba(0, 0, 0, 0.25), 0 0 29px rgba(255, 196, 40, 0.7), 0 11px 20px rgba(4, 28, 80, 0.45)">
+<div style="position: relative; height: 232px; overflow: hidden; border-radius: 12px 12px 4px 4px; background: #0B2A5B; box-shadow: 0 0 0 2px #674000">
+<img src="../blob/21c628da.webp" alt="ニジマスの写真" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover">
+<span aria-hidden="true" style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: linear-gradient(125deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 32%, rgba(255, 255, 255, 0) 72%, rgba(255, 255, 255, 0.16) 100%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3)"></span>
+</div>
+<div style="position: relative; height: 42px; flex: none; display: flex; align-items: center; justify-content: center; border-radius: 4px 4px 12px 12px; background: linear-gradient(180deg, #FFF7C8 0%, #FFD446 55%, #EBA912 100%); box-shadow: 0 0 0 2px #674000, inset 0 1.5px 0 rgba(255, 255, 255, 0.75), inset 0 -2px 0 rgba(0, 0, 0, 0.18); color: #3A2400; font-size: 20px; font-weight: 900; line-height: 1; letter-spacing: 0.02em; white-space: nowrap">スプーンのヒロシ</div>
+<span style="position: absolute; left: 6.5px; top: 6.5px; width: 9px; height: 9px; border-radius: 2px; transform: rotate(45deg); background: linear-gradient(135deg, #FFFBE0 0%, #FFD640 45%, #B57A06 100%); box-shadow: 0 0 0 1.2px #674000, 0 0 6px rgba(255, 220, 90, 0.9)"></span><span style="position: absolute; left: 208.5px; top: 6.5px; width: 9px; height: 9px; border-radius: 2px; transform: rotate(45deg); background: linear-gradient(135deg, #FFFBE0 0%, #FFD640 45%, #B57A06 100%); box-shadow: 0 0 0 1.2px #674000, 0 0 6px rgba(255, 220, 90, 0.9)"></span><span style="position: absolute; left: 6.5px; top: 279.5px; width: 9px; height: 9px; border-radius: 2px; transform: rotate(45deg); background: linear-gradient(135deg, #FFFBE0 0%, #FFD640 45%, #B57A06 100%); box-shadow: 0 0 0 1.2px #674000, 0 0 6px rgba(255, 220, 90, 0.9)"></span><span style="position: absolute; left: 208.5px; top: 279.5px; width: 9px; height: 9px; border-radius: 2px; transform: rotate(45deg); background: linear-gradient(135deg, #FFFBE0 0%, #FFD640 45%, #B57A06 100%); box-shadow: 0 0 0 1.2px #674000, 0 0 6px rgba(255, 220, 90, 0.9)"></span><span aria-hidden="true" style="position: absolute; left: -18px; top: -18px; filter: drop-shadow(0 3px 4px rgba(4, 28, 80, 0.45))"><svg viewBox="-14 -6 148 114" aria-hidden="true" style="width: 88px; height: 68px; flex: none; overflow: visible"><use href="#emb-B"></use></svg></span>
+</div>
+</div>
+</div>
+<span style="position: absolute; right: -24px; top: 26px; height: 40px; box-sizing: border-box; padding: 0 14px 0 10px; display: flex; align-items: center; gap: 6px; border-radius: 20px; background: linear-gradient(180deg, #FFFFFF 0%, #E3F1FF 100%); box-shadow: 0 0 0 2px #2F6CC8, 0 4px 0 #1D4C98, 0 8px 14px rgba(4, 28, 80, 0.4); color: #10285A; font-size: 18px; font-weight: 900; line-height: 1; white-space: nowrap"><svg viewBox="0 0 24 24" aria-hidden="true" style="width: 22px; height: 22px; flex: none; fill: none; stroke: #2F6CC8; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round">
+<path d="M4.5 10 A8 8 0 0 1 18.5 7"></path><path d="M19 3 V7.5 H14.5"></path>
+<path d="M19.5 14 A8 8 0 0 1 5.5 17"></path><path d="M5 21 V16.5 H9.5"></path>
+</svg>裏返す</span>
+</a>
+</div>
+<button type="button" style="position: relative; flex: none; height: 108px; margin: 0 0 8px; box-sizing: border-box; padding: 0 0 8px; border: 0; margin: 0; cursor: pointer; font-family: inherit; -webkit-appearance: none; appearance: none; display: flex; align-items: center; justify-content: center; gap: 14px; border-radius: 34px; background: linear-gradient(180deg, #FFF58C 0%, #FFDC3C 36%, #FFC018 66%, #FFA20C 100%); box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.9), inset 0 -9px 0 #EA8300, 0 0 0 3px #8A4500, 0 8px 0 #6A3300, 0 18px 26px rgba(4, 28, 80, 0.45), 0 0 36px rgba(255, 214, 60, 0.6); color: #10285A">
+<span aria-hidden="true" style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; overflow: hidden; border-radius: 34px">
+<span style="position: absolute; left: 22px; right: 22px; top: 7px; height: 34px; border-radius: 24px; background: linear-gradient(180deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 100%)"></span>
+<span class="sweep" style="position: absolute; left: 0; top: -20px; width: 56px; height: 160px; background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.75) 50%, rgba(255, 255, 255, 0) 100%)"></span>
+</span>
+<svg viewBox="0 0 64 64" aria-hidden="true" style="position: relative; width: 62px; height: 62px; flex: none; overflow: visible; filter: drop-shadow(0 2px 0 rgba(255, 255, 255, 0.6))">
+<circle cx="32" cy="32" r="30" fill="url(#i-medal)" stroke="#8A4500" stroke-width="3"></circle>
+<circle cx="32" cy="32" r="25.5" fill="none" stroke="#FFE27A" stroke-width="1.6" opacity="0.8"></circle>
+<path d="M14 18 C22 10 42 10 50 18" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" opacity="0.35"></path>
+<g fill="none" stroke-linecap="round">
+<path d="M16 48 L48 14" stroke="#FFFFFF" stroke-width="3.6"></path>
+<path d="M48 48 L16 14" stroke="#FFFFFF" stroke-width="3.6"></path>
+<path d="M16 48 L23.5 40" stroke="#FFD23F" stroke-width="7"></path>
+<path d="M48 48 L40.5 40" stroke="#FFD23F" stroke-width="7"></path>
+</g>
+<circle cx="22.5" cy="33.5" r="5" fill="#FFD23F" stroke="#FFFFFF" stroke-width="2.4"></circle>
+<circle cx="41.5" cy="33.5" r="5" fill="#FFD23F" stroke="#FFFFFF" stroke-width="2.4"></circle>
+</svg>
+<span style="position: relative; font-size: 46px; font-weight: 900; line-height: 1; letter-spacing: 0.04em; text-shadow: 0 2px 0 rgba(255, 255, 255, 0.7)">対戦する</span>
+</button>
+<div style="flex: none; height: 98px; margin: 0 0 6px; display: flex; gap: 12px">
+<button type="button" style="position: relative; flex: 1 1 0; min-width: 0; box-sizing: border-box; padding: 0 8px 6px; border: 0; margin: 0; cursor: pointer; font-family: inherit; -webkit-appearance: none; appearance: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; border-radius: 26px; background: linear-gradient(180deg, #3D94FF 0%, #2068E6 50%, #164FC4 100%); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.5), inset 0 -6px 0 #0F3C9C, 0 0 0 2px #0B2A6E, 0 6px 0 #0A2259, 0 14px 22px rgba(4, 28, 80, 0.4); color: #FFFFFF">
+<span aria-hidden="true" style="position: absolute; left: 14px; right: 14px; top: 5px; height: 26px; border-radius: 18px; background: linear-gradient(180deg, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0) 100%)"></span>
+<span style="position: relative; display: flex; align-items: center; gap: 8px"><svg viewBox="0 0 64 64" aria-hidden="true" style="width: 46px; height: 46px; flex: none; overflow: visible">
+<g transform="rotate(-14 22 36)"><rect x="6" y="14" width="30" height="40" rx="5" fill="url(#i-blue)" stroke="#10285A" stroke-width="3.5"></rect><rect x="11" y="19" width="20" height="22" rx="2.5" fill="#FFFFFF" opacity="0.55"></rect></g>
+<rect x="24" y="9" width="32" height="44" rx="5" fill="url(#i-gold)" stroke="#10285A" stroke-width="3.5"></rect>
+<rect x="29" y="14" width="22" height="24" rx="2.5" fill="#3F9BF5" stroke="#10285A" stroke-width="2"></rect>
+<path d="M31 32 C34 26 40 24 46 25 C48 26 49 27 49 28 C47 30 44 31 41 31.5 C37 32.5 34 33 31 32 Z" fill="#FFFFFF"></path>
+<rect x="29" y="42" width="22" height="6" rx="2" fill="#10285A"></rect>
+</svg><span style="font-size: 26px; font-weight: 900; line-height: 1; text-shadow: 0 2px 0 rgba(6, 30, 100, 0.6)">カード</span></span>
+<span style="position: relative; height: 30px; box-sizing: border-box; padding: 0 12px; display: flex; align-items: center; gap: 4px; border-radius: 15px; background: rgba(4, 22, 80, 0.5); box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.3), 0 1px 0 rgba(255, 255, 255, 0.25)"><span style="font-family: 'Lilita One', 'M PLUS Rounded 1c', sans-serif; font-size: 24px; line-height: 0.8">3</span><span style="font-size: 18px; font-weight: 800; line-height: 1">枚</span></span>
+</button>
+<button type="button" style="position: relative; flex: 1 1 0; min-width: 0; box-sizing: border-box; padding: 0 8px 6px; border: 0; margin: 0; cursor: pointer; font-family: inherit; -webkit-appearance: none; appearance: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; border-radius: 26px; background: linear-gradient(180deg, #3D94FF 0%, #2068E6 50%, #164FC4 100%); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.5), inset 0 -6px 0 #0F3C9C, 0 0 0 2px #0B2A6E, 0 6px 0 #0A2259, 0 14px 22px rgba(4, 28, 80, 0.4); color: #FFFFFF">
+<span aria-hidden="true" style="position: absolute; left: 14px; right: 14px; top: 5px; height: 26px; border-radius: 18px; background: linear-gradient(180deg, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0) 100%)"></span>
+<span style="position: relative; display: flex; align-items: center; gap: 8px"><svg viewBox="0 0 64 64" aria-hidden="true" style="width: 46px; height: 46px; flex: none; overflow: visible">
+<circle cx="32" cy="36" r="26" fill="url(#i-gold)" stroke="#10285A" stroke-width="3.5"></circle>
+<path d="M32 36 L23.6 15.7 A22 22 0 0 1 40.4 15.7 Z" fill="#FF4D6A"></path><path d="M32 36 L40.4 15.7 A22 22 0 0 1 52.3 27.6 Z" fill="#FFD23F"></path><path d="M32 36 L52.3 27.6 A22 22 0 0 1 52.3 44.4 Z" fill="#35A7FF"></path><path d="M32 36 L52.3 44.4 A22 22 0 0 1 40.4 56.3 Z" fill="#3DD68C"></path><path d="M32 36 L40.4 56.3 A22 22 0 0 1 23.6 56.3 Z" fill="#FF4D6A"></path><path d="M32 36 L23.6 56.3 A22 22 0 0 1 11.7 44.4 Z" fill="#FFD23F"></path><path d="M32 36 L11.7 44.4 A22 22 0 0 1 11.7 27.6 Z" fill="#35A7FF"></path><path d="M32 36 L11.7 27.6 A22 22 0 0 1 23.6 15.7 Z" fill="#3DD68C"></path>
+<circle cx="32" cy="36" r="22" fill="none" stroke="#10285A" stroke-width="2.5"></circle>
+<path d="M32 14 C40 14 48 18 51 25" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.6"></path>
+<circle cx="32" cy="36" r="6" fill="#FFFFFF" stroke="#10285A" stroke-width="3"></circle>
+<path d="M25 3 H39 L32 16 Z" fill="#FF4D6A" stroke="#10285A" stroke-width="3" stroke-linejoin="round"></path>
+</svg><span style="font-size: 26px; font-weight: 900; line-height: 1; text-shadow: 0 2px 0 rgba(6, 30, 100, 0.6)">お題</span></span>
+<span style="position: relative; height: 30px; box-sizing: border-box; padding: 0 12px; display: flex; align-items: center; gap: 4px; border-radius: 15px; background: rgba(4, 22, 80, 0.5); box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.3), 0 1px 0 rgba(255, 255, 255, 0.25); padding: 0 12px 0 6px"><svg viewBox="0 0 32 32" aria-hidden="true" style="width: 22px; height: 22px; flex: none">
+<circle cx="16" cy="16" r="14" fill="url(#i-gold)" stroke="#7A4A00" stroke-width="2"></circle>
+<circle cx="16" cy="16" r="10" fill="none" stroke="#B87600" stroke-width="1.5" opacity="0.7"></circle>
+<path d="M16 9 L18 13.6 L23 14 L19.2 17.2 L20.4 22 L16 19.4 L11.6 22 L12.8 17.2 L9 14 L14 13.6 Z" fill="#FFFFFF" stroke="#B87600" stroke-width="1" stroke-linejoin="round"></path>
+</svg><span style="font-family: 'Lilita One', 'M PLUS Rounded 1c', sans-serif; font-size: 24px; line-height: 0.8; color: #FFE36A">86</span><span style="font-size: 18px; font-weight: 800; line-height: 1">ポイント</span></span>
+</button>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

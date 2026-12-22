@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ホーム（H）</title>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+1:wght@500;700;800;900&family=Roboto+Slab:wght@700;800&display=swap" rel="stylesheet">
+<style>
+body { margin: 0; background: #EEEBE4 }
+a { color: inherit; text-decoration: none } a:hover { color: inherit }
+button { font: inherit; color: inherit; border: 0; padding: 0; background: none; cursor: pointer }
+.h-num { font-family: 'Roboto Slab', serif; font-variant-numeric: lining-nums }
+/* カードの枠：刺繍の枠の画像を 9 分割で伸ばす。中は透けていて、下に敷いた写真が見える */
+.h-frame-s { border-style: solid; border-image: url(../blob/12c83f63.webp) 142 132 stretch }
+.h-frame-a { border-style: solid; border-image: url(../blob/fc8be34c.webp) 142 132 stretch }
+.h-frame-b { border-style: solid; border-image: url(../blob/05a66eec.webp) 142 132 stretch }
+.h-frame-c { border-style: solid; border-image: url(../blob/b12b16b0.webp) 142 132 stretch }
+.h-frame-d { border-style: solid; border-image: url(../blob/252d76f2.webp) 142 132 stretch }
+.h-seam { background: repeating-linear-gradient(90deg, #B4AC9E 0 7px, rgba(0,0,0,0) 7px 12px) }
+@keyframes h-settle { from { transform: translateY(-12px) rotate(-11deg) } to { transform: translateY(0) rotate(-5deg) } }
+@keyframes h-fill { from { transform: scaleX(.15) } to { transform: scaleX(1) } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important }
+}
+</style>
+</helmet>
+
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #EEEBE4; font-family: 'M PLUS 1', sans-serif; color: #1D1B18; display: flex; flex-direction: column; gap: 16px; padding: 60px 16px 38px; box-sizing: border-box">
+
+  <!-- ランク：章と、次の章の空き。押すとランキングへ -->
+  <a href="H-3-Ranking.dc.html" aria-label="Bランク、レート 4,280、12位。ランキングを見る" style="display: flex; flex-direction: column; gap: 10px; flex: none">
+    <div style="position: relative; height: 294px">
+      <div style="position: absolute; left: -40px; top: -30px; width: 340px; height: 340px; background: radial-gradient(closest-side, rgba(255,255,255,.95), rgba(255,255,255,0))"></div>
+      <img src="../blob/8a9778d9.webp" alt="Bランクの章" style="position: absolute; left: -8px; top: 2px; width: 254px; height: 254px; transform: rotate(-5deg); animation: h-settle .7s cubic-bezier(.2,.9,.3,1.2) both; filter: drop-shadow(0 2px 2px rgba(60,30,20,.30)) drop-shadow(0 16px 18px rgba(60,30,20,.20))">
+      <div style="position: absolute; left: 0; top: 264px; width: 238px; display: flex; justify-content: center; align-items: baseline; white-space: nowrap">
+        <div class="h-num" style="font-weight: 800; font-size: 32px; line-height: 1">B</div><div style="font-weight: 900; font-size: 22px; line-height: 1">ランク</div>
+      </div>
+
+      <div style="position: absolute; left: 248px; top: 30px; width: 116px; display: flex; flex-direction: column; align-items: center; gap: 10px">
+        <svg width="104" height="104" viewBox="0 0 104 104" style="display: block">
+          <circle cx="52" cy="52" r="49" fill="rgba(29,27,24,.035)" stroke="#A39B8C" stroke-width="2.3" stroke-dasharray="6 5" stroke-linecap="round"/>
+          <text x="52" y="74" text-anchor="middle" font-family="Roboto Slab, serif" font-weight="800" font-size="60" fill="#CEC6B8">A</text>
+        </svg>
+        <div style="display: flex; flex-direction: column; align-items: center">
+          <div style="font-weight: 800; font-size: 16px; line-height: 1.25; white-space: nowrap">Aランクまで</div>
+          <div style="display: flex; align-items: baseline; gap: 3px; white-space: nowrap">
+            <div style="font-weight: 800; font-size: 16px">あと</div>
+            <div class="h-num" style="font-weight: 800; font-size: 28px; line-height: 1.1; color: #A8141F">1,720</div>
+          </div>
+        </div>
+        <div style="position: relative; width: 108px; height: 12px">
+          <div class="h-seam" style="position: absolute; left: 0; right: 0; top: 4px; height: 4px; border-radius: 2px"></div>
+          <div style="position: absolute; left: 0; top: 1px; width: 43%; height: 10px; border-radius: 5px; background: #C8202E; transform-origin: left center; animation: h-fill 1.2s cubic-bezier(.2,.8,.2,1) .2s both"></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="height: 60px; display: flex; align-items: center; gap: 10px; padding: 0 14px 0 18px; border-radius: 18px; background: #FBF7EF; box-shadow: inset 0 0 0 2px #1D1B18">
+      <div style="display: flex; align-items: baseline; gap: 6px; white-space: nowrap"><div style="font-weight: 800; font-size: 16px; color: #6B655B">レート</div><div class="h-num" style="font-weight: 800; font-size: 28px; line-height: 1">4,280</div></div>
+      <div style="display: flex; align-items: baseline; gap: 6px; white-space: nowrap; margin-left: auto"><div style="font-weight: 800; font-size: 16px; color: #6B655B">ランキング</div><div style="display: flex; align-items: baseline; gap: 1px"><div class="h-num" style="font-weight: 800; font-size: 28px; line-height: 1">12</div><div style="font-weight: 800; font-size: 17px">位</div></div></div>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D1B18" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: none"><path d="M9 5 L16 12 L9 19"/></svg>
+    </div>
+  </a>
+
+  <!-- 自分のカードと、奪ったカード・お題 -->
+  <div style="display: flex; gap: 12px; height: 246px; flex: none">
+    <a href="H-2-CardBack.dc.html" aria-label="自分のカード、スプーンのヒロシ。押すと裏返る" style="position: relative; width: 176px; flex: none">
+      <div style="position: absolute; inset: 0; border-radius: 14px; box-shadow: 0 10px 18px rgba(60,30,20,.22)"></div>
+      <img src="../blob/21c628da.webp" alt="" style="position: absolute; left: 12px; top: 12px; width: 152px; height: 222px; object-fit: cover; display: block">
+      <div class="h-frame-b" style="position: absolute; inset: 0; border-width: 22px 21px"></div>
+      <div style="position: absolute; left: 7px; right: 7px; bottom: 11px; height: 38px; border-radius: 3px; background: #F7F0E2; box-shadow: 0 2px 3px rgba(0,0,0,.25); display: flex; align-items: center; justify-content: center">
+        <div style="position: absolute; inset: 3px; border: 1.5px dashed rgba(31,43,87,.35); border-radius: 2px"></div>
+        <div style="font-weight: 900; font-size: 18px; color: #1F2B57; white-space: nowrap; letter-spacing: -.01em">スプーンのヒロシ</div>
+      </div>
+      <img src="../blob/8a9778d9.webp" alt="" style="position: absolute; left: -10px; top: -12px; width: 50px; height: 50px; transform: rotate(-8deg); filter: drop-shadow(0 2px 2px rgba(0,0,0,.3))">
+      <div style="position: absolute; right: -6px; top: -12px; height: 34px; display: flex; align-items: center; gap: 4px; padding: 0 11px 0 9px; border-radius: 17px; background: #1D1B18; color: #FFFFFF; box-shadow: 0 3px 8px rgba(0,0,0,.25)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="display: block"><path d="M4 12 A8 8 0 0 1 18.2 7"/><path d="M18.6 3 L18.6 7.4 L14.2 7.4"/><path d="M20 12 A8 8 0 0 1 5.8 17"/><path d="M5.4 21 L5.4 16.6 L9.8 16.6"/></svg>
+        <div style="font-weight: 800; font-size: 16px">裏返す</div>
+      </div>
+    </a>
+
+    <div style="flex: 1; display: flex; flex-direction: column; gap: 12px; min-width: 0">
+      <button type="button" aria-label="奪ったカード 3枚" style="flex: 1; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 0 6px; border-radius: 18px; background: #FBF7EF; box-shadow: inset 0 0 0 2px #1D1B18">
+        <div style="position: relative; width: 108px; height: 58px; flex: none">
+          <div style="position: absolute; left: 4px; top: 6px; width: 40px; height: 50px; transform: rotate(-11deg); box-shadow: 0 2px 4px rgba(0,0,0,.18); border-radius: 3px">
+            <img src="../blob/005040f5.webp" alt="" style="position: absolute; inset: 3px; width: 34px; height: 44px; object-fit: cover; display: block">
+            <div class="h-frame-a" style="position: absolute; inset: 0; border-width: 6px 6px"></div>
+          </div>
+          <div style="position: absolute; left: 34px; top: 1px; width: 40px; height: 50px; box-shadow: 0 2px 4px rgba(0,0,0,.18); border-radius: 3px">
+            <img src="../blob/daa31ed5.webp" alt="" style="position: absolute; inset: 3px; width: 34px; height: 44px; object-fit: cover; display: block">
+            <div class="h-frame-c" style="position: absolute; inset: 0; border-width: 6px 6px"></div>
+          </div>
+          <div style="position: absolute; left: 64px; top: 6px; width: 40px; height: 50px; transform: rotate(11deg); box-shadow: 0 2px 4px rgba(0,0,0,.18); border-radius: 3px">
+            <img src="../blob/1ac70184.webp" alt="" style="position: absolute; inset: 3px; width: 34px; height: 44px; object-fit: cover; display: block">
+            <div class="h-frame-d" style="position: absolute; inset: 0; border-width: 6px 6px"></div>
+          </div>
+        </div>
+        <div style="display: flex; align-items: baseline; gap: 4px; white-space: nowrap">
+          <div style="font-weight: 900; font-size: 18px">奪ったカード</div>
+          <div class="h-num" style="font-weight: 800; font-size: 24px; line-height: 1">3</div><div style="font-weight: 800; font-size: 15px; margin-left: -2px">枚</div>
+        </div>
+      </button>
+      <button type="button" aria-label="お題 86ポイント" style="flex: 1; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 0 6px; border-radius: 18px; background: #FBF7EF; box-shadow: inset 0 0 0 2px #1D1B18">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1D1B18" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: none"><circle cx="12" cy="13.4" r="8.4"/><circle cx="12" cy="13.4" r="1.6" fill="#1D1B18"/><path d="M12 5 L12 21.8 M4.73 9.2 L19.27 17.6 M4.73 17.6 L19.27 9.2"/><path d="M9.9 1.8 L14.1 1.8 L12 5 Z" fill="#C8202E" stroke="#1D1B18" stroke-width="1.1"/></svg>
+        <div style="display: flex; align-items: baseline; gap: 4px; white-space: nowrap">
+          <div style="font-weight: 900; font-size: 18px">お題</div>
+          <div class="h-num" style="font-weight: 800; font-size: 24px; line-height: 1">86</div><div style="font-weight: 800; font-size: 15px; margin-left: -2px">ポイント</div>
+        </div>
+      </button>
+    </div>
+  </div>
+
+  <!-- 対戦する -->
+  <button type="button" style="width: 100%; height: 96px; flex: none; margin-top: auto; display: flex; align-items: center; justify-content: center; gap: 14px; border-radius: 24px; background: #1D1B18; color: #FFFFFF; box-shadow: 0 10px 20px rgba(29,27,24,.25)">
+    <svg width="50" height="50" viewBox="0 0 48 48" fill="none" stroke-linejoin="round" style="display: block; flex: none">
+      <g transform="rotate(-38 24 24)"><path d="M11.5 24 L2 16.5 L5.2 24 L2 31.5 Z" fill="#FFFFFF" stroke="#1D1B18" stroke-width="1.6"/><path d="M10 24 C16 19.8 25 18.3 34 19.3 C39 19.9 43 21.8 46.5 24 C43 26.2 39 28.1 34 28.7 C25 29.7 16 28.2 10 24 Z" fill="#FFFFFF" stroke="#1D1B18" stroke-width="1.6"/><circle cx="41" cy="23.2" r="1.3" fill="#1D1B18"/></g>
+      <g transform="rotate(38 24 24) translate(48 0) scale(-1 1)"><path d="M11.5 24 L2 16.5 L5.2 24 L2 31.5 Z" fill="#E8343F" stroke="#1D1B18" stroke-width="1.6"/><path d="M10 24 C16 19.8 25 18.3 34 19.3 C39 19.9 43 21.8 46.5 24 C43 26.2 39 28.1 34 28.7 C25 29.7 16 28.2 10 24 Z" fill="#E8343F" stroke="#1D1B18" stroke-width="1.6"/><circle cx="41" cy="23.2" r="1.3" fill="#1D1B18"/></g>
+    </svg>
+    <div style="font-weight: 900; font-size: 34px; letter-spacing: .04em">対戦する</div>
+  </button>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

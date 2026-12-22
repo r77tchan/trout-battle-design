@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>勝ちの結果（O　水かさが上がる）</title>
+<script src="./parts-O.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@800&family=Saira+Condensed:wght@900&display=swap" rel="stylesheet">
+<style>
+body { margin: 0 }
+/* 3.4秒ほどで、1回だけ。要素には終わりの形を書いて、動きの側に始まりの形を書く。
+   .1 勝ち！ → .7 奪ったカードが落ちてくる → 1.2 着地。衝撃で、数字が1つずつ跳ねて回る → 1.55 奪った！ → 1.96 水が跳ねて、かさが上がる → +485 */
+@keyframes owin-slap { 0% { opacity: 0; transform: scale(2.4) } 55% { opacity: 1; transform: scale(.92) } 100% { transform: none } }
+.owin-kachi { transform-origin: 195px 82px; animation: owin-slap .34s cubic-bezier(.5, 0, .7, 1) .1s both }
+.owin-score { animation: owin-slap .28s cubic-bezier(.5, 0, .7, 1) .38s both }
+.owin-ubatta { animation: owin-slap .3s cubic-bezier(.5, 0, .7, 1) 1.55s both }
+.owin-plus { animation: owin-slap .32s cubic-bezier(.5, 0, .7, 1) 2.2s both }
+@keyframes owin-up { from { opacity: 0; transform: translateY(26px) } to { opacity: 1; transform: none } }
+.owin-next { animation: owin-up .3s cubic-bezier(.2, .9, .3, 1) 2.6s both }
+/* 奪ったカード：回りながら落ちてきて、床に当たって、少し弾む */
+@keyframes owin-fall { 0% { transform: translateY(-840px) rotate(-26deg) scale(1.5); animation-timing-function: cubic-bezier(.4, 0, .9, .6) } 62% { transform: translateY(0) rotate(5deg) scale(1); animation-timing-function: ease-out } 78% { transform: translateY(-20px) rotate(1deg) scale(1); animation-timing-function: ease-in } 100% { transform: rotate(2deg) } }
+.owin-fall { transform: rotate(2deg); transform-origin: 50% 100%; animation: owin-fall .8s linear .7s both }
+@keyframes owin-turn { from { transform: rotateY(-540deg) } to { transform: rotateY(0) } }
+.owin-turn { transform-style: preserve-3d; animation: owin-turn .5s cubic-bezier(.2, .3, .5, 1) .7s both }
+.owin-side { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden }
+@keyframes owin-shadow { 0% { opacity: 0; transform: scale(.4) } 62% { opacity: 1; transform: scale(1.06) } 100% { transform: none } }
+.owin-shadow { animation: owin-shadow .8s ease-in .7s both }
+@keyframes owin-shake { 0%, 100% { transform: none } 15% { transform: translate(0, 12px) } 38% { transform: translate(-3px, -7px) } 62% { transform: translate(2px, 3px) } }
+.owin-shake { animation: owin-shake .34s linear 1.2s }
+/* 数字：跳ねながら、3,795 の面から 4,280 の面へ回る。終わったら、魚のいる水槽（owin-live）に替わる */
+.owin-hop { position: absolute; inset: 0; perspective: 900px; animation: owin-hop .56s linear backwards }
+@keyframes owin-hop { 0% { transform: none; animation-timing-function: cubic-bezier(.2, .7, .4, 1) } 45% { transform: translateY(-58px); animation-timing-function: cubic-bezier(.6, 0, .8, .4) } 88% { transform: translateY(5px); animation-timing-function: ease-out } 100% { transform: none } }
+.owin-flip { position: absolute; inset: 0; transform-style: preserve-3d; animation: owin-flip .48s cubic-bezier(.4, .1, .3, 1) backwards }
+@keyframes owin-flip { from { transform: rotateX(180deg) } to { transform: rotateX(360deg) } }
+.owin-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden }
+@keyframes owin-off { from { visibility: visible } to { visibility: hidden } }
+.owin-blocks { visibility: hidden; animation: owin-off 2.06s step-end both }
+@keyframes owin-on { from { visibility: hidden } to { visibility: visible } }
+.owin-live { animation: owin-on 2.06s step-end both }
+@keyframes owin-drop { 0% { transform: none; opacity: 1; animation-timing-function: cubic-bezier(.1, .7, .4, 1) } 50% { transform: translate(var(--dx), var(--dy)); opacity: 1; animation-timing-function: ease-in } 100% { transform: translate(calc(var(--dx) * 1.5), 30px); opacity: 0 } }
+.owin-drop { opacity: 0; fill: #7df0ff; stroke: #0c7fd8; stroke-width: 1.200; animation: owin-drop .95s linear }
+@media (prefers-reduced-motion: reduce) { .owin-kachi, .owin-score, .owin-ubatta, .owin-plus, .owin-next, .owin-fall, .owin-turn, .owin-shadow, .owin-shake, .owin-hop, .owin-flip, .owin-blocks, .owin-live, .owin-drop { animation: none } }
+</style>
+</helmet>
+<div class="otext" style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #ffd014; color: #102a66">
+<div class="owin-shake" style="position: absolute; inset: 0">
+  <dc-import name="O-Scene" floor="{{ 350 }}" hint-size="390px,844px"></dc-import>
+
+  <!-- レート -->
+  <div style="position: absolute; left: 12px; top: 186px; width: 366px; height: 186px" role="img" aria-label="レート 3,795 から 4,280 になった">
+    <div class="owin-live" style="position: absolute; inset: 0"><dc-import name="O-Digits" value="4,280" height="{{ 186 }}" surge="{{ true }}" hint-size="366px,186px"></dc-import></div>
+    <div class="owin-blocks" aria-hidden="true" style="position: absolute; inset: 0">
+      <div class="owin-hop" style="transform-origin: 39.8px 50%; animation-delay: 1.220s"><div class="owin-flip" style="transform-origin: 39.8px 50%; animation-delay: 1.240s">
+        <div class="owin-face"><dc-import name="O-Digits" value="4,280" only="{{ 0 }}" still="{{ true }}" height="{{ 186 }}" hint-size="366px,186px"></dc-import></div>
+        <div class="owin-face" style="transform: rotateX(180deg)"><dc-import name="O-Digits" value="3,795" only="{{ 0 }}" still="{{ true }}" height="{{ 186 }}" hint-size="366px,186px"></dc-import></div>
+      </div></div>
+      <div class="owin-hop" style="transform-origin: 97.5px 50%; animation-delay: 1.295s"><div class="owin-flip" style="transform-origin: 97.5px 50%; animation-delay: 1.315s">
+        <div class="owin-face"><dc-import name="O-Digits" value="4,280" only="{{ 1 }}" still="{{ true }}" height="{{ 186 }}" hint-size="366px,186px"></dc-import></div>
+        <div class="owin-face" style="transform: rotateX(180deg)"><dc-import name="O-Digits" value="3,795" only="{{ 1 }}" still="{{ true }}" height="{{ 186 }}" hint-size="366px,186px"></dc-import></div>
+      </div></div>
+      <div class="owin-hop" style="transform-origin: 155.2px 50%; animation-delay: 1.370s"><div class="owin-flip" style="transform-origin: 155.2px 50%; animation-delay: 1.390s">
+        <div class="owin-face"><dc-import name="O-Digits" value="4,280" only="{{ 2 }}" still="{{ true }}" height="{{ 186 }}" hint-size="366px,186px"></dc-import></div>
+        <div class="owin-face" style="transform: rotateX(180deg)"><dc-import name="O-Digits" value="3,795" only="{{ 2 }}" still="{{ true }}" height="{{ 186 }}" hint-size="366px,186px"></dc-import></div>
+      </div></div>
+      <div class="owin-hop" style="transform-origin: 240.7px 50%; animation-delay: 1.445s"><div class="owin-flip" style="transform-origin: 240.7px 50%; animation-delay: 1.465s">
+        <div class="owin-face"><dc-import name="O-Digits" value="4,280" only="{{ 3 }}" still="{{ true }}" height="{{ 186 }}" hint-size="366px,186px"></dc-import></div>
+        <div class="owin-face" style="transform: rotateX(180deg)"><dc-import name="O-Digits" value="3,795" only="{{ 3 }}" still="{{ true }}" height="{{ 186 }}" hint-size="366px,186px"></dc-import></div>
+      </div></div>
+      <div class="owin-hop" style="transform-origin: 326.2px 50%; animation-delay: 1.520s"><div class="owin-flip" style="transform-origin: 326.2px 50%; animation-delay: 1.540s">
+        <div class="owin-face"><dc-import name="O-Digits" value="4,280" only="{{ 4 }}" still="{{ true }}" height="{{ 186 }}" hint-size="366px,186px"></dc-import></div>
+        <div class="owin-face" style="transform: rotateX(180deg)"><dc-import name="O-Digits" value="3,795" only="{{ 4 }}" still="{{ true }}" height="{{ 186 }}" hint-size="366px,186px"></dc-import></div>
+      </div></div>
+    </div>
+  </div>
+  <svg viewBox="0 0 390 844" aria-hidden="true" style="position: absolute; inset: 0; width: 390px; height: 844px; pointer-events: none"><g transform="translate(26 236) scale(1.62)"><path class="owin-drop" style="--dx: -51px; --dy: -70px; animation-delay: 2.09s" d="M0 -9C3 -4 5.500 -1 5.500 3A5.500 5.500 0 0 1 -5.500 3C-5.500 -1 -3 -4 0 -9Z"></path></g><g transform="translate(45 236) scale(1.21)"><path class="owin-drop" style="--dx: -73px; --dy: -141px; animation-delay: 2.03s" d="M0 -9C3 -4 5.500 -1 5.500 3A5.500 5.500 0 0 1 -5.500 3C-5.500 -1 -3 -4 0 -9Z"></path></g><g transform="translate(82 236) scale(1.47)"><path class="owin-drop" style="--dx: -39px; --dy: -116px; animation-delay: 2.09s" d="M0 -9C3 -4 5.500 -1 5.500 3A5.500 5.500 0 0 1 -5.500 3C-5.500 -1 -3 -4 0 -9Z"></path></g><g transform="translate(90 236) scale(1.53)"><path class="owin-drop" style="--dx: -32px; --dy: -114px; animation-delay: 2.10s" d="M0 -9C3 -4 5.500 -1 5.500 3A5.500 5.500 0 0 1 -5.500 3C-5.500 -1 -3 -4 0 -9Z"></path></g><g transform="translate(121 236) scale(1.61)"><path class="owin-drop" style="--dx: -31px; --dy: -100px; animation-delay: 2.04s" d="M0 -9C3 -4 5.500 -1 5.500 3A5.500 5.500 0 0 1 -5.500 3C-5.500 -1 -3 -4 0 -9Z"></path></g><g transform="translate(132 236) scale(1.76)"><path class="owin-drop" style="--dx: -12px; --dy: -72px; animation-delay: 2.12s" d="M0 -9C3 -4 5.500 -1 5.500 3A5.500 5.500 0 0 1 -5.500 3C-5.500 -1 -3 -4 0 -9Z"></path></g><g transform="translate(165 236) scale(1.86)"><path class="owin-drop" style="--dx: -2px; --dy: -63px; animation-delay: 2.06s" d="M0 -9C3 -4 5.500 -1 5.500 3A5.500 5.500 0 0 1 -5.500 3C-5.500 -1 -3 -4 0 -9Z"></path></g><g transform="translate(191 236) scale(1.06)"><path class="owin-drop" style="--dx: 8px; --dy: -77px; animation-delay: 2.03s" d="M0 -9C3 -4 5.500 -1 5.500 3A5.500 5.500 0 0 1 -5.500 3C-5.500 -1 -3 -4 0 -9Z"></path></g><g transform="translate(213 236) scale(1.26)"><path class="owin-drop" style="--dx: 6px; --dy: -115px; animation-delay: 2.07s" d="M0 -9C3 -4 5.500 -1 5.500 3A5.500 5.500 0 0 1 -5.500 3C-5.500 -1 -3 -4 0 -9Z"></path></g><g transform="translate(226 236) scale(1.60)"><path class="owin-drop" style="--dx: 7px; --dy: -88px; animation-delay: 2.13s" d="M0 -9C3 -4 5.500 -1 5.500 3A5.500 5.500 0 0 1 -5.500 3C-5.500 -1 -3 -4 0 -9Z"></path></g><g transform="translate(253 236) scale(2.09)"><path class="owin-drop" style="--dx: 20px; --dy: -83px; animation-delay: 2.09s" d="M0 -9C3 -4 5.500 -1 5.500 3A5.500 5.500 0 0 1 -5.500 3C-5.500 -1 -3 -4 0 -9Z"></path></g><g transform="translate(267 236) scale(1.99)"><path class="owin-drop" style="--dx: 23px; --dy: -94px; animation-delay: 2.08s" d="M0 -9C3 -4 5.500 -1 5.500 3A5.500 5.500 0 0 1 -5.500 3C-5.500 -1 -3 -4 0 -9Z"></path></g><g transform="translate(297 236) scale(1.59)"><path class="owin-drop" style="--dx: 27px; --dy: -107px; animation-delay: 2.04s" d="M0 -9C3 -4 5.500 -1 5.500 3A5.500 5.500 0 0 1 -5.500 3C-5.500 -1 -3 -4 0 -9Z"></path></g><g transform="translate(309 236) scale(1.01)"><path class="owin-drop" style="--dx: 67px; --dy: -188px; animation-delay: 2.11s" d="M0 -9C3 -4 5.500 -1 5.500 3A5.500 5.500 0 0 1 -5.500 3C-5.500 -1 -3 -4 0 -9Z"></path></g><g transform="translate(337 236) scale(1.82)"><path class="owin-drop" style="--dx: 33px; --dy: -58px; animation-delay: 2.12s" d="M0 -9C3 -4 5.500 -1 5.500 3A5.500 5.500 0 0 1 -5.500 3C-5.500 -1 -3 -4 0 -9Z"></path></g><g transform="translate(353 236) scale(1.76)"><path class="owin-drop" style="--dx: 47px; --dy: -43px; animation-delay: 2.05s" d="M0 -9C3 -4 5.500 -1 5.500 3A5.500 5.500 0 0 1 -5.500 3C-5.500 -1 -3 -4 0 -9Z"></path></g></svg>
+  <span style="position: absolute; left: 8px; top: 170px; height: 30px; padding: 0 11px; display: flex; align-items: center; gap: 6px; border-radius: 9px; background: #14306f; box-shadow: 0 0 0 2.500px #ffffff; color: #ffffff; font-size: 16px; white-space: nowrap">レート <span class="onum" style="font-size: 23px;">3,795</span><svg viewBox="0 0 12 16" aria-hidden="true" style="width: 11px; height: 15px"><path d="M1 1 11 8 1 15Z" fill="#ffd014"></path></svg></span>
+  <div class="owin-plus" style="position: absolute; right: 6px; top: 160px"><div class="oblock is-red" style="--deep: 6px; height: 46px; padding: 0 14px; border-radius: 14px; transform: rotate(5deg); cursor: default"><span class="onum" style="font-size: 37px; line-height: 40px">+485</span></div></div>
+
+  <!-- 奪ったカード -->
+  <div class="owin-shadow" aria-hidden="true" style="position: absolute; left: 84px; top: 634px; width: 222px; height: 20px; border-radius: 50%; background: rgba(120, 50, 0, .3)"></div>
+  <div class="owin-fall" style="position: absolute; left: 98px; top: 348px; width: 194px; height: 290px"><div style="position: absolute; inset: 0; perspective: 1000px"><div class="owin-turn" style="position: absolute; inset: 0">
+    <div class="owin-side" style="transform: translateZ(1px)"><dc-import name="O-Card" rank="A" width="{{ 194 }}" photo="../blob/005040f5.webp" name-text="ニジマスハンター" hint-size="194px,290px"></dc-import></div>
+    <div class="owin-side" aria-hidden="true" style="transform: rotateY(180deg) translateZ(1px)"><dc-import name="O-Card" rank="A" back="{{ true }}" width="{{ 194 }}" hint-size="194px,290px"></dc-import><span style="position: absolute; left: 42px; top: 82px"><dc-import name="O-Digits" value="A" width="{{ 110 }}" height="{{ 119 }}" hint-size="110px,119px"></dc-import></span></div>
+  </div></div></div>
+  <div class="owin-ubatta" style="position: absolute; left: 74px; top: 526px; width: 242px"><div class="oblock is-red" style="--deep: 8px; height: 58px; border-radius: 18px; transform: rotate(-4deg); cursor: default"><span class="oword" style="font-size: 37px; line-height: 50px; text-shadow: 0 3px 0 #7a0424">奪った！</span></div></div>
+
+  <!-- 相手のランクと、次のランクまで -->
+  <div class="owin-next" style="position: absolute; left: 14px; top: 663px; width: 362px"><div class="oblock" style="--deep: 5px; height: 42px; padding: 0 14px 0 10px; justify-content: space-between; border-radius: 13px; font-size: 15px; white-space: nowrap; cursor: default"><span style="display: flex; align-items: center; gap: 5px"><dc-import name="O-Digits" value="A" width="{{ 25 }}" height="{{ 28 }}" hint-size="25px,28px"></dc-import>ランクに勝った！</span><span style="display: flex; align-items: baseline">Aランクまで あと<span class="onum" style="margin-left: 4px; font-size: 24px; line-height: 34px; color: #f41c46">1,720</span></span></div></div>
+
+  <div style="position: absolute; left: 14px; top: 722px"><dc-import name="O-Exit" hint-size="362px,80px"></dc-import></div>
+</div>
+  <!-- 勝ち！と、匹数 -->
+  <h1 style="position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%)">勝ち！ Aランクのニジマスハンターのカードを奪った！</h1>
+  <svg viewBox="0 0 390 160" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 390px; height: 160px; overflow: visible"><defs><linearGradient id="owin-red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6a86"></stop><stop offset=".5" stop-color="#ff3358"></stop><stop offset="1" stop-color="#e0103a"></stop></linearGradient></defs><g class="owin-kachi"><g transform="translate(206 0) rotate(-3 0 80)" font-family="'LINE Seed JP', 'Hiragino Sans', sans-serif" font-weight="800" font-size="92" text-anchor="middle" stroke-linejoin="round" letter-spacing="2"><text y="112" fill="#7a0424" stroke="#7a0424" stroke-width="16" transform="translate(0 9)">勝ち！</text><text y="112" fill="#7a0424" stroke="#7a0424" stroke-width="16">勝ち！</text><text y="112" fill="#ffffff" stroke="#ffffff" stroke-width="8">勝ち！</text><text y="112" fill="url(#owin-red)" stroke="url(#owin-red)" stroke-width="2.500">勝ち！</text></g></g></svg>
+  <div class="owin-score" style="position: absolute; left: 0; right: 0; top: 128px; display: flex; justify-content: center; pointer-events: none"><div class="oblock" style="--deep: 5px; height: 40px; padding: 0 16px; gap: 10px; border-radius: 13px; font-size: 16px; white-space: nowrap; cursor: default"><span>自分 <span class="onum" style="font-size: 30px; line-height: 32px; color: #f41c46">7</span> 匹</span><span style="color: #6a7ba6">対</span><span>相手 <span class="onum" style="font-size: 26px; line-height: 32px">5</span> 匹</span></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

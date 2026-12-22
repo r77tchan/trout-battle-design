@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ランク（K4）</title>
+<script src="./parts-K4.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@800&display=swap" rel="stylesheet">
+<style>
+body { margin: 0 }
+a { color: inherit; text-decoration: none } a:hover { color: inherit }
+.k4-press { transition: transform .12s ease-out; -webkit-tap-highlight-color: transparent }
+.k4-press:active { transform: scale(.96) }
+/* 下のランクから順に、積み上がる */
+@keyframes k4ranks-in { from { opacity: 0; transform: translateY(40px) scale(.9) } }
+.k4ranks-in { animation: k4ranks-in .5s cubic-bezier(.2, 1.4, .4, 1) both }
+@keyframes k4ranks-bar { from { transform: scaleX(.05) } }
+.k4ranks-bar { transform-origin: 0 50%; animation: k4ranks-bar .9s cubic-bezier(.3, 0, .2, 1) 1s both }
+/* 今のランクの行だけ、まわりの光がゆっくり息をする */
+@keyframes k4ranks-glow { 0%, 100% { opacity: .55 } 50% { opacity: 1 } }
+.k4ranks-glow { animation: k4ranks-glow 2.6s ease-in-out infinite }
+/* 光の帯。上のランクほど、よく走る */
+@keyframes k4ranks-flash { 0% { transform: translateX(-140px) } 30%, 100% { transform: translateX(460px) } }
+.k4ranks-flash { transform: translateX(460px); animation: k4ranks-flash 5s ease-in-out infinite }
+@media (prefers-reduced-motion: reduce) { .k4-press { transition: none } .k4ranks-in, .k4ranks-bar, .k4ranks-glow, .k4ranks-flash { animation: none } }
+</style>
+</helmet>
+<div class="k4-B" style="position: relative; width: 390px; height: 844px; overflow: hidden; background: var(--k4-light-2); color: var(--k4-ink); font-family: 'LINE Seed JP', 'Hiragino Sans', sans-serif; font-weight: 800">
+  <dc-import name="K4-Theme" hint-size="0px,0px"></dc-import>
+  <div style="position: absolute; left: 0; top: 0"><dc-import name="K4-Scene" rank="B" hint-size="390px,844px"></dc-import></div>
+
+  <a class="k4-press" href="K4-2-CardBack.dc.html" style="position: absolute; left: 12px; top: 54px; width: 104px; height: 56px; font-size: 20px">
+    <span style="position: absolute; left: 6px; top: 10px; width: 92px; height: 46px; border-radius: 22px; box-shadow: 0 6px 12px rgba(4,40,120,.38)"></span>
+    <span style="position: absolute; left: 0px; top: 0px"><dc-import name="K4-Slab" w="{{ 104 }}" h="{{ 56 }}" r="{{ 22 }}" b="{{ 1.8 }}" tone="white" hint-size="104px,56px"></dc-import></span>
+    <span style="position: absolute; left: 0; top: 0; width: 104px; height: 56px; display: flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap"><svg aria-hidden="true" width="13" height="20" viewBox="0 0 13 20"><path d="M10 3L3 10l7 7" style="fill: none; stroke: var(--k4-hot); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round"></path></svg>戻る</span>
+  </a>
+  <h1 style="position: absolute; left: 0; top: 62px; width: 390px; margin: 0; text-align: center; font-size: 30px; line-height: 40px; color: #FFFFFF; text-shadow: 0 2px 0 var(--k4-blue-deep), 0 0 12px rgba(4,50,150,.55); pointer-events: none">ランク</h1>
+
+  <ol style="position: absolute; left: 0; top: 0; margin: 0; padding: 0; list-style: none; color: #FFFFFF">
+    <sc-for list="{{ ranks }}" as="r" hint-placeholder-count="5">
+      <li class="k4-{{ r.rank }} k4ranks-in" aria-current="{{ r.current }}" style="position: absolute; left: {{ r.x }}px; top: {{ r.y }}px; width: {{ r.w }}px; height: {{ r.h }}px; animation-delay: {{ r.at }}s">
+        <sc-if value="{{ r.mine }}" hint-placeholder-val="{{ false }}"><div class="k4ranks-glow" style="position: absolute; left: 3px; top: 3px; right: 3px; bottom: 3px; border-radius: 24px; box-shadow: 0 0 0 5px rgba(255,255,255,.95), 0 0 26px 10px rgba(255,255,255,.95)"></div></sc-if>
+        <div style="position: absolute; left: 6px; top: 12px; right: 6px; bottom: 0; border-radius: 24px; box-shadow: 0 8px 14px rgba(4,40,120,.42)"></div>
+        <div style="position: absolute; left: 0; top: 0"><dc-import name="K4-Panel" rank="{{ r.rank }}" w="{{ r.w }}" h="{{ r.h }}" r="{{ 24 }}" hint-size="{{ r.w }}px,{{ r.h }}px"></dc-import></div>
+        <sc-if value="{{ r.flash }}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="position: absolute; left: 3px; top: 3px; right: 3px; bottom: 3px; border-radius: 21px; overflow: hidden"><div class="k4ranks-flash" style="position: absolute; left: 0; top: -20px; width: 90px; height: 170px; background: linear-gradient(105deg, rgba(255,255,255,0) 12%, rgba(255,255,255,.6) 45%, rgba(255,255,255,.6) 55%, rgba(255,255,255,0) 88%); animation-delay: {{ r.flash }}s; animation-duration: {{ r.every }}s"></div></div></sc-if>
+        <div style="position: absolute; left: {{ r.badgeX }}px; top: {{ r.badgeY }}px"><dc-import name="K4-Badge" rank="{{ r.rank }}" size="{{ r.badge }}" hint-size="{{ r.badge }}px,{{ r.badge }}px"></dc-import></div>
+        <div style="position: absolute; left: {{ r.textX }}px; top: {{ r.textY }}px; white-space: nowrap; text-shadow: 0 2px 0 var(--k4-deep), 0 0 5px var(--k4-deep)">
+          <div style="font-size: {{ r.title }}px; line-height: 1.22">{{ r.rank }}ランク</div>
+          <div style="display: flex; align-items: baseline; gap: 6px; font-size: 15px; line-height: {{ r.line }}px">レート<span style="font-size: 20px">{{ r.from }}〜</span></div>
+          <div style="font-size: 18px; line-height: {{ r.line }}px">{{ r.who }}</div>
+        </div>
+        <div style="position: absolute; right: {{ r.cardX }}px; top: {{ r.cardY }}px"><dc-import name="K4-Card" rank="{{ r.rank }}" photo="{{ r.photo }}" who="" w="{{ r.card }}" still="{{ true }}" hint-size="{{ r.card }}px,80px"></dc-import></div>
+        <sc-if value="{{ r.mine }}" hint-placeholder-val="{{ false }}">
+          <div style="position: absolute; left: 18px; right: 18px; top: 89px; display: flex; align-items: baseline; justify-content: space-between; font-size: 15px; line-height: 26px; white-space: nowrap; text-shadow: 0 1.5px 0 var(--k4-deep)"><span>レート<span style="font-size: 22px; margin-left: 5px">4,280</span></span><span>Aランクまで あと<span style="font-size: 22px; margin-left: 5px">1,720</span></span></div>
+          <div style="position: absolute; left: 18px; right: 18px; top: 118px; height: 15px; border-radius: 8px; background: rgba(2,20,90,.6); box-shadow: inset 0 1.5px 3px rgba(0,10,60,.7), 0 1px 0 rgba(255,255,255,.3); overflow: hidden"><div class="k4ranks-bar" style="position: absolute; left: 2px; top: 2px; height: 11px; width: 43%; border-radius: 6px; background: linear-gradient(#fff, var(--k4-sapphire-4) 45%, var(--k4-sapphire-3))"></div></div>
+          <div style="position: absolute; right: 16px; top: -15px; height: 32px; padding: 0 14px; border-radius: 16px; background: linear-gradient(var(--k4-topaz-2), var(--k4-topaz-1) 55%, var(--k4-topaz-0)); box-shadow: 0 0 0 2.5px #FFFFFF, 0 4px 8px rgba(4,40,120,.45); display: flex; align-items: center; font-size: 16px; white-space: nowrap; text-shadow: 0 1.5px 0 var(--k4-topaz-deep)">今のランク</div>
+        </sc-if>
+      </li>
+    </sc-for>
+  </ol>
+
+  <div style="position: absolute; left: 0; top: 686px"><dc-import name="K4-Menu" current="ホーム" hint-size="390px,158px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+// 上のランクほど、行が大きく、章とカードも大きい。at＝出てくる時刻、flash・every＝光の帯が走り始める時刻と間隔（秒）
+const RANKS = [
+  { rank: 'S', from: '10,000', who: 'ミノーのタケ', photo: '../blob/18fce3ee.webp', x: 6, y: 120, w: 378, h: 118, badge: 92, badgeX: 24, badgeY: 13, textY: 17, title: 30, line: 23, card: 60, cardX: 21, cardY: 14, at: 0.62, flash: 1.6, every: 3.6 },
+  { rank: 'A', from: '6,000', who: 'トラウト女子ゆい', photo: '../blob/7827121a.webp', x: 12, y: 246, w: 366, h: 94, badge: 80, badgeX: 26, badgeY: 7, textY: 6, title: 27, line: 24, card: 53, cardX: 14, cardY: 7, at: 0.48, flash: 2.1, every: 6.5 },
+  { rank: 'B', from: '3,000', who: 'スプーンのヒロシ', photo: '../blob/21c628da.webp', x: 12, y: 358, w: 366, h: 145, badge: 74, badgeX: 29, badgeY: 9, textY: 6, title: 26, line: 24, card: 46, cardX: 16, cardY: 19, mine: true, current: 'true', at: 0.34 },
+  { rank: 'C', from: '1,000', who: '日曜アングラー', photo: '../blob/daa31ed5.webp', x: 16, y: 516, w: 358, h: 79, badge: 60, badgeX: 32, badgeY: 9.5, textY: 5, title: 20, line: 21.5, card: 44, cardX: 14, cardY: 6.5, at: 0.2 },
+  { rank: 'D', from: '0', who: 'はじめてのレン', photo: '../blob/1ac70184.webp', x: 16, y: 602, w: 358, h: 79, badge: 60, badgeX: 32, badgeY: 9.5, textY: 5, title: 20, line: 21.5, card: 44, cardX: 14, cardY: 6.5, at: 0.08 },
+];
+class Component extends DCLogic {
+  renderVals() { return { ranks: RANKS.map((r) => ({ ...r, textX: 146 - r.x })) }; } // 字の左を、5行でそろえる
+}
+</script>
+</body>
+</html>

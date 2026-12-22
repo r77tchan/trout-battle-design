@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ランキング（O）</title>
+<script src="./parts-O.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@800&family=Saira+Condensed:wght@900&display=swap" rel="stylesheet">
+<style>
+body { margin: 0 }
+/* 上の棚から順に、水槽が置かれていく。1回だけ */
+@keyframes orank-put { 0% { opacity: 0; transform: translateY(-34px); animation-timing-function: cubic-bezier(.5, 0, .9, .6) } 30% { opacity: 1 } 62% { transform: translateY(0); animation-timing-function: ease-out } 80% { transform: translateY(-5px); animation-timing-function: ease-in } 100% { transform: none } }
+.orank-put { animation: orank-put .42s linear both }
+@media (prefers-reduced-motion: reduce) { .orank-put { animation: none } }
+.orank-list { scrollbar-width: none } .orank-list::-webkit-scrollbar { display: none }
+.orank-tab { margin: 0; padding: 0; border: 0; height: 36px; border-radius: 10px; background: none; -webkit-appearance: none; appearance: none; font: inherit; font-size: 16px; line-height: 36px; text-align: center; color: #102a66; cursor: pointer; -webkit-tap-highlight-color: transparent }
+.orank-tab[aria-pressed="true"] { background: #14306f; color: #ffffff }
+</style>
+</helmet>
+<div class="otext" style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #ffd014; color: #102a66">
+  <dc-import name="O-Scene" floor="{{ 0 }}" hint-size="390px,844px"></dc-import>
+
+  <!-- 棚に並んだ、みんなのレート。上の人ほど、数字が大きい -->
+  <div class="orank-list" style="position: absolute; left: 0; top: 104px; width: 390px; height: 506px; overflow-y: auto; overflow-x: hidden">
+    <ol style="margin: 0; padding: 0 0 40px; list-style: none">
+      <sc-for list="{{ rows }}" as="r" hint-placeholder-count="6">
+        <li style="position: relative; height: {{ r.h }}px">
+          <span class="oshelf"></span>
+          <span class="onum" style="position: absolute; left: 6px; bottom: 11px; width: 38px; text-align: center; font-size: {{ r.big }}px; line-height: {{ r.in }}px">{{ r.place }}</span>
+          <div class="orank-put" style="position: absolute; left: 0; right: 0; top: 0; bottom: 11px; animation-delay: {{ r.wait }}s">
+            <span style="position: absolute; left: 48px; bottom: 4px"><dc-import name="O-Card" mini="{{ true }}" rank="{{ r.rank }}" photo="{{ r.photo }}" name-text="{{ r.name }}" width="{{ r.card }}" hint-size="54px,70px"></dc-import></span>
+            <span style="position: absolute; left: {{ r.textX }}px; bottom: {{ r.nameY }}px; font-size: {{ r.nameSize }}px; line-height: 1.3; white-space: nowrap">{{ r.name }}</span>
+            <span style="position: absolute; left: {{ r.textX }}px; bottom: 5px"><dc-import name="O-Digits" value="{{ r.rate }}" still="{{ true }}" left="{{ true }}" width="{{ r.dw }}" height="{{ r.dh }}" hint-size="190px,50px"></dc-import></span>
+            <span style="position: absolute; right: 12px; bottom: 5px"><dc-import name="O-Digits" value="{{ r.rank }}" width="{{ r.bw }}" height="{{ r.bh }}" hint-size="46px,50px"></dc-import></span>
+          </div>
+        </li>
+      </sc-for>
+    </ol>
+  </div>
+
+  <!-- 見出しと、切り替え -->
+  <h1 style="position: absolute; left: 14px; top: 50px; margin: 0; font-size: 31px; line-height: 46px; white-space: nowrap">ランキング</h1>
+  <div role="group" aria-label="順位の種類" style="position: absolute; left: 196px; top: 50px; width: 182px"><div class="oblock" style="--deep: 5px; height: 48px; padding: 0 3px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-radius: 14px; cursor: default">
+    <button type="button" class="orank-tab" aria-pressed="true">レート</button>
+    <button type="button" class="orank-tab" aria-pressed="false">ポイント</button>
+  </div></div>
+
+  <!-- 自分。いつも、ここに見えている -->
+  <div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 566px; height: 278px; background: linear-gradient(180deg, rgba(255, 208, 20, 0) 0, #ffd014 44px)"></div>
+  <div style="position: absolute; left: 8px; top: 606px; width: 374px"><div class="oblock" style="--side: #7a0424; --deep: 8px; height: 92px; border-radius: 20px; cursor: default; background: #ffffff; box-shadow: 0 8px 0 #7a0424, 0 15px 0 rgba(120, 60, 0, .22), inset 0 0 0 4px #ff3358">
+    <span style="position: absolute; left: 13px; top: 0; line-height: 86px; font-size: 16px; white-space: nowrap"><span class="onum" style="font-size: 40px">12</span>位</span>
+    <span style="position: absolute; left: 76px; top: 9px"><dc-import name="O-Card" mini="{{ true }}" rank="B" width="{{ 50 }}" hint-size="50px,65px"></dc-import></span>
+    <span style="position: absolute; left: 138px; top: 8px; font-size: 18px; line-height: 24px; white-space: nowrap">スプーンのヒロシ</span>
+    <span style="position: absolute; left: 138px; top: 34px"><dc-import name="O-Digits" value="4,280" still="{{ true }}" left="{{ true }}" width="{{ 160 }}" height="{{ 42 }}" hint-size="160px,42px"></dc-import></span>
+    <span style="position: absolute; right: 13px; top: 28px"><dc-import name="O-Digits" value="B" width="{{ 40 }}" height="{{ 46 }}" hint-size="40px,46px"></dc-import></span>
+  </div></div>
+
+  <div style="position: absolute; left: 14px; top: 722px"><dc-import name="O-Exit" hint-size="362px,80px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const LIST = [
+  ['ミノーのタケ', '12,840', 'S', '../blob/18fce3ee.webp'], ['クランク名人', '10,950', 'S', '../blob/e913056a.webp'], ['大物ねらい', '8,720', 'A', '../blob/22ba9908.webp'],
+  ['朝イチ一番', '7,410', 'A', '../blob/fd7748e5.webp'], ['トラウト女子ゆい', '6,630', 'A', '../blob/7827121a.webp'], ['池のヌシ', '5,160', 'B', '../blob/bb0d810c.webp'],
+];
+// 棚の高さ（h）と、数字の高さ（dh）。1位だけ、もう一回り大きい
+const SIZE = { 1: { h: 110, big: 50, card: 66, nameSize: 20, dh: 62, bw: 50, bh: 60 }, S: { h: 98, big: 44, card: 58, nameSize: 19, dh: 52, bw: 44, bh: 52 }, A: { h: 86, big: 38, card: 50, nameSize: 18, dh: 42, bw: 37, bh: 43 }, B: { h: 78, big: 34, card: 44, nameSize: 18, dh: 36, bw: 32, bh: 37 } };
+const ROWS = LIST.map(([name, rate, rank, photo], i) => { const z = SIZE[i ? rank : 1], textX = 48 + z.card + 12; return { ...z, name, rate, rank, photo, place: i + 1, in: z.h - 14, textX, nameY: z.dh + 10, dw: 390 - textX - z.bw - 26, wait: .05 + i * .08 }; });
+class Component extends DCLogic { renderVals() { return { rows: ROWS }; } }
+</script>
+</body>
+</html>

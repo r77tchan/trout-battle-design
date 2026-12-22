@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ランキング（K3）</title>
+<script src="./parts-K3.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+1:wght@900&family=Rubik:ital,wght@1,900&display=swap" rel="stylesheet">
+<style>
+body { margin: 0 }
+a { color: inherit } a:hover { color: inherit }
+.k3ranking-list { scrollbar-width: none } .k3ranking-list::-webkit-scrollbar { display: none }
+/* 行が、背景の帯と同じ向きから、上から順に滑りこむ（1回だけ） */
+.k3ranking-row { animation: k3ranking-in .46s cubic-bezier(.2, .9, .3, 1.15) backwards }
+@keyframes k3ranking-in { from { transform: translate(400px, -40px) } }
+.k3ranking-me { animation: k3ranking-up .5s cubic-bezier(.2, .9, .3, 1.35) .62s backwards }
+@keyframes k3ranking-up { from { transform: translateY(300px) } }
+@media (prefers-reduced-motion: reduce) { .k3ranking-row, .k3ranking-me { animation: none } }
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; font-family: 'M PLUS 1', sans-serif; font-weight: 900; color: #0A1745">
+  <div style="position: absolute; left: 0; top: 0"><dc-import name="K3-Scene" hint-size="390px,844px"></dc-import></div>
+  <!-- 釣り糸 -->
+  <svg aria-hidden="true" width="390" height="844" viewBox="0 0 390 844" style="position: absolute; left: 0; top: 0; display: block">
+    <path d="M-10 636C36 712 126 700 188 675" fill="none" stroke="#0A1745" stroke-width="7.500"></path>
+    <path d="M-10 636C36 712 126 700 188 675" fill="none" stroke="#fff" stroke-width="3"></path>
+  </svg>
+
+  <!-- 順位の一覧（縦に流れる） -->
+  <div class="k3ranking-list" style="position: absolute; left: 0; top: 116px; width: 390px; height: 496px; overflow-y: auto; overflow-x: hidden; box-sizing: border-box; padding: 12px 14px 74px">
+    <div style="display: flex; flex-direction: column; gap: 14px">
+      <sc-for list="{{ rows }}" as="r" hint-placeholder-count="6">
+        <div class="k3ranking-row" style="position: relative; height: {{ r.h }}px; flex: none; animation-delay: {{ r.delay }}">
+          <dc-import name="K3-Plate" w="{{ 362 }}" h="{{ r.h }}" tone="white" rank="{{ r.rank }}" end="{{ 50 }}" room="0" hint-size="362px,70px"></dc-import>
+          <div style="position: absolute; left: 0; top: 0; width: 54px; height: {{ r.h }}px; display: flex; align-items: center; justify-content: center; font-family: Rubik, sans-serif; font-style: italic; font-size: {{ r.placeSize }}; line-height: 1; color: #FFFFFF; -webkit-text-stroke: 7px #0A1745; paint-order: stroke fill">{{ r.place }}</div>
+          <div style="position: absolute; left: 62px; top: 50%; width: {{ r.cardW }}px; height: {{ r.cardH }}px; transform: translateY(-50%) rotate(-3deg)"><div style="width: 328px; transform: scale({{ r.scale }}); transform-origin: 0 0"><dc-import name="K3-Card" rank="{{ r.rank }}" person="{{ r.person }}" photo="{{ r.photo }}" fins="{{ false }}" shine="{{ false }}" room="0" hint-size="328px,503px"></dc-import></div></div>
+          <div style="position: absolute; left: {{ r.textX }}px; top: 0; height: {{ r.h }}px; display: flex; flex-direction: column; justify-content: center; gap: 7px; line-height: 1; white-space: nowrap">
+            <span style="font-size: {{ r.nameSize }}">{{ r.person }}</span>
+            <span style="display: flex; align-items: baseline; gap: 6px"><span style="font-size: 14px; color: #33488A">レート</span><span style="font-family: Rubik, sans-serif; font-style: italic; font-size: {{ r.rateSize }}; letter-spacing: -.4px">{{ r.rating }}</span></span>
+          </div>
+          <div style="position: absolute; right: {{ r.badgeX }}px; top: 50%; transform: translateY(-50%)"><dc-import name="K3-Badge" rank="{{ r.rank }}" size="{{ r.badge }}" room="0" hint-size="52px,52px"></dc-import></div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <!-- 見出しと、切り替え -->
+  <div style="position: absolute; left: 18px; top: 62px; height: 52px; display: flex; align-items: center; font-size: 31px; line-height: 1; white-space: nowrap; color: #FFFFFF; -webkit-text-stroke: 8px #0A1745; paint-order: stroke fill; transform: skewX(-7deg)">ランキング</div>
+  <button type="button" class="k3key k3key-on" aria-pressed="true" style="position: absolute; left: 194px; top: 60px; width: 84px; height: 56px">
+    <dc-import name="K3-Key" room="0" w="{{ 84 }}" h="{{ 50 }}" tone="yellow" hint-size="84px,50px"></dc-import>
+    <span class="k3key-cap" style="position: absolute; left: 0; top: 0; width: 84px; height: 50px; display: flex; align-items: center; justify-content: center; font-size: 19px; line-height: 1; white-space: nowrap">レート</span>
+  </button>
+  <button type="button" class="k3key" aria-pressed="false" style="position: absolute; left: 285px; top: 60px; width: 92px; height: 56px">
+    <dc-import name="K3-Key" room="0" w="{{ 92 }}" h="{{ 50 }}" tone="white" hint-size="92px,50px"></dc-import>
+    <span class="k3key-cap" style="position: absolute; left: 0; top: 0; width: 92px; height: 50px; display: flex; align-items: center; justify-content: center; font-size: 19px; line-height: 1; white-space: nowrap">ポイント</span>
+  </button>
+
+  <!-- 自分の行（いつも見えている） -->
+  <div class="k3ranking-me" style="position: absolute; left: 8px; top: 566px; width: 374px; height: 76px">
+    <dc-import name="K3-Plate" w="{{ 374 }}" h="{{ 76 }}" tone="yellow" rank="B" end="{{ 60 }}" room="0" hint-size="374px,76px"></dc-import>
+    <div style="position: absolute; left: 0; top: 0; width: 64px; height: 76px; display: flex; align-items: baseline; justify-content: center; padding-top: 23px; box-sizing: border-box; line-height: 1; white-space: nowrap; color: #FFFFFF; -webkit-text-stroke: 7px #0A1745; paint-order: stroke fill"><span style="font-family: Rubik, sans-serif; font-style: italic; font-size: 28px">12</span><span style="font-size: 16px">位</span></div>
+    <div style="position: absolute; left: 72px; top: 50%; width: 56px; height: 86px; transform: translateY(-50%) rotate(-3deg)"><div style="width: 328px; transform: scale(.17); transform-origin: 0 0"><dc-import name="K3-Card" rank="B" fins="{{ false }}" shine="{{ false }}" room="0" hint-size="328px,503px"></dc-import></div></div>
+    <div style="position: absolute; left: 138px; top: 0; height: 76px; display: flex; flex-direction: column; justify-content: center; gap: 7px; line-height: 1; white-space: nowrap">
+      <span style="font-size: 20px">スプーンのヒロシ</span>
+      <span style="display: flex; align-items: baseline; gap: 6px"><span style="font-size: 15px">レート</span><span style="font-family: Rubik, sans-serif; font-style: italic; font-size: 25px; letter-spacing: -.4px">4,280</span></span>
+    </div>
+    <div style="position: absolute; right: 14px; top: 12px"><dc-import name="K3-Badge" rank="B" size="{{ 52 }}" room="0" hint-size="52px,52px"></dc-import></div>
+  </div>
+
+  <div style="position: absolute; left: 0; top: 656px; pointer-events: none"><dc-import name="K3-Menu" current="rank" hint-size="390px,188px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+// [名前, レート, ランク, 写真]。1位だけ、行がひとまわり大きい
+const LIST = [
+  ['ミノーのタケ', '12,840', 'S', '../blob/18fce3ee.webp'],
+  ['クランク名人', '10,950', 'S', '../blob/e913056a.webp'],
+  ['大物ねらい', '8,720', 'A', '../blob/22ba9908.webp'],
+  ['朝イチ一番', '7,410', 'A', '../blob/fd7748e5.webp'],
+  ['トラウト女子ゆい', '6,630', 'A', '../blob/7827121a.webp'],
+  ['池のヌシ', '5,160', 'B', '../blob/bb0d810c.webp'],
+];
+
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      rows: LIST.map(([person, rating, rank, photo], i) => {
+        const top = i === 0, scale = top ? .186 : .152;
+        return {
+          person, rating, rank, photo, place: i + 1, h: top ? 86 : 66, delay: (.08 + i * .08).toFixed(2) + 's',
+          placeSize: top ? '46px' : '33px', scale, cardW: Math.round(328 * scale), cardH: Math.round(503 * scale), textX: top ? 130 : 121,
+          nameSize: top ? '22px' : '19px', rateSize: top ? '26px' : '24px', badge: top ? 58 : 48, badgeX: top ? 14 : 20,
+        };
+      }),
+    };
+  }
+}
+</script>
+</body>
+</html>

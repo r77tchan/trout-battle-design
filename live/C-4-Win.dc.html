@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>勝ちの結果（C）</title>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Shippori+Mincho+B1:wght@800&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
+<style>
+body { margin: 0; background: #020a12 }
+a { color: inherit; text-decoration: none } a:hover { color: inherit }
+button { font: inherit; color: inherit }
+.c-deep { background-image: url(../blob/13f60d03.webp); background-size: cover; background-position: center top }
+.c-holo { background-image: url(../blob/d78ff15d.webp); background-size: 240% 240%; background-position: 30% 30% }
+.c-m-bronze { background: linear-gradient(135deg, #4e2712 0%, #9a5631 15%, #f0b48a 29%, #b0663a 43%, #5f3118 58%, #c47c50 75%, #f6c49a 86%, #6a3519 100%) }
+.c-m-silver { background: linear-gradient(135deg, #3f4851 0%, #8a96a1 15%, #e9eef2 29%, #7a8692 43%, #434d57 58%, #aeb8c1 75%, #eef2f5 86%, #525c66 100%) }
+.c-m-gold { background: linear-gradient(135deg, #5e3c0c 0%, #c08d33 15%, #fff2b8 29%, #e2b24c 42%, #85581a 58%, #ebc664 75%, #fff6cc 85%, #7a5014 100%) }
+.c-m-plat { background: linear-gradient(135deg, #c3d8e8 0%, #f4fbff 14%, #ffffff 26%, #d8ecf8 38%, #ffffff 52%, #c6dcec 64%, #ffffff 80%, #e6f4fc 90%, #b8d0e2 100%) }
+.c-m-cosmo { background: linear-gradient(135deg, #8f7cf0 0%, #ffffff 18%, #7fb6f2 34%, #ffe1f7 50%, #9a86f2 66%, #ffffff 82%, #8aa6f0 100%) }
+.c-btn-gold { background: linear-gradient(180deg, #fff4c4 0%, #f5d77c 22%, #e2b14a 55%, #c58f2e 100%) }
+
+@keyframes c-glint { 0%, 62% { transform: translateX(-150%) skewX(-12deg) } 88%, 100% { transform: translateX(300%) skewX(-12deg) } }
+@keyframes c-float { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-6px) } }
+@keyframes c-twinkle { 0%, 100% { opacity: 1; transform: scale(1) } 50% { opacity: .35; transform: scale(.7) } }
+@keyframes c-breathe { 0%, 100% { opacity: 1 } 50% { opacity: .7 } }
+@keyframes c-rise { 0%, 100% { transform: translate(0, 0) } 50% { transform: translate(3px, -14px) } }
+@keyframes c-swim { 0%, 100% { transform: translateX(0) } 50% { transform: translateX(-18px) } }
+@keyframes c-spin { from { transform: rotate(0deg) } to { transform: rotate(360deg) } }
+
+@keyframes c-pop { 0% { transform: scale(.6) rotate(-4deg); opacity: 0 } 60% { transform: scale(1.08) rotate(-4deg); opacity: 1 } 100% { transform: scale(1) rotate(-4deg); opacity: 1 } }
+@keyframes c-rise-in { 0% { transform: translateY(24px); opacity: 0 } 100% { transform: translateY(0); opacity: 1 } }
+@keyframes c-spin-r { from { transform: rotate(0deg) } to { transform: rotate(-360deg) } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important }
+}
+</style>
+</helmet>
+
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #020a12; font-family: 'Zen Kaku Gothic New', sans-serif; color: #F7F3EA">
+<div class="c-deep" style="position: absolute; inset: 0"></div>
+<div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(2,10,18,0) 30%, rgba(1,6,12,.7) 80%, rgba(1,5,10,.9) 100%)"></div>
+<div style="position: absolute; left: -105px; top: 96px; width: 600px; height: 600px; background: radial-gradient(closest-side, rgba(255,246,214,.55), rgba(255,220,140,.25) 35%, rgba(255,200,110,.08) 65%, rgba(255,200,110,0))"></div>
+<div class="c-holo" style="position: absolute; left: 40px; top: 206px; width: 310px; height: 380px; border-radius: 50%; opacity: .42; filter: blur(34px)"></div>
+<svg width="620" height="620" viewBox="0 0 620 620" style="position: absolute; left: -115px; top: 86px; animation: c-spin 140s linear infinite;"><defs><radialGradient id="cwr1" cx="310" cy="310" r="310" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="rgb(255,228,160)" stop-opacity="0.37"/><stop offset=".35" stop-color="rgb(255,228,160)" stop-opacity="0.17"/><stop offset="1" stop-color="rgb(255,228,160)" stop-opacity="0"/></radialGradient></defs><path d="M310 310 L619.6 293.8 L619.6 326.2 Z M310 310 L609.4 390.2 L599.4 421.1 Z M310 310 L570.0 478.8 L550.9 505.1 Z M310 310 L505.1 550.9 L478.8 570.0 Z M310 310 L421.1 599.4 L390.2 609.4 Z M310 310 L326.2 619.6 L293.8 619.6 Z M310 310 L229.8 609.4 L198.9 599.4 Z M310 310 L141.2 570.0 L114.9 550.9 Z M310 310 L69.1 505.1 L50.0 478.8 Z M310 310 L20.6 421.1 L10.6 390.2 Z M310 310 L0.4 326.2 L0.4 293.8 Z M310 310 L10.6 229.8 L20.6 198.9 Z M310 310 L50.0 141.2 L69.1 114.9 Z M310 310 L114.9 69.1 L141.2 50.0 Z M310 310 L198.9 20.6 L229.8 10.6 Z M310 310 L293.8 0.4 L326.2 0.4 Z M310 310 L390.2 10.6 L421.1 20.6 Z M310 310 L478.8 50.0 L505.1 69.1 Z M310 310 L550.9 114.9 L570.0 141.2 Z M310 310 L599.4 198.9 L609.4 229.8 Z" fill="url(#cwr1)"/></svg>
+<svg data-k="pink" width="600" height="600" viewBox="0 0 600 600" style="position: absolute; transform: rotate(6deg); left: -105px; top: 96px; "><defs><radialGradient id="cwr2" cx="300" cy="300" r="300" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="rgb(255,170,230)" stop-opacity="0.26"/><stop offset=".35" stop-color="rgb(255,170,230)" stop-opacity="0.12"/><stop offset="1" stop-color="rgb(255,170,230)" stop-opacity="0"/></radialGradient></defs><path d="M300 300 L599.9 292.1 L599.9 307.9 Z M300 300 L587.6 385.2 L582.8 400.1 Z M300 300 L547.2 469.9 L538.0 482.6 Z M300 300 L482.6 538.0 L469.9 547.2 Z M300 300 L400.1 582.8 L385.2 587.6 Z M300 300 L307.9 599.9 L292.1 599.9 Z M300 300 L214.8 587.6 L199.9 582.8 Z M300 300 L130.1 547.2 L117.4 538.0 Z M300 300 L62.0 482.6 L52.8 469.9 Z M300 300 L17.2 400.1 L12.4 385.2 Z M300 300 L0.1 307.9 L0.1 292.1 Z M300 300 L12.4 214.8 L17.2 199.9 Z M300 300 L52.8 130.1 L62.0 117.4 Z M300 300 L117.4 62.0 L130.1 52.8 Z M300 300 L199.9 17.2 L214.8 12.4 Z M300 300 L292.1 0.1 L307.9 0.1 Z M300 300 L385.2 12.4 L400.1 17.2 Z M300 300 L469.9 52.8 L482.6 62.0 Z M300 300 L538.0 117.4 L547.2 130.1 Z M300 300 L582.8 199.9 L587.6 214.8 Z" fill="url(#cwr2)"/></svg>
+<svg width="600" height="600" viewBox="0 0 600 600" style="position: absolute; transform: rotate(12deg); left: -105px; top: 96px; "><defs><radialGradient id="cwr3" cx="300" cy="300" r="300" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="rgb(140,230,255)" stop-opacity="0.26"/><stop offset=".35" stop-color="rgb(140,230,255)" stop-opacity="0.12"/><stop offset="1" stop-color="rgb(140,230,255)" stop-opacity="0"/></radialGradient></defs><path d="M300 300 L599.9 292.1 L599.9 307.9 Z M300 300 L587.6 385.2 L582.8 400.1 Z M300 300 L547.2 469.9 L538.0 482.6 Z M300 300 L482.6 538.0 L469.9 547.2 Z M300 300 L400.1 582.8 L385.2 587.6 Z M300 300 L307.9 599.9 L292.1 599.9 Z M300 300 L214.8 587.6 L199.9 582.8 Z M300 300 L130.1 547.2 L117.4 538.0 Z M300 300 L62.0 482.6 L52.8 469.9 Z M300 300 L17.2 400.1 L12.4 385.2 Z M300 300 L0.1 307.9 L0.1 292.1 Z M300 300 L12.4 214.8 L17.2 199.9 Z M300 300 L52.8 130.1 L62.0 117.4 Z M300 300 L117.4 62.0 L130.1 52.8 Z M300 300 L199.9 17.2 L214.8 12.4 Z M300 300 L292.1 0.1 L307.9 0.1 Z M300 300 L385.2 12.4 L400.1 17.2 Z M300 300 L469.9 52.8 L482.6 62.0 Z M300 300 L538.0 117.4 L547.2 130.1 Z M300 300 L582.8 199.9 L587.6 214.8 Z" fill="url(#cwr3)"/></svg>
+<div style="position: absolute; left: 0; right: 0; top: 58px; display: flex; flex-direction: column; align-items: center">
+  <div style="display: flex; align-items: center; gap: 12px">
+    <div style="width: 44px; height: 1px; background: linear-gradient(90deg, rgba(243,212,126,0), #F3D47E)"></div>
+    <div style="font-family: Cinzel, serif; font-weight: 700; font-size: 14px; letter-spacing: .5em; padding-left: .5em; color: #F3D47E">WIN</div>
+    <div style="width: 44px; height: 1px; background: linear-gradient(90deg, #F3D47E, rgba(243,212,126,0))"></div>
+  </div>
+  <div style="margin-top: 2px; font-family: 'Shippori Mincho B1', serif; font-weight: 800; font-size: 68px; line-height: 1.05; color: #FFE9A8; background: linear-gradient(180deg, #FFFBEA 0%, #FFE49A 45%, #E8B54E 70%, #FFE6A0 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 18px rgba(255,210,110,.55)) drop-shadow(0 3px 0 rgba(90,56,8,.9))">勝ち！</div>
+</div>
+<div style="position: absolute; left: 30px; right: 30px; top: 158px; display: flex; align-items: center; justify-content: center; gap: 22px">
+  <div style="display: flex; align-items: baseline; gap: 6px">
+    <div style="font-weight: 900; font-size: 20px; color: #F3D47E">自分</div>
+    <div style="font-family: Cinzel, serif; font-weight: 700; font-size: 44px; line-height: 1; color: #ffffff">7</div>
+    <div style="font-weight: 700; font-size: 20px; color: #ffffff">匹</div>
+  </div>
+  <div style="width: 1px; height: 34px; background: rgba(243,212,126,.5)"></div>
+  <div style="display: flex; align-items: baseline; gap: 6px">
+    <div style="font-weight: 700; font-size: 20px; color: #D9E7EA">相手</div>
+    <div style="font-family: Cinzel, serif; font-weight: 700; font-size: 44px; line-height: 1; color: #D9E7EA">5</div>
+    <div style="font-weight: 700; font-size: 20px; color: #D9E7EA">匹</div>
+  </div>
+</div>
+<div style="position: absolute; left: 89px; top: 246px; width: 212px; height: 297px; animation: c-rise-in .7s cubic-bezier(.2,.8,.2,1) both">
+  <div style="transform: perspective(1100px) rotateY(9deg) rotateX(4deg) rotateZ(2deg)">
+<div style="position: relative; width: 212px; height: 296.8px">
+<div style="position: absolute; left: -74px; right: -74px; top: -65px; bottom: -65px; background: radial-gradient(closest-side, rgba(170,228,255,.55), rgba(0,0,0,0)); pointer-events: none"></div>
+<div style="position: absolute; inset: 0; border-radius: 14.1px; transform: translate(3.1px, 5.3px); background: #5a7186; box-shadow: 0 16px 35px rgba(0,0,0,.65)"></div>
+<div class="c-m-plat" style="position: absolute; inset: 0; border-radius: 14.1px; overflow: hidden; box-shadow: inset 0 1px 0 rgba(255,255,255,.85), inset 0 -1px 0 rgba(0,0,0,.35), inset 0 0 0 1px rgba(0,0,0,.3)">
+<div class="c-holo" style="position: absolute; inset: 0; opacity: .2"></div>
+<div style="position: absolute; inset: 0; background: repeating-linear-gradient(45deg, rgba(255,255,255,.10) 0 1px, rgba(0,0,0,0) 1px 3px)"></div>
+<div style="position: absolute; inset: 4.4px; border-radius: 10.6px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.32), 0 0 0 1px rgba(255,255,255,.5)"></div>
+<div style="position: absolute; left: 0; right: 0; top: 0.9px; height: 19.4px; display: flex; align-items: center; justify-content: center; gap: 5.3px"><svg width="4.4" height="6.2" viewBox="0 0 9 12" style="display:block"><path d="M4.5 0 L9 6 L4.5 12 L0 6 Z" fill="rgba(38,62,84,.72)"/></svg><div style="font-family: Cinzel, serif; font-weight: 700; font-size: 7.5px; line-height: 1; letter-spacing: .34em; padding-left: .34em; color: rgba(38,62,84,.72); text-shadow: 0 1px 0 rgba(255,255,255,.55)">TROUT BATTLE</div><svg width="4.4" height="6.2" viewBox="0 0 9 12" style="display:block"><path d="M4.5 0 L9 6 L4.5 12 L0 6 Z" fill="rgba(38,62,84,.72)"/></svg></div>
+</div>
+<div style="position: absolute; left: 9.7px; right: 9.7px; top: 19.4px; height: 219.1px; border-radius: 6.2px; overflow: hidden; background: #000; box-shadow: 0 0 0 1.3px #3a5266, 0 0 0 2.6px rgba(255,255,255,.9)">
+<img src="../blob/005040f5.webp" alt="" style="display: block; width: 100%; height: 100%; object-fit: cover">
+<div style="position: absolute; inset: 0; box-shadow: inset 0 2px 9px rgba(0,0,0,.6)"></div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 53px; background: linear-gradient(rgba(0,0,0,0), rgba(0,0,0,.45))"></div>
+</div>
+<div style="position: absolute; left: 9.7px; right: 9.7px; top: 244.7px; height: 42.4px; border-radius: 6.2px; background: linear-gradient(180deg, #14232f, #081118); box-shadow: inset 0 2px 6px rgba(0,0,0,.75), 0 0 0 1.3px #3a5266, 0 0 0 2.6px rgba(255,255,255,.9); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 3.5px; padding-left: 56.5px; box-sizing: border-box">
+<div style="font-family: 'Zen Kaku Gothic New', sans-serif; font-weight: 900; font-size: 16px; line-height: 1; color: #ffffff; letter-spacing: .02em; white-space: nowrap">ニジマスハンター</div>
+<div style="display: flex; gap: 4.4px; align-items: center"><div style="display:flex; gap:2.6px; align-items:center"><svg width="7.9" height="10.5" viewBox="0 0 9 12" style="display:block"><path d="M4.5 0 L9 6 L4.5 12 L0 6 Z" fill="#E4F6FF"/></svg><svg width="7.9" height="10.5" viewBox="0 0 9 12" style="display:block"><path d="M4.5 0 L9 6 L4.5 12 L0 6 Z" fill="#E4F6FF"/></svg><svg width="7.9" height="10.5" viewBox="0 0 9 12" style="display:block"><path d="M4.5 0 L9 6 L4.5 12 L0 6 Z" fill="#E4F6FF"/></svg><svg width="7.9" height="10.5" viewBox="0 0 9 12" style="display:block"><path d="M4.5 0 L9 6 L4.5 12 L0 6 Z" fill="#E4F6FF"/></svg><svg width="7.9" height="10.5" viewBox="0 0 9 12" style="display:block"><path d="M4.5 0 L9 6 L4.5 12 L0 6 Z" fill="rgba(255,255,255,.16)"/></svg></div><div style="font-family: Cinzel, serif; font-weight: 700; font-size: 8.4px; line-height: 1; letter-spacing: .18em; color: #E4F6FF">RANK A</div></div>
+</div>
+<div style="position: absolute; left: -6.2px; top: 217.3px; width: 65.4px; height: 65.4px"><svg width="65.4" height="65.4" viewBox="0 0 64 64" style="display:block; overflow: visible; filter: drop-shadow(0 3px 4px rgba(0,0,0,.6));"><defs><linearGradient id="cwc-plat" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".42" stop-color="#d6ecfb"/><stop offset=".58" stop-color="#8fb3cf"/><stop offset="1" stop-color="#d6ecfb"/></linearGradient><linearGradient id="cwc-plati" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#37648c"/><stop offset="1" stop-color="#182c3d"/></linearGradient><linearGradient id="cwc-platt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#d6ecfb"/><stop offset="1" stop-color="#ffffff"/></linearGradient></defs><path d="M12 20 L-4 7 L0 19 L-7 23 L4 28 L12 30 Z" fill="url(#cwc-plat)" stroke="#2c5070" stroke-width="1.3" stroke-linejoin="round"/><path d="M52 20 L68 7 L64 19 L71 23 L60 28 L52 30 Z" fill="url(#cwc-plat)" stroke="#2c5070" stroke-width="1.3" stroke-linejoin="round"/><path d="M13 26 L1 20 L5 30 L-1 38 L13 42 Z" fill="url(#cwc-plat)" stroke="#2c5070" stroke-width="1.3" stroke-linejoin="round"/><path d="M51 26 L63 20 L59 30 L65 38 L51 42 Z" fill="url(#cwc-plat)" stroke="#2c5070" stroke-width="1.3" stroke-linejoin="round"/><path d="M21.5 10 L23.5 -0.5 L28.3 5.5 L32 -3.5 L35.7 5.5 L40.5 -0.5 L42.5 10 Z" fill="url(#cwc-plat)" stroke="#2c5070" stroke-width="1.3" stroke-linejoin="round"/><path d="M32 6 L54 18.5 L54 45.5 L32 58 L10 45.5 L10 18.5 Z" fill="url(#cwc-plat)" stroke="#2c5070" stroke-width="1.5" stroke-linejoin="round"/><path d="M32 8.6 L51.8 19.8" stroke="#ffffff" stroke-opacity=".7" stroke-width="1.2" fill="none"/><path d="M32 11.5 L49.3 21.5 L49.3 42.5 L32 52.5 L14.7 42.5 L14.7 21.5 Z" fill="url(#cwc-plati)"/><text x="32" y="33.2" text-anchor="middle" dominant-baseline="central" font-family="Cinzel, serif" font-weight="900" font-size="32" fill="url(#cwc-platt)" stroke="#1a3043" stroke-width="1" paint-order="stroke">A</text></svg></div>
+<div style="position: absolute; inset: 0; border-radius: 14.1px; background: linear-gradient(115deg, rgba(255,255,255,0) 26%, rgba(255,255,255,.26) 37%, rgba(255,255,255,0) 47%, rgba(255,255,255,0) 60%, rgba(255,255,255,.09) 66%, rgba(255,255,255,0) 72%); pointer-events: none"></div>
+<div style="position: absolute; inset: 0; border-radius: 14.1px; overflow: hidden; pointer-events: none"><div style="position: absolute; top: -20%; bottom: -20%; width: 40%; left: 0; background: linear-gradient(105deg, rgba(255,255,255,0), rgba(255,255,255,.55), rgba(255,255,255,0)); animation: c-glint 5.5s ease-in-out infinite; transform: translateX(-150%) skewX(-12deg)"></div></div>
+</div>
+  </div>
+</div>
+<div style="position: absolute; left: 0; right: 0; top: 216px; display: flex; justify-content: center">
+  <div style="position: relative; transform: rotate(-4deg); animation: c-pop .6s .35s cubic-bezier(.2,.8,.2,1) both">
+    <svg width="236" height="58" viewBox="0 0 236 58" style="position: absolute; left: -18px; top: 6px">
+      <path d="M0 10 L26 10 L26 52 L0 52 L9 31 Z" fill="#8E2314"/>
+      <path d="M236 10 L210 10 L210 52 L236 52 L227 31 Z" fill="#8E2314"/>
+      <path d="M18 52 L26 58 L26 52 Z" fill="#5E150B"/>
+      <path d="M218 52 L210 58 L210 52 Z" fill="#5E150B"/>
+    </svg>
+    <div style="position: relative; width: 200px; height: 52px; display: flex; align-items: center; justify-content: center; gap: 8px; background: linear-gradient(180deg, #F0573A 0%, #D63E25 55%, #B32E1A 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.35), inset 0 -2px 0 rgba(90,20,8,.4), 0 8px 18px rgba(0,0,0,.45); border-radius: 3px">
+      <div style="position: absolute; inset: 4px; border: 1px solid rgba(255,220,190,.45); border-radius: 2px"></div>
+      <div style="font-weight: 900; font-size: 30px; line-height: 1; color: #ffffff; letter-spacing: .06em; text-shadow: 0 2px 0 rgba(110,24,10,.6)">奪った！</div>
+    </div>
+  </div>
+</div>
+<svg width="20" height="20" viewBox="0 0 20 20" style="position: absolute; left: 64px; top: 276px; opacity: 1; animation: c-twinkle 3.2s ease-in-out 0s infinite"><path d="M10 0 C10.8 6.5 13.5 9.2 20 10 C13.5 10.8 10.8 13.5 10 20 C9.2 13.5 6.5 10.8 0 10 C6.5 9.2 9.2 6.5 10 0 Z" fill="#fff6d8"/></svg>
+<svg width="14" height="14" viewBox="0 0 20 20" style="position: absolute; left: 312px; top: 336px; opacity: 1; animation: c-twinkle 3.2s ease-in-out 0.8s infinite"><path d="M10 0 C10.8 6.5 13.5 9.2 20 10 C13.5 10.8 10.8 13.5 10 20 C9.2 13.5 6.5 10.8 0 10 C6.5 9.2 9.2 6.5 10 0 Z" fill="#ffffff"/></svg>
+<svg width="18" height="18" viewBox="0 0 20 20" style="position: absolute; left: 300px; top: 516px; opacity: 1; animation: c-twinkle 3.2s ease-in-out 1.6s infinite"><path d="M10 0 C10.8 6.5 13.5 9.2 20 10 C13.5 10.8 10.8 13.5 10 20 C9.2 13.5 6.5 10.8 0 10 C6.5 9.2 9.2 6.5 10 0 Z" fill="#fff6d8"/></svg>
+<svg width="11" height="11" viewBox="0 0 20 20" style="position: absolute; left: 54px; top: 466px; opacity: 1; animation: c-twinkle 3.2s ease-in-out 2.2s infinite"><path d="M10 0 C10.8 6.5 13.5 9.2 20 10 C13.5 10.8 10.8 13.5 10 20 C9.2 13.5 6.5 10.8 0 10 C6.5 9.2 9.2 6.5 10 0 Z" fill="#e8fbff"/></svg>
+<svg width="9" height="9" viewBox="0 0 20 20" style="position: absolute; left: 338px; top: 246px; opacity: 1; animation: c-twinkle 3.2s ease-in-out 1.2s infinite"><path d="M10 0 C10.8 6.5 13.5 9.2 20 10 C13.5 10.8 10.8 13.5 10 20 C9.2 13.5 6.5 10.8 0 10 C6.5 9.2 9.2 6.5 10 0 Z" fill="#ffe6f6"/></svg>
+<div style="position: absolute; left: 20px; right: 20px; top: 553px; border-radius: 20px; padding: 12px 16px 12px; box-sizing: border-box; background: linear-gradient(180deg, rgba(14,36,48,.88), rgba(6,18,26,.94)); box-shadow: inset 0 0 0 1px rgba(243,212,126,.45), inset 0 1px 0 rgba(255,255,255,.10), 0 10px 22px rgba(0,0,0,.4)">
+  <div style="display: flex; align-items: center; gap: 10px">
+    <div style="font-weight: 700; font-size: 20px; color: #D9E7EA">レート</div>
+    <div style="flex: 1; display: flex; align-items: center; justify-content: center; gap: 10px; white-space: nowrap">
+      <div style="font-family: Cinzel, serif; font-weight: 700; font-size: 24px; line-height: 1; color: #D9E7EA">3,795</div>
+      <svg width="24" height="14" viewBox="0 0 24 14" style="display: block; flex: none"><path d="M1 7 L21 7 M15 1.5 L21.5 7 L15 12.5" fill="none" stroke="#F3D47E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div style="font-family: Cinzel, serif; font-weight: 700; font-size: 40px; line-height: 1; color: #ffffff">4,280</div>
+    </div>
+  </div>
+  <div style="margin-top: 10px; display: flex; align-items: center; gap: 8px">
+    <div class="c-btn-gold" style="flex: none; height: 32px; padding: 0 12px; border-radius: 16px; display: flex; align-items: center; font-family: Cinzel, serif; font-weight: 700; font-size: 22px; line-height: 1; color: #2A1A04; box-shadow: inset 0 1px 0 rgba(255,255,255,.7); white-space: nowrap">+485</div>
+    <div style="flex: 1; display: flex; align-items: center; justify-content: center; height: 32px; border-radius: 16px; background: rgba(228,246,255,.08); box-shadow: inset 0 0 0 1px rgba(228,246,255,.28); white-space: nowrap">
+      <div style="font-weight: 700; font-size: 18px; line-height: 1; color: #ffffff">格上の</div>
+      <div style="margin: 0 2px 0 4px"><div style="display: flex; align-items: baseline; gap: 2px; white-space: nowrap; color: #E4F6FF"><div style="font-family: Cinzel, serif; font-weight: 900; font-size: 20px; line-height: 1">A</div><div style="font-family: 'Zen Kaku Gothic New', sans-serif; font-weight: 700; font-size: 18px; line-height: 1">ランク</div></div></div>
+      <div style="font-weight: 700; font-size: 18px; line-height: 1; color: #ffffff">に勝った！</div>
+    </div>
+  </div>
+  <div style="height: 12px"></div>
+  <div style="display: flex; align-items: center; gap: 8px">
+    <div style="width: 32px; height: 32px; flex: none"><svg width="32" height="32" viewBox="0 0 64 64" style="display:block; overflow: visible; "><defs><linearGradient id="cwe-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3bd"/><stop offset=".42" stop-color="#e0b04a"/><stop offset=".58" stop-color="#7a5010"/><stop offset="1" stop-color="#e0b04a"/></linearGradient><linearGradient id="cwe-goldi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#482d05"/><stop offset="1" stop-color="#1f1302"/></linearGradient><linearGradient id="cwe-goldt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3bd"/><stop offset=".55" stop-color="#e0b04a"/><stop offset="1" stop-color="#fff3bd"/></linearGradient></defs><path d="M12 20 L-4 7 L0 19 L-7 23 L4 28 L12 30 Z" fill="url(#cwe-gold)" stroke="#3a2404" stroke-width="1.3" stroke-linejoin="round"/><path d="M52 20 L68 7 L64 19 L71 23 L60 28 L52 30 Z" fill="url(#cwe-gold)" stroke="#3a2404" stroke-width="1.3" stroke-linejoin="round"/><path d="M13 26 L1 20 L5 30 L-1 38 L13 42 Z" fill="url(#cwe-gold)" stroke="#3a2404" stroke-width="1.3" stroke-linejoin="round"/><path d="M51 26 L63 20 L59 30 L65 38 L51 42 Z" fill="url(#cwe-gold)" stroke="#3a2404" stroke-width="1.3" stroke-linejoin="round"/><path d="M32 6 L54 18.5 L54 45.5 L32 58 L10 45.5 L10 18.5 Z" fill="url(#cwe-gold)" stroke="#3a2404" stroke-width="1.5" stroke-linejoin="round"/><path d="M32 8.6 L51.8 19.8" stroke="#ffffff" stroke-opacity=".7" stroke-width="1.2" fill="none"/><path d="M32 11.5 L49.3 21.5 L49.3 42.5 L32 52.5 L14.7 42.5 L14.7 21.5 Z" fill="url(#cwe-goldi)"/><text x="32" y="33.2" text-anchor="middle" dominant-baseline="central" font-family="Cinzel, serif" font-weight="900" font-size="32" fill="url(#cwe-goldt)" stroke="#221502" stroke-width="1" paint-order="stroke">B</text></svg></div>
+    <div style="flex: 1; position: relative; height: 10px; border-radius: 5px; background: rgba(0,0,0,.5); box-shadow: inset 0 1px 2px rgba(0,0,0,.6), 0 0 0 1px rgba(243,212,126,.28)">
+      <div class="c-btn-gold" style="position: absolute; left: 0; top: 0; bottom: 0; width: 43%; border-radius: 5px; box-shadow: 0 0 10px rgba(246,200,96,.6)"></div>
+    </div>
+    <div style="width: 30px; height: 30px; flex: none"><svg width="30" height="30" viewBox="0 0 64 64" style="display:block; overflow: visible; "><defs><linearGradient id="cwp-plat" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".42" stop-color="#d6ecfb"/><stop offset=".58" stop-color="#8fb3cf"/><stop offset="1" stop-color="#d6ecfb"/></linearGradient><linearGradient id="cwp-plati" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#37648c"/><stop offset="1" stop-color="#182c3d"/></linearGradient><linearGradient id="cwp-platt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#d6ecfb"/><stop offset="1" stop-color="#ffffff"/></linearGradient></defs><path d="M12 20 L-4 7 L0 19 L-7 23 L4 28 L12 30 Z" fill="url(#cwp-plat)" stroke="#2c5070" stroke-width="1.3" stroke-linejoin="round"/><path d="M52 20 L68 7 L64 19 L71 23 L60 28 L52 30 Z" fill="url(#cwp-plat)" stroke="#2c5070" stroke-width="1.3" stroke-linejoin="round"/><path d="M13 26 L1 20 L5 30 L-1 38 L13 42 Z" fill="url(#cwp-plat)" stroke="#2c5070" stroke-width="1.3" stroke-linejoin="round"/><path d="M51 26 L63 20 L59 30 L65 38 L51 42 Z" fill="url(#cwp-plat)" stroke="#2c5070" stroke-width="1.3" stroke-linejoin="round"/><path d="M21.5 10 L23.5 -0.5 L28.3 5.5 L32 -3.5 L35.7 5.5 L40.5 -0.5 L42.5 10 Z" fill="url(#cwp-plat)" stroke="#2c5070" stroke-width="1.3" stroke-linejoin="round"/><path d="M32 6 L54 18.5 L54 45.5 L32 58 L10 45.5 L10 18.5 Z" fill="url(#cwp-plat)" stroke="#2c5070" stroke-width="1.5" stroke-linejoin="round"/><path d="M32 8.6 L51.8 19.8" stroke="#ffffff" stroke-opacity=".7" stroke-width="1.2" fill="none"/><path d="M32 11.5 L49.3 21.5 L49.3 42.5 L32 52.5 L14.7 42.5 L14.7 21.5 Z" fill="url(#cwp-plati)"/><text x="32" y="33.2" text-anchor="middle" dominant-baseline="central" font-family="Cinzel, serif" font-weight="900" font-size="32" fill="url(#cwp-platt)" stroke="#1a3043" stroke-width="1" paint-order="stroke">A</text></svg></div>
+  </div>
+  <div style="margin-top: 4px; display: flex; align-items: baseline; justify-content: space-between">
+    <div style="display: flex; align-items: baseline; gap: 2px; white-space: nowrap; color: #F6D77F"><div style="font-family: Cinzel, serif; font-weight: 900; font-size: 22px; line-height: 1">B</div><div style="font-family: 'Zen Kaku Gothic New', sans-serif; font-weight: 900; font-size: 18px; line-height: 1">ランク</div></div>
+    <div style="display: flex; align-items: baseline; gap: 5px">
+      <div style="display: flex; align-items: baseline; color: #ffffff"><div style="font-family: Cinzel, serif; font-weight: 900; font-size: 20px; line-height: 1">A</div><div style="font-weight: 700; font-size: 18px">ランクまで</div></div>
+      <div style="font-weight: 700; font-size: 18px; color: #D9E7EA">あと</div>
+      <div style="font-family: Cinzel, serif; font-weight: 700; font-size: 24px; line-height: 1; color: #E4F6FF">1,720</div>
+    </div>
+  </div>
+</div>
+<a href="C-1-Home.dc.html" style="position: absolute; left: 20px; right: 20px; top: 744px; height: 64px; border-radius: 20px; display: flex; align-items: center; justify-content: center; gap: 10px; background: linear-gradient(180deg, rgba(16,40,54,.92), rgba(6,18,26,.96)); box-shadow: inset 0 0 0 1.5px rgba(243,212,126,.6), inset 0 1px 0 rgba(255,255,255,.12), 0 10px 22px rgba(0,0,0,.4)">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F3D47E" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" style="display:block; flex: none"><path d="M3.5 11 L12 4 L20.5 11"/><path d="M6 9.5 L6 20 L18 20 L18 9.5"/><path d="M10 20 L10 14.5 L14 14.5 L14 20"/></svg>
+  <span style="font-weight: 900; font-size: 22px; color: #ffffff">ホームへ</span>
+</a>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

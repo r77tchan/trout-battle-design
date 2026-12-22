@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ランキング（M）</title>
+<script src="./parts-M.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@900&family=Mochiy+Pop+One&family=Titan+One&display=swap" rel="stylesheet">
+<style>
+body { margin: 0 }
+.mrank-num { font-family: 'Titan One', 'M PLUS Rounded 1c', sans-serif; font-weight: 400 }
+/* 下の順位から上へ、1枚ずつ貼られていく。1回だけ */
+@keyframes mrank-slap { 0% { opacity: 0; transform: scale(1.5) rotate(3deg) } 60% { opacity: 1; transform: scale(.97) } 100% { transform: none } }
+.mrank-slap { animation: mrank-slap .26s cubic-bezier(.5, 0, .7, 1) both }
+@media (prefers-reduced-motion: reduce) { .mrank-slap { animation: none } }
+.mrank-list { scrollbar-width: none } .mrank-list::-webkit-scrollbar { display: none }
+.mrank-tab { margin: 0; padding: 0; border: 0; height: 40px; border-radius: 9px; background: none; -webkit-appearance: none; appearance: none; font: inherit; font-size: 17px; line-height: 40px; text-align: center; color: #ffffff; cursor: pointer; -webkit-tap-highlight-color: transparent }
+.mrank-tab[aria-pressed="true"] { background: #ffffff; color: #0b2b38 }
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #0b0f14; color: #ffffff; font-family: 'M PLUS Rounded 1c', 'Hiragino Maru Gothic ProN', sans-serif; font-weight: 900">
+  <dc-import name="M-Lid" hint-size="390px,844px"></dc-import>
+
+  <!-- 一覧。上の人ほど、帯も字も大きい -->
+  <div class="mrank-list" style="position: absolute; left: 0; top: 104px; width: 390px; height: 512px; overflow-y: auto; overflow-x: hidden; box-sizing: border-box; padding: 14px 0 34px; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 10px, #000 470px, transparent 512px); mask-image: linear-gradient(180deg, transparent 0, #000 10px, #000 470px, transparent 512px)">
+    <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 9px">
+      <sc-for list="{{ rows }}" as="r" hint-placeholder-count="6">
+        <li class="mrank-slap" style="position: relative; margin-left: {{ r.x }}px; width: {{ r.w }}px; height: {{ r.h }}px; animation-delay: {{ r.wait }}s">
+          <dc-import name="M-Strip" rank="{{ r.rank }}" w="{{ r.w }}" h="{{ r.h }}" hint-size="370px,80px"></dc-import>
+          <span class="mrank-num" style="position: absolute; left: 10px; top: 0; width: 40px; text-align: center; font-size: {{ r.big }}px; line-height: {{ r.h }}px; text-shadow: 0 3px 0 rgba(0, 0, 0, .35)">{{ r.place }}</span>
+          <span style="position: absolute; left: 54px; top: {{ r.cardY }}px; transform: rotate(-4deg)"><dc-import name="M-Card" mini="{{ true }}" rank="{{ r.rank }}" photo="{{ r.photo }}" name-text="{{ r.name }}" width="{{ r.card }}" hint-size="56px,74px"></dc-import></span>
+          <span style="position: absolute; left: {{ r.textX }}px; top: 0; height: {{ r.h }}px; display: flex; flex-direction: column; justify-content: center; white-space: nowrap; text-shadow: 0 2px 0 rgba(0, 0, 0, .35)"><span style="font-size: {{ r.nameSize }}px; line-height: 1.35">{{ r.name }}</span><span style="display: flex; align-items: baseline; gap: 6px; font-size: 14px; line-height: 1.1">レート<span class="mrank-num" style="font-size: {{ r.rateSize }}px; color: #ffe04a">{{ r.rate }}</span></span></span>
+          <span style="position: absolute; right: {{ r.badgeX }}px; top: {{ r.badgeY }}px; transform: rotate(6deg)"><dc-import name="M-Rank" rank="{{ r.rank }}" size="{{ r.badge }}" hint-size="86px,86px"></dc-import></span>
+        </li>
+      </sc-for>
+    </ol>
+  </div>
+
+  <!-- 見出しと、切り替え -->
+  <h1 style="position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%)">ランキング</h1>
+  <svg viewBox="0 0 390 120" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 390px; height: 120px; pointer-events: none; overflow: visible"><g transform="translate(14 91) rotate(-3)" font-family="'Mochiy Pop One', 'M PLUS Rounded 1c', sans-serif" font-size="33" stroke-linejoin="round"><text y="4" fill="#002a3a" stroke="#002a3a" stroke-width="13" opacity=".4">ランキング</text><text y="1.500" fill="#a9bcc4" stroke="#a9bcc4" stroke-width="13">ランキング</text><text fill="#ffffff" stroke="#ffffff" stroke-width="13">ランキング</text><text fill="#10222c" stroke="#10222c" stroke-width="1">ランキング</text></g></svg>
+  <div role="group" aria-label="順位の種類" style="position: absolute; left: 200px; top: 55px; width: 180px; height: 48px; box-sizing: border-box; padding: 4px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; border-radius: 13px; background: linear-gradient(180deg, #2a353f 0%, #141b22 46%, #0c1116 100%); box-shadow: 0 0 0 1px #05080b, inset 0 1.500px 0 rgba(255,255,255,.28), 0 3px 4px rgba(0, 30, 44, .5)">
+    <button type="button" class="mrank-tab" aria-pressed="true">レート</button>
+    <button type="button" class="mrank-tab" aria-pressed="false">ポイント</button>
+  </div>
+
+  <!-- 自分。いつも、ここに見えている -->
+  <div class="mrank-slap" style="position: absolute; left: 6px; top: 610px; width: 378px; height: 90px; color: #0b2b38; animation-delay: .5s">
+    <dc-import name="M-Strip" rank="B" own="{{ true }}" w="{{ 378 }}" h="{{ 90 }}" hint-size="378px,90px"></dc-import>
+    <span style="position: absolute; left: 17px; top: 0; font-size: 16px; line-height: 90px; white-space: nowrap"><span class="mrank-num" style="font-size: 36px">12</span>位</span>
+    <span style="position: absolute; left: 82px; top: 4px; transform: rotate(-4deg)"><dc-import name="M-Card" mini="{{ true }}" rank="B" width="{{ 60 }}" hint-size="60px,79px"></dc-import></span>
+    <span style="position: absolute; left: 152px; top: 0; height: 90px; display: flex; flex-direction: column; justify-content: center; white-space: nowrap"><span style="font-size: 19px; line-height: 1.4">スプーンのヒロシ</span><span style="display: flex; align-items: baseline; gap: 6px; font-size: 14px; line-height: 1.1">レート<span class="mrank-num" style="font-size: 29px; color: #e0300f">4,280</span></span></span>
+    <span style="position: absolute; right: -4px; top: 13px; transform: rotate(6deg)"><dc-import name="M-Rank" rank="B" size="{{ 72 }}" hint-size="72px,72px"></dc-import></span>
+  </div>
+
+  <div style="position: absolute; left: 64px; top: 712px"><dc-import name="M-Exit" hint-size="262px,98px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const LIST = [
+  ['ミノーのタケ', '12,840', 'S', '../blob/18fce3ee.webp'], ['クランク名人', '10,950', 'S', '../blob/e913056a.webp'], ['大物ねらい', '8,720', 'A', '../blob/22ba9908.webp'],
+  ['朝イチ一番', '7,410', 'A', '../blob/fd7748e5.webp'], ['トラウト女子ゆい', '6,630', 'A', '../blob/7827121a.webp'], ['池のヌシ', '5,160', 'B', '../blob/bb0d810c.webp'],
+];
+// 帯の高さと、中の大きさ。1位だけ、もう一回り大きい
+const SIZE = {
+  1: { h: 100, w: 378, big: 48, card: 64, nameSize: 22, rateSize: 31, badge: 102 }, S: { h: 88, w: 372, big: 42, card: 56, nameSize: 21, rateSize: 28, badge: 90 },
+  A: { h: 76, w: 362, big: 36, card: 52, nameSize: 19, rateSize: 26, badge: 80 }, B: { h: 68, w: 352, big: 32, card: 46, nameSize: 18, rateSize: 23, badge: 62 },
+};
+const ROWS = LIST.map(([name, rate, rank, photo], i) => { const z = SIZE[i === 0 ? 1 : rank]; return { ...z, name, rate, rank, photo, place: i + 1, x: (390 - z.w) / 2, cardY: (z.h - z.card * 1.32) / 2, textX: 54 + z.card + 10, badgeX: { S: -9, A: -6, B: 4 }[rank], badgeY: (z.h - z.badge) / 2, wait: 0.05 + (5 - i) * 0.07 }; });
+class Component extends DCLogic { renderVals() { return { rows: ROWS }; } }
+</script>
+</body>
+</html>

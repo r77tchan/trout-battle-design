@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ランキング（水の境目）</title>
+<script src="./parts-K1.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@700;800&family=Racing+Sans+One&display=swap" rel="stylesheet">
+<style>
+body { margin: 0 }
+a { color: inherit } a:hover { color: inherit }
+.k1ranking-num { font-family: 'Racing Sans One', 'LINE Seed JP', sans-serif; font-weight: 400 }
+.k1ranking-list { scrollbar-width: none }
+.k1ranking-list::-webkit-scrollbar { display: none }
+.k1ranking-seg { position: relative; height: 100%; margin: 0; padding: 0; border: 0; background: none; -webkit-appearance: none; appearance: none; font-family: inherit; font-weight: 800; font-size: 18px; line-height: 1; color: #fff; cursor: pointer; -webkit-tap-highlight-color: transparent }
+.k1ranking-seg[aria-pressed="true"] { color: #0A2F8E }
+.k1ranking-seg:focus-visible { outline: 3px solid #fff; border-radius: 16px }
+/* 出てくる順：行は下から上へ（1位が最後）→ 自分の行が、水から浮かび上がる */
+@keyframes k1ranking-up { 0% { transform: translateY(46px) scale(.96); opacity: 0 } 60% { transform: translateY(-5px) scale(1.005); opacity: 1 } 100% { transform: translateY(0) scale(1); opacity: 1 } }
+@keyframes k1ranking-float { 0% { transform: translateY(96px) } 52% { transform: translateY(-11px) } 76% { transform: translateY(4px) } 100% { transform: translateY(0) } }
+@keyframes k1ranking-bob { from { transform: translateY(-1.5px) rotate(-.35deg) } to { transform: translateY(2.5px) rotate(.35deg) } }
+.k1ranking-row { animation: k1ranking-up .5s cubic-bezier(.3, .7, .4, 1) both }
+.k1ranking-float { animation: k1ranking-float .85s cubic-bezier(.3, .6, .4, 1) .72s both }
+@keyframes k1ranking-wet { from { opacity: 0 } to { opacity: 1 } }
+.k1ranking-wet { animation: k1ranking-wet .3s ease-out 1.05s both }
+.k1ranking-bob { animation: k1ranking-bob 3.2s ease-in-out infinite alternate }
+@media (prefers-reduced-motion: reduce) { .k1ranking-row, .k1ranking-float, .k1ranking-wet, .k1ranking-bob { animation: none } }
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #1C92E4; color: #fff; font-family: 'LINE Seed JP', 'Hiragino Sans', sans-serif; font-weight: 800">
+<dc-import name="K1-Sky" hint-size="390px,844px"></dc-import>
+
+<!-- 見出しと、切り替え -->
+<h1 style="position: absolute; left: 14px; top: 58px; height: 52px; margin: 0; display: flex; align-items: center; font-weight: 800; font-size: 29px; line-height: 1; letter-spacing: -.5px; color: #fff; -webkit-text-stroke: 7px #052067; paint-order: stroke fill; transform: skewX(-6deg)">ランキング</h1>
+<div style="position: absolute; left: 178px; top: 58px; width: 200px; height: 52px">
+<dc-import name="K1-Plate" tone="blue" r="20" hint-size="200px,52px"></dc-import>
+<div style="position: absolute; left: 5px; top: 5px; width: 92px; height: 42px"><dc-import name="K1-Plate" tone="ice" r="16" hint-size="92px,42px"></dc-import></div>
+<div style="position: absolute; left: 5px; top: 5px; right: 5px; bottom: 5px; display: grid; grid-template-columns: 92px 1fr"><button type="button" class="k1ranking-seg" aria-pressed="true">レート</button><button type="button" class="k1ranking-seg" aria-pressed="false">ポイント</button></div>
+</div>
+
+<!-- 一覧（縦に流れる） -->
+<div class="k1ranking-list" style="position: absolute; left: 0; top: 116px; width: 390px; height: 456px; overflow-y: auto; overflow-x: hidden; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 8px, #000 404px, transparent 432px); mask-image: linear-gradient(180deg, transparent 0, #000 8px, #000 404px, transparent 432px)">
+<ol style="list-style: none; margin: 0; padding: 8px 10px 70px; display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="6">
+<li class="k1ranking-row" style="{{ r.box }}">
+<dc-import name="K1-Plate" tone="{{ r.rank }}" r="18" hint-size="370px,70px"></dc-import>
+<div class="k1ranking-num" style="{{ r.placeStyle }}">{{ r.place }}</div>
+<div style="{{ r.cardBox }}"><div style="{{ r.cardScale }}"><dc-import name="K1-Card" rank="{{ r.rank }}" photo="{{ r.photo }}" person="" shade="{{ false }}" hint-size="314px,468px"></dc-import></div></div>
+<div style="{{ r.text }}"><span style="font-size: 18px; line-height: 1; white-space: nowrap">{{ r.name }}</span><span style="display: flex; align-items: baseline; gap: 6px"><span style="font-size: 14px; line-height: 1">レート</span><span class="k1ranking-num" style="{{ r.rateStyle }}">{{ r.rate }}</span></span></div>
+<div style="{{ r.badgeBox }}"><dc-import name="K1-Badge" rank="{{ r.rank }}" size="{{ r.badge }}" hint-size="110px,110px"></dc-import></div>
+</li>
+</sc-for>
+</ol>
+</div>
+
+<!-- 自分の行：いかだのように、水面に浮かぶ -->
+<div class="k1ranking-float" style="position: absolute; left: 6px; top: 540px; width: 378px; height: 86px"><div class="k1ranking-bob" style="position: absolute; left: 0; top: 0; right: 0; bottom: 0">
+<dc-import name="K1-Plate" tone="ice" r="20" hint-size="378px,86px"></dc-import>
+<div style="position: absolute; left: 12px; top: 0; height: 64px; display: flex; align-items: center; color: #0A2F8E"><span style="display: flex; align-items: baseline"><span class="k1ranking-num" style="font-size: 32px; line-height: 1">12</span><span style="font-size: 17px; line-height: 1">位</span></span></div>
+<div style="position: absolute; left: 70px; top: -9px; width: 48px; height: 72px"><div style="position: absolute; left: 0; top: 0; width: 314px; height: 468px; transform: scale(.154); transform-origin: 0 0"><dc-import name="K1-Card" rank="B" photo="../blob/21c628da.webp" person="" shade="{{ false }}" hint-size="314px,468px"></dc-import></div></div>
+<div style="position: absolute; left: 132px; top: 9px; display: flex; flex-direction: column; gap: 6px; color: #06225E"><span style="font-size: 19px; line-height: 1; white-space: nowrap">スプーンのヒロシ</span><span style="display: flex; align-items: baseline; gap: 6px"><span style="font-size: 14px; line-height: 1">レート</span><span class="k1ranking-num" style="font-size: 28px; line-height: 1">4,280</span></span></div>
+<div style="position: absolute; right: -14px; top: -32px"><dc-import name="K1-Badge" rank="B" size="128" hint-size="128px,128px"></dc-import></div>
+</div></div>
+
+<!-- 水の中。自分の行の下のふちは、この後ろに沈む -->
+<dc-import name="K1-Water" hint-size="390px,844px"></dc-import>
+<!-- 水の下に見える、いかだのふち（少し大きく、ずれて見える） -->
+<div aria-hidden="true" class="k1ranking-wet" style="position: absolute; left: 0; top: 612px; width: 390px; height: 40px; overflow: hidden; pointer-events: none; -webkit-mask-image: linear-gradient(180deg, transparent, #000 8px); mask-image: linear-gradient(180deg, transparent, #000 8px)">
+<div class="k1ranking-float" style="position: absolute; left: 1px; top: -66px; width: 388px; height: 86px"><div class="k1ranking-bob" style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; opacity: .72"><dc-import name="K1-Plate" tone="ice" r="22" hint-size="388px,86px"></dc-import></div></div>
+</div>
+
+<div style="position: absolute; left: 8px; top: 692px"><dc-import name="K1-Menu" current="rank" hint-size="374px,128px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+  const list = [
+    ['ミノーのタケ', '12,840', 'S', '../blob/18fce3ee.webp'],
+    ['クランク名人', '10,950', 'S', '../blob/e913056a.webp'],
+    ['大物ねらい', '8,720', 'A', '../blob/22ba9908.webp'],
+    ['朝イチ一番', '7,410', 'A', '../blob/fd7748e5.webp'],
+    ['トラウト女子ゆい', '6,630', 'A', '../blob/7827121a.webp'],
+    ['池のヌシ', '5,160', 'B', '../blob/bb0d810c.webp'],
+  ];
+  const LINE = { S: '#2B0B5E', A: '#4A0A12', B: '#052067' };
+  return { rows: list.map(([name, rate, rank, photo], i) => {
+    const top = i === 0, h = top ? 88 : 70, s = (h - 8) / 468, badge = { S: top ? 134 : 116, A: 112, B: 116 }[rank], abs = { position: 'absolute' }, shadow = `0 2px 0 ${LINE[rank]}`;
+    return {
+      name, rate, rank, badge, place: i + 1, photo,
+      box: { position: 'relative', flex: 'none', height: h + 'px', animationDelay: (list.length - 1 - i) * 90 + (top ? 60 : 0) + 'ms' },
+      placeStyle: { ...abs, left: '4px', top: 0, width: '40px', height: h + 'px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: top ? '46px' : '32px', lineHeight: 1, color: top ? '#FFE45C' : '#fff', textShadow: shadow },
+      cardBox: { ...abs, left: top ? '46px' : '50px', top: '4px', width: 314 * s + 'px', height: h - 8 + 'px' },
+      cardScale: { ...abs, left: 0, top: 0, width: '314px', height: '468px', transform: `scale(${s})`, transformOrigin: '0 0' },
+      text: { ...abs, left: top ? '107px' : '102px', top: 0, height: h + 'px', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: top ? '9px' : '6px', textShadow: shadow },
+      rateStyle: { fontSize: top ? '31px' : '26px', lineHeight: 1 },
+      badgeBox: { ...abs, left: (top ? 314 : 318) - badge / 2 + 'px', top: h / 2 - badge / 2 + (rank === 'S' ? 3 : 0) + 'px' },
+    };
+  }) };
+}
+}
+</script>
+</body>
+</html>

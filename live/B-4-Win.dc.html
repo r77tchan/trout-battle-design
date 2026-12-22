@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>勝ちの結果（B）</title>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,600;1,700;1,800;1,900&amp;family=Zen+Kaku+Gothic+New:wght@500;700;900&amp;display=swap" rel="stylesheet">
+<style>
+body { margin: 0; background: #050D1A }
+a { color: inherit; text-decoration: none } a:hover { color: inherit }
+.bg-dusk { background-image: url(../blob/8f544b76.webp); background-size: cover; background-position: center top }
+.holo { background-image: url(../blob/d78ff15d.webp); background-size: 220px 220px }
+@keyframes b-slam { 0% { transform: translateX(-110%) skewX(-12deg) } 100% { transform: translateX(0) skewX(-12deg) } }
+@keyframes b-drop { 0% { opacity: 0; transform: translateY(-40px) rotate(-14deg) scale(1.25) } 100% { opacity: 1; transform: rotate(-3deg) } }
+@keyframes b-float { 0%, 100% { translate: 0 0 } 50% { translate: 0 7px } }
+@keyframes b-spin { 0% { transform: rotate(0deg) } 100% { transform: rotate(360deg) } }
+@keyframes b-fill { 0% { transform: scaleX(0) } 100% { transform: scaleX(1) } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important } }
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #050D1A; color: #FFFFFF; font-family: 'Zen Kaku Gothic New', sans-serif;">
+<svg width="0" height="0" style="position: absolute; width: 0; height: 0; overflow: hidden" aria-hidden="true">
+  <defs>
+    <!-- 枠の素材（下から D・C・B・A・S） -->
+    <linearGradient id="mD" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5C2E12" />
+      <stop offset=".28" stop-color="#B8703E" />
+      <stop offset=".46" stop-color="#F6C194" />
+      <stop offset=".64" stop-color="#A05E2E" />
+      <stop offset=".82" stop-color="#6E3818" />
+      <stop offset="1" stop-color="#C98552" />
+    </linearGradient>
+    <linearGradient id="mC" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5A6470" />
+      <stop offset=".28" stop-color="#BCC6D1" />
+      <stop offset=".46" stop-color="#FFFFFF" />
+      <stop offset=".64" stop-color="#98A3AF" />
+      <stop offset=".82" stop-color="#6A7480" />
+      <stop offset="1" stop-color="#D8DFE7" />
+    </linearGradient>
+    <linearGradient id="mB" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7A5208" />
+      <stop offset=".28" stop-color="#E0AC2C" />
+      <stop offset=".46" stop-color="#FFF3BC" />
+      <stop offset=".64" stop-color="#D29C1E" />
+      <stop offset=".82" stop-color="#8E600C" />
+      <stop offset="1" stop-color="#F3C955" />
+    </linearGradient>
+    <linearGradient id="mA" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3E7787" />
+      <stop offset=".28" stop-color="#A3E2EA" />
+      <stop offset=".46" stop-color="#FFFFFF" />
+      <stop offset=".64" stop-color="#8FD3DF" />
+      <stop offset=".82" stop-color="#5296A8" />
+      <stop offset="1" stop-color="#D4F7FA" />
+    </linearGradient>
+    <linearGradient id="mS" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4A18C9" />
+      <stop offset=".25" stop-color="#9A4BFF" />
+      <stop offset=".42" stop-color="#57E6FF" />
+      <stop offset=".52" stop-color="#FFFFFF" />
+      <stop offset=".68" stop-color="#FF63D8" />
+      <stop offset="1" stop-color="#5B22D6" />
+    </linearGradient>
+    <!-- 文字の色（明るめ） -->
+    <linearGradient id="lD" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFE0C4" />
+      <stop offset=".55" stop-color="#E9A46E" />
+      <stop offset="1" stop-color="#B9703C" />
+    </linearGradient>
+    <linearGradient id="lC" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" />
+      <stop offset=".55" stop-color="#DCE3EB" />
+      <stop offset="1" stop-color="#9EAAB8" />
+    </linearGradient>
+    <linearGradient id="lB" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF8D6" />
+      <stop offset=".5" stop-color="#FFD764" />
+      <stop offset="1" stop-color="#D99A1C" />
+    </linearGradient>
+    <linearGradient id="lA" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" />
+      <stop offset=".5" stop-color="#C8F7FB" />
+      <stop offset="1" stop-color="#7FCFDD" />
+    </linearGradient>
+    <linearGradient id="lS" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" />
+      <stop offset=".45" stop-color="#9FF2FF" />
+      <stop offset="1" stop-color="#FF7FE3" />
+    </linearGradient>
+    <linearGradient id="fNav" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1B3762" />
+      <stop offset="1" stop-color="#081329" />
+    </linearGradient>
+    <linearGradient id="fCos" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3E1A9A" />
+      <stop offset="1" stop-color="#0E0430" />
+    </linearGradient>
+    <radialGradient id="gCos" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".95" />
+      <stop offset=".35" stop-color="#7FEFFF" stop-opacity=".6" />
+      <stop offset="1" stop-color="#9A4BFF" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- ランクの章：盾の中の文字が主役。上のランクほど飾りが増える（A＝星、S＝星・翼・宇宙の地） -->
+    <symbol id="bdg-d" viewBox="-14 -7 92 80">
+      <path d="M32 1 L61 10 V33 C61 51.5 48.5 63.5 32 71 C15.5 63.5 3 51.5 3 33 V10 Z" fill="url(#mD)" stroke="#3A1A08" stroke-width="1.5" />
+      <path d="M32 7 L55 14.5 V33 C55 47.5 45.5 57.5 32 64 C18.5 57.5 9 47.5 9 33 V14.5 Z" fill="url(#fNav)" stroke="#000" stroke-opacity=".4" stroke-width="1" />
+      <path d="M6 11.6 L32 3.6 L58 11.6" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.2" />
+      <text x="31.5" y="54" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-style="italic" font-weight="900" font-size="50" fill="url(#lD)" stroke="#2A1206" stroke-width="1.2" paint-order="stroke">D</text>
+    </symbol>
+    <symbol id="bdg-c" viewBox="-14 -7 92 80">
+      <path d="M32 1 L61 10 V33 C61 51.5 48.5 63.5 32 71 C15.5 63.5 3 51.5 3 33 V10 Z" fill="url(#mC)" stroke="#3B434E" stroke-width="1.5" />
+      <path d="M32 7 L55 14.5 V33 C55 47.5 45.5 57.5 32 64 C18.5 57.5 9 47.5 9 33 V14.5 Z" fill="url(#fNav)" stroke="#000" stroke-opacity=".4" stroke-width="1" />
+      <path d="M6 11.6 L32 3.6 L58 11.6" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.2" />
+      <text x="31.5" y="54" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-style="italic" font-weight="900" font-size="50" fill="url(#lC)" stroke="#1E252E" stroke-width="1.2" paint-order="stroke">C</text>
+    </symbol>
+    <symbol id="bdg-b" viewBox="-14 -7 92 80">
+      <path d="M32 1 L61 10 V33 C61 51.5 48.5 63.5 32 71 C15.5 63.5 3 51.5 3 33 V10 Z" fill="url(#mB)" stroke="#4A3004" stroke-width="1.5" />
+      <path d="M32 7 L55 14.5 V33 C55 47.5 45.5 57.5 32 64 C18.5 57.5 9 47.5 9 33 V14.5 Z" fill="url(#fNav)" stroke="#000" stroke-opacity=".4" stroke-width="1" />
+      <path d="M6 11.6 L32 3.6 L58 11.6" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.2" />
+      <path d="M12.5 17.5 L32 11.5 L51.5 17.5" fill="none" stroke="url(#mB)" stroke-width="1.4" />
+      <text x="31.5" y="56" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-style="italic" font-weight="900" font-size="48" fill="url(#lB)" stroke="#3A2400" stroke-width="1.2" paint-order="stroke">B</text>
+    </symbol>
+    <symbol id="bdg-a" viewBox="-14 -7 92 80">
+      <path d="M32 1 L61 10 V33 C61 51.5 48.5 63.5 32 71 C15.5 63.5 3 51.5 3 33 V10 Z" fill="url(#mA)" stroke="#24545F" stroke-width="1.5" />
+      <path d="M32 7 L55 14.5 V33 C55 47.5 45.5 57.5 32 64 C18.5 57.5 9 47.5 9 33 V14.5 Z" fill="url(#fNav)" stroke="#000" stroke-opacity=".4" stroke-width="1" />
+      <path d="M6 11.6 L32 3.6 L58 11.6" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.2" />
+      <path d="M12.5 17.5 L32 11.5 L51.5 17.5" fill="none" stroke="url(#mA)" stroke-width="1.4" />
+      <text x="31.5" y="57" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-style="italic" font-weight="900" font-size="47" fill="url(#lA)" stroke="#16404A" stroke-width="1.2" paint-order="stroke">A</text>
+      <path d="M32 -5 L34 0.25 L39.61 0.53 L35.23 4.05 L36.7 9.47 L32 6.4 L27.3 9.47 L28.77 4.05 L24.39 0.53 L30 0.25 Z" fill="url(#mA)" stroke="#24545F" stroke-width="1" stroke-linejoin="round" />
+    </symbol>
+    <symbol id="bdg-s" viewBox="-14 -7 92 80">
+      <path d="M8 13 C2 10 -6 6 -13 1 C-11 8 -9 12 -6 15 C-9 15.5 -12 15 -14 14 C-12 20 -8 23 -4 24.5 C-7 25.5 -10 25.5 -12 25 C-9 30 -3 33 4 34 Z" fill="url(#mS)" stroke="#1B0A45" stroke-width="1" stroke-linejoin="round" />
+      <path transform="translate(64 0) scale(-1 1)" d="M8 13 C2 10 -6 6 -13 1 C-11 8 -9 12 -6 15 C-9 15.5 -12 15 -14 14 C-12 20 -8 23 -4 24.5 C-7 25.5 -10 25.5 -12 25 C-9 30 -3 33 4 34 Z" fill="url(#mS)" stroke="#1B0A45" stroke-width="1" stroke-linejoin="round" />
+      <path d="M32 1 L61 10 V33 C61 51.5 48.5 63.5 32 71 C15.5 63.5 3 51.5 3 33 V10 Z" fill="url(#mS)" stroke="#1B0A45" stroke-width="1.5" />
+      <path d="M32 7 L55 14.5 V33 C55 47.5 45.5 57.5 32 64 C18.5 57.5 9 47.5 9 33 V14.5 Z" fill="url(#fCos)" stroke="#000" stroke-opacity=".4" stroke-width="1" />
+      <circle cx="15" cy="22" r=".9" fill="#fff" /><circle cx="49" cy="20" r=".7" fill="#fff" /><circle cx="51" cy="44" r=".9" fill="#fff" /><circle cx="13" cy="44" r=".7" fill="#fff" /><circle cx="22" cy="58" r=".8" fill="#fff" /><circle cx="43" cy="58" r=".6" fill="#fff" />
+      <path d="M6 11.6 L32 3.6 L58 11.6" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.2" />
+      <text x="31.5" y="57" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-style="italic" font-weight="900" font-size="48" fill="url(#lS)" stroke="#2A0A6A" stroke-width="1.2" paint-order="stroke">S</text>
+      <circle cx="32" cy="2" r="13" fill="url(#gCos)" />
+      <path d="M32 -5 L34 0.25 L39.61 0.53 L35.23 4.05 L36.7 9.47 L32 6.4 L27.3 9.47 L28.77 4.05 L24.39 0.53 L30 0.25 Z" fill="#FFFFFF" stroke="#7A3BFF" stroke-width="1" stroke-linejoin="round" />
+    </symbol>
+  </defs>
+</svg>
+
+  <!-- 背景 -->
+  <div class="bg-dusk" style="position: absolute; inset: 0;"></div>
+  <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4,10,22,.85) 0%, rgba(4,10,22,.45) 30%, rgba(4,10,22,.4) 55%, rgba(4,10,22,.9) 72%, #040A16 100%);"></div>
+  <!-- 後光 -->
+  <div style="position: absolute; left: -105px; top: 0px; width: 600px; height: 800px; animation: b-spin 60s linear infinite;">
+    <div style="position: absolute; inset: 0; background: repeating-conic-gradient(from 0deg at 50% 50%, rgba(200,255,58,.16) 0deg 6deg, rgba(200,255,58,0) 6deg 18deg); -webkit-mask-image: radial-gradient(closest-side, #000 20%, rgba(0,0,0,0) 70%); mask-image: radial-gradient(closest-side, #000 20%, rgba(0,0,0,0) 70%);"></div>
+  </div>
+  <div style="position: absolute; left: 15px; top: 230px; width: 360px; height: 360px; border-radius: 50%; background: radial-gradient(closest-side, rgba(150,236,245,.38), rgba(150,236,245,0));"></div>
+  <div style="position: absolute; left: 22px; top: 150px; width: 10px; height: 4px; background: #C8FF3A; transform: rotate(-30deg); animation: b-float 3s 0s ease-in-out infinite;"></div><div style="position: absolute; left: 70px; top: 226px; width: 7px; height: 3px; background: #FFFFFF; transform: rotate(40deg); animation: b-float 3s 0.3s ease-in-out infinite;"></div><div style="position: absolute; left: 338px; top: 156px; width: 12px; height: 4px; background: #FFD467; transform: rotate(25deg); animation: b-float 3s 0.1s ease-in-out infinite;"></div><div style="position: absolute; left: 360px; top: 240px; width: 8px; height: 3px; background: #C8FF3A; transform: rotate(-50deg); animation: b-float 3s 0.5s ease-in-out infinite;"></div><div style="position: absolute; left: 300px; top: 120px; width: 6px; height: 3px; background: #FFFFFF; transform: rotate(70deg); animation: b-float 3s 0.2s ease-in-out infinite;"></div><div style="position: absolute; left: 40px; top: 300px; width: 9px; height: 4px; background: #FFD467; transform: rotate(15deg); animation: b-float 3s 0.4s ease-in-out infinite;"></div><div style="position: absolute; left: 352px; top: 330px; width: 10px; height: 4px; background: #FFFFFF; transform: rotate(-20deg); animation: b-float 3s 0.6s ease-in-out infinite;"></div><div style="position: absolute; left: 18px; top: 420px; width: 8px; height: 3px; background: #C8FF3A; transform: rotate(60deg); animation: b-float 3s 0.2s ease-in-out infinite;"></div><div style="position: absolute; left: 366px; top: 452px; width: 9px; height: 4px; background: #C8FF3A; transform: rotate(35deg); animation: b-float 3s 0.1s ease-in-out infinite;"></div><div style="position: absolute; left: 52px; top: 520px; width: 7px; height: 3px; background: #FFFFFF; transform: rotate(-40deg); animation: b-float 3s 0.5s ease-in-out infinite;"></div><div style="position: absolute; left: 330px; top: 540px; width: 8px; height: 3px; background: #FFD467; transform: rotate(10deg); animation: b-float 3s 0.3s ease-in-out infinite;"></div><div style="position: absolute; left: 110px; top: 136px; width: 5px; height: 2px; background: #C8FF3A; transform: rotate(-10deg); animation: b-float 3s 0.7s ease-in-out infinite;"></div><div style="position: absolute; left: 262px; top: 220px; width: 6px; height: 3px; background: #FFD467; transform: rotate(-65deg); animation: b-float 3s 0.4s ease-in-out infinite;"></div><div style="position: absolute; left: 128px; top: 262px; width: 5px; height: 2px; background: #FFFFFF; transform: rotate(30deg); animation: b-float 3s 0.8s ease-in-out infinite;"></div>
+
+  <div style="position: absolute; inset: 0; padding: 62px 0 34px; display: flex; flex-direction: column;">
+
+    <!-- 勝ち！ -->
+    <div style="position: relative; height: 86px; margin: 0 -30px 0 -30px;">
+      <div style="position: absolute; left: 0; right: 40px; top: 0; bottom: 0; background: linear-gradient(180deg, #DBFF6A, #C8FF3A 50%, #A6E01A); box-shadow: 0 0 40px rgba(200,255,58,.5); animation: b-slam .5s cubic-bezier(.2,.9,.3,1) both; transform: skewX(-12deg);"></div>
+      <div style="position: absolute; left: 0; right: 40px; top: 0; bottom: 0; background: repeating-linear-gradient(90deg, rgba(6,16,31,0) 0 260px, rgba(6,16,31,.12) 260px 272px, rgba(6,16,31,0) 272px 286px); transform: skewX(-12deg);"></div>
+      <div style="position: absolute; left: 50px; top: 0; bottom: 0; display: flex; align-items: center; gap: 14px; color: #06101F;">
+        <span style="font-size: 68px; font-weight: 900; line-height: 1; letter-spacing: .02em;">勝ち！</span>
+      </div>
+      <div style="position: absolute; right: 74px; top: 9px; font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 800; font-weight: 900; font-size: 60px; line-height: 1; color: rgba(6,16,31,.85); letter-spacing: .02em;">WIN</div>
+    </div>
+
+    <!-- スコア -->
+    <div style="position: relative; display: flex; align-items: center; justify-content: center; margin: 18px 24px 0; height: 78px; transform: skewX(-12deg); background: linear-gradient(180deg, rgba(20,42,76,.94), rgba(8,20,42,.94)); border: 1.5px solid rgba(255,255,255,.26);">
+      <div style="position: absolute; left: 50%; top: -12px; transform: translateX(-50%); height: 22px; padding: 0 10px; display: flex; align-items: center; background: #FFFFFF; color: #06101F; font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 800; font-size: 14px; font-weight: 900; letter-spacing: .2em;">FINAL</div>
+      <div style="width: 100%; height: 100%; transform: skewX(12deg); display: flex; align-items: center; justify-content: center; gap: 14px;">
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 2px; width: 104px;">
+          <span style="display: flex; align-items: center; gap: 2px; font-size: 18px; font-weight: 900; color: #C8FF3A; line-height: 1.1;">自分<svg width="26" height="23" style="flex: none;"><use href="#bdg-b" /></svg></span>
+          <span style="display: flex; align-items: baseline; gap: 2px;"><span style="font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 800; font-weight: 900; font-size: 62px; line-height: .86; color: #C8FF3A;">7</span><span style="font-size: 20px; font-weight: 900; color: #C8FF3A;">匹</span></span>
+        </div>
+        <div style="width: 24px; height: 6px; margin-top: 22px; background: #FFFFFF; transform: skewX(-12deg);"></div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 2px; width: 104px;">
+          <span style="display: flex; align-items: center; gap: 2px; font-size: 18px; font-weight: 900; color: #DCE6F2; line-height: 1.1;">相手<svg width="26" height="23" style="flex: none;"><use href="#bdg-a" /></svg></span>
+          <span style="display: flex; align-items: baseline; gap: 2px;"><span style="font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 800; font-weight: 900; font-size: 62px; line-height: .86; color: #DCE6F2;">5</span><span style="font-size: 20px; font-weight: 900; color: #DCE6F2;">匹</span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 奪ったカード -->
+    <div style="flex: 1; display: flex; align-items: center; justify-content: center; padding-top: 8px;">
+      <div style="position: relative; display: block; flex: none; width: 176px; height: 239px; filter: drop-shadow(0 18px 26px rgba(0,0,0,.6)) drop-shadow(0 0 18px rgba(140,230,240,.5)); transform: rotate(-3deg); animation: b-drop .8s .35s cubic-bezier(.2,1.3,.4,1) both;">
+        <div style="position: absolute; inset: 0; clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px)); background: linear-gradient(135deg, #3E7787 0%, #A3E2EA 22%, #FFFFFF 38%, #8FD3DF 54%, #5296A8 72%, #D4F7FA 88%, #3E7787 100%);"></div><div class="holo" style="position: absolute; inset: 0; opacity: .32; clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));"></div>
+        <div style="position: absolute; inset: 6px; clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px)); background: #0A1628; overflow: hidden;">
+          <img src="../blob/005040f5.webp" alt="" style="position: absolute; left: 0; top: 0; width: 100%; height: 204px; object-fit: cover; object-position: center 30%;"><div class="holo" style="position: absolute; left: 0; top: 0; right: 0; height: 204px; opacity: .12;"></div>
+          <div style="position: absolute; left: 0; top: 0; right: 0; height: 63px; background: linear-gradient(180deg, rgba(5,12,26,.55), rgba(5,12,26,0));"></div>
+          <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 73px; clip-path: polygon(0 21px, 100% 0, 100% 100%, 0 100%); background: linear-gradient(90deg, #3E7787 0%, #A3E2EA 22%, #FFFFFF 38%, #8FD3DF 54%, #5296A8 72%, #D4F7FA 88%, #3E7787 100%);"></div>
+          <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 69px; clip-path: polygon(0 21px, 100% 0, 100% 100%, 0 100%); background: linear-gradient(180deg, #11264A, #081329);"></div><svg width="164" height="227" style="position: absolute; left: 0; top: 0;"><polygon points="4.0,4.0 146.3,4.0 160.0,17.7 160.0,223.0 17.7,223.0 4.0,209.3" fill="none" stroke="#A8F0F5" stroke-opacity=".75" stroke-width="1" /></svg>
+          <div style="position: absolute; left: 11px; right: 8px; bottom: 10px; display: flex; flex-direction: column; gap: 3px;">
+            <div style="display: flex; align-items: center;"><span style="display: inline-flex; align-items: baseline; gap: 1px; color: #A8F0F5; line-height: 1; white-space: nowrap;"><span style="font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 900; font-size: 25px; line-height: .8; padding-right: 2px;">A</span><span style="font-size: 18px; font-weight: 900;">ランク</span></span></div>
+            <div style="font-size: 18px; font-weight: 900; line-height: 1.15; letter-spacing: .01em; white-space: nowrap;">ニジマスハンター</div>
+          </div>
+        </div>
+        <svg width="55" height="48" style="position: absolute; left: -11px; top: -10px; filter: drop-shadow(0 4px 6px rgba(0,0,0,.5));"><use href="#bdg-a" /></svg>
+        <div style="position: absolute; right: -52px; top: -4px; z-index: 2; transform: rotate(-7deg);">
+          <div style="display: flex; align-items: center; gap: 8px; height: 52px; padding: 0 18px 0 16px; background: #C8FF3A; color: #06101F; transform: skewX(-12deg); box-shadow: 0 0 24px rgba(200,255,58,.55), 0 8px 16px rgba(0,0,0,.5);">
+            <span style="display: flex; align-items: baseline; gap: 8px; transform: skewX(12deg);">
+              <span style="font-size: 30px; font-weight: 900; line-height: 1; letter-spacing: .02em;">奪った！</span>
+              <span style="font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 800; font-size: 15px; letter-spacing: .18em; font-weight: 900;">GET</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- レート -->
+    <div style="margin: 0 24px; transform: skewX(-12deg); background: linear-gradient(180deg, rgba(20,42,76,.95), rgba(8,20,42,.95)); border: 1.5px solid rgba(255,255,255,.26);">
+      <div style="transform: skewX(12deg); padding: 10px 20px 14px; display: flex; flex-direction: column; gap: 6px;">
+        <div style="display: flex; align-items: center; gap: 4px; white-space: nowrap;">
+          <svg width="28" height="24" style="flex: none; margin-left: -4px;"><use href="#bdg-a" /></svg>
+          <span style="font-size: 18px; font-weight: 900; color: #C8FF3A;">格上の<span style="display: inline-flex; align-items: baseline; gap: 1px; color: #C8FF3A; line-height: 1; white-space: nowrap;"><span style="font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 900; font-size: 25px; line-height: .8; padding-right: 2px;">A</span><span style="font-size: 18px; font-weight: 900;">ランク</span></span>に勝った！</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px; white-space: nowrap;">
+          <div style="display: flex; flex-direction: column; gap: 4px;">
+            <span style="font-size: 18px; font-weight: 900; line-height: 1.1;">レート</span>
+            <div style="display: flex; align-items: center; gap: 6px;">
+              <span style="font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 800; font-size: 26px; line-height: 1; color: #DCE6F2;">3,795</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C8FF3A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex: none;"><path d="M4 12h15" /><path d="M13 6l6 6-6 6" /></svg>
+              <span style="font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 800; font-size: 50px; line-height: .8; letter-spacing: -.005em;">4,280</span>
+            </div>
+          </div>
+          <span style="margin-left: auto; display: flex; align-items: center; height: 44px; padding: 0 12px; background: #C8FF3A; color: #06101F; transform: skewX(-12deg); font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 800; font-weight: 900; font-size: 30px; line-height: 1; box-shadow: 0 0 16px rgba(200,255,58,.45);"><span style="transform: skewX(12deg);">+485</span></span>
+        </div>
+        <div style="display: flex; align-items: baseline; justify-content: space-between; white-space: nowrap; padding-top: 4px;">
+          <span style="display: inline-flex; align-items: baseline; gap: 1px; color: #FFD467; line-height: 1; white-space: nowrap;"><span style="font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 900; font-size: 25px; line-height: .8; padding-right: 2px;">B</span><span style="font-size: 18px; font-weight: 900;">ランク</span></span>
+          <span style="display: flex; align-items: baseline; font-size: 18px; font-weight: 700;"><span style="display: inline-flex; align-items: baseline; gap: 1px; color: #A8F0F5; line-height: 1; white-space: nowrap;"><span style="font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 900; font-size: 25px; line-height: .8; padding-right: 2px;">A</span><span style="font-size: 18px; font-weight: 900;">ランク</span></span><span style="margin-left: 2px;">まで あと</span><span style="font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 800; font-size: 28px; line-height: .8; color: #C8FF3A; margin-left: 4px;">1,720</span></span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px; padding-top: 2px;">
+          <svg width="30" height="26" style="flex: none; margin-left: -4px;"><use href="#bdg-b" /></svg>
+          <div style="position: relative; flex: 1; height: 14px; transform: skewX(-14deg); background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.3); overflow: hidden;">
+            <div style="position: absolute; left: 0; top: 0; bottom: 0; width: 43%; background: linear-gradient(90deg, #E0AC2C, #FFE48A); transform-origin: left center; animation: b-fill .9s 1s cubic-bezier(.2,.8,.2,1) both;"></div>
+            <div style="position: absolute; left: 26.5%; top: 0; bottom: 0; width: 16.5%; background: linear-gradient(90deg, rgba(200,255,58,0), rgba(200,255,58,.85));"></div>
+            <div style="position: absolute; left: 33.3%; top: 0; bottom: 0; width: 1px; background: rgba(255,255,255,.5);"></div>
+            <div style="position: absolute; left: 66.6%; top: 0; bottom: 0; width: 1px; background: rgba(255,255,255,.35);"></div>
+          </div>
+          <svg width="30" height="26" style="flex: none; margin-right: -4px;"><use href="#bdg-a" /></svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- ホームへ -->
+    <a href="B-1-Home.dc.html" style="display: block; height: 68px; margin: 14px 24px 0; transform: skewX(-12deg); background: rgba(8,20,42,.72); border: 2px solid rgba(255,255,255,.72);">
+      <div style="height: 100%; transform: skewX(12deg); display: flex; align-items: center; justify-content: center; gap: 10px;">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 L12 4 L20.5 11" /><path d="M6 9.5V20h12V9.5" /><path d="M10 20v-5.5h4V20" /></svg>
+        <span style="font-size: 22px; font-weight: 900;">ホームへ</span>
+      </div>
+    </a>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

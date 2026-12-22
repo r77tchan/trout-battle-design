@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TROUT BATTLE 新しい見た目の案</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/* 色と文字の決まり。並べる画面の絵が主役なので、ページは静かな水色がかった灰色にして、文は置かない。
+   並び：見出し → 案ごとの段を A から順に。段の中は、画面を上から順に（広い画面では横に5枚）。
+   上に小さい絵の一覧や、押して下へ飛ぶ入口は、置かない */
+:root {
+  --bg: #EDF1F3;
+  --ink: #13222D;
+  --line: #C6D0D6;
+  --accent: #0B5C7D;
+  --font: 'Zen Kaku Gothic New', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Noto Sans JP', sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #101A21;
+    --ink: #ECF2F5;
+    --line: #33444F;
+    --accent: #7CCBEA;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #101A21;
+  --ink: #ECF2F5;
+  --line: #33444F;
+  --accent: #7CCBEA;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.4;
+  -webkit-text-size-adjust: 100%;
+}
+img { display: block; max-width: 100%; height: auto }
+
+.wrap { max-width: 1320px; margin: 0 auto; padding: 0 20px 72px }
+
+header.top { padding: 40px 0 0 }
+.eyebrow { margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.12em; color: var(--accent) }
+h1 { margin: 6px 0 0; font-size: clamp(30px, 6vw, 46px); font-weight: 900; line-height: 1.25 }
+
+.lead { margin: 10px 0 0; font-size: 18px; font-weight: 700 }
+
+/* 方向ごとの段 */
+section.dir { margin: 64px 0 0; padding: 36px 0 0; border-top: 2px solid var(--line) }
+h2 { margin: 0; display: flex; align-items: baseline; gap: 14px; font-size: clamp(20px, 4.6vw, 32px); font-weight: 900; line-height: 1.2; text-wrap: balance; word-break: auto-phrase }
+h2 b { font-size: 2.2em; line-height: 1; color: var(--accent) }
+
+.screens { margin: 24px 0 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px 18px }
+figure { margin: 0; display: flex; flex-direction: column; gap: 8px; min-width: 0 }
+figcaption { display: flex; align-items: center; justify-content: space-between; min-height: 34px; font-weight: 900; font-size: 18px }
+/* 動きをもう一度見る、押して移った先から戻る、の両方を兼ねる */
+.again { position: relative; display: flex; align-items: center; gap: 5px; height: 32px; padding: 0 11px 0 9px; border: 1px solid var(--line); border-radius: 16px; background: none; color: var(--accent); font: 700 14px/1 var(--font); cursor: pointer }
+.again::after { content: ''; position: absolute; inset: -7px -6px } /* 指で押しやすいように、押せる範囲だけ広く */
+.again:hover { border-color: currentColor }
+.again:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px }
+.again svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round }
+/* 1つの画面。写真（下絵）の上に、見えている間だけ、動く画面（iframe。390×844）を重ねる */
+.phone { position: relative; overflow: hidden; aspect-ratio: 390 / 844; border-radius: 26px; box-shadow: 0 0 0 1px var(--line), 0 10px 24px rgba(10, 30, 45, 0.16) }
+.phone img { width: 100%; height: 100% }
+.phone iframe { position: absolute; left: 0; top: 0; width: 390px; height: 844px; border: 0; transform-origin: 0 0; transform: scale(var(--fit, 1)); opacity: 0; transition: opacity 0.25s }
+.phone.live iframe { opacity: 1 }
+/* まだ作っていない画面のボタンを押したときの知らせ。アプリの見た目と間違えないように、ページの側の形で出す */
+.phone .note { position: absolute; left: 14px; right: 14px; top: 50%; margin: 0; padding: 14px 12px; border-radius: 14px; background: rgba(12, 22, 30, 0.93); color: #fff; font-size: 16px; font-weight: 700; line-height: 1.45; text-align: center; text-wrap: balance; word-break: auto-phrase; pointer-events: none; transform: translateY(-50%); opacity: 0; transition: opacity 0.2s }
+.phone .note.on { opacity: 1 }
+
+@media (max-width: 1100px) {
+  .screens { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+}
+@media (max-width: 760px) {
+  .screens { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+}
+@media (max-width: 560px) {
+  .wrap { padding: 0 16px 56px }
+  .screens { grid-template-columns: minmax(0, 1fr); gap: 32px; max-width: 420px }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+<p class="eyebrow">TROUT BATTLE</p>
+<h1>新しい見た目の案</h1>
+<p class="lead">画面は動きます。ボタンも押せます。</p>
+</header>
+
+
+<section class="dir" id="dir-a">
+<h2><b>A</b>今の世界観を濃くする</h2>
+<div class="screens">
+<figure>
+<figcaption>ホーム</figcaption>
+<div class="phone" data-screen="A-1-Home"><img src="img/a-1-home.jpg" width="780" height="1688" alt="A のホームの画面"></div>
+</figure>
+<figure>
+<figcaption>カードの裏</figcaption>
+<div class="phone" data-screen="A-2-CardBack"><img src="img/a-2-cardback.jpg" width="780" height="1688" alt="A のカードの裏の画面"></div>
+</figure>
+<figure>
+<figcaption>ランキング</figcaption>
+<div class="phone" data-screen="A-3-Ranking"><img src="img/a-3-ranking.jpg" width="780" height="1688" alt="A のランキングの画面"></div>
+</figure>
+<figure>
+<figcaption>勝ちの結果</figcaption>
+<div class="phone" data-screen="A-4-Win"><img src="img/a-4-win.jpg" width="780" height="1688" alt="A の勝ちの結果の画面"></div>
+</figure>
+<figure>
+<figcaption>ランク</figcaption>
+<div class="phone" data-screen="A-5-Ranks"><img src="img/a-5-ranks.jpg" width="780" height="1688" alt="A のランクの画面"></div>
+</figure>
+</div>
+</section>
+
+<section class="dir" id="dir-b">
+<h2><b>B</b>競技寄り</h2>
+<div class="screens">
+<figure>
+<figcaption>ホーム</figcaption>
+<div class="phone" data-screen="B-1-Home"><img loading="lazy" src="img/b-1-home.jpg" width="780" height="1688" alt="B のホームの画面"></div>
+</figure>
+<figure>
+<figcaption>カードの裏</figcaption>
+<div class="phone" data-screen="B-2-CardBack"><img loading="lazy" src="img/b-2-cardback.jpg" width="780" height="1688" alt="B のカードの裏の画面"></div>
+</figure>
+<figure>
+<figcaption>ランキング</figcaption>
+<div class="phone" data-screen="B-3-Ranking"><img loading="lazy" src="img/b-3-ranking.jpg" width="780" height="1688" alt="B のランキングの画面"></div>
+</figure>
+<figure>
+<figcaption>勝ちの結果</figcaption>
+<div class="phone" data-screen="B-4-Win"><img loading="lazy" src="img/b-4-win.jpg" width="780" height="1688" alt="B の勝ちの結果の画面"></div>
+</figure>
+<figure>
+<figcaption>ランク</figcaption>
+<div class="phone" data-screen="B-5-Ranks"><img loading="lazy" src="img/b-5-ranks.jpg" width="780" height="1688" alt="B のランクの画面"></div>
+</figure>
+</div>
+</section>
+
+<section class="dir" id="dir-c">
+<h2><b>C</b>カードが主役</h2>
+<div class="screens">
+<figure>
+<figcaption>ホーム</figcaption>
+<div class="phone" data-screen="C-1-Home"><img loading="lazy" src="img/c-1-home.jpg" width="780" height="1688" alt="C のホームの画面"></div>
+</figure>
+<figure>
+<figcaption>カードの裏</figcaption>
+<div class="phone" data-screen="C-2-CardBack"><img loading="lazy" src="img/c-2-cardback.jpg" width="780" height="1688" alt="C のカードの裏の画面"></div>
+</figure>
+<figure>
+<figcaption>ランキング</figcaption>
+<div class="phone" data-screen="C-3-Ranking"><img loading="lazy" src="img/c-3-ranking.jpg" width="780" height="1688" alt="C のランキングの画面"></div>
+</figure>
+<figure>
+<figcaption>勝ちの結果</figcaption>
+<div class="phone" data-screen="C-4-Win"><img loading="lazy" src="img/c-4-win.jpg" width="780" height="1688" alt="C の勝ちの結果の画面"></div>
+</figure>
+<figure>
+<figcaption>ランク</figcaption>
+<div class="phone" data-screen="C-5-Ranks"><img loading="lazy" src="img/c-5-ranks.jpg" width="780" height="1688" alt="C のランクの画面"></div>
+</figure>
+</div>
+</section>
+
+<section class="dir" id="dir-d">
+<h2><b>D</b>写真が画面いっぱい</h2>
+<div class="screens">
+<figure>
+<figcaption>ホーム</figcaption>
+<div class="phone" data-screen="D-1-Home"><img loading="lazy" src="img/d-1-home.jpg" width="780" height="1688" alt="D のホームの画面"></div>
+</figure>
+<figure>
+<figcaption>カードの裏</figcaption>
+<div class="phone" data-screen="D-2-CardBack"><img loading="lazy" src="img/d-2-cardback.jpg" width="780" height="1688" alt="D のカードの裏の画面"></div>
+</figure>
+<figure>
+<figcaption>ランキング</figcaption>
+<div class="phone" data-screen="D-3-Ranking"><img loading="lazy" src="img/d-3-ranking.jpg" width="780" height="1688" alt="D のランキングの画面"></div>
+</figure>
+<figure>
+<figcaption>勝ちの結果</figcaption>
+<div class="phone" data-screen="D-4-Win"><img loading="lazy" src="img/d-4-win.jpg" width="780" height="1688" alt="D の勝ちの結果の画面"></div>
+</figure>
+<figure>
+<figcaption>ランク</figcaption>
+<div class="phone" data-screen="D-5-Ranks"><img loading="lazy" src="img/d-5-ranks.jpg" width="780" height="1688" alt="D のランクの画面"></div>
+</figure>
+</div>
+</section>
+
+<section class="dir" id="dir-e">
+<h2><b>E</b>対戦の告知</h2>
+<div class="screens">
+<figure>
+<figcaption>ホーム</figcaption>
+<div class="phone" data-screen="E-1-Home"><img loading="lazy" src="img/e-1-home.jpg" width="780" height="1688" alt="E のホームの画面"></div>
+</figure>
+<figure>
+<figcaption>カードの裏</figcaption>
+<div class="phone" data-screen="E-2-CardBack"><img loading="lazy" src="img/e-2-cardback.jpg" width="780" height="1688" alt="E のカードの裏の画面"></div>
+</figure>
+<figure>
+<figcaption>ランキング</figcaption>
+<div class="phone" data-screen="E-3-Ranking"><img loading="lazy" src="img/e-3-ranking.jpg" width="780" height="1688" alt="E のランキングの画面"></div>
+</figure>
+<figure>
+<figcaption>勝ちの結果</figcaption>
+<div class="phone" data-screen="E-4-Win"><img loading="lazy" src="img/e-4-win.jpg" width="780" height="1688" alt="E の勝ちの結果の画面"></div>
+</figure>
+<figure>
+<figcaption>ランク</figcaption>
+<div class="phone" data-screen="E-5-Ranks"><img loading="lazy" src="img/e-5-ranks.jpg" width="780" height="1688" alt="E のランクの画面"></div>
+</figure>
+</div>
+</section>
+
+<section class="dir" id="dir-f">
+<h2><b>F</b>アルバム</h2>
+<div class="screens">
+<figure>
+<figcaption>ホーム</figcaption>
+<div class="phone" data-screen="F-1-Home"><img loading="lazy" src="img/f-1-home.jpg" width="780" height="1688" alt="F のホームの画面"></div>
+</figure>
+<figure>
+<figcaption>カードの裏</figcaption>
+<div class="phone" data-screen="F-2-CardBack"><img loading="lazy" src="img/f-2-cardback.jpg" width="780" height="1688" alt="F のカードの裏の画面"></div>
+</figure>
+<figure>
+<figcaption>ランキング</figcaption>
+<div class="phone" data-screen="F-3-Ranking"><img loading="lazy" src="img/f-3-ranking.jpg" width="780" height="1688" alt="F のランキングの画面"></div>
+</figure>
+<figure>
+<figcaption>勝ちの結果</figcaption>
+<div class="phone" data-screen="F-4-Win"><img loading="lazy" src="img/f-4-win.jpg" width="780" height="1688" alt="F の勝ちの結果の画面"></div>
+</figure>
+<figure>
+<figcaption>ランク</figcaption>
+<div class="phone" data-screen="F-5-Ranks"><img loading="lazy" src="img/f-5-ranks.jpg" width="780" height="1688" alt="F のランクの画面"></div>
+</figure>
+</div>
+</section>
+
+<section class="dir" id="dir-g">
+<h2><b>G</b>ルアーの色</h2>
+<div class="screens">
+<figure>
+<figcaption>ホーム</figcaption>
+<div class="phone" data-screen="G-1-Home"><img loading="lazy" src="img/g-1-home.jpg" width="780" height="1688" alt="G のホームの画面"></div>
+</figure>
+<figure>
+<figcaption>カードの裏</figcaption>
+<div class="phone" data-screen="G-2-CardBack"><img loading="lazy" src="img/g-2-cardback.jpg" width="780" height="1688" alt="G のカードの裏の画面"></div>
+</figure>
+<figure>
+<figcaption>ランキング</figcaption>
+<div class="phone" data-screen="G-3-Ranking"><img loading="lazy" src="img/g-3-ranking.jpg" width="780" height="1688" alt="G のランキングの画面"></div>
+</figure>
+<figure>
+<figcaption>勝ちの結果</figcaption>
+<div class="phone" data-screen="G-4-Win"><img loading="lazy" src="img/g-4-win.jpg" width="780" height="1688" alt="G の勝ちの結果の画面"></div>
+</figure>
+<figure>
+<figcaption>ランク</figcaption>
+<div class="phone" data-screen="G-5-Ranks"><img loading="lazy" src="img/g-5-ranks.jpg" width="780" height="1688" alt="G のランクの画面"></div>
+</figure>
+</div>
+</section>
+
+<section class="dir" id="dir-h">
+<h2><b>H</b>ランクが主役</h2>
+<div class="screens">
+<figure>
+<figcaption>ホーム</figcaption>
+<div class="phone" data-screen="H-1-Home"><img loading="lazy" src="img/h-1-home.jpg" width="780" height="1688" alt="H のホームの画面"></div>
+</figure>
+<figure>
+<figcaption>カードの裏</figcaption>
+<div class="phone" data-screen="H-2-CardBack"><img loading="lazy" src="img/h-2-cardback.jpg" width="780" height="1688" alt="H のカードの裏の画面"></div>
+</figure>
+<figure>
+<figcaption>ランキング</figcaption>
+<div class="phone" data-screen="H-3-Ranking"><img loading="lazy" src="img/h-3-ranking.jpg" width="780" height="1688" alt="H のランキングの画面"></div>
+</figure>
+<figure>
+<figcaption>勝ちの結果</figcaption>
+<div class="phone" data-screen="H-4-Win"><img loading="lazy" src="img/h-4-win.jpg" width="780" height="1688" alt="H の勝ちの結果の画面"></div>
+</figure>
+<figure>
+<figcaption>ランク</figcaption>
+<div class="phone" data-screen="H-5-Ranks"><img loading="lazy" src="img/h-5-ranks.jpg" width="780" height="1688" alt="H のランクの画面"></div>
+</figure>
+</div>
+</section>
+
+<section class="dir" id="dir-i1">
+<h2><b>I1</b>夏の湖</h2>
+<div class="screens">
+<figure>
+<figcaption>ホーム</figcaption>
+<div class="phone" data-screen="I1-1-Home"><img loading="lazy" src="img/i1-1-home.jpg" width="780" height="1688" alt="I1 のホームの画面"></div>
+</figure>
+<figure>
+<figcaption>カードの裏</figcaption>
+<div class="phone" data-screen="I1-2-CardBack"><img loading="lazy" src="img/i1-2-cardback.jpg" width="780" height="1688" alt="I1 のカードの裏の画面"></div>
+</figure>
+<figure>
+<figcaption>ランキング</figcaption>
+<div class="phone" data-screen="I1-3-Ranking"><img loading="lazy" src="img/i1-3-ranking.jpg" width="780" height="1688" alt="I1 のランキングの画面"></div>
+</figure>
+<figure>
+<figcaption>勝ちの結果</figcaption>
+<div class="phone" data-screen="I1-4-Win"><img loading="lazy" src="img/i1-4-win.jpg" width="780" height="1688" alt="I1 の勝ちの結果の画面"></div>
+</figure>
+<figure>
+<figcaption>ランク</figcaption>
+<div class="phone" data-screen="I1-5-Ranks"><img loading="lazy" src="img/i1-5-ranks.jpg" width="780" height="1688" alt="I1 のランクの画面"></div>
+</figure>
+</div>
+</section>
+
+<section class="dir" id="dir-i2">
+<h2><b>I2</b>水から上がるカード</h2>
+<div class="screens">
+<figure>
+<figcaption>ホーム</figcaption>
+<div class="phone" data-screen="I2-1-Home"><img loading="lazy" src="img/i2-1-home.jpg" width="780" height="1688" alt="I2 のホームの画面"></div>
+</figure>
+<figure>
+<figcaption>カードの裏</figcaption>
+<div class="phone" data-screen="I2-2-CardBack"><img loading="lazy" src="img/i2-2-cardback.jpg" width="780" height="1688" alt="I2 のカードの裏の画面"></div>
+</figure>
+<figure>
+<figcaption>ランキング</figcaption>
+<div class="phone" data-screen="I2-3-Ranking"><img loading="lazy" src="img/i2-3-ranking.jpg" width="780" height="1688" alt="I2 のランキングの画面"></div>
+</figure>
+<figure>
+<figcaption>勝ちの結果</figcaption>
+<div class="phone" data-screen="I2-4-Win"><img loading="lazy" src="img/i2-4-win.jpg" width="780" height="1688" alt="I2 の勝ちの結果の画面"></div>
+</figure>
+<figure>
+<figcaption>ランク</figcaption>
+<div class="phone" data-screen="I2-5-Ranks"><img loading="lazy" src="img/i2-5-ranks.jpg" width="780" height="1688" alt="I2 のランクの画面"></div>
+</figure>
+</div>
+</section>
+
+<section class="dir" id="dir-i3">
+<h2><b>I3</b>育つトラウト</h2>
+<div class="screens">
+<figure>
+<figcaption>ホーム</figcaption>
+<div class="phone" data-screen="I3-1-Home"><img loading="lazy" src="img/i3-1-home.jpg" width="780" height="1688" alt="I3 のホームの画面"></div>
+</figure>
+<figure>
+<figcaption>カードの裏</figcaption>
+<div class="phone" data-screen="I3-2-CardBack"><img loading="lazy" src="img/i3-2-cardback.jpg" width="780" height="1688" alt="I3 のカードの裏の画面"></div>
+</figure>
+<figure>
+<figcaption>ランキング</figcaption>
+<div class="phone" data-screen="I3-3-Ranking"><img loading="lazy" src="img/i3-3-ranking.jpg" width="780" height="1688" alt="I3 のランキングの画面"></div>
+</figure>
+<figure>
+<figcaption>勝ちの結果</figcaption>
+<div class="phone" data-screen="I3-4-Win"><img loading="lazy" src="img/i3-4-win.jpg" width="780" height="1688" alt="I3 の勝ちの結果の画面"></div>
+</figure>
+<figure>
+<figcaption>ランク</figcaption>
+<div class="phone" data-screen="I3-5-Ranks"><img loading="lazy" src="img/i3-5-ranks.jpg" width="780" height="1688" alt="I3 のランクの画面"></div>
+</figure>
+</div>
+</section>
+
+<section class="dir" id="dir-i4">
+<h2><b>I4</b>朝焼け</h2>
+<div class="screens">
+<figure>
+<figcaption>ホーム</figcaption>
+<div class="phone" data-screen="I4-1-Home"><img loading="lazy" src="img/i4-1-home.jpg" width="780" height="1688" alt="I4 のホームの画面"></div>
+</figure>
+<figure>
+<figcaption>カードの裏</figcaption>
+<div class="phone" data-screen="I4-2-CardBack"><img loading="lazy" src="img/i4-2-cardback.jpg" width="780" height="1688" alt="I4 のカードの裏の画面"></div>
+</figure>
+<figure>
+<figcaption>ランキング</figcaption>
+<div class="phone" data-screen="I4-3-Ranking"><img loading="lazy" src="img/i4-3-ranking.jpg" width="780" height="1688" alt="I4 のランキングの画面"></div>
+</figure>
+<figure>
+<figcaption>勝ちの結果</figcaption>
+<div class="phone" data-screen="I4-4-Win"><img loading="lazy" src="img/i4-4-win.jpg" width="780" height="1688" alt="I4 の勝ちの結果の画面"></div>
+</figure>
+<figure>
+<figcaption>ランク</figcaption>
+<div class="phone" data-screen="I4-5-Ranks"><img loading="lazy" src="img/i4-5-ranks.jpg" width="780" height="1688" alt="I4 のランクの画面"></div>
+</figure>
+</div>
+</section>
+
+<section class="dir" id="dir-j1">
+<h2><b>J1</b>下メニュー・夏の湖</h2>
+<div class="screens">
+<figure>
+<figcaption>ホーム</figcaption>
+<div class="phone" data-screen="J1-1-Home"><img loading="lazy" src="img/j1-1-home.jpg" width="780" height="1688" alt="J1 のホームの画面"></div>
+</figure>
+<figure>
+<figcaption>カードの裏</figcaption>
+<div class="phone" data-screen="J1-2-CardBack"><img loading="lazy" src="img/j1-2-cardback.jpg" width="780" height="1688" alt="J1 のカードの裏の画面"></div>
+</figure>
+<figure>
+<figcaption>ランキング</figcaption>
+<div class="phone" data-screen="J1-3-Ranking"><img loading="lazy" src="img/j1-3-ranking.jpg" width="780" height="1688" alt="J1 のランキングの画面"></div>
+</figure>
+<figure>
+<figcaption>勝ちの結果</figcaption>
+<div class="phone" data-screen="J1-4-Win"><img loading="lazy" src="img/j1-4-win.jpg" width="780" height="1688" alt="J1 の勝ちの結果の画面"></div>
+</figure>
+<figure>
+<figcaption>ランク</figcaption>
+<div class="phone" data-screen="J1-5-Ranks"><img loading="lazy" src="img/j1-5-ranks.jpg" width="780" height="1688" alt="J1 のランクの画面"></div>
+</figure>
+</div>
+</section>
+
+<section class="dir" id="dir-j2">
+<h2><b>J2</b>下メニュー・元気なアニメ</h2>
+<div class="screens">
+<figure>
+<figcaption>ホーム</figcaption>
+<div class="phone" data-screen="J2-1-Home"><img loading="lazy" src="img/j2-1-home.jpg" width="780" height="1688" alt="J2 のホームの画面"></div>
+</figure>
+<figure>
+<figcaption>カードの裏</figcaption>
+<div class="phone" data-screen="J2-2-CardBack"><img loading="lazy" src="img/j2-2-cardback.jpg" width="780" height="1688" alt="J2 のカードの裏の画面"></div>
+</figure>
+<figure>
+<figcaption>ランキング</figcaption>
+<div class="phone" data-screen="J2-3-Ranking"><img loading="lazy" src="img/j2-3-ranking.jpg" width="780" height="1688" alt="J2 のランキングの画面"></div>
+</figure>
+<figure>
+<figcaption>勝ちの結果</figcaption>
+<div class="phone" data-screen="J2-4-Win"><img loading="lazy" src="img/j2-4-win.jpg" width="780" height="1688" alt="J2 の勝ちの結果の画面"></div>
+</figure>
+<figure>
+<figcaption>ランク</figcaption>
+<div class="phone" data-screen="J2-5-Ranks"><img loading="lazy" src="img/j2-5-ranks.jpg" width="780" height="1688" alt="J2 のランクの画面"></div>
+</figure>
+</div>
+</section>
+
+<section class="dir" id="dir-j3">
+<h2><b>J3</b>下メニュー・写真と金</h2>
+<div class="screens">
+<figure>
+<figcaption>ホーム</figcaption>
+<div class="phone" data-screen="J3-1-Home"><img loading="lazy" src="img/j3-1-home.jpg" width="780" height="1688" alt="J3 のホームの画面"></div>
+</figure>
+<figure>
+<figcaption>カードの裏</figcaption>
+<div class="phone" data-screen="J3-2-CardBack"><img loading="lazy" src="img/j3-2-cardback.jpg" width="780" height="1688" alt="J3 のカードの裏の画面"></div>
+</figure>
+<figure>
+<figcaption>ランキング</figcaption>
+<div class="phone" data-screen="J3-3-Ranking"><img loading="lazy" src="img/j3-3-ranking.jpg" width="780" height="1688" alt="J3 のランキングの画面"></div>
+</figure>
+<figure>
+<figcaption>勝ちの結果</figcaption>
+<div class="phone" data-screen="J3-4-Win"><img loading="lazy" src="img/j3-4-win.jpg" width="780" height="1688" alt="J3 の勝ちの結果の画面"></div>
+</figure>
+<figure>
+<figcaption>ランク</figcaption>
+<div class="phone" data-screen="J3-5-Ranks"><img loading="lazy" src="img/j3-5-ranks.jpg" width="780" height="1688" alt="J3 のランクの画面"></div>
+</figure>
+</div>
+</section>
+
+<section class="dir" id="dir-k1">
+<h2><b>K1</b>下メニュー・水の境目</h2>
+<div class="screens">
+<figure>
+<figcaption>ホーム</figcaption>
+<div class="phone" data-screen="K1-1-Home"><img loading="lazy" src="img/k1-1-home.jpg" width="780" height="1688" alt="K1 のホームの画面"></div>
+</figure>
+<figure>
+<figcaption>カードの裏</figcaption>
+<div class="phone" data-screen="K1-2-CardBack"><img loading="lazy" src="img/k1-2-cardback.jpg" width="780" height="1688" alt="K1 のカードの裏の画面"></div>
+</figure>
+<figure>
+<figcaption>ランキング</figcaption>
+<div class="phone" data-screen="K1-3-Ranking"><img loading="lazy" src="img/k1-3-ranking.jpg" width="780" height="1688" alt="K1 のランキングの画面"></div>
+</figure>
+<figure>
+<figcaption>勝ちの結果</figcaption>
+<div class="phone" data-screen="K1-4-Win"><img loading="lazy" src="img/k1-4-win.jpg" width="780" height="1688" alt="K1 の勝ちの結果の画面"></div>
+</figure>
+<figure>
+<figcaption>ランク</figcaption>
+<div class="phone" data-screen="K1-5-Ranks"><img loading="lazy" src="img/k1-5-ranks.jpg" width="780" height="1688" alt="K1 のランクの画面"></div>
+</figure>
+</div>
+</section>
+
+<section class="dir" id="dir-k2">
+<h2><b>K2</b>下メニュー・箔のカード</h2>
+<div class="screens">
+<figure>
+<figcaption>ホーム</figcaption>
+<div class="phone" data-screen="K2-1-Home"><img loading="lazy" src="img/k2-1-home.jpg" width="780" height="1688" alt="K2 のホームの画面"></div>
+</figure>
+<figure>
+<figcaption>カードの裏</figcaption>
+<div class="phone" data-screen="K2-2-CardBack"><img loading="lazy" src="img/k2-2-cardback.jpg" width="780" height="1688" alt="K2 のカードの裏の画面"></div>
+</figure>
+<figure>
+<figcaption>ランキング</figcaption>
+<div class="phone" data-screen="K2-3-Ranking"><img loading="lazy" src="img/k2-3-ranking.jpg" width="780" height="1688" alt="K2 のランキングの画面"></div>
+</figure>
+<figure>
+<figcaption>勝ちの結果</figcaption>
+<div class="phone" data-screen="K2-4-Win"><img loading="lazy" src="img/k2-4-win.jpg" width="780" height="1688" alt="K2 の勝ちの結果の画面"></div>
+</figure>
+<figure>
+<figcaption>ランク</figcaption>
+<div class="phone" data-screen="K2-5-Ranks"><img loading="lazy" src="img/k2-5-ranks.jpg" width="780" height="1688" alt="K2 のランクの画面"></div>
+</figure>
+</div>
+</section>
+
+<section class="dir" id="dir-k3">
+<h2><b>K3</b>下メニュー・ゲームのボタン</h2>
+<div class="screens">
+<figure>
+<figcaption>ホーム</figcaption>
+<div class="phone" data-screen="K3-1-Home"><img loading="lazy" src="img/k3-1-home.jpg" width="780" height="1688" alt="K3 のホームの画面"></div>
+</figure>
+<figure>
+<figcaption>カードの裏</figcaption>
+<div class="phone" data-screen="K3-2-CardBack"><img loading="lazy" src="img/k3-2-cardback.jpg" width="780" height="1688" alt="K3 のカードの裏の画面"></div>
+</figure>
+<figure>
+<figcaption>ランキング</figcaption>
+<div class="phone" data-screen="K3-3-Ranking"><img loading="lazy" src="img/k3-3-ranking.jpg" width="780" height="1688" alt="K3 のランキングの画面"></div>
+</figure>
+<figure>
+<figcaption>勝ちの結果</figcaption>
+<div class="phone" data-screen="K3-4-Win"><img loading="lazy" src="img/k3-4-win.jpg" width="780" height="1688" alt="K3 の勝ちの結果の画面"></div>
+</figure>
+<figure>
+<figcaption>ランク</figcaption>
+<div class="phone" data-screen="K3-5-Ranks"><img loading="lazy" src="img/k3-5-ranks.jpg" width="780" height="1688" alt="K3 のランクの画面"></div>
+</figure>
+</div>
+</section>
+
+<section class="dir" id="dir-k4">
+<h2><b>K4</b>下メニュー・テーマなし</h2>
+<div class="screens">
+<figure>
+<figcaption>ホーム</figcaption>
+<div class="phone" data-screen="K4-1-Home"><img loading="lazy" src="img/k4-1-home.jpg" width="780" height="1688" alt="K4 のホームの画面"></div>
+</figure>
+<figure>
+<figcaption>カードの裏</figcaption>
+<div class="phone" data-screen="K4-2-CardBack"><img loading="lazy" src="img/k4-2-cardback.jpg" width="780" height="1688" alt="K4 のカードの裏の画面"></div>
+</figure>
+<figure>
+<figcaption>ランキング</figcaption>
+<div class="phone" data-screen="K4-3-Ranking"><img loading="lazy" src="img/k4-3-ranking.jpg" width="780" height="1688" alt="K4 のランキングの画面"></div>
+</figure>
+<figure>
+<figcaption>勝ちの結果</figcaption>
+<div class="phone" data-screen="K4-4-Win"><img loading="lazy" src="img/k4-4-win.jpg" width="780" height="1688" alt="K4 の勝ちの結果の画面"></div>
+</figure>
+<figure>
+<figcaption>ランク</figcaption>
+<div class="phone" data-screen="K4-5-Ranks"><img loading="lazy" src="img/k4-5-ranks.jpg" width="780" height="1688" alt="K4 のランクの画面"></div>
+</figure>
+</div>
+</section>
+
+<section class="dir" id="dir-l">
+<h2><b>L</b>画面の半分が対戦</h2>
+<div class="screens">
+<figure>
+<figcaption>ホーム</figcaption>
+<div class="phone" data-screen="L-1-Home"><img loading="lazy" src="img/l-1-home.jpg" width="780" height="1688" alt="L のホームの画面"></div>
+</figure>
+<figure>
+<figcaption>カードの裏</figcaption>
+<div class="phone" data-screen="L-2-CardBack"><img loading="lazy" src="img/l-2-cardback.jpg" width="780" height="1688" alt="L のカードの裏の画面"></div>
+</figure>
+<figure>
+<figcaption>ランキング</figcaption>
+<div class="phone" data-screen="L-3-Ranking"><img loading="lazy" src="img/l-3-ranking.jpg" width="780" height="1688" alt="L のランキングの画面"></div>
+</figure>
+<figure>
+<figcaption>勝ちの結果</figcaption>
+<div class="phone" data-screen="L-4-Win"><img loading="lazy" src="img/l-4-win.jpg" width="780" height="1688" alt="L の勝ちの結果の画面"></div>
+</figure>
+<figure>
+<figcaption>ランク</figcaption>
+<div class="phone" data-screen="L-5-Ranks"><img loading="lazy" src="img/l-5-ranks.jpg" width="780" height="1688" alt="L のランクの画面"></div>
+</figure>
+</div>
+</section>
+
+<section class="dir" id="dir-m">
+<h2><b>M</b>ステッカーだらけの道具箱</h2>
+<div class="screens">
+<figure>
+<figcaption>ホーム</figcaption>
+<div class="phone" data-screen="M-1-Home"><img loading="lazy" src="img/m-1-home.jpg" width="780" height="1688" alt="M のホームの画面"></div>
+</figure>
+<figure>
+<figcaption>カードの裏</figcaption>
+<div class="phone" data-screen="M-2-CardBack"><img loading="lazy" src="img/m-2-cardback.jpg" width="780" height="1688" alt="M のカードの裏の画面"></div>
+</figure>
+<figure>
+<figcaption>ランキング</figcaption>
+<div class="phone" data-screen="M-3-Ranking"><img loading="lazy" src="img/m-3-ranking.jpg" width="780" height="1688" alt="M のランキングの画面"></div>
+</figure>
+<figure>
+<figcaption>勝ちの結果</figcaption>
+<div class="phone" data-screen="M-4-Win"><img loading="lazy" src="img/m-4-win.jpg" width="780" height="1688" alt="M の勝ちの結果の画面"></div>
+</figure>
+<figure>
+<figcaption>ランク</figcaption>
+<div class="phone" data-screen="M-5-Ranks"><img loading="lazy" src="img/m-5-ranks.jpg" width="780" height="1688" alt="M のランクの画面"></div>
+</figure>
+</div>
+</section>
+
+<section class="dir" id="dir-n1">
+<h2><b>N1</b>テーマなし</h2>
+<div class="screens">
+<figure>
+<figcaption>ホーム</figcaption>
+<div class="phone" data-screen="N1-1-Home"><img loading="lazy" src="img/n1-1-home.jpg" width="780" height="1688" alt="N1 のホームの画面"></div>
+</figure>
+<figure>
+<figcaption>カードの裏</figcaption>
+<div class="phone" data-screen="N1-2-CardBack"><img loading="lazy" src="img/n1-2-cardback.jpg" width="780" height="1688" alt="N1 のカードの裏の画面"></div>
+</figure>
+<figure>
+<figcaption>ランキング</figcaption>
+<div class="phone" data-screen="N1-3-Ranking"><img loading="lazy" src="img/n1-3-ranking.jpg" width="780" height="1688" alt="N1 のランキングの画面"></div>
+</figure>
+<figure>
+<figcaption>勝ちの結果</figcaption>
+<div class="phone" data-screen="N1-4-Win"><img loading="lazy" src="img/n1-4-win.jpg" width="780" height="1688" alt="N1 の勝ちの結果の画面"></div>
+</figure>
+<figure>
+<figcaption>ランク</figcaption>
+<div class="phone" data-screen="N1-5-Ranks"><img loading="lazy" src="img/n1-5-ranks.jpg" width="780" height="1688" alt="N1 のランクの画面"></div>
+</figure>
+</div>
+</section>
+
+<section class="dir" id="dir-n2">
+<h2><b>N2</b>テーマなし</h2>
+<div class="screens">
+<figure>
+<figcaption>ホーム</figcaption>
+<div class="phone" data-screen="N2-1-Home"><img loading="lazy" src="img/n2-1-home.jpg" width="780" height="1688" alt="N2 のホームの画面"></div>
+</figure>
+<figure>
+<figcaption>カードの裏</figcaption>
+<div class="phone" data-screen="N2-2-CardBack"><img loading="lazy" src="img/n2-2-cardback.jpg" width="780" height="1688" alt="N2 のカードの裏の画面"></div>
+</figure>
+<figure>
+<figcaption>ランキング</figcaption>
+<div class="phone" data-screen="N2-3-Ranking"><img loading="lazy" src="img/n2-3-ranking.jpg" width="780" height="1688" alt="N2 のランキングの画面"></div>
+</figure>
+<figure>
+<figcaption>勝ちの結果</figcaption>
+<div class="phone" data-screen="N2-4-Win"><img loading="lazy" src="img/n2-4-win.jpg" width="780" height="1688" alt="N2 の勝ちの結果の画面"></div>
+</figure>
+<figure>
+<figcaption>ランク</figcaption>
+<div class="phone" data-screen="N2-5-Ranks"><img loading="lazy" src="img/n2-5-ranks.jpg" width="780" height="1688" alt="N2 のランクの画面"></div>
+</figure>
+</div>
+</section>
+
+<section class="dir" id="dir-n3">
+<h2><b>N3</b>テーマなし・明るい</h2>
+<div class="screens">
+<figure>
+<figcaption>ホーム</figcaption>
+<div class="phone" data-screen="N3-1-Home"><img loading="lazy" src="img/n3-1-home.jpg" width="780" height="1688" alt="N3 のホームの画面"></div>
+</figure>
+<figure>
+<figcaption>カードの裏</figcaption>
+<div class="phone" data-screen="N3-2-CardBack"><img loading="lazy" src="img/n3-2-cardback.jpg" width="780" height="1688" alt="N3 のカードの裏の画面"></div>
+</figure>
+<figure>
+<figcaption>ランキング</figcaption>
+<div class="phone" data-screen="N3-3-Ranking"><img loading="lazy" src="img/n3-3-ranking.jpg" width="780" height="1688" alt="N3 のランキングの画面"></div>
+</figure>
+<figure>
+<figcaption>勝ちの結果</figcaption>
+<div class="phone" data-screen="N3-4-Win"><img loading="lazy" src="img/n3-4-win.jpg" width="780" height="1688" alt="N3 の勝ちの結果の画面"></div>
+</figure>
+<figure>
+<figcaption>ランク</figcaption>
+<div class="phone" data-screen="N3-5-Ranks"><img loading="lazy" src="img/n3-5-ranks.jpg" width="780" height="1688" alt="N3 のランクの画面"></div>
+</figure>
+</div>
+</section>
+
+<section class="dir" id="dir-n4">
+<h2><b>N4</b>テーマなし・暗い</h2>
+<div class="screens">
+<figure>
+<figcaption>ホーム</figcaption>
+<div class="phone" data-screen="N4-1-Home"><img loading="lazy" src="img/n4-1-home.jpg" width="780" height="1688" alt="N4 のホームの画面"></div>
+</figure>
+<figure>
+<figcaption>カードの裏</figcaption>
+<div class="phone" data-screen="N4-2-CardBack"><img loading="lazy" src="img/n4-2-cardback.jpg" width="780" height="1688" alt="N4 のカードの裏の画面"></div>
+</figure>
+<figure>
+<figcaption>ランキング</figcaption>
+<div class="phone" data-screen="N4-3-Ranking"><img loading="lazy" src="img/n4-3-ranking.jpg" width="780" height="1688" alt="N4 のランキングの画面"></div>
+</figure>
+<figure>
+<figcaption>勝ちの結果</figcaption>
+<div class="phone" data-screen="N4-4-Win"><img loading="lazy" src="img/n4-4-win.jpg" width="780" height="1688" alt="N4 の勝ちの結果の画面"></div>
+</figure>
+<figure>
+<figcaption>ランク</figcaption>
+<div class="phone" data-screen="N4-5-Ranks"><img loading="lazy" src="img/n4-5-ranks.jpg" width="780" height="1688" alt="N4 のランクの画面"></div>
+</figure>
+</div>
+</section>
+
+<section class="dir" id="dir-o">
+<h2><b>O</b>数字の水槽</h2>
+<div class="screens">
+<figure>
+<figcaption>ホーム</figcaption>
+<div class="phone" data-screen="O-1-Home"><img loading="lazy" src="img/o-1-home.jpg" width="780" height="1688" alt="O のホームの画面"></div>
+</figure>
+<figure>
+<figcaption>カードの裏</figcaption>
+<div class="phone" data-screen="O-2-CardBack"><img loading="lazy" src="img/o-2-cardback.jpg" width="780" height="1688" alt="O のカードの裏の画面"></div>
+</figure>
+<figure>
+<figcaption>ランキング</figcaption>
+<div class="phone" data-screen="O-3-Ranking"><img loading="lazy" src="img/o-3-ranking.jpg" width="780" height="1688" alt="O のランキングの画面"></div>
+</figure>
+<figure>
+<figcaption>勝ちの結果</figcaption>
+<div class="phone" data-screen="O-4-Win"><img loading="lazy" src="img/o-4-win.jpg" width="780" height="1688" alt="O の勝ちの結果の画面"></div>
+</figure>
+<figure>
+<figcaption>ランク</figcaption>
+<div class="phone" data-screen="O-5-Ranks"><img loading="lazy" src="img/o-5-ranks.jpg" width="780" height="1688" alt="O のランクの画面"></div>
+</figure>
+</div>
+</section>
+
+<section class="dir" id="dir-p">
+<h2><b>P</b>順位の川</h2>
+<div class="screens">
+<figure>
+<figcaption>ホーム</figcaption>
+<div class="phone" data-screen="P-1-Home"><img loading="lazy" src="img/p-1-home.jpg" width="780" height="1688" alt="P のホームの画面"></div>
+</figure>
+<figure>
+<figcaption>カードの裏</figcaption>
+<div class="phone" data-screen="P-2-CardBack"><img loading="lazy" src="img/p-2-cardback.jpg" width="780" height="1688" alt="P のカードの裏の画面"></div>
+</figure>
+<figure>
+<figcaption>ランキング</figcaption>
+<div class="phone" data-screen="P-3-Ranking"><img loading="lazy" src="img/p-3-ranking.jpg" width="780" height="1688" alt="P のランキングの画面"></div>
+</figure>
+<figure>
+<figcaption>勝ちの結果</figcaption>
+<div class="phone" data-screen="P-4-Win"><img loading="lazy" src="img/p-4-win.jpg" width="780" height="1688" alt="P の勝ちの結果の画面"></div>
+</figure>
+<figure>
+<figcaption>ランク</figcaption>
+<div class="phone" data-screen="P-5-Ranks"><img loading="lazy" src="img/p-5-ranks.jpg" width="780" height="1688" alt="P のランクの画面"></div>
+</figure>
+</div>
+</section>
+
+<section class="dir" id="dir-r">
+<h2><b>R</b>真上から見た池</h2>
+<div class="screens">
+<figure>
+<figcaption>ホーム</figcaption>
+<div class="phone" data-screen="R-1-Home"><img loading="lazy" src="img/r-1-home.jpg" width="780" height="1688" alt="R のホームの画面"></div>
+</figure>
+<figure>
+<figcaption>カードの裏</figcaption>
+<div class="phone" data-screen="R-2-CardBack"><img loading="lazy" src="img/r-2-cardback.jpg" width="780" height="1688" alt="R のカードの裏の画面"></div>
+</figure>
+<figure>
+<figcaption>ランキング</figcaption>
+<div class="phone" data-screen="R-3-Ranking"><img loading="lazy" src="img/r-3-ranking.jpg" width="780" height="1688" alt="R のランキングの画面"></div>
+</figure>
+<figure>
+<figcaption>勝ちの結果</figcaption>
+<div class="phone" data-screen="R-4-Win"><img loading="lazy" src="img/r-4-win.jpg" width="780" height="1688" alt="R の勝ちの結果の画面"></div>
+</figure>
+<figure>
+<figcaption>ランク</figcaption>
+<div class="phone" data-screen="R-5-Ranks"><img loading="lazy" src="img/r-5-ranks.jpg" width="780" height="1688" alt="R のランクの画面"></div>
+</figure>
+</div>
+</section>
+
+</div>
+<script>
+// 画面は、写真を下絵にして、見えている間だけ、本物の動く画面（live/ の中。キャンバスと同じもの）を重ねる。
+// 離れたら外すので、たくさん並んでも重くならない。中のリンクを押すと、その枠の中で次の画面へ移る。
+// 行き先をまだ作っていないボタンは、押すと、そのことを知らせる。「最初から」で、もとの画面を始めから。
+{
+  const LABEL = { Home: 'ホーム', CardBack: 'カードの裏', Ranking: 'ランキング', Win: '勝ちの結果', Ranks: 'ランク' };
+  const phones = [...document.querySelectorAll('.phone')];
+  const known = new Set(phones.map((p) => p.dataset.screen));
+
+  // 枠を、ある画面の写真（下絵）に戻す
+  const still = (phone, screen) => {
+    phone.classList.remove('live');
+    phone.querySelector('iframe')?.remove();
+    phone.querySelector('.note').classList.remove('on');
+    phone.querySelector('img').src = 'img/' + screen.toLowerCase() + '.jpg';
+    phone.previousElementSibling.firstChild.data = LABEL[screen.split('-')[2]];
+  };
+  // その上に、動く画面を重ねる
+  const show = (phone, screen) => {
+    still(phone, screen);
+    const frame = document.createElement('iframe');
+    frame.title = phone.querySelector('img').alt;
+    frame.scrolling = 'no';
+    frame.src = 'live/' + screen + '.dc.html';
+    phone.querySelector('img').after(frame);
+  };
+
+  phones.forEach((phone) => {
+    phone.insertAdjacentHTML('beforeend', '<p class="note" role="status"></p>');
+    phone.previousElementSibling.insertAdjacentHTML('beforeend', '<button type="button" class="again"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8a5.2 5.2 0 1 0 1.7-3.9M4.6 1.2v3.1h3.1"/></svg>最初から</button>');
+    phone.previousElementSibling.lastChild.addEventListener('click', () => show(phone, phone.dataset.screen));
+  });
+  let timer;
+  const tell = (phone, name) => {
+    const note = phone.querySelector('.note');
+    phones.forEach((p) => p.querySelector('.note').classList.remove('on'));
+    note.textContent = (name ? '「' + name + '」' : 'この先') + 'の画面は、まだ作っていません';
+    note.classList.add('on');
+    clearTimeout(timer);
+    timer = setTimeout(() => note.classList.remove('on'), 2400);
+  };
+
+  addEventListener('message', (e) => {
+    if (!e.data?.trout) return;
+    const phone = phones.find((p) => p.querySelector('iframe')?.contentWindow === e.source);
+    if (!phone) return;
+    if (e.data.trout === 'ready') phone.classList.add('live');
+    if (e.data.trout === 'go' && known.has(e.data.to)) show(phone, e.data.to);
+    if (e.data.trout === 'todo') tell(phone, String(e.data.name));
+  });
+
+  // 3割ほど見えたら動かし、画面の外へ出きったら外す
+  const enter = new IntersectionObserver((list) => list.forEach((x) => {
+    if (x.isIntersecting && !x.target.querySelector('iframe')) show(x.target, x.target.dataset.screen);
+  }), { threshold: 0.3 });
+  const leave = new IntersectionObserver((list) => list.forEach((x) => {
+    if (!x.isIntersecting) still(x.target, x.target.dataset.screen);
+  }), { rootMargin: '10% 0px' });
+  // 枠の幅に合わせて、390px の画面を縮める
+  const fit = new ResizeObserver((list) => list.forEach((x) => x.target.style.setProperty('--fit', x.contentRect.width / 390)));
+  phones.forEach((p) => { fit.observe(p); enter.observe(p); leave.observe(p); });
+
+  // 下絵は、見えている所を先に読む（loading="lazy"）。残りも、そのあと上から4枚ずつ読んでおく。
+  // lazy だけだと、速く流したときに、空の枠が見える
+  addEventListener('load', () => {
+    const rest = [...document.querySelectorAll('img[loading="lazy"]')];
+    const next = () => {
+      const i = rest.shift();
+      if (!i) return;
+      if (i.complete && i.naturalWidth) return next();
+      i.addEventListener('load', next, { once: true });
+      i.addEventListener('error', next, { once: true });
+      i.loading = 'eager';
+    };
+    for (let n = 0; n < 4; n++) next();
+  });
+}
+</script>
+</body>
+</html>

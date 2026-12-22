@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ランク（M）</title>
+<script src="./parts-M.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@900&family=Mochiy+Pop+One&family=Titan+One&display=swap" rel="stylesheet">
+<style>
+body { margin: 0 }
+.mranks-num { font-family: 'Titan One', 'M PLUS Rounded 1c', sans-serif; font-weight: 400 }
+/* D から S へ、下から順に貼られていく。上ほど、強く貼る */
+@keyframes mranks-slap { 0% { opacity: 0; transform: scale(var(--from)) rotate(3deg) } 60% { opacity: 1; transform: scale(.97) } 100% { transform: none } }
+.mranks-slap { animation: mranks-slap .28s cubic-bezier(.5, 0, .7, 1) both }
+/* S だけ、虹の光が、くり返し流れる */
+@keyframes mranks-sweep { 0%, 45% { transform: translateX(-200px) } 80%, 100% { transform: translateX(420px) } }
+.mranks-sweep { animation: mranks-sweep 4.500s cubic-bezier(.4, 0, .3, 1) .8s infinite both }
+@media (prefers-reduced-motion: reduce) { .mranks-slap { animation: none } .mranks-sweep { animation: none; transform: translateX(-200px) } }
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #0b0f14; color: #ffffff; font-family: 'M PLUS Rounded 1c', 'Hiragino Maru Gothic ProN', sans-serif; font-weight: 900">
+  <dc-import name="M-Lid" hint-size="390px,844px"></dc-import>
+  <h1 style="position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%)">ランク</h1>
+  <svg viewBox="0 0 390 120" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 390px; height: 120px; pointer-events: none; overflow: visible"><g transform="translate(16 91) rotate(-3)" font-family="'Mochiy Pop One', 'M PLUS Rounded 1c', sans-serif" font-size="35" stroke-linejoin="round"><text y="4" fill="#002a3a" stroke="#002a3a" stroke-width="13" opacity=".4">ランク</text><text y="1.500" fill="#a9bcc4" stroke="#a9bcc4" stroke-width="13">ランク</text><text fill="#ffffff" stroke="#ffffff" stroke-width="13">ランク</text><text fill="#10222c" stroke="#10222c" stroke-width="1">ランク</text></g></svg>
+
+  <ol style="position: absolute; left: 0; top: 108px; width: 390px; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px">
+    <sc-for list="{{ rows }}" as="r" hint-placeholder-count="5">
+      <li class="mranks-slap" style="--from: {{ r.from }}; position: relative; margin-left: {{ r.x }}px; width: {{ r.w }}px; height: {{ r.h }}px; animation-delay: {{ r.wait }}s; color: {{ r.ink }}">
+        <dc-import name="M-Strip" rank="{{ r.rank }}" own="{{ r.me }}" w="{{ r.w }}" h="{{ r.h }}" hint-size="370px,100px"></dc-import>
+        <sc-if value="{{ r.shiny }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position: absolute; inset: 5px; border-radius: 13px; overflow: hidden"><span class="mranks-sweep" style="position: absolute; left: 0; top: -10px; width: 170px; height: 160px; background: linear-gradient(105deg, transparent 0%, rgba(255,90,190,.4) 18%, rgba(255,226,90,.4) 34%, rgba(255,255,255,.65) 48%, rgba(70,230,255,.4) 62%, rgba(150,90,255,.4) 80%, transparent 100%)"></span></span></sc-if>
+        <span style="position: absolute; left: {{ r.badgeX }}px; top: {{ r.badgeY }}px; transform: rotate(-6deg)"><dc-import name="M-Rank" rank="{{ r.rank }}" size="{{ r.badge }}" hint-size="100px,100px"></dc-import></span>
+        <span style="position: absolute; left: {{ r.text }}px; top: 0; height: {{ r.head }}px; display: flex; flex-direction: column; justify-content: center; white-space: nowrap; text-shadow: {{ r.shade }}"><span style="font-size: {{ r.title }}px; line-height: 1.25">{{ r.rank }}ランク</span><span style="display: flex; align-items: baseline; gap: 5px; font-size: 14px; line-height: 1.2">レート<span class="mranks-num" style="font-size: {{ r.num }}px; color: {{ r.hot }}">{{ r.min }}</span><span style="font-size: 16px">〜</span></span><span style="font-size: 18px; line-height: 1.35">{{ r.name }}</span></span>
+        <span style="position: absolute; right: {{ r.cardX }}px; top: {{ r.cardY }}px; transform: rotate(4deg)"><dc-import name="M-Card" mini="{{ true }}" rank="{{ r.rank }}" width="{{ r.card }}" hint-size="70px,92px"></dc-import></span>
+        <sc-if value="{{ r.me }}" hint-placeholder-val="{{ false }}">
+          <span style="position: absolute; left: 238px; top: -13px; height: 30px; padding: 0 12px; border-radius: 8px; background: #ff4323; box-shadow: 0 0 0 3px #ffffff, 0 4px 3px rgba(0, 42, 58, .45); color: #ffffff; font-size: 16px; line-height: 30px; transform: rotate(-3deg)">今のランク</span>
+          <span style="position: absolute; left: 22px; right: 22px; bottom: 32px; display: flex; align-items: baseline; justify-content: space-between; font-size: 15px; line-height: 26px; white-space: nowrap"><span>レート <span class="mranks-num" style="font-size: 23px; color: #e0300f">4,280</span></span><span>Aランクまで あと <span class="mranks-num" style="font-size: 23px; color: #e0300f">1,720</span></span></span>
+          <span aria-hidden="true" style="position: absolute; left: 20px; right: 20px; bottom: 17px; height: 15px; box-sizing: border-box; border: 2.500px solid #0b2b38; border-radius: 8px; overflow: hidden; background: #ffffff"><span style="display: block; width: 43%; height: 10px; background: #ff4a25"></span></span>
+        </sc-if>
+      </li>
+    </sc-for>
+  </ol>
+
+  <div style="position: absolute; left: 64px; top: 712px"><dc-import name="M-Exit" back="{{ true }}" hint-size="262px,98px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+// 上のランクほど、帯も章もカードも大きい。自分のランクだけ、白い紙に、進み具合を足す
+const LIST = [
+  { rank: 'S', min: '10,000', name: 'ミノーのタケ', h: 126, w: 380, badge: 132, title: 31, num: 24, card: 70, from: 2, text: 137, cardX: 14 },
+  { rank: 'A', min: '6,000', name: 'トラウト女子ゆい', h: 104, w: 372, badge: 114, title: 26, num: 23, card: 64, from: 1.7, text: 130, cardX: 16 },
+  { rank: 'B', min: '3,000', name: 'スプーンのヒロシ', h: 150, w: 372, badge: 96, title: 25, num: 22, card: 62, from: 1.5, me: true, text: 130, cardX: 18 },
+  { rank: 'C', min: '1,000', name: '日曜アングラー', h: 92, w: 358, badge: 84, title: 21, num: 19, card: 54, from: 1.35, text: 123, cardX: 15 },
+  { rank: 'D', min: '0', name: 'はじめてのレン', h: 86, w: 346, badge: 78, title: 20, num: 18, card: 50, from: 1.25, text: 117, cardX: 13 },
+];
+const ROWS = LIST.map((r, i) => { const me = !!r.me, head = me ? 99 : r.h, x = (390 - r.w) / 2; return { ...r, me, head, x, shiny: r.rank === 'S', badgeX: 66 - x - r.badge / 2, badgeY: (head - r.badge) / 2, cardY: (head - r.card * 1.32) / 2, ink: me ? '#0b2b38' : '#ffffff', hot: me ? '#e0300f' : '#ffe04a', shade: me ? 'none' : '0 2px 0 rgba(0, 0, 0, .35)', wait: 0.05 + (4 - i) * 0.11 }; });
+class Component extends DCLogic { renderVals() { return { rows: ROWS }; } }
+</script>
+</body>
+</html>
