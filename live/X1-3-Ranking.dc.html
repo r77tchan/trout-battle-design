@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ランキング（X1）</title>
+<script src="./parts-X1.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0 }
+/* 上の人から順に出てくる。1回だけ */
+@keyframes x1ranking-in { from { opacity: 0; transform: translateX(40px) } }
+.x1ranking-in { animation: x1ranking-in .36s cubic-bezier(.2, .9, .3, 1) backwards }
+@media (prefers-reduced-motion: reduce) { .x1ranking-in { animation: none } }
+.x1ranking-list { scrollbar-width: none } .x1ranking-list::-webkit-scrollbar { display: none }
+button.x1ranking-tab { height: 44px; border-radius: 15px; font-size: 17px; text-align: center }
+button.x1ranking-tab[aria-pressed="true"] { background: linear-gradient(#2f62ff, #1c46ff); color: #ffffff; box-shadow: inset 0 1.500px 0 rgba(255,255,255,.6), inset 0 -2px 0 #0a1ca6 }
+</style>
+</helmet>
+<!-- 地の色が、その人のランク。上のランクの帯が、下の帯の上に乗る。帯も人も、一緒に流れる。自分の帯だけ、いつも手前に見えている -->
+<div class="x1" data-rank="S" style="position: relative; width: 390px; height: 844px; overflow: hidden">
+  <dc-import name="X1-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+  <div style="position: absolute; left: 0; top: 0"><dc-import name="X1-Band" rank="S" height="{{ 140 }}" flat="{{ true }}" hint-size="390px,140px"></dc-import></div>
+
+  <div class="x1ranking-list" tabindex="0" role="region" aria-label="ランキングの一覧" style="position: absolute; left: 0; top: 106px; z-index: 1; width: 390px; height: 540px; overflow-y: auto; overflow-x: hidden; -webkit-mask-image: linear-gradient(180deg, transparent, #000 8px); mask-image: linear-gradient(180deg, transparent, #000 8px)">
+    <div style="position: relative; height: 668px; overflow: hidden">
+      <div style="position: absolute; left: 0; top: 0"><sc-for list="{{ bands }}" as="b" hint-placeholder-count="3"><div style="position: absolute; left: 0; top: {{ b.y }}px; z-index: {{ b.z }}"><dc-import name="X1-Band" rank="{{ b.rank }}" height="{{ b.h }}" top="{{ b.from }}" hint-size="390px,120px"></dc-import></div></sc-for></div>
+      <ol style="margin: 0; padding: 0; list-style: none">
+        <sc-for list="{{ rows }}" as="r" hint-placeholder-count="6">
+          <li class="x1ranking-in" style="position: absolute; z-index: 9; left: 0; top: {{ r.y }}px; width: 390px; height: {{ r.h }}px; animation-delay: {{ r.wait }}s; --fan: {{ r.fan }}s; white-space: nowrap">
+            <span style="position: absolute; left: {{ r.cardX }}px; top: {{ r.cardY }}px"><dc-import name="X1-Fan" rank="{{ r.rank }}" loot="{{ r.loot }}" photo="{{ r.photo }}" width="{{ r.card }}" hint-size="60px,88px"></dc-import></span>
+            <span class="x1num" style="position: absolute; left: 0; top: 0; width: 64px; height: {{ r.h }}px; display: flex; align-items: center; justify-content: center; font-size: {{ r.big }}px">{{ r.place }}</span>
+            <span style="position: absolute; left: 66px; top: 0; height: {{ r.h }}px; display: flex; flex-direction: column; justify-content: center; gap: {{ r.gap }}px"><span style="font-size: {{ r.nameSize }}px; line-height: 1.2">{{ r.name }}</span><span style="display: flex; align-items: baseline; gap: 6px; font-size: 15px; line-height: 1">レート<span class="x1num" style="font-size: {{ r.rateSize }}px; line-height: .84">{{ r.rate }}</span></span></span>
+          </li>
+        </sc-for>
+      </ol>
+    </div>
+  </div>
+
+  <h1 style="position: absolute; left: 16px; top: 52px; margin: 0; font-weight: 800; font-size: 30px; line-height: 52px; white-space: nowrap">ランキング</h1>
+  <div role="group" aria-label="順位の種類" style="position: absolute; right: 12px; top: 52px; width: 188px; height: 52px; box-sizing: border-box; padding: 4px; border-radius: 19px; background: #ffffff; box-shadow: 0 3px 8px var(--fall); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr))"><button type="button" class="x1hit x1ranking-tab" aria-pressed="true">レート</button><button type="button" class="x1hit x1ranking-tab" aria-pressed="false">ポイント</button></div>
+
+  <!-- 自分 -->
+  <div class="x1" data-rank="B" style="position: absolute; z-index: 2; left: 0; top: 622px; width: 390px; height: 222px">
+    <div style="position: absolute; left: 0; top: 0; width: 390px; height: 222px; border-radius: 28px 28px 0 0; background: #ffffff; box-shadow: 0 -8px 18px rgba(120,10,16,.38)"></div>
+    <div style="position: absolute; left: 0; top: 6px; width: 390px; height: 216px; border-radius: 24px 24px 0 0; overflow: hidden"><dc-import name="X1-Band" rank="B" height="{{ 216 }}" top="{{ 120 }}" flat="{{ true }}" hint-size="390px,216px"></dc-import></div>
+    <div class="x1ranking-in" style="position: absolute; left: 0; top: 6px; width: 390px; height: 112px; animation-delay: .62s; --fan: .8s; white-space: nowrap">
+      <span style="position: absolute; left: 283px; top: -18px"><dc-import name="X1-Fan" rank="B" loot="ACD" width="{{ 82 }}" hint-size="84px,123px"></dc-import></span>
+      <span class="x1num" style="position: absolute; left: 14px; top: 0; height: 112px; display: flex; align-items: center; font-size: 46px"><span style="display: flex; align-items: baseline">12<span style="font-family: 'LINE Seed JP', sans-serif; font-weight: 800; font-size: 20px; letter-spacing: 0; margin-left: 3px">位</span></span></span>
+      <span style="position: absolute; left: 102px; top: 0; height: 112px; display: flex; flex-direction: column; justify-content: center; gap: 10px"><span style="font-size: 19px; line-height: 1.2">スプーンのヒロシ</span><span style="display: flex; align-items: baseline; gap: 5px; font-size: 15px; line-height: 1">レート<span class="x1num" style="font-size: 36px; line-height: .84">4,280</span></span></span></div>
+    <div style="position: absolute; left: 12px; top: 122px"><dc-import name="X1-Exit" hint-size="366px,64px"></dc-import></div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const LIST = [
+  ['ミノーのタケ', '12,840', 'S', '../blob/18fce3ee.webp', 'ASBACBD'], ['クランク名人', '10,950', 'S', '../blob/e913056a.webp', 'ABACB'], ['大物ねらい', '8,720', 'A', '../blob/22ba9908.webp', 'BACD'],
+  ['朝イチ一番', '7,410', 'A', '../blob/fd7748e5.webp', 'BCB'], ['トラウト女子ゆい', '6,630', 'A', '../blob/7827121a.webp', 'BAC'], ['池のヌシ', '5,160', 'B', '../blob/bb0d810c.webp', 'CD'],
+];
+// 行の大きさ（1位、2位、3位から下）。カードは、行より少し大きく、上下の行に重なる
+const FIRST = { h: 116, big: 78, card: 82, cardX: 263, cardY: -2, nameSize: 21, rateSize: 38, gap: 12 }, NEXT = { h: 92, big: 58, card: 66, cardX: 272, cardY: -1, nameSize: 20, rateSize: 36, gap: 9 }, REST = { h: 70, big: 46, card: 52, cardX: 290, cardY: 0, nameSize: 18, rateSize: 32, gap: 8 };
+const TOP = [16, 130, 240, 310, 380, 470];
+const ROWS = LIST.map(([name, rate, rank, photo, loot], i) => ({ ...[FIRST, NEXT, REST][Math.min(i, 2)], name, rate, rank, photo, loot, place: i + 1, y: TOP[i], wait: (.1 + i * .07).toFixed(2), fan: (.3 + i * .07).toFixed(2) }));
+const BANDS = [{ rank: 'S', y: 0, h: 224, from: 106, z: 3 }, { rank: 'A', y: 224, h: 228, from: 60, z: 2 }, { rank: 'B', y: 452, h: 216, from: 0, z: 1 }];
+class Component extends DCLogic { renderVals() { return { rows: ROWS, bands: BANDS }; } }
+</script>
+</body>
+</html>

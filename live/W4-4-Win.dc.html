@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>勝ち（W4 スプラトゥーン風）</title>
+<script src="./parts-W4.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0 }
+/* 3.5秒ほどで、1回だけ。要素には終わりの形を書いて、動きの側に始まりの形を書く。
+   はじめ：紫の壁に、相手の色（桃）の魚拓が5枚。まん中に、相手のカード
+   .15 自分の色（黄）の魚拓が、釣った数だけ、ペタペタと7枚（.09 秒ごと。匹数も 1〜7 と増える） → .86 最後の1発で、壁が黄色に塗りつぶされる → 1.0 勝ち！
+   → 1.42 黄のかたまりが、相手のカードをのみ込む → 1.74 はじけて、自分の色の魚拓が付いたカードが飛び出す → 1.92 奪った！ → 2.25 紫のインクとレートがせり上がる（2.45 から数字が回る） → 3.15 +485 */
+@keyframes w4win-press { 0% { opacity: 0; transform: rotate(var(--r)) scale(1.6); animation-timing-function: cubic-bezier(.6, 0, 1, .8) } 45% { opacity: 1; transform: rotate(var(--r)) scale(.9) } 100% { opacity: 1; transform: rotate(var(--r)) } }
+.w4win-press { position: absolute; transform: rotate(var(--r)); animation: w4win-press .2s ease-out var(--at) backwards }
+@keyframes w4win-count { from { transform: translateY(0) } }
+.w4win-count { position: absolute; left: 0; top: 0; transform: translateY(-7em); animation: w4win-count .63s steps(7) .16s backwards }
+.w4win-count i { display: block; height: 1em; font-style: normal }
+/* 大きいしぶきは、小さい絵を拡大して見せる（大きいまま動かすと、スマホで絵のメモリを食う）。塗り終わったら、ただの黄の面に替わる */
+@keyframes w4win-flood { 0% { opacity: 1; transform: scale(.18) } 100% { opacity: 1; transform: scale(3) } }
+.w4win-flood { opacity: 0; transform-origin: 50% 46%; will-change: transform; animation: w4win-flood .36s cubic-bezier(.3, .5, .5, 1) .86s }
+@keyframes w4win-hide { from { opacity: 0 } to { opacity: 0 } }
+.w4win-wall { animation: w4win-hide 1.19s linear backwards }
+@keyframes w4win-shake { 0%, 100% { transform: none } 16% { transform: translate(-7px, 5px) } 38% { transform: translate(6px, -4px) } 60% { transform: translate(-3px, 2px) } 80% { transform: translate(2px, -1px) } }
+.w4win-room { animation: w4win-shake .32s linear 1.74s }
+.w4win-jolt { animation: w4win-shake .28s linear .9s }
+@keyframes w4win-slam { 0% { opacity: 0; transform: rotate(-9deg) scale(1.8) } 52% { opacity: 1; transform: rotate(-3deg) scale(.92) } 76% { transform: rotate(-4deg) scale(1.05) } 100% { opacity: 1; transform: rotate(-3deg) } }
+.w4win-kachi { transform: rotate(-3deg); animation: w4win-slam .4s cubic-bezier(.4, 0, .6, 1) 1s backwards }
+.w4win-ubatta { transform: rotate(-3deg); animation: w4win-slam .38s cubic-bezier(.4, 0, .6, 1) 1.92s backwards }
+/* 相手のカード：のみ込まれるまでは、右へ傾いて少し小さい。はじけると、まっすぐ、大きく */
+@keyframes w4win-card { 0%, 40% { transform: rotate(6deg) scale(.86); animation-timing-function: ease-in } 47% { transform: rotate(8deg) scale(.80) } 56% { transform: rotate(-9deg) scale(.7); animation-timing-function: cubic-bezier(.2, .8, .3, 1) } 74% { transform: rotate(0) scale(1.13); animation-timing-function: ease-in-out } 88% { transform: rotate(-4deg) scale(.97) } 100% { transform: rotate(-3deg) } }
+.w4win-card { transform: rotate(-3deg); animation: w4win-card 1.2s linear 1s backwards }
+@keyframes w4win-mine { 0%, 99% { opacity: 0 } 100% { opacity: 1 } }
+.w4win-mine { animation: w4win-mine 1.62s linear backwards }
+@keyframes w4win-blob { 0% { opacity: 1; transform: rotate(-30deg) scale(.2); animation-timing-function: cubic-bezier(.2, .7, .4, 1) } 30% { transform: rotate(4deg) scale(1.7) } 44% { transform: rotate(0) scale(1.55); animation-timing-function: ease-in } 66% { opacity: 1; transform: scale(1.6); animation-timing-function: cubic-bezier(.1, .6, .4, 1) } 100% { opacity: 0; transform: scale(2.8) } }
+.w4win-blob { opacity: 0; will-change: transform; animation: w4win-blob .5s linear 1.42s }
+@keyframes w4win-drop { 0% { opacity: 1; transform: scale(.4); animation-timing-function: cubic-bezier(.1, .7, .4, 1) } 55% { opacity: 1; transform: translate(var(--dx), var(--dy)); animation-timing-function: ease-in } 100% { opacity: 0; transform: translate(calc(var(--dx) * 1.15), calc(var(--dy) + 90px)) scale(.8) } }
+.w4win-drop { position: absolute; border-radius: 50%; opacity: 0; background: radial-gradient(circle at 34% 28%, #ffffff 0 12%, #ffe600 26% 62%, #ffb000); box-shadow: 0 3px 4px rgba(255, 118, 0, .5); animation: w4win-drop .8s linear 1.74s }
+@keyframes w4win-rise { 0% { transform: translateY(290px) } 100% { transform: none } }
+.w4win-rise { animation: w4win-rise .46s cubic-bezier(.2, .9, .3, 1.08) 2.25s backwards }
+@keyframes w4win-pop { 0% { opacity: 0; transform: rotate(-4deg) scale(.3) } 60% { opacity: 1; transform: rotate(-4deg) scale(1.16) } 100% { opacity: 1; transform: rotate(-4deg) } }
+.w4win-plus { transform: rotate(-4deg); animation: w4win-pop .34s ease-out 3.15s backwards }
+@media (prefers-reduced-motion: reduce) { .w4win-press, .w4win-count, .w4win-flood, .w4win-wall, .w4win-room, .w4win-jolt, .w4win-kachi, .w4win-ubatta, .w4win-card, .w4win-mine, .w4win-blob, .w4win-drop, .w4win-rise, .w4win-plus { animation: none } }
+</style>
+</helmet>
+<div class="w4" style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #5a26ff; --reel: 2.45s">
+  <dc-import name="W4-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+  <div class="w4win-room" style="position: absolute; inset: 0"><div class="w4win-jolt" style="position: absolute; inset: 0">
+    <!-- 壁：紫 → 相手の魚拓 → 黄で塗りつぶす → 自分の魚拓 -->
+    <div style="position: absolute; left: 0; top: 0; transform: scale(1.05)"><dc-import name="W4-Art" pic="wall" hint-size="390px,844px"></dc-import></div>
+    <sc-for list="{{ theirs }}" as="f" hint-placeholder-count="5"><div style="position: absolute; left: {{ f.x }}px; top: {{ f.y }}px; transform: rotate({{ f.r }}deg)"><dc-import name="W4-Art" pic="print-p" width="{{ f.w }}" hint-size="170px,84px"></dc-import></div></sc-for>
+    <div class="w4win-wall" style="position: absolute; left: -10px; top: -10px; width: 410px; height: 864px; background: #ffe600"></div>
+    <div class="w4win-flood" aria-hidden="true" style="position: absolute; left: 35px; top: 126px"><dc-import name="W4-Art" pic="flood" width="{{ 320 }}" hint-size="320px,507px"></dc-import></div>
+    <sc-for list="{{ mine }}" as="f" hint-placeholder-count="7"><div class="w4win-press" style="left: {{ f.x }}px; top: {{ f.y }}px; --r: {{ f.r }}deg; --at: {{ f.at }}s"><dc-import name="W4-Art" pic="print-y" width="{{ f.w }}" hint-size="170px,84px"></dc-import></div></sc-for>
+
+    <!-- 奪ったカード -->
+    <div class="w4win-card" style="position: absolute; left: 88px; top: 201px; width: 206px; height: 312px"><dc-import name="W4-Card" rank="A" width="{{ 206 }}" photo="../blob/005040f5.webp" name-text="ニジマスハンター" word="{{ false }}" hint-size="206px,312px"></dc-import>
+      <div class="w4win-mine" style="position: absolute; left: -46px; top: -16px; transform: rotate(-24deg)"><dc-import name="W4-Art" pic="print-y" width="{{ 150 }}" hint-size="150px,74px"></dc-import></div></div>
+    <div class="w4win-blob" aria-hidden="true" style="position: absolute; left: 50px; top: 190px"><dc-import name="W4-Art" pic="blob" width="{{ 300 }}" hint-size="300px,375px"></dc-import></div>
+    <sc-for list="{{ drops }}" as="p" hint-placeholder-count="14"><span aria-hidden="true" class="w4win-drop" style="left: {{ p.x }}px; top: {{ p.y }}px; width: {{ p.s }}px; height: {{ p.s }}px; --dx: {{ p.dx }}px; --dy: {{ p.dy }}px"></span></sc-for>
+  </div></div>
+
+  <div class="w4win-kachi" style="position: absolute; left: -5px; top: 9px"><dc-import name="W4-Art" pic="word-kachi" hint-size="400px,190px"></dc-import></div>
+  <!-- 釣った数 -->
+  <div role="img" aria-label="自分 7匹、相手 5匹" style="position: absolute; left: 71px; top: 160px; width: 248px; height: 44px; font-size: 17px; line-height: 38px; white-space: nowrap; transform: rotate(-1deg)"><dc-import name="W4-Art" pic="score" hint-size="248px,44px"></dc-import>
+    <span style="position: absolute; left: 17px; top: 0; display: flex; align-items: baseline; gap: 5px">自分<span class="w4big" style="position: relative; display: inline-block; height: 1em; font-size: 27px; line-height: 1; clip-path: inset(0 -.1em); -webkit-text-fill-color: transparent">7<span class="w4win-count" style="-webkit-text-fill-color: currentColor"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i></span></span>匹</span>
+    <span style="position: absolute; right: 17px; top: 0; display: flex; align-items: baseline; gap: 5px">相手<span class="w4big" style="font-size: 27px; line-height: 1">5</span>匹</span></div>
+  <div class="w4win-ubatta" style="position: absolute; left: 14px; top: 470px"><dc-import name="W4-Art" pic="word-ubatta" hint-size="350px,146px"></dc-import></div>
+
+  <!-- レートと出口。紫のインクごと、せり上がる -->
+  <div class="w4win-rise" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; pointer-events: none">
+    <div style="position: absolute; left: 0; top: 604px"><dc-import name="W4-Art" pic="floor" hint-size="390px,240px"></dc-import></div>
+    <div style="position: absolute; left: 12px; top: 596px; width: 366px; height: 138px; white-space: nowrap"><dc-import name="W4-Art" pic="panel" hint-size="366px,138px"></dc-import>
+      <span style="position: absolute; left: 0; right: 0; top: 7px; height: 34px; display: flex; align-items: center; justify-content: center; font-size: 18px">格上の<span style="margin: 0 3px"><dc-import name="W4-Art" pic="mark-a" width="{{ 42 }}" hint-size="42px,37px"></dc-import></span>ランクに勝った！</span>
+      <span style="position: absolute; left: 16px; top: 47px; display: flex; align-items: baseline; gap: 5px; font-size: 14px; line-height: 40px">レート<span class="w4big" style="font-size: 17px">3,795</span><svg viewBox="0 0 12 16" aria-hidden="true" style="width: 11px; height: 14px"><path d="M2 2 10 8 2 14Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path></svg><dc-import name="W4-Reel" size="{{ 34 }}" hint-size="124px,34px"></dc-import></span>
+      <span style="position: absolute; left: 14px; top: 98px"><dc-import name="W4-Bar" kind="next" rank="B" value="{{ 0.43 }}" was="{{ 0.265 }}" w="{{ 142 }}" h="{{ 20 }}" hint-size="142px,20px"></dc-import></span>
+      <span style="position: absolute; right: 15px; top: 92px; display: flex; align-items: baseline; gap: 3px; font-size: 14px; line-height: 32px">Aランクまで あと<span class="w4big" style="font-size: 20px">1,720</span></span></div>
+    <div style="position: absolute; left: 12px; top: 742px; pointer-events: auto"><dc-import name="W4-Exit" hint-size="366px,66px"></dc-import></div>
+  </div>
+  <div class="w4win-plus" style="position: absolute; left: 291px; top: 644px; width: 84px; height: 40px"><dc-import name="W4-Art" pic="seg-on" width="{{ 84 }}" hint-size="84px,39px"></dc-import><span class="w4big" style="position: absolute; left: 0; top: 0; width: 84px; height: 36px; display: flex; align-items: center; justify-content: center; font-size: 21px">+485</span></div>
+  <h1 style="position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%)">勝ち！ Aランクのニジマスハンターのカードを奪った！</h1>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+// 魚拓：場所（左、上）、傾き、大きさ。相手は5匹、自分は7匹
+const THEIRS = [[-24, 236, -16, 160], [250, 210, 22, 156], [236, 436, -12, 164], [-34, 470, 14, 158], [112, 590, -8, 164]];
+const MINE = [[-46, 150, 12, 164], [262, 146, -20, 160], [-52, 330, -22, 166], [270, 330, 16, 164], [-30, 560, 10, 168], [246, 556, -14, 170], [104, 690, 6, 172]];
+// はじけたしずく：カードのまわりから、外へ
+const random = (s) => () => (s = s * 16807 % 2147483647) / 2147483647;
+const DROPS = (() => { const r = random(31); return Array.from({ length: 16 }, (_, i) => { const a = (i + r() * .6) / 16 * 6.283, c = Math.cos(a), s = Math.sin(a), far = 60 + r() * 80, z = Math.round(8 + r() * 13); return { x: Math.round(195 + c * 84 - z / 2), y: Math.round(360 + s * 130 - z / 2), s: z, dx: Math.round(c * far), dy: Math.round(s * far - 30) }; }); })();
+class Component extends DCLogic {
+  renderVals() { const spot = ([x, y, r, w], i) => ({ x, y, r, w, at: (.15 + i * .09).toFixed(2) }); return { theirs: THEIRS.map(spot), mine: MINE.map(spot), drops: DROPS }; }
+}
+</script>
+</body>
+</html>

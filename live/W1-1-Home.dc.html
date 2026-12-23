@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ホーム（W1 ナイキのランニングアプリ風）</title>
+<script src="./parts-W1.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0 }
+</style>
+</helmet>
+<div class="w1" data-rank="{{ rank }}" style="position: relative; width: 390px; height: 844px; overflow: hidden">
+  <dc-import name="W1-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+  <div aria-hidden="true" style="position: absolute; left: 116px; top: 262px"><dc-import name="W1-Trail" rank="{{ rank }}" hint-size="262px,382px"></dc-import></div>
+
+  <!-- レート -->
+  <span style="position: absolute; left: 19px; top: 80px; font-size: 23px; line-height: 32px">レート</span>
+  <svg viewBox="0 0 390 170" role="img" aria-label="{{ d.rate }}" style="position: absolute; left: 0; top: 100px; width: 390px; height: 170px; overflow: visible"><text x="{{ d.x }}" y="130" textLength="{{ d.fit }}" lengthAdjust="spacingAndGlyphs" class="w1num" style="font-size: 152px; font-stretch: {{ d.wide }}%; letter-spacing: -.03em; fill: #0b0d08">{{ d.rate }}</text></svg>
+  <a href="W1-3-Ranking.dc.html" draggable="false" class="w1hit" aria-label="{{ d.placeSay }}" style="position: absolute; left: 188px; top: 56px; width: 190px; height: 62px"><dc-import name="W1-Plate" kind="rank" hint-size="190px,62px"></dc-import><span style="position: absolute; left: 0; right: 0; top: 0; height: 56px; display: flex; align-items: center; justify-content: center; font-size: 18px; white-space: nowrap">ランキング<span class="w1num" style="font-size: 33px; margin: 0 4px 2px 8px">{{ d.place }}</span>位<svg viewBox="0 0 12 20" aria-hidden="true" class="w1line" style="width: 9px; height: 15px; margin-left: 8px; stroke-width: 3.800"><path d="M2 2 10 10 2 18"></path></svg></span></a>
+
+  <!-- 自分のカード。ランクの字は、カードについていて、いっしょに裏返る -->
+  <div style="position: absolute; left: 116px; top: 262px"><dc-import name="V-Flip" width="{{ 262 }}" height="{{ 382 }}" flipped="{{ flipped }}" hint-size="262px,382px"><div style="position: relative"><dc-import name="W1-Card" rank="{{ rank }}" lead="{{ 48 }}" hint-size="262px,382px"></dc-import>
+      <button type="button" data-flip="" class="w1hit" style="position: absolute; right: 16px; top: 284px; width: 102px; height: 44px"><dc-import name="W1-Plate" kind="flip" hint-size="102px,44px"></dc-import><span style="position: absolute; left: 0; right: 0; top: 0; height: 40px; display: flex; align-items: center; justify-content: center; gap: 5px; font-size: 18px; white-space: nowrap"><svg viewBox="0 0 24 24" aria-hidden="true" class="w1line" style="width: 20px; height: 20px"><path d="M4 11A8 8 0 0 1 18.500 7M20 13A8 8 0 0 1 5.500 17M19 2.800V7.200H14.600M5 21.200V16.800H9.400"></path></svg>裏返す</span></button>
+      <span style="position: absolute; left: {{ d.lx }}px; top: 264px"><dc-import name="W1-Letter" rank="{{ rank }}" hint-size="145px,134px"></dc-import></span>
+      <span style="position: absolute; left: {{ d.tx }}px; top: 230px; height: 25px; padding: 0 9px; border-radius: 8px 8px 5px 5px; background: linear-gradient(#f0ff94, #d3fb1c); box-shadow: inset 0 1px 0 #fdffe6, 0 3px 0 #6c8d00, 0 6px 9px rgba(40,55,0,.50); transform: skewX(-10deg); font-size: 17px; line-height: 24px; white-space: nowrap"><span style="display: inline-block; transform: skewX(10deg)">ランク</span></span>
+    </div><dc-import name="W1-Back" rank="{{ rank }}" hint-size="262px,382px"></dc-import></dc-import></div>
+
+  <!-- 奪ったカードと、お題 -->
+  <button type="button" class="w1hit" aria-label="{{ d.cardsSay }}" style="position: absolute; left: 12px; top: 675px; width: 190px; height: 64px"><dc-import name="W1-Plate" kind="tile" hint-size="190px,64px"></dc-import>
+    <sc-for list="{{ taken }}" as="t" hint-placeholder-count="3"><span style="position: absolute; left: {{ t.x }}px; top: {{ t.y }}px; transform: rotate({{ t.lean }}deg)"><dc-import name="W1-Card" mini="{{ true }}" rank="{{ t.rank }}" who="{{ t.who }}" width="{{ 37 }}" hint-size="37px,48px"></dc-import></span></sc-for>
+    <span style="position: absolute; right: 21px; top: 5px; font-size: 18px; line-height: 23px">カード</span><span style="position: absolute; right: 20px; top: 26px; font-size: 16px; line-height: 28px; white-space: nowrap"><span class="w1num" style="font-size: 29px; margin-right: 3px">{{ d.cards }}</span>枚</span></button>
+  <button type="button" class="w1hit" aria-label="{{ d.pointsSay }}" style="position: absolute; left: 12px; top: 747px; width: 190px; height: 64px"><dc-import name="W1-Plate" kind="tile" hint-size="190px,64px"></dc-import><span style="position: absolute; left: 13px; top: 2px"><dc-import name="W1-Wheel" size="{{ 49 }}" hint-size="49px,52px"></dc-import></span>
+    <span style="position: absolute; right: 21px; top: 5px; font-size: 18px; line-height: 23px">お題</span><span style="position: absolute; right: 20px; top: 26px; font-size: 15px; line-height: 28px; white-space: nowrap"><span class="w1num" style="font-size: 29px; margin-right: 3px">{{ d.points }}</span>ポイント</span></button>
+
+  <button type="button" class="w1hit" aria-label="対戦する" style="position: absolute; left: 207px; top: 636px; width: 172px; height: 181px; border-radius: 86px"><dc-import name="W1-Plate" kind="go" hint-size="172px,181px"></dc-import><svg viewBox="0 0 172 172" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 172px; height: 172px; overflow: visible"><text x="86" y="102" text-anchor="middle" transform="translate(15.500 0) skewX(-10)" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="font-weight: 900; font-size: 42px; letter-spacing: -.025em; fill: #d6ff1e; stroke: #080a05">対戦する</text></svg></button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"rank":{"editor":"enum","options":["S","A","B","C","D"],"default":"B"},"flipped":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+// 見本の人の、レート、順位、奪ったカードの枚数、お題のポイント（戦績は W1-Back、写真と名前は W1-Card）
+const DATA = { S: ['12,840', 1, 48, 350], A: ['6,630', 5, 21, 120], B: ['4,280', 12, 3, 86], C: ['1,640', 31, 2, 40], D: ['120', 58, 1, 10] };
+// 奪ったカード（新しい順）：だれの、どのランクのカードか
+const TAKEN = { S: ['cat S', 'brown A', 'hunter A'], A: ['brown A', 'nushi B', 'sunday C'], B: ['hunter A', 'sunday C', 'ren D'], C: ['ren D', 'nushi B'], D: ['nushi B'] };
+const SPOT = { 1: [[24, 5, -4]], 2: [[52, 5, 6], [22, 5, -6]], 3: [[70, 5, 8], [44, 4, 0], [18, 5, -8]] };   // 枚数ごとの場所（左、上、傾き）
+const FIT = { 3: [92, null], 5: [80, 356], 6: [64, 358] };                                                  // レートの文字数ごとの、書体の幅と、横いっぱいの長さ
+const LEFT = { S: [-107, -84], A: [-109, -62], B: [-106, -82], C: [-106, -82], D: [-106, -82] };             // 字と「ランク」の左（カードの左から）
+class Component extends DCLogic {
+  renderVals() {
+    const rank = this.props.rank ?? 'B', [rate, place, cards, points] = DATA[rank], own = TAKEN[rank], [wide, fit] = FIT[rate.length], [lx, tx] = LEFT[rank];
+    return { rank, flipped: !!this.props.flipped, taken: own.map((k, i) => ({ who: k.split(' ')[0], rank: k.split(' ')[1], x: SPOT[own.length][i][0], y: SPOT[own.length][i][1], lean: SPOT[own.length][i][2] })).reverse(),
+      d: { rate, place, cards, points, wide, fit: fit ?? undefined, x: 12, lx, tx, placeSay: `ランキング ${place}位`, cardsSay: `カード ${cards}枚`, pointsSay: `お題 ${points}ポイント` } };
+  }
+}
+</script>
+</body>
+</html>

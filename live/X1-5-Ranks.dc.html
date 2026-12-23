@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ランク（X1）</title>
+<script src="./parts-X1.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0 }
+/* 下のランクから順に、帯の上に出てくる。1回だけ */
+@keyframes x1ranks-in { from { opacity: 0; transform: translateX(-34px) } }
+.x1ranks-in { animation: x1ranks-in .38s cubic-bezier(.2, .9, .3, 1.1) backwards }
+@media (prefers-reduced-motion: reduce) { .x1ranks-in { animation: none } }
+</style>
+</helmet>
+<!-- ランクの色の帯が、S を手前に、重なっている。上ほど、模様が虫食いになり、扇が大きく開く。自分のランクだけ、帯が高く、レートと棒が付く -->
+<div class="x1" data-rank="S" style="position: relative; width: 390px; height: 844px; overflow: hidden">
+  <dc-import name="X1-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+  <sc-for list="{{ rows }}" as="r" hint-placeholder-count="5">
+    <section class="x1" data-rank="{{ r.rank }}" style="position: absolute; left: 0; top: {{ r.y }}px; width: 390px; height: {{ r.h }}px; z-index: {{ r.z }}"><dc-import name="X1-Band" rank="{{ r.rank }}" height="{{ r.h }}" top="{{ r.from }}" hint-size="390px,120px"></dc-import><div class="x1ranks-in" style="position: absolute; inset: 0; animation-delay: {{ r.wait }}s; --fan: {{ r.fan }}s; white-space: nowrap">
+      <span style="position: absolute; left: {{ r.cardX }}px; top: {{ r.cardY }}px"><dc-import name="X1-Fan" rank="{{ r.rank }}" loot="{{ r.loot }}" photo="{{ r.photo }}" width="{{ r.card }}" untagged="{{ true }}" hint-size="60px,88px"></dc-import></span>
+      <span aria-hidden="true" style="position: absolute; left: {{ r.markX }}px; top: {{ r.markY }}px"><dc-import name="X1-Letter" rank="{{ r.rank }}" size="{{ r.mark }}" hint-size="100px,118px"></dc-import></span>
+      <span style="position: absolute; left: 118px; top: {{ r.textY }}px; display: flex; flex-direction: column; gap: 3px"><h2 style="margin: 0; font-weight: 800; font-size: {{ r.title }}px; line-height: 1.2">{{ r.label }}</h2><span style="display: flex; align-items: baseline; gap: 5px; font-size: 15px; line-height: 27px">レート<span class="x1num" style="font-size: 25px">{{ r.from2 }}</span>〜</span><span style="font-size: 18px; line-height: 1.2">{{ r.name }}</span></span>
+    </div></section>
+  </sc-for>
+
+  <!-- 今のランク -->
+  <div class="x1ranks-in x1" data-rank="B" style="position: absolute; z-index: 8; left: 0; top: 332px; width: 390px; height: 200px; animation-delay: .3s; pointer-events: none; white-space: nowrap">
+    <span style="position: absolute; left: 211px; top: 32px; height: 25px; padding: 0 9px; border-radius: 13px; background: var(--ink); display: flex; align-items: center; font-size: 14px; color: #ffffff">今のランク</span>
+    <span style="position: absolute; left: 16px; top: 123px; display: flex; align-items: baseline; gap: 6px; font-size: 16px; line-height: 40px">レート<span class="x1num" style="font-size: 45px">4,280</span></span>
+    <span style="position: absolute; right: 16px; top: 120px; display: flex; flex-direction: column; align-items: flex-end; font-size: 16px; line-height: 18px"><span>Aランクまで</span><span style="display: flex; align-items: baseline; gap: 4px; line-height: 26px">あと<span class="x1num" style="font-size: 27px">1,720</span></span></span>
+    <span style="position: absolute; left: 16px; top: 168px"><dc-import name="X1-Bar" rank="B" full="{{ 43 }}" width="{{ 358 }}" track="#ffffff" hint-size="358px,18px"></dc-import></span>
+  </div>
+
+  <h1 style="position: absolute; z-index: 9; left: 16px; top: 52px; margin: 0; font-weight: 800; font-size: 30px; line-height: 48px">ランク</h1>
+  <div class="x1" data-rank="B" style="position: absolute; z-index: 9; left: 12px; top: 740px"><dc-import name="X1-Exit" back="{{ true }}" hint-size="366px,64px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+// y・h＝帯の場所と高さ（下に12pxの厚みがつく）、from＝帯の絵のどこから使うか
+const ROWS = [
+  { rank: 'S', name: 'ミノーのタケ', from2: '10,000', loot: 'ASBACBD', photo: '../blob/18fce3ee.webp', y: 0, h: 216, from: 0, mark: 126, markX: 5, markY: 92, textY: 106, title: 28, card: 80, cardX: 284, cardY: 86 },
+  { rank: 'A', name: 'トラウト女子ゆい', from2: '6,000', loot: 'BACDB', photo: '../blob/7827121a.webp', y: 216, h: 116, from: 70, mark: 106, markX: 6, markY: 13, textY: 22, title: 24, card: 62, cardX: 300, cardY: 24 },
+  { rank: 'B', name: 'スプーンのヒロシ', from2: '3,000', loot: 'ACD', photo: '../blob/21c628da.webp', y: 332, h: 200, from: 130, mark: 98, markX: 10, markY: 16, textY: 30, title: 24, card: 58, cardX: 308, cardY: 26 },
+  { rank: 'C', name: '日曜アングラー', from2: '1,000', loot: 'DB', photo: '../blob/daa31ed5.webp', y: 532, h: 104, from: 40, mark: 84, markX: 16, markY: 14, textY: 14, title: 22, card: 56, cardX: 308, cardY: 20 },
+  { rank: 'D', name: 'はじめてのレン', from2: '0', loot: 'B', photo: '../blob/1ac70184.webp', y: 636, h: 208, from: 60, mark: 78, markX: 18, markY: 17, textY: 16, title: 22, card: 56, cardX: 308, cardY: 20 },
+].map((r, i) => ({ ...r, label: `${r.rank}ランク`, z: 5 - i, wait: (.42 - i * .1).toFixed(2), fan: (.6 - i * .1).toFixed(2) }));
+class Component extends DCLogic { renderVals() { return { rows: ROWS }; } }
+</script>
+</body>
+</html>

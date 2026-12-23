@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>勝ち（X1）</title>
+<script src="./parts-X1.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0 }
+/* 3.5秒ほどで、1回だけ。要素には終わりの形を書いて、動きの側に始まりの形を書く。
+   はじめ：画面いっぱいに、相手の色（A の金色）。まん中に、相手のカード
+   .20 勝ち！ → .42 当たった拍子に、金色の画面が、ふちごとはがれて浮く（画面が、まるごと1枚のカードだったと分かる。後ろから、自分の色） → .75 匹数
+   → 1.05 金色の画面が、相手のカードのふちに吸い込まれる （ふちが光る） → 1.40 カードが回って、1.85 自分の所に落ちる。相手の斑点が飛び散って、自分の地に残る → 1.95 奪った！ → 2.30 レートと出口（2.45 から数字が回る） → 3.15 +485 */
+@keyframes x1win-sheet { 0% { opacity: 1; transform: scale(1.12); animation-timing-function: cubic-bezier(.2, .9, .3, 1) } 22% { transform: scale(.88) rotate(-5deg); animation-timing-function: ease-in-out } 60% { transform: scale(.85) rotate(2deg); animation-timing-function: cubic-bezier(.6, 0, .9, .5) } 98% { opacity: 1; transform: scale(.5, .335) rotate(3deg) } 100% { opacity: 0; transform: scale(.5, .335) rotate(3deg) } }
+.x1win-sheet { opacity: 0; transform: scale(.5, .335); transform-origin: 195px 376px; animation: x1win-sheet .98s linear .42s both }
+@keyframes x1win-card { 0% { transform: translateY(16px) scale(1.18); animation-timing-function: cubic-bezier(.2, .9, .3, 1) } 15% { transform: translateY(4px) scale(1.06) rotate(-5deg); animation-timing-function: ease-in-out } 41% { transform: translateY(4px) scale(1.03) rotate(2deg); animation-timing-function: ease-in } 68% { transform: scale(.94) rotate(3deg); animation-timing-function: cubic-bezier(.2, .8, .4, 1) } 84% { transform: translateY(-34px) scale(1.24) rotate(-3deg); animation-timing-function: cubic-bezier(.7, 0, .9, .6) } 100% { transform: rotate(3deg) } }
+.x1win-card { transform: rotate(3deg); transform-style: preserve-3d; animation: x1win-card 1.43s linear .42s both }
+@keyframes x1win-spin { from { transform: rotateY(0) } to { transform: rotateY(360deg) } }
+.x1win-spin { transform-style: preserve-3d; animation: x1win-spin .46s cubic-bezier(.4, .1, .5, 1) 1.39s both }
+@keyframes x1win-thud { 0%, 100% { transform: none } 35% { transform: scale(1.045, .95) } 70% { transform: scale(.985, 1.015) } }
+.x1win-thud { transform-origin: 50% 90%; animation: x1win-thud .3s ease-out 1.85s }
+.x1win-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden }
+@keyframes x1win-slam { 0% { opacity: 0; transform: scale(2.3) rotate(-9deg) } 55% { opacity: 1; transform: scale(.93) rotate(-3deg) } 78% { transform: scale(1.04) rotate(-4deg) } 100% { opacity: 1; transform: rotate(-4deg) } }
+.x1win-kachi { transform: rotate(-4deg); animation: x1win-slam .42s cubic-bezier(.4, 0, .6, 1) .2s both }
+.x1win-take { transform: rotate(-4deg); animation: x1win-slam .4s cubic-bezier(.4, 0, .6, 1) 1.95s both }
+@keyframes x1win-pop { 0% { opacity: 0; transform: scale(.4) } 60% { opacity: 1; transform: scale(1.09) } 100% { opacity: 1; transform: none } }
+.x1win-score { animation: x1win-pop .32s ease-out .75s both }
+.x1win-plus { animation: x1win-pop .34s ease-out 3.15s both }
+@keyframes x1win-lift { from { opacity: 0; transform: translateY(50px) } }
+.x1win-rate { animation: x1win-lift .4s cubic-bezier(.2, .9, .3, 1.1) 2.3s both }
+.x1win-exit { animation: x1win-lift .4s cubic-bezier(.2, .9, .3, 1.1) 2.4s both }
+@keyframes x1win-shake { 0%, 100% { transform: none } 14% { transform: translate(8px, -4px) } 34% { transform: translate(-6px, 4px) } 55% { transform: translate(4px, -2px) } 76% { transform: translate(-2px, 1px) } }
+.x1win-room { animation: x1win-shake .32s linear .42s }
+@keyframes x1win-ring { from { opacity: 1; transform: scale(.5) } to { opacity: 0; transform: scale(1.5) } }
+.x1win-ring { opacity: 0; animation: x1win-ring .5s ease-out 1.85s }
+@keyframes x1win-dot { 0% { opacity: 0; transform: translate(var(--fx), var(--fy)) rotate(calc(var(--r) - 200deg)) scale(.3) } 8% { opacity: 1 } }
+.x1win-dot { position: absolute; transform: rotate(var(--r)); animation: x1win-dot .55s cubic-bezier(.15, 1.3, .4, 1) backwards }
+@keyframes x1win-flash { 0%, 100% { opacity: 0 } 25% { opacity: .95 } }
+.x1win-flash { opacity: 0; animation: x1win-flash .4s linear 1.32s }
+@media (prefers-reduced-motion: reduce) { .x1win-sheet, .x1win-card, .x1win-spin, .x1win-thud, .x1win-kachi, .x1win-take, .x1win-score, .x1win-plus, .x1win-rate, .x1win-room, .x1win-ring, .x1win-dot, .x1win-flash, .x1win-exit { animation: none } }
+</style>
+</helmet>
+<div class="x1" data-rank="B" style="position: relative; width: 390px; height: 844px; overflow: hidden; --reel: 2.45s">
+  <dc-import name="X1-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+  <!-- 自分の色 -->
+  <div style="position: absolute; left: 0; top: 0"><dc-import name="X1-Ground" rank="B" hint-size="390px,844px"></dc-import></div>
+  <div aria-hidden="true" style="position: absolute; left: -45px; top: 136px; width: 480px; height: 480px; background: radial-gradient(closest-side, rgba(255,244,214,.95), rgba(255,226,190,.55) 52%, rgba(255,210,180,0))"></div>
+
+  <div class="x1win-room" style="position: absolute; inset: 0">
+    <!-- 相手の色の画面 -->
+    <div class="x1win-sheet" aria-hidden="true" style="position: absolute; inset: 0; border-radius: 44px; overflow: hidden; background: #ffffff; box-shadow: 0 18px 40px rgba(110,10,16,.5)"><div style="position: absolute; inset: 9px; border-radius: 36px; overflow: hidden"><div style="position: absolute; left: -9px; top: -9px"><dc-import name="X1-Ground" rank="A" hint-size="390px,844px"></dc-import></div></div></div>
+
+    <svg viewBox="-150 -150 300 300" aria-hidden="true" class="x1win-ring" style="position: absolute; left: 45px; top: 226px; width: 300px; height: 300px"><circle r="140" fill="none" stroke="#ffffff" stroke-width="16"></circle></svg>
+    <svg viewBox="0 0 20 20" aria-hidden="true" class="x1win-dot" style="left: 19.5px; top: 235.5px; width: 21px; height: 21.0px; --fx: 165px; --fy: 130px; --r: 0deg; animation-delay: 1.85s"><path d="M10 0C15.500 0 20 4.500 20 10S15.500 20 10 20 0 15.500 0 10 4.500 0 10 0Z" fill="#ffd21a"></path></svg><svg viewBox="0 0 20 34" aria-hidden="true" class="x1win-dot" style="left: 51.5px; top: 278.1px; width: 21px; height: 35.7px; --fx: 133px; --fy: 80px; --r: 24deg; animation-delay: 1.87s"><path d="M9 0C16 0 19 4 18.500 10S21 22 18 28 7 36 2.500 30 5 19 3 13 1 0 9 0Z" fill="#ffb000"></path></svg><svg viewBox="0 0 20 26" aria-hidden="true" class="x1win-dot" style="left: 11px; top: 307.7px; width: 22px; height: 28.6px; --fx: 173px; --fy: 54px; --r: -30deg; animation-delay: 1.89s"><path d="M10 0C17 0 20 6 19 13S11 27 5 24 0 15 1 9 3 0 10 0Z" fill="#ffd21a"></path></svg><svg viewBox="0 0 20 20" aria-hidden="true" class="x1win-dot" style="left: 44.5px; top: 364.5px; width: 15px; height: 15.0px; --fx: 143px; --fy: 4px; --r: 0deg; animation-delay: 1.91s"><path d="M10 0C15.500 0 20 4.500 20 10S15.500 20 10 20 0 15.500 0 10 4.500 0 10 0Z" fill="#ffffff"></path></svg><svg viewBox="0 0 20 34" aria-hidden="true" class="x1win-dot" style="left: 10px; top: 393.0px; width: 20px; height: 34.0px; --fx: 175px; --fy: -34px; --r: 50deg; animation-delay: 1.85s"><path d="M9 0C16 0 19 4 18.500 10S21 22 18 28 7 36 2.500 30 5 19 3 13 1 0 9 0Z" fill="#ffb000"></path></svg><svg viewBox="0 0 20 26" aria-hidden="true" class="x1win-dot" style="left: 56px; top: 425.0px; width: 20px; height: 26.0px; --fx: 129px; --fy: -62px; --r: 10deg; animation-delay: 1.87s"><path d="M10 0C17 0 20 6 19 13S11 27 5 24 0 15 1 9 3 0 10 0Z" fill="#ffd21a"></path></svg><svg viewBox="0 0 20 20" aria-hidden="true" class="x1win-dot" style="left: 18.5px; top: 466.5px; width: 23px; height: 23.0px; --fx: 165px; --fy: -102px; --r: 0deg; animation-delay: 1.89s"><path d="M10 0C15.500 0 20 4.500 20 10S15.500 20 10 20 0 15.500 0 10 4.500 0 10 0Z" fill="#ffffff"></path></svg><svg viewBox="0 0 20 34" aria-hidden="true" class="x1win-dot" style="left: 343.5px; top: 220.2px; width: 21px; height: 35.7px; --fx: -159px; --fy: 138px; --r: -28deg; animation-delay: 1.91s"><path d="M9 0C16 0 19 4 18.500 10S21 22 18 28 7 36 2.500 30 5 19 3 13 1 0 9 0Z" fill="#ffd21a"></path></svg><svg viewBox="0 0 20 20" aria-hidden="true" class="x1win-dot" style="left: 318px; top: 276.0px; width: 16px; height: 16.0px; --fx: -131px; --fy: 92px; --r: 0deg; animation-delay: 1.85s"><path d="M10 0C15.500 0 20 4.500 20 10S15.500 20 10 20 0 15.500 0 10 4.500 0 10 0Z" fill="#ffffff"></path></svg><svg viewBox="0 0 20 26" aria-hidden="true" class="x1win-dot" style="left: 355px; top: 291.7px; width: 22px; height: 28.6px; --fx: -171px; --fy: 70px; --r: 30deg; animation-delay: 1.87s"><path d="M10 0C17 0 20 6 19 13S11 27 5 24 0 15 1 9 3 0 10 0Z" fill="#ffb000"></path></svg><svg viewBox="0 0 20 34" aria-hidden="true" class="x1win-dot" style="left: 320px; top: 329.0px; width: 20px; height: 34.0px; --fx: -135px; --fy: 30px; --r: 64deg; animation-delay: 1.89s"><path d="M9 0C16 0 19 4 18.500 10S21 22 18 28 7 36 2.500 30 5 19 3 13 1 0 9 0Z" fill="#ffd21a"></path></svg><svg viewBox="0 0 20 20" aria-hidden="true" class="x1win-dot" style="left: 357px; top: 371.0px; width: 22px; height: 22.0px; --fx: -173px; --fy: -6px; --r: 0deg; animation-delay: 1.91s"><path d="M10 0C15.500 0 20 4.500 20 10S15.500 20 10 20 0 15.500 0 10 4.500 0 10 0Z" fill="#ffb000"></path></svg><svg viewBox="0 0 20 26" aria-hidden="true" class="x1win-dot" style="left: 323.5px; top: 404.4px; width: 21px; height: 27.3px; --fx: -139px; --fy: -42px; --r: -16deg; animation-delay: 1.85s"><path d="M10 0C17 0 20 6 19 13S11 27 5 24 0 15 1 9 3 0 10 0Z" fill="#ffffff"></path></svg><svg viewBox="0 0 20 34" aria-hidden="true" class="x1win-dot" style="left: 352px; top: 445.0px; width: 20px; height: 34.0px; --fx: -167px; --fy: -86px; --r: 20deg; animation-delay: 1.87s"><path d="M9 0C16 0 19 4 18.500 10S21 22 18 28 7 36 2.500 30 5 19 3 13 1 0 9 0Z" fill="#ffd21a"></path></svg><svg viewBox="0 0 20 26" aria-hidden="true" class="x1win-dot" style="left: 12.5px; top: 183.7px; width: 19px; height: 24.7px; --fx: 173px; --fy: 180px; --r: 70deg; animation-delay: 1.89s"><path d="M10 0C17 0 20 6 19 13S11 27 5 24 0 15 1 9 3 0 10 0Z" fill="#ffffff"></path></svg><svg viewBox="0 0 20 20" aria-hidden="true" class="x1win-dot" style="left: 359.5px; top: 177.5px; width: 17px; height: 17.0px; --fx: -173px; --fy: 190px; --r: 0deg; animation-delay: 1.91s"><path d="M10 0C15.500 0 20 4.500 20 10S15.500 20 10 20 0 15.500 0 10 4.500 0 10 0Z" fill="#ffb000"></path></svg>
+
+    <!-- 奪ったカード -->
+    <div class="x1win-thud" style="position: absolute; left: 95px; top: 230px; width: 200px; height: 292px; perspective: 1300px"><div class="x1win-card" style="position: absolute; inset: 0"><div class="x1win-spin" style="position: absolute; inset: 0">
+      <div class="x1win-face" style="transform: translateZ(1px)"><dc-import name="X1-Card" rank="A" width="{{ 200 }}" photo="../blob/005040f5.webp" name-text="ニジマスハンター" hint-size="200px,292px"></dc-import><span role="img" aria-label="Aランク" style="position: absolute; left: -42px; top: -11px"><dc-import name="X1-Letter" rank="A" size="{{ 110 }}" hint-size="106px,110px"></dc-import></span><span aria-hidden="true" class="x1win-flash" style="position: absolute; left: 0; top: 0; width: 200px; height: 292px; border-radius: 18px; background: #fff6c8; box-shadow: 0 0 34px 16px rgba(255,214,40,.9)"></span></div>
+      <div class="x1win-face" aria-hidden="true" style="transform: rotateY(180deg) translateZ(1px)"><dc-import name="X1-Card" rank="A" width="{{ 200 }}" back="{{ true }}" hint-size="200px,292px"></dc-import><span style="position: absolute; left: 11px; top: 11px; width: 178px; height: 238px; border-radius: 9px; overflow: hidden"><dc-import name="X1-Ground" rank="A" hint-size="390px,844px"></dc-import></span></div>
+    </div></div></div>
+  </div>
+
+  <div class="x1win-kachi" style="position: absolute; left: 57px; top: 32px"><dc-import name="X1-Word" word="win" hint-size="276px,150px"></dc-import></div>
+  <div class="x1win-score" style="position: absolute; left: 0; right: 0; top: 174px; display: flex; justify-content: center; gap: 10px; font-size: 17px; line-height: 36px; white-space: nowrap"><span style="height: 38px; padding: 0 15px; border-radius: 22px; border: 3px solid #ffffff; background: linear-gradient(#dc3024, #b91c17); box-shadow: 0 3px 8px var(--fall); color: #ffffff; display: flex; align-items: baseline; gap: 5px">自分<span class="x1num" style="font-size: 30px">7</span>匹</span><span style="height: 38px; padding: 0 15px; border-radius: 22px; border: 3px solid #ffffff; background: linear-gradient(#ffd43a, #ffb80f); box-shadow: 0 3px 8px var(--fall); display: flex; align-items: baseline; gap: 5px">相手<span class="x1num" style="font-size: 30px">5</span>匹</span></div>
+  <div class="x1win-take" style="position: absolute; left: 74px; top: 509px"><dc-import name="X1-Word" word="take" hint-size="242px,106px"></dc-import></div>
+
+  <!-- レート -->
+  <div class="x1win-rate" style="position: absolute; left: 0; top: 608px; width: 390px; height: 130px; white-space: nowrap">
+    <span style="position: absolute; left: 0; right: 0; top: 0; height: 30px; display: flex; align-items: center; justify-content: center; font-size: 18px">格上の<span style="margin: 2px 2px 0 5px"><dc-import name="X1-Letter" rank="A" small="{{ true }}" size="{{ 40 }}" hint-size="37px,40px"></dc-import></span>ランクに勝った！</span>
+    <span style="position: absolute; left: 16px; top: 40px; display: flex; flex-direction: column; gap: 2px; font-size: 17px; line-height: 22px"><span>レート</span><span style="display: flex; align-items: center; gap: 6px"><span class="x1num" style="font-size: 25px; line-height: 26px">3,795</span><svg viewBox="0 0 12 16" aria-hidden="true" style="width: 12px; height: 16px"><path d="M2 2 10 8 2 14Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path></svg></span></span>
+    <span style="position: absolute; left: 113px; top: 37px"><dc-import name="X1-Reel" size="{{ 52 }}" hint-size="140px,52px"></dc-import></span>
+    <span class="x1win-plus x1num" style="position: absolute; right: 14px; top: 41px; height: 38px; padding: 0 9px; border-radius: 22px; border: 3px solid #ffffff; background: linear-gradient(#2f62ff, #1c46ff); box-shadow: 0 3px 8px var(--fall); font-size: 27px; line-height: 37px; color: #ffffff">+485</span>
+    <span style="position: absolute; left: 16px; right: 16px; top: 100px; height: 26px; display: flex; align-items: center; justify-content: space-between; font-size: 16px"><dc-import name="X1-Bar" rank="B" full="{{ 43 }}" was="{{ 26.5 }}" width="{{ 146 }}" track="#ffffff" hint-size="146px,18px"></dc-import><span style="display: flex; align-items: baseline; gap: 4px">Aランクまで あと<span class="x1num" style="font-size: 26px; line-height: 26px">1,720</span></span></span></div>
+  <div class="x1win-exit" style="position: absolute; left: 12px; top: 744px"><dc-import name="X1-Exit" hint-size="366px,64px"></dc-import></div>
+  <h1 style="position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%)">勝ち！ Aランクのニジマスハンターのカードを奪った！</h1>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {}
+</script>
+</body>
+</html>

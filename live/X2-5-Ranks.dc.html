@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ランク（X2）</title>
+<script src="./parts-X2.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0 }
+/* 帯が下から上がり、境目ごとに色がふえて、てっぺんで S になる。行は、帯が通るのに合わせて出る。1回だけ */
+@keyframes x2ranks-rise { from { transform: translateY(844px) } to { transform: none } }
+@keyframes x2ranks-stay { from { transform: translateY(-844px) } to { transform: none } }
+.x2ranks-rise { animation: x2ranks-rise 1.15s cubic-bezier(.35, .1, .4, 1) .1s both }
+.x2ranks-stay { animation: x2ranks-stay 1.15s cubic-bezier(.35, .1, .4, 1) .1s both }
+@keyframes x2ranks-in { 0% { opacity: 0; transform: translateX(26px) } 65% { opacity: 1; transform: translateX(-3px) } 100% { opacity: 1; transform: none } }
+.x2ranks-in { animation: x2ranks-in .36s ease-out both }
+@keyframes x2ranks-pop { 0% { opacity: 0; transform: scale(.2) } 65% { opacity: 1; transform: scale(1.18) } 100% { opacity: 1; transform: none } }
+.x2ranks-pop { animation: x2ranks-pop .36s ease-out 1.2s both }
+@keyframes x2ranks-glow { 0%, 12% { opacity: 0 } 45%, 62% { opacity: 1 } 95%, 100% { opacity: 0 } }
+.x2ranks-glow { animation: x2ranks-glow 4.500s ease-in-out 1.4s infinite }
+@media (prefers-reduced-motion: reduce) { .x2ranks-rise, .x2ranks-stay, .x2ranks-in, .x2ranks-pop, .x2ranks-glow { animation: none } }
+</style>
+</helmet>
+<!-- 左の1本が、この画面の全部。レートの境目で、左の端から新しい色が合流する。白い玉が、いまの自分 -->
+<div class="x2" style="position: relative; width: 390px; height: 844px; overflow: hidden">
+  <dc-import name="X2-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+  <img src="{{ sky }}" alt="" draggable="false" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px">
+  <div class="x2ranks-rise" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; overflow: hidden; pointer-events: none"><div class="x2ranks-stay" style="position: absolute; inset: 0"><img src="{{ band }}" alt="" draggable="false" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px"><img src="{{ glow }}" alt="" draggable="false" class="x2ranks-glow" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; opacity: 0"></div></div>
+
+  <h1 style="position: absolute; left: 16px; top: 49px; margin: 0; font-weight: 900; font-size: 29px; line-height: 44px; white-space: nowrap">ランク</h1>
+
+  <!-- S は、帯そのものが字になる -->
+  <div class="x2ranks-in" style="position: absolute; left: 14px; top: 104px; height: 84px; display: flex; align-items: center; gap: 11px; white-space: nowrap; animation-delay: 1s"><dc-import name="X2-Card" mini="{{ true }}" rank="S" photo="{{ top.photo }}" width="{{ 64 }}" hint-size="64px,81px"></dc-import><span style="display: flex; flex-direction: column; position: relative; top: -7px"><span style="font-size: 25px; line-height: 28px">Sランク</span><span style="display: flex; align-items: baseline; gap: 5px; font-size: 14px; line-height: 24px">レート<span class="x2num" style="font-size: 21px">10,000</span><span style="font-size: 17px; margin-left: -4px">〜</span></span><span style="font-size: 18px; line-height: 23px">ミノーのタケ</span></span></div>
+
+  <!-- いまの自分のランクだけ、白い紙 -->
+  <div class="x2paper x2ranks-in" style="position: absolute; left: 76px; top: 401px; width: 307px; height: 153px; animation-delay: .62s"><span style="position: absolute; left: 12px; top: 87px; right: 10px; display: flex; align-items: baseline; justify-content: space-between; font-size: 14px; line-height: 25px; white-space: nowrap"><span>レート<span class="x2num" style="font-size: 21px; margin-left: 5px">4,280</span></span><span>Aランクまで あと<span class="x2num" style="font-size: 21px; margin-left: 4px">1,720</span></span></span><span style="position: absolute; left: 11px; top: 114px"><dc-import name="X2-Gauge" rank="B" width="{{ 280 }}" height="{{ 27 }}" hint-size="280px,27px"></dc-import></span></div>
+  <span class="x2ranks-in" style="position: absolute; left: 157px; top: 387px; height: 27px; padding: 0 12px; border-radius: 14px; background: #03211f; color: #ffffff; font-size: 15px; line-height: 26px; white-space: nowrap; animation-delay: .7s">今のランク</span>
+  <svg viewBox="0 0 44 36" aria-hidden="true" class="x2ranks-pop" style="position: absolute; left: 34px; top: 469px; width: 44px; height: 36px; transform-origin: 17px 18px"><path d="M43 9 29 18 43 27Z" fill="#03211f"></path><circle cx="17" cy="19.500" r="14.500" fill="#03211f" opacity=".35"></circle><circle cx="17" cy="18" r="14" fill="#03211f"></circle><circle cx="17" cy="18" r="10.800" fill="#ffffff"></circle><circle cx="17" cy="18" r="4.600" fill="#ee2f9c"></circle></svg>
+
+  <sc-for list="{{ rows }}" as="r" hint-placeholder-count="4"><div class="x2ranks-in" style="position: absolute; left: 0; top: {{ r.y }}px; width: 390px; height: {{ r.h }}px; animation-delay: {{ r.wait }}s; white-space: nowrap"><span style="position: absolute; left: 84px; width: 72px; top: 0; height: {{ r.h }}px; display: flex; align-items: center; justify-content: center"><dc-import name="X2-Mark" rank="{{ r.rank }}" height="{{ r.mark }}" hint-size="60px,68px"></dc-import></span><span style="position: absolute; left: 163px; top: 0; height: {{ r.h }}px; display: flex; flex-direction: column; justify-content: center"><span style="font-size: {{ r.big }}px; line-height: {{ r.line }}px">{{ r.rank }}ランク</span><span style="display: flex; align-items: baseline; gap: 5px; font-size: 14px; line-height: 22px">レート<span class="x2num" style="font-size: 20px">{{ r.from }}</span><span style="font-size: 16px; margin-left: -4px">〜</span></span><span style="font-size: 18px; line-height: 23px">{{ r.name }}</span></span><span style="position: absolute; right: 16px; width: 58px; top: 0; height: {{ r.h }}px; display: flex; align-items: center; justify-content: center"><dc-import name="X2-Card" mini="{{ true }}" rank="{{ r.rank }}" photo="{{ r.photo }}" width="{{ r.card }}" hint-size="52px,66px"></dc-import></span></div></sc-for>
+
+  <div style="position: absolute; left: 12px; top: 744px"><dc-import name="X2-Exit" back="{{ true }}" hint-size="366px,64px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+// 帯の絵と、色が合流する高さは canvas/gen/w/x2/scenes.py の ranks と JOIN。玉の高さは、B の区間（560〜392）の 43% の所
+const PIC = { 'x2-ranks-sky': '../blob/bc8b502d.webp', 'x2-ranks': '../blob/1d704582.webp', 'x2-ranks2': '../blob/b97183b0.webp', 'x2-thumb-minnow': '../blob/6e26ae6e.webp', 'x2-thumb-yui': '../blob/428cab26.webp', 'x2-thumb-spoon': '../blob/0707a856.webp', 'x2-thumb-sunday': '../blob/22b0f15e.webp', 'x2-thumb-ren': '../blob/cab9df0a.webp' };
+const ROWS = [
+  { rank: 'A', name: 'トラウト女子ゆい', from: '6,000', photo: PIC['x2-thumb-yui'], y: 292, h: 96, mark: 82, card: 58, big: 24, line: 27, wait: .85 }, { rank: 'B', name: 'スプーンのヒロシ', from: '3,000', photo: PIC['x2-thumb-spoon'], y: 410, h: 78, mark: 72, card: 54, big: 23, line: 26, wait: .62 },
+  { rank: 'C', name: '日曜アングラー', from: '1,000', photo: PIC['x2-thumb-sunday'], y: 562, h: 80, mark: 63, card: 50, big: 21, line: 25, wait: .4 }, { rank: 'D', name: 'はじめてのレン', from: '0', photo: PIC['x2-thumb-ren'], y: 648, h: 78, mark: 57, card: 47, big: 20, line: 24, wait: .24 },
+];
+class Component extends DCLogic { renderVals() { return { rows: ROWS, sky: PIC['x2-ranks-sky'], band: PIC['x2-ranks'], glow: PIC['x2-ranks2'], top: { photo: PIC['x2-thumb-minnow'] } }; } }
+</script>
+</body>
+</html>

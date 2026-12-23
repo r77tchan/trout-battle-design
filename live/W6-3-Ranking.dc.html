@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ランキング（W6 UNO風）</title>
+<script src="./parts-W6.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0 }
+.w6ranking-list { scrollbar-width: none } .w6ranking-list::-webkit-scrollbar { display: none }
+button.w6ranking-tab { flex: 1; height: 38px; border-radius: 9px; font-size: 18px; text-align: center }
+button.w6ranking-tab[aria-pressed="true"] { background: #15120f; color: #ffffff }
+/* 札が、上の人から順に配られる。1回だけ */
+@keyframes w6ranking-deal { from { opacity: 0; transform: translate(70px, 240px) rotate(16deg) } }
+.w6ranking-row { animation: w6ranking-deal .45s cubic-bezier(.2, .9, .3, 1.08) backwards }
+@keyframes w6ranking-own { from { transform: translateY(230px) rotate(6deg) } }
+.w6ranking-own { animation: w6ranking-own .5s cubic-bezier(.2, 1.2, .4, 1) .02s backwards }
+@media (prefers-reduced-motion: reduce) { .w6ranking-row, .w6ranking-own { animation: none } }
+</style>
+</helmet>
+<!-- 1人1枚の札を、上の人から順に重ねる（下の札ほど手前）。上ほど大きく、S は4色。自分の札は、いちばん手前。左が順位、右がランク -->
+<div class="w6" style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #ffffff">
+  <dc-import name="W6-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+  <div style="position: absolute; left: 0; top: 0"><dc-import name="W6-Ground" rank="B" hint-size="390px,844px"></dc-import></div>
+  <h1 style="position: absolute; left: 18px; top: 57px; margin: 0; font-size: 30px; line-height: 44px; font-weight: 900; white-space: nowrap">ランキング</h1>
+  <div role="group" aria-label="並べ方" style="position: absolute; right: 12px; top: 54px; width: 190px; height: 50px; box-sizing: border-box; border: 3px solid var(--ink); border-radius: 15px; background: #ffffff; box-shadow: -1px 2px 0 var(--ink), -2px 4px 0 var(--ink); display: flex; gap: 0; padding: 3px"><button type="button" class="w6hit w6ranking-tab" aria-pressed="true">レート</button><button type="button" class="w6hit w6ranking-tab" aria-pressed="false">ポイント</button></div>
+
+  <div class="w6ranking-list" tabindex="0" role="region" aria-label="ランキングの一覧" style="position: absolute; left: 0; top: 112px; width: 390px; height: 560px; overflow-x: hidden; overflow-y: auto; z-index: 0">
+    <ol style="position: relative; height: 740px; margin: 0; padding: 0; list-style: none">
+      <sc-for list="{{ rows }}" as="r" hint-placeholder-count="6"><li class="w6ranking-row" style="position: absolute; left: 12px; top: {{ r.y }}px; z-index: {{ r.z }}; transform: rotate({{ r.lean }}deg); animation-delay: {{ r.wait }}s"><dc-import name="W6-Slab" kind="{{ r.kind }}" hint-size="366px,96px"></dc-import>
+        <span style="position: absolute; left: {{ r.cx }}px; top: {{ r.cy }}px; transform: rotate(-4deg)"><dc-import name="W6-Mini" rank="{{ r.rank }}" photo="{{ r.photo }}" width="{{ r.cw }}" letter="{{ 0 }}" hint-size="60px,78px"></dc-import></span>
+        <span style="position: absolute; left: {{ r.tx }}px; top: {{ r.ty }}px; display: flex; flex-direction: column; white-space: nowrap; color: {{ r.ink }}"><span style="font-size: {{ r.ns }}px; line-height: 1.250">{{ r.name }}</span><span style="display: flex; align-items: baseline; gap: 4px; font-size: 15px; line-height: {{ r.rh }}px">レート<span class="w6num" style="font-size: {{ r.rs }}px">{{ r.rate }}</span></span></span>
+        <span aria-label="{{ r.placeSay }}" role="img" style="position: absolute; left: {{ r.px }}px; top: {{ r.py }}px"><dc-import name="W6-Print" say="{{ r.place }}" center="{{ true }}" size="{{ r.ps }}" hint-size="10px,60px"></dc-import></span>
+        <span aria-label="{{ r.rankSay }}" role="img" style="position: absolute; left: {{ r.lx }}px; top: {{ r.ly }}px"><dc-import name="W6-Print" say="{{ r.rank }}" rank="{{ r.rank }}" center="{{ true }}" size="{{ r.ls }}" hint-size="10px,60px"></dc-import></span></li></sc-for>
+    </ol>
+  </div>
+
+  <div class="w6ranking-own" aria-label="自分の順位" role="group" style="position: absolute; left: 6px; top: 636px; z-index: 1; width: 378px; height: 98px; transform: rotate(-2deg)"><dc-import name="W6-Slab" kind="own" front="{{ true }}" hint-size="378px,98px"></dc-import>
+    <span style="position: absolute; left: 14px; top: 17px" role="img" aria-label="12位"><dc-import name="W6-Print" say="12" size="{{ 52 }}" hint-size="10px,52px"></dc-import></span><span aria-hidden="true" style="position: absolute; left: 77px; top: 45px; font-size: 19px; line-height: 24px; color: #ffffff">位</span>
+    <span style="position: absolute; left: 101px; top: 8px; transform: rotate(-4deg)"><dc-import name="W6-Mini" rank="B" width="{{ 58 }}" letter="{{ 0 }}" hint-size="60px,78px"></dc-import></span>
+    <span style="position: absolute; left: 169px; top: 15px; display: flex; flex-direction: column; white-space: nowrap; color: #ffffff"><span style="font-size: 19px; line-height: 25px">スプーンのヒロシ</span><span style="display: flex; align-items: baseline; gap: 4px; font-size: 15px; line-height: 38px">レート<span class="w6num" style="font-size: 31px">4,280</span></span></span>
+    <span role="img" aria-label="Bランク" style="position: absolute; left: 349px; top: 19px"><dc-import name="W6-Print" say="B" rank="B" center="{{ true }}" size="{{ 54 }}" hint-size="10px,58px"></dc-import></span></div>
+  <div style="position: absolute; left: 12px; top: 746px"><dc-import name="W6-Exit" hint-size="366px,64px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+// 順位、名前、レート、ランク、写真
+const ROWS = [[1, 'ミノーのタケ', '12,840', 'S', '../blob/18fce3ee.webp'], [2, 'クランク名人', '10,950', 'S', '../blob/e913056a.webp'], [3, '大物ねらい', '8,720', 'A', '../blob/22ba9908.webp'],
+  [4, '朝イチ一番', '7,410', 'A', '../blob/fd7748e5.webp'], [5, 'トラウト女子ゆい', '6,630', 'A', '../blob/7827121a.webp'], [6, '池のヌシ', '5,160', 'B', '../blob/bb0d810c.webp']];
+// 札の大きさごとの並べ方：札、送り（次の札までの高さ）、順位（中心・上・大きさ）、小さいカード（左・上・幅）、字（左・上・名前・レートの大きさ・行の高さ）、ランクの字（中心・上・大きさ）
+const LOOK = { 1: ['row-1', 121, 34, 18, 82, 54, 13, 77, 138, 21, 25, 32, 44, 343, 26, 64], 2: ['row-2', 98, 33, 16, 68, 56, 11, 62, 128, 16, 22, 31, 37, 341, 21, 59], more: ['row-a', 86, 32, 15, 58, 56, 8, 57, 124, 12, 20, 31, 36, 341, 18, 54] };
+const LEAN = [-1.2, .9, -.8, 1, -.9, .7];
+class Component extends DCLogic {
+  renderVals() {
+    let y = 8;
+    return { rows: ROWS.map(([place, name, rate, rank, photo], i) => {
+      const [kind, step, px, py, ps, cx, cy, cw, tx, ty, ns, rs, rh, lx, ly, ls] = LOOK[place] ?? LOOK.more, top = y; y += step;
+      return { place, placeSay: `${place}位`, rankSay: `${rank}ランク`, name, rate, rank, photo, kind: rank === 'B' ? 'row-b' : kind, y: top, z: i, lean: LEAN[i], wait: (.05 + i * .06).toFixed(2), px, py, ps, cx, cy, cw, tx, ty, ns, rs, rh, lx, ly, ls, ink: rank === 'A' ? '#15120f' : '#ffffff' };
+    }) };
+  }
+}
+</script>
+</body>
+</html>

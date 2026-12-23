@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>勝ち（W2 太鼓の達人風）</title>
+<script src="./parts-W2.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0 }
+/* 3.5秒ほどで、1回だけ。要素には終わりの形を書いて、動きの側に、始まりの形を書く。
+   .2 ドン（勝ち！） → .75 ドン（匹数。玉から光がもれる） → 1.3 ドン（玉が割れて、相手のカードが飛び出す） → 1.75 奪った！の幕が下りる → 2.25 レートの札 → 2.5 数字が回って、目盛りが1つずつ灯る → 3.2 +485
+   玉の動きは W2-Ball */
+@keyframes w2win-slam { 0% { opacity: 0; transform: scale(1.9) rotate(-5deg) } 50% { opacity: 1; transform: scale(.93) } 76% { transform: scale(1.04) } 100% { opacity: 1; transform: none } }
+.w2win-kachi { transform-origin: 195px 62px; animation: w2win-slam .38s cubic-bezier(.4, 0, .6, 1) .2s both }
+@keyframes w2win-pop { 0% { opacity: 0; transform: scale(.5) } 60% { opacity: 1; transform: scale(1.09) } 100% { opacity: 1; transform: none } }
+.w2win-score { animation: w2win-pop .3s ease-out .78s both } .w2win-plus { animation: w2win-pop .32s ease-out 3.2s both }
+@keyframes w2win-rays { from { opacity: 0 } }
+.w2win-rays { animation: w2win-rays .3s ease-out 1.32s both }
+@keyframes w2win-cord { from { transform: none } }
+.w2win-cord { transform: translateY(-204px); animation: w2win-cord .22s ease-in 1.34s both }
+@keyframes w2win-flash { 0% { opacity: 1; transform: scale(.25) } 45% { opacity: 1 } 100% { opacity: 0; transform: scale(1.5) } }
+.w2win-flash { opacity: 0; animation: w2win-flash .42s ease-out 1.32s }
+/* 玉の中から、手前へ飛び出して、止まる */
+@keyframes w2win-card { 0% { opacity: 0; transform: translate(-30px, -14px) rotate(-26deg) scale(.24); animation-timing-function: cubic-bezier(.1, .7, .3, 1) } 12% { opacity: 1 } 46% { transform: translate(-8px, -20px) rotate(9deg) scale(1.13); animation-timing-function: cubic-bezier(.5, 0, .7, .6) } 72% { transform: translateY(5px) rotate(1deg) scale(.975); animation-timing-function: ease-out } 100% { transform: rotate(3deg) } }
+.w2win-card { transform: rotate(3deg); animation: w2win-card .62s linear 1.34s both }
+@keyframes w2win-drop { 0% { transform: scaleY(0) } 62% { transform: scaleY(1.07) } 82% { transform: scaleY(.97) } 100% { transform: none } }
+.w2win-maku { transform-origin: 50% 0; animation: w2win-drop .4s cubic-bezier(.4, 0, .5, 1) 1.76s both }
+@keyframes w2win-lift { 0% { opacity: 0; transform: translateY(60px) } 65% { opacity: 1; transform: translateY(-5px) } 100% { opacity: 1; transform: none } }
+.w2win-panel { animation: w2win-lift .42s cubic-bezier(.3, .7, .4, 1) 2.25s both }
+/* 鱗の紙ふぶき。玉から広がって、その場に残る */
+@keyframes w2win-chip { 0% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(0) scale(.3); animation-timing-function: cubic-bezier(.1, .8, .4, 1) } 8% { opacity: 1 } 50% { transform: translate(calc(var(--dx) * -.16), calc(var(--dy) * -.1 - 46px)) rotate(calc(var(--r) - 150deg)); animation-timing-function: cubic-bezier(.4, 0, .7, 1) } 100% { transform: rotate(var(--r)) } }
+.w2win-chip { position: absolute; width: 17px; height: 19px; transform: rotate(var(--r)); animation: w2win-chip 1.15s linear 1.34s both }
+@media (prefers-reduced-motion: reduce) { .w2win-kachi, .w2win-score, .w2win-plus, .w2win-rays, .w2win-cord, .w2win-flash, .w2win-card, .w2win-maku, .w2win-panel, .w2win-chip { animation: none } }
+</style>
+</helmet>
+<div class="w2" style="position: relative; width: 390px; height: 844px; overflow: hidden; --reel: 2.5s; --gauge: 2.55s">
+  <dc-import name="W2-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+  <div style="position: absolute; left: 0; top: 0"><dc-import name="W2-Ground" rank="B" hint-size="390px,844px"></dc-import></div>
+  <div class="w2win-rays" style="position: absolute; left: 0; top: 0"><dc-import name="W2-Rays" x="{{ 195 }}" y="{{ 340 }}" hint-size="390px,844px"></dc-import></div>
+
+  <!-- 玉（つっているひもの先が、195, 180。割れると、ひもは上へ抜ける） -->
+  <div style="position: absolute; left: 35px; top: 170px"><dc-import name="W2-Ball" hint-size="320px,320px"></dc-import></div>
+  <svg viewBox="0 0 30 200" aria-hidden="true" class="w2win-cord" style="position: absolute; left: 180px; top: 0; width: 30px; height: 200px"><path d="M15 0V180" stroke="#1f1311" stroke-width="9"></path><path d="M15 0V180" stroke="#fff8e7" stroke-width="3"></path><circle cx="15" cy="180" r="14" fill="#1f1311"></circle><circle cx="15" cy="180" r="9" fill="#ffe02a"></circle></svg>
+  <div aria-hidden="true" class="w2win-flash" style="position: absolute; left: 15px; top: 150px; width: 360px; height: 360px; border-radius: 50%; background: radial-gradient(closest-side, #ffffff 55%, rgba(255,250,214,.9) 75%, rgba(255,250,214,0)); pointer-events: none"></div>
+  <sc-for list="{{ chips }}" as="c" hint-placeholder-count="24"><svg viewBox="0 0 17 19" aria-hidden="true" class="w2win-chip" style="left: {{ c.x }}px; top: {{ c.y }}px; --dx: {{ c.dx }}; --dy: {{ c.dy }}; --r: {{ c.r }}"><path d="M8.500 1.500C10 5 15 7 15 11.500A6.500 6 0 0 1 2 11.500C2 7 7 5 8.500 1.500Z" fill="{{ c.fill }}" stroke="#1f1311" stroke-width="2.200" stroke-linejoin="round"></path></svg></sc-for>
+
+  <!-- 奪ったカードと、垂れ幕 -->
+  <div class="w2win-maku" style="position: absolute; left: 34px; top: 222px; width: 74px; height: 268px"><svg viewBox="0 0 74 268" role="img" aria-label="奪った！" style="display: block; width: 74px; height: 268px; overflow: visible"><defs><linearGradient id="w2w-maku" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6a3a"></stop><stop offset=".4" stop-color="#f4371a"></stop><stop offset="1" stop-color="#d41f0a"></stop></linearGradient></defs>
+    <rect x="3" y="14" width="68" height="254" rx="11" fill="#6b2300" fill-opacity=".28"></rect><rect x="0" y="7" width="74" height="254" rx="12" fill="#1f1311"></rect><rect x="0" y="0" width="74" height="254" rx="12" fill="#1f1311"></rect><rect x="4" y="4" width="66" height="246" rx="8.500" fill="#fff8e7"></rect><rect x="7" y="7" width="60" height="240" rx="6" fill="url(#w2w-maku)"></rect>
+    <g text-anchor="middle" stroke="#1f1311" stroke-linejoin="round" stroke-width="10" style="font-family: 'RocknRoll One', 'M PLUS Rounded 1c', sans-serif; font-size: 55px"><g fill="#1f1311" transform="translate(0 4)"><text x="37" y="64">奪</text><text x="43" y="110">っ</text><text x="37" y="172">た</text><text x="37" y="230">！</text></g><g fill="#ffffff"><text x="37" y="64" paint-order="stroke">奪</text><text x="43" y="110" paint-order="stroke">っ</text><text x="37" y="172" paint-order="stroke">た</text><text x="37" y="230" paint-order="stroke">！</text></g></g></svg></div>
+  <div class="w2win-card" style="position: absolute; left: 122px; top: 207px; width: 212px; height: 315px"><dc-import name="W2-Card" rank="A" width="{{ 212 }}" photo="../blob/005040f5.webp" name-text="ニジマスハンター" hint-size="212px,315px"></dc-import><span style="position: absolute; left: 172px; top: -14px"><dc-import name="W2-Note" rank="A" size="{{ 62 }}" hint-size="62px,62px"></dc-import></span></div>
+
+  <div class="w2win-kachi" style="position: absolute; left: 0; top: 40px"><svg viewBox="0 0 390 124" aria-hidden="true" style="display: block; width: 390px; height: 124px"><defs><linearGradient id="w2w-kachi" x1="0" y1="0" x2="0" y2="1"><stop offset=".12" stop-color="#ffffff"></stop><stop offset=".5" stop-color="#fff27a"></stop><stop offset=".88" stop-color="#ffc400"></stop></linearGradient></defs><g text-anchor="middle" stroke-linejoin="round" style="font-family: 'RocknRoll One', 'M PLUS Rounded 1c', sans-serif; font-size: 94px"><text x="202" y="104" fill="#1f1311" stroke="#1f1311" stroke-width="29">勝ち！</text><text x="202" y="98" fill="#1f1311" stroke="#1f1311" stroke-width="29">勝ち！</text><text x="202" y="98" fill="#f4371a" stroke="#f4371a" stroke-width="20">勝ち！</text><text x="202" y="98" fill="#1f1311" stroke="#1f1311" stroke-width="9">勝ち！</text><text x="202" y="98" fill="url(#w2w-kachi)">勝ち！</text></g></svg></div>
+  <div class="w2win-score" style="position: absolute; left: 77px; top: 160px; width: 236px; height: 47px; white-space: nowrap"><dc-import name="W2-Fuda" tone="kinari" w="{{ 236 }}" h="{{ 47 }}" r="{{ 14 }}" lip="{{ 5 }}" line="{{ 3 }}" hint-size="236px,47px"></dc-import><span style="position: absolute; left: 0; right: 0; top: 0; height: 42px; display: flex; align-items: baseline; justify-content: center; font-size: 17px; line-height: 41px">自分<span class="w2num" style="margin: 0 2px 0 6px; font-size: 30px">7</span>匹<span style="margin: 0 12px; font-size: 15px">対</span>相手<span class="w2num" style="margin: 0 2px 0 6px; font-size: 30px">5</span>匹</span></div>
+
+  <!-- レート -->
+  <div class="w2win-panel" style="position: absolute; left: 12px; top: 552px; width: 366px; height: 172px; white-space: nowrap"><dc-import name="W2-Fuda" tone="kinari" w="{{ 366 }}" h="{{ 172 }}" r="{{ 18 }}" hint-size="366px,172px"></dc-import>
+    <span style="position: absolute; left: 0; right: 0; top: 13px; height: 34px; display: flex; align-items: center; justify-content: center; font-size: 18px">格上の<span style="margin: 0 10px 0 11px"><dc-import name="W2-Note" rank="A" size="{{ 30 }}" hint-size="30px,30px"></dc-import></span>ランクに勝った！</span>
+    <span style="position: absolute; left: 19px; top: 52px; height: 44px; display: flex; align-items: baseline; font-size: 15px; line-height: 44px">レート<span class="w2num" style="margin-left: 5px; font-size: 20px">3,795</span><svg viewBox="0 0 12 16" aria-hidden="true" style="width: 12px; height: 15px; margin: 0 6px"><path d="M2 2 10 8 2 14Z" fill="#1f1311" stroke="#1f1311" stroke-width="2.500" stroke-linejoin="round"></path></svg><dc-import name="W2-Reel" size="{{ 38 }}" hint-size="112px,38px"></dc-import></span>
+    <span class="w2win-plus" style="position: absolute; right: 17px; top: 55px; width: 76px; height: 38px; box-sizing: border-box; border: 3px solid #1f1311; border-radius: 12px; background: linear-gradient(#ff6a3a, #ee2f14); color: #ffffff; font-size: 24px; line-height: 31px; text-align: center"><span class="w2num">+485</span></span>
+    <span style="position: absolute; left: 19px; top: 101px; font-size: 16px; line-height: 26px">Aランクまで あと<span class="w2num" style="margin-left: 4px; font-size: 24px">1,720</span></span>
+    <span style="position: absolute; left: 18px; top: 129px"><dc-import name="W2-Gauge" rank="B" width="{{ 306 }}" was="{{ 26.5 }}" hint-size="306px,25px"></dc-import></span><span style="position: absolute; right: 19px; top: 118px"><dc-import name="W2-Note" rank="A" size="{{ 38 }}" hint-size="38px,38px"></dc-import></span></div>
+  <div style="position: absolute; left: 0; top: 740px"><dc-import name="W2-Exit" hint-size="390px,104px"></dc-import></div>
+  <h1 style="position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%)">勝ち！ Aランクのニジマスハンターのカードを奪った！</h1>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+// 紙ふぶきの、止まる所（左、上、傾き）。玉の真ん中（195, 330）から飛ぶ
+const AT = [[12, 226, 20], [6, 300, -40], [14, 372, 65], [8, 446, -15], [16, 512, 110], [112, 226, -30], [108, 508, 30], [352, 262, 35], [360, 330, -60], [346, 396, 15], [364, 452, 80], [342, 508, -25], [52, 192, 50], [324, 196, -20], [28, 150, 10], [348, 148, 45], [70, 516, -50], [300, 526, 60], [22, 90, -35], [354, 78, 25]];
+const INK = ['#ffe02a', '#12a3c6', '#ffffff', '#f4371a', '#25ae50', '#ec1f60'];
+const CHIPS = AT.map(([x, y, r], i) => ({ x, y, r: `${r}deg`, dx: `${187 - x}px`, dy: `${321 - y}px`, fill: INK[i % 6] }));
+class Component extends DCLogic { renderVals() { return { chips: CHIPS }; } }
+</script>
+</body>
+</html>

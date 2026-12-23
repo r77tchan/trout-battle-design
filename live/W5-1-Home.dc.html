@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ホーム（W5 フォールガイズ風）</title>
+<script src="./parts-W5.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0 }
+/* 台を押すと、つぶれた分だけ、上に乗っている物が、いっしょに沈む */
+.w5home-up1, .w5home-up2, .w5home-up3 { position: absolute; left: 0; top: 0; width: 390px; height: 0; transition: transform .45s cubic-bezier(.2, 2.4, .4, 1) }
+.w5home:has(.w5home-go:active) .w5home-up1 { transform: translateY(9px); transition: transform .08s ease-out }
+.w5home:has(.w5home-tile:active) .w5home-up2, .w5home:has(.w5home-rate:active) .w5home-up3 { transform: translateY(7px); transition: transform .08s ease-out }
+/* 裏を見ているあいだ、字は小さくなって、カードの前をあける */
+.w5home-letter { transform-origin: 100% 100%; transition: transform .5s cubic-bezier(.3, 1.6, .5, 1) }
+.w5home:has(.vflip[data-side="back"]) .w5home-letter { transform: scale(var(--shy)) }
+/* 風船の字は、足もとを軸に、かすかにゆれる */
+@keyframes w5home-sway { from { transform: rotate(-1.300deg) } to { transform: rotate(1.300deg) } }
+.w5home-sway { display: block; transform-origin: 50% 96%; animation: w5home-sway 2.600s ease-in-out infinite alternate }
+.w5home-tag { transition: opacity .25s }
+.w5home:has(.vflip[data-side="back"]) .w5home-tag { opacity: 0 }
+@media (prefers-reduced-motion: reduce) { .w5home-up1, .w5home-up2, .w5home-up3, .w5home-letter { transition: none } .w5home-sway { animation: none } }
+</style>
+</helmet>
+<div class="w5 w5home" style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #ff9ec9; --shy: {{ d.shy }}">
+  <dc-import name="W5-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+  <div aria-hidden="true" style="position: absolute; left: 0; top: 0"><dc-import name="W5-Pic" pic="{{ d.stage }}" hint-size="390px,844px"></dc-import></div>
+
+  <!-- 対戦する（いちばん下の、いちばん大きい台） -->
+  <button type="button" class="w5hit w5puff w5home-go" style="position: absolute; left: 0; top: 640px; width: 390px; height: 204px; --foot: 160px"><dc-import name="W5-Pic" pic="go" hint-size="390px,204px"></dc-import><span style="position: absolute; left: 0; right: 0; top: 74px; text-align: center; font-size: 55px; line-height: 74px">対戦する</span></button>
+
+  <div class="w5home-up1">
+    <!-- カードと、お題 -->
+    <button type="button" class="w5hit w5puff w5home-tile" aria-label="{{ d.cardsSay }}" style="position: absolute; left: 16px; top: 570px; width: 158px; height: 130px; --foot: 122px"><dc-import name="W5-Pic" pic="tile-l" hint-size="158px,130px"></dc-import>
+      <sc-for list="{{ taken }}" as="t" hint-placeholder-count="3"><span style="position: absolute; left: {{ t.x }}px; top: {{ t.y }}px; transform: rotate({{ t.lean }}deg)"><dc-import name="W5-Card" mini="{{ true }}" rank="{{ t.rank }}" photo="{{ t.photo }}" width="{{ 40 }}" hint-size="40px,52px"></dc-import></span></sc-for>
+      <span style="position: absolute; left: 86px; top: 58px; font-size: 18px; line-height: 22px">カード</span><span style="position: absolute; left: 86px; top: 80px; font-size: 17px; line-height: 34px"><span style="font-size: 29px">{{ d.cards }}</span>枚</span></button>
+    <button type="button" class="w5hit w5puff w5home-tile" aria-label="{{ d.pointsSay }}" style="position: absolute; left: 168px; top: 570px; width: 206px; height: 130px; --foot: 122px"><dc-import name="W5-Pic" pic="tile-r" hint-size="206px,130px"></dc-import>
+      <span style="position: absolute; left: 13px; top: 59px"><dc-import name="W5-Wheel" size="{{ 57 }}" hint-size="57px,57px"></dc-import></span>
+      <span style="position: absolute; left: 74px; top: 58px; font-size: 18px; line-height: 22px">お題</span><span style="position: absolute; left: 74px; top: 80px; font-size: 14px; line-height: 34px"><span style="font-size: 28px; margin-right: 1px">{{ d.points }}</span>ポイント</span></button>
+
+    <div class="w5home-up2">
+      <!-- レートと順位 -->
+      <a href="W5-3-Ranking.dc.html" draggable="false" class="w5hit w5puff w5home-rate" aria-label="{{ d.say }}" style="position: absolute; left: 18px; top: 494px; width: 354px; height: 118px; --foot: 110px"><dc-import name="W5-Pic" pic="rate" hint-size="354px,118px"></dc-import>
+        <span style="position: absolute; left: 30px; right: 26px; top: 41px; height: 68px; display: flex; align-items: center"><span style="font-size: 17px; margin: 6px 7px 0 0">レート</span><span style="font-size: 43px">{{ d.rate }}</span><span style="margin-left: auto; font-size: 18px"><span style="font-size: 27px">{{ d.place }}</span>位</span><svg viewBox="0 0 12 20" aria-hidden="true" class="w5line" style="width: 11px; height: 18px; margin-left: 8px"><path d="M2 2 10 10 2 18"></path></svg></span></a>
+
+      <div class="w5home-up3">
+        <!-- 通ってきたランクの輪が、積み重なる -->
+        <div aria-hidden="true" style="position: absolute; left: 12px; top: {{ d.stackTop }}px"><dc-import name="W5-Pic" pic="{{ d.stack }}" hint-size="366px,79px"></dc-import></div>
+        <!-- 自分のカード -->
+        <div style="position: absolute; left: 12px; top: {{ d.cardTop }}px"><dc-import name="V-Flip" width="{{ 244 }}" height="{{ 360 }}" flipped="{{ flipped }}" hint-size="244px,360px"><div style="position: relative"><dc-import name="W5-Card" rank="{{ rank }}" hint-size="244px,360px"></dc-import><div aria-hidden="true" style="position: absolute; right: 0; top: 100px; width: 160px; height: 260px; border-radius: 0 0 30px 0; overflow: hidden; pointer-events: none"><dc-import name="W5-Pic" pic="{{ d.cast }}" hint-size="160px,260px"></dc-import></div><button type="button" data-flip="" class="w5hit" style="position: absolute; left: 24px; bottom: 25px; height: 44px; display: flex; align-items: center; gap: 6px; padding: 0 14px 0 11px; border-radius: 22px; background: #ffffff; box-shadow: 0 3px 8px rgba(20, 4, 40, .4); font-size: 18px"><svg viewBox="0 0 24 24" aria-hidden="true" class="w5line" style="width: 20px; height: 20px; stroke-width: 3"><path d="M4 11A8 8 0 0 1 18.500 7M20 13A8 8 0 0 1 5.500 17M19 2.800V7.200H14.600M5 21.200V16.800H9.400"></path></svg>裏返す</button></div><dc-import name="W5-Back" rank="{{ rank }}" hint-size="244px,360px"></dc-import></dc-import></div>
+        <!-- ランクの字。カードに重なっている所は、押すとカードの方が働くように、押せる所を右に寄せる（grab） -->
+        <a href="W5-5-Ranks.dc.html" draggable="false" class="w5hit w5home-letter" aria-label="{{ d.rankSay }}" style="position: absolute; right: 0; top: {{ d.letterTop }}px; pointer-events: none"><span aria-hidden="true" style="position: absolute; left: {{ d.grab }}%; right: 0; top: 0; bottom: 0; pointer-events: auto"></span><span aria-hidden="true" style="position: absolute; left: 5%; right: 5%; bottom: -3px; height: 22px; border-radius: 50%; background: radial-gradient(closest-side, rgba(34, 6, 60, .62), rgba(34, 6, 60, .34) 55%, transparent)"></span><span class="w5home-sway"><dc-import name="W5-Letter" rank="{{ rank }}" hint-size="170px,202px"></dc-import></span><span class="w5home-tag" style="position: absolute; right: 10px; bottom: -11px; height: 28px; display: flex; align-items: center; padding: 0 11px; border-radius: 14px; background: #ffffff; box-shadow: 0 2px 6px rgba(20, 4, 40, .38); font-size: 15px">ランク</span></a>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"rank":{"editor":"enum","options":["S","A","B","C","D"],"default":"B"},"flipped":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+// 見本の人の、レート、順位、奪ったカードの枚数、お題のポイント（写真と名前は W5-Card、戦績は W5-Back）
+const DATA = { S: ['12,840', 1, 48, 350], A: ['6,630', 5, 21, 120], B: ['4,280', 12, 3, 86], C: ['1,640', 31, 2, 40], D: ['120', 58, 1, 10] };
+// 奪ったカード（新しい順）：ランクと写真
+const P = { hunter: ['A', '../blob/005040f5.webp'], cat: ['S', '../blob/e913056a.webp'], brown: ['A', '../blob/22ba9908.webp'], sunday: ['C', '../blob/daa31ed5.webp'], ren: ['D', '../blob/1ac70184.webp'], nushi: ['B', '../blob/bb0d810c.webp'] };
+const TAKEN = { S: ['cat', 'brown', 'hunter'], A: ['brown', 'nushi', 'sunday'], B: ['hunter', 'sunday', 'ren'], C: ['ren', 'nushi'], D: ['nushi'] };
+const SPOT = { 1: [[28, 56, -5]], 2: [[37, 57, 8], [18, 55, -7]], 3: [[41, 58, 12], [28, 54, 1], [15, 58, -11]] };   // 枚数ごとの場所（左、上、傾き）
+// 塔の高さ。輪は1つ19。数は canvas/gen/w/w5/make.py（foot、TALL）と同じ
+const TALL = { D: 168, C: 176, B: 186, A: 198, S: 212 }, SHY = { D: .8, C: .8, B: .8, A: .66, S: .76 };   // 字の高さと、裏を見ているあいだの縮み方
+class Component extends DCLogic {
+  renderVals() {
+    const rank = this.props.rank ?? 'B', low = rank.toLowerCase(), [rate, place, cards, points] = DATA[rank], own = TAKEN[rank], foot = 521 - 19 * ('DCBAS'.indexOf(rank) + 1) - 5;
+    return { rank, flipped: !!this.props.flipped, taken: own.map((k, i) => ({ rank: P[k][0], photo: P[k][1], x: SPOT[own.length][i][0], y: SPOT[own.length][i][1], lean: SPOT[own.length][i][2] })).reverse(),
+      d: { stage: { A: 'stage-a', S: 'stage-s' }[rank] ?? 'stage', rate, place, cards, points, shy: SHY[rank], grab: rank === 'A' ? 26 : 10, stack: 'stack-' + low, cast: 'cast-' + low, stackTop: foot - 38, cardTop: foot - 360, letterTop: foot + 15 - TALL[rank] - 8, rankSay: `${rank}ランク。ランクの画面へ`, say: `レート ${rate}、順位 ${place}位。ランキングへ`, cardsSay: `カード ${cards}枚`, pointsSay: `お題 ${points}ポイント` } };
+  }
+}
+</script>
+</body>
+</html>

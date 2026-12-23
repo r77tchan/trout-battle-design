@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ランク（W3 どうぶつの森風）</title>
+<script src="./parts-W3.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0 }
+/* 下の D から、上の S へ、順に出てくる。マスは、右の端から顔を出す。1回だけ */
+@keyframes w3ranks-in { from { opacity: 0; transform: translateX(-34px) } to { opacity: 1; transform: none } }
+.w3ranks-in { animation: w3ranks-in .4s cubic-bezier(.2, .9, .3, 1.15) both }
+@keyframes w3ranks-peek { 0% { transform: translateX(170px) } 70% { transform: translateX(-7px) } 100% { transform: none } }
+.w3ranks-peek { animation: w3ranks-peek .6s cubic-bezier(.25, .7, .35, 1) both }
+@keyframes w3ranks-tag { 0% { opacity: 0; transform: rotate(-3deg) scale(.4) } 65% { opacity: 1; transform: rotate(-3deg) scale(1.1) } 100% { opacity: 1; transform: rotate(-3deg) } }
+.w3ranks-tag { transform: rotate(-3deg); animation: w3ranks-tag .36s ease-out 1.15s both }
+@media (prefers-reduced-motion: reduce) { .w3ranks-in, .w3ranks-peek, .w3ranks-tag { animation: none } }
+</style>
+</helmet>
+<!-- 5匹を、ホームの定規と同じ大きさのまま、右の端からのぞかせる。D は全身が入り、S は顔だけで画面がいっぱいになる -->
+<div class="w3" style="position: relative; width: 390px; height: 844px; overflow: hidden">
+  <dc-import name="W3-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+  <div style="position: absolute; left: 0; top: 0"><dc-import name="W3-Ground" shore="{{ 722 }}" hint-size="390px,844px"></dc-import></div>
+  <h1 style="position: absolute; left: 18px; top: 52px; margin: 0; font-weight: 900; font-size: 30px; line-height: 46px; white-space: nowrap">ランク</h1>
+
+  <ol style="margin: 0; padding: 0; list-style: none; white-space: nowrap">
+    <sc-for list="{{ rows }}" as="r" hint-placeholder-count="5"><li style="position: absolute; left: 0; top: {{ r.y }}px; width: 390px; height: {{ r.h }}px">
+      <div class="w3ranks-in" style="position: absolute; left: 12px; top: 0; width: {{ r.w }}px; height: {{ r.h }}px; animation-delay: {{ r.wait }}s"><dc-import name="W3-Plate" kind="{{ r.kind }}" width="{{ r.w }}" height="{{ r.h }}" radius="{{ 27 }}" deep="{{ 9 }}" hint-size="250px,90px"></dc-import></div>
+      <div class="w3ranks-peek" aria-hidden="true" style="position: absolute; left: {{ r.fishX }}px; top: {{ r.fishY }}px; animation-delay: {{ r.swim }}s"><dc-import name="W3-Trout" rank="{{ r.rank }}" left="{{ true }}" length="{{ r.fish }}" hint-size="250px,110px"></dc-import></div>
+      <div class="w3ranks-in" style="position: absolute; left: 12px; top: 0; width: 250px; height: {{ r.face }}px; animation-delay: {{ r.wait }}s">
+        <span style="position: absolute; left: 62px; top: {{ r.cardY }}px; transform: rotate(5deg)"><dc-import name="W3-Card" mini="{{ true }}" rank="{{ r.rank }}" photo="{{ r.photo }}" width="{{ 46 }}" hint-size="46px,58px"></dc-import></span>
+        <span style="position: absolute; left: {{ r.letterX }}px; top: {{ r.letterY }}px"><dc-import name="W3-Letter" rank="{{ r.rank }}" height="{{ r.letter }}" hint-size="66px,66px"></dc-import></span>
+        <span style="position: absolute; left: 113px; top: 0; height: {{ r.face }}px; display: flex; flex-direction: column; justify-content: center; gap: 2px"><span style="font-size: 20px; line-height: 25px"><span class="w3num" style="font-size: 27px; margin-right: 1px">{{ r.rank }}</span>ランク</span><span style="display: flex; align-items: baseline; gap: 4px; font-size: 14px; line-height: 23px">レート<span class="w3num" style="font-size: 21px; line-height: 23px">{{ r.from }}</span><span style="font-size: 17px">〜</span></span><span style="font-size: 18px; line-height: 22px">{{ r.name }}</span></span>
+      </div></li></sc-for>
+  </ol>
+
+  <!-- 自分のランク -->
+  <span class="w3ranks-tag" style="position: absolute; left: 236px; top: {{ own.tag }}px; height: 32px; padding: 0 13px; border-radius: 15px; background: #d93612; box-shadow: 0 3px 0 #8c1804; color: #fffcee; font-size: 17px; line-height: 32px; white-space: nowrap">今のランク</span>
+  <div class="w3ranks-in" style="position: absolute; left: 28px; top: {{ own.y }}px; width: 334px; height: 50px; animation-delay: .5s; white-space: nowrap">
+    <svg viewBox="0 0 334 16" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 334px; height: 16px"><rect x="0" y="0" width="334" height="14" rx="7" fill="#e6d9b0"></rect><rect x="0" y="0" width="144" height="14" rx="7" fill="#ff5630"></rect><rect x="3" y="2" width="138" height="4" rx="2" fill="#ffffff" opacity=".4"></rect></svg>
+    <span style="position: absolute; left: 0; top: 20px; display: flex; align-items: baseline; gap: 5px; font-size: 15px; line-height: 28px">レート<span class="w3num" style="font-size: 28px; line-height: 28px">4,280</span></span>
+    <span style="position: absolute; right: 0; top: 20px; display: flex; align-items: baseline; gap: 5px; font-size: 15px; line-height: 28px">Aランクまで あと<span class="w3num" style="font-size: 28px; line-height: 28px">1,720</span></span></div>
+
+  <div style="position: absolute; left: 12px; top: 748px"><dc-import name="W3-Exit" back="{{ true }}" hint-size="366px,66px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+// ランク、レートの境目、名前、写真、上から、高さ、マスの長さ（ホームの定規と同じ）、マスの、行の中での上からの位置、字の高さ
+const LIST = [
+  ['S', '10,000', 'ミノーのタケ', '../blob/18fce3ee.webp', 100, 124, 430, -48, 84], ['A', '6,000', 'トラウト女子ゆい', '../blob/7827121a.webp', 232, 108, 321, -25, 74],
+  ['B', '3,000', 'スプーンのヒロシ', '../blob/21c628da.webp', 348, 160, 256, -15, 70], ['C', '1,000', '日曜アングラー', '../blob/daa31ed5.webp', 516, 98, 176, 12, 64], ['D', '0', 'はじめてのレン', '../blob/1ac70184.webp', 622, 98, 97, 28, 60],
+];
+const ROWS = LIST.map(([rank, from, name, photo, y, h, fish, fishY, letter], i) => { const own = rank === 'B', face = own ? 96 : h - 9; return { rank, from, name, photo, y, h, face, w: own ? 366 : 266, kind: own ? 'mine' : rank.toLowerCase(), fish, fishX: 281, fishY, letter, letterX: 38 - letter / 2, letterY: (face - letter) / 2 + 2, cardY: (face - 58) / 2 - 4, wait: (.1 + (4 - i) * .1).toFixed(2), swim: (.25 + (4 - i) * .13).toFixed(2) }; });
+class Component extends DCLogic { renderVals() { return { rows: ROWS, own: { y: 348 + 96, tag: 348 - 12 } }; } }
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ランク（X3）</title>
+<script src="./parts-X3.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0 }
+</style>
+</helmet>
+<div class="x3" style="position: relative; width: 390px; height: 844px; overflow: hidden">
+  <dc-import name="X3-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+  <div style="position: absolute; left: 0; top: 0"><dc-import name="X3-Ground" hint-size="390px,844px"></dc-import></div>
+  <div aria-hidden="true" style="position: absolute; left: 195px; top: 240px; transform: scale(.64); transform-origin: 0 0; pointer-events: none"><dc-import name="X3-Halo" rank="S" hint-size="0px,0px"></dc-import></div>
+  <h1 style="position: absolute; left: 16px; top: 58px; margin: 0; font-size: 29px; line-height: 42px; font-weight: 800; white-space: nowrap">ランク</h1>
+  <div aria-hidden="true" style="position: absolute; left: 34px; top: 190px; width: 322px; height: 540px; border-radius: 18px; box-shadow: 0 12px 34px 6px rgba(var(--shade), .50); pointer-events: none"></div>
+  <div aria-hidden="true" style="position: absolute; left: 20px; top: 762px; width: 350px; height: 40px; border-radius: 18px; box-shadow: 0 9px 12px rgba(var(--shade), .55); pointer-events: none"></div>
+  <div style="position: absolute; left: 12px; top: 748px"><dc-import name="X3-Exit" back="{{ true }}" hint-size="366px,60px"></dc-import></div>
+
+  <!-- 階段。1段ごとに、手前へ出て、広くなる。字とカードは、自分の段の前（1つ下の段の上の面）に立つ -->
+  <div style="position: absolute; left: 34px; top: 192px"><dc-import name="X3-Block" kind="step-s" hint-size="322px,92px"></dc-import></div>
+  <div style="position: absolute; left: 28px; top: 314px"><dc-import name="X3-Block" kind="step-a" hint-size="334px,68px"></dc-import></div>
+  <div style="position: absolute; left: 22px; top: 416px"><dc-import name="X3-Block" kind="step-b" hint-size="346px,130px"></dc-import></div>
+  <div style="position: absolute; left: 16px; top: 576px"><dc-import name="X3-Block" kind="step-c" hint-size="358px,68px"></dc-import></div>
+  <div style="position: absolute; left: 10px; top: 674px"><dc-import name="X3-Block" kind="step-d" hint-size="370px,68px"></dc-import></div>
+  <!-- 今のランク。白い板に、レートと棒 -->
+  <div style="position: absolute; left: 28px; top: 492px; width: 334px; height: 62px; white-space: nowrap"><div aria-hidden="true" style="position: absolute; left: 8px; top: 20px; width: 318px; height: 38px; border-radius: 10px; box-shadow: 0 6px 9px rgba(var(--shade), .45); pointer-events: none"></div><dc-import name="X3-Block" kind="mine" hint-size="334px,62px"></dc-import><span style="position: absolute; left: 11px; right: 11px; top: 4px; display: flex; align-items: baseline; justify-content: space-between; font-size: 14px; line-height: 34px"><span>レート<span class="x3num" style="font-size: 28px; margin-left: 4px">4,280</span></span><span>Aランクまで あと<span class="x3num" style="font-size: 21px; margin-left: 3px">1,720</span></span></span><span style="position: absolute; left: 11px; top: 39px"><dc-import name="X3-Gauge" rank="B" part="{{ 43 }}" width="{{ 312 }}" hint-size="312px,15px"></dc-import></span></div>
+  <div style="position: absolute; left: 137px; top: 389px; width: 116px; height: 30px"><div aria-hidden="true" style="position: absolute; left: 5px; top: 8px; width: 106px; height: 20px; border-radius: 8px; box-shadow: 0 5px 8px rgba(var(--shade), .50); pointer-events: none"></div><dc-import name="X3-Block" kind="now" hint-size="116px,30px"></dc-import><span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 17px; color: #ffffff; white-space: nowrap">今のランク</span></div>
+  <div style="position: absolute; left: 149px; top: 200px; display: flex; flex-direction: column; white-space: nowrap"><span style="font-size: 25px; line-height: 27px"><span class="x3num" style="font-weight: 900; font-size: 29px; margin-right: 2px">S</span>ランク</span><span style="display: flex; align-items: baseline; gap: 3px; font-size: 14px; line-height: 23px">レート<span class="x3num" style="font-size: 17px">10,000〜</span></span><span style="font-size: 18px; line-height: 24px">ミノーのタケ</span></div>
+  <div role="img" aria-label="Sランク" style="position: absolute; left: 36px; top: 178px"><dc-import name="X3-Letter" rank="S" tall="{{ 118 }}" hint-size="108px,118px"></dc-import></div>
+  <div style="position: absolute; left: 284px; top: 208.4px"><dc-import name="X3-Mini" who="take" width="{{ 68 }}" shade="{{ true }}" hint-size="68px,88px"></dc-import></div>
+  <div style="position: absolute; left: 110px; top: 321px; display: flex; flex-direction: column; white-space: nowrap"><span style="display: flex; align-items: baseline; font-size: 20px; line-height: 29px"><span class="x3num" style="font-weight: 900; font-size: 25px; margin-right: 1px">A</span>ランク<span style="font-size: 14px; margin: 0 3px 0 7px">レート</span><span class="x3num" style="font-size: 17px">6,000〜</span></span><span style="font-size: 18px; line-height: 24px">トラウト女子ゆい</span></div>
+  <div role="img" aria-label="Aランク" style="position: absolute; left: 34px; top: 328px"><dc-import name="X3-Letter" rank="A" tall="{{ 64 }}" hint-size="69px,64px"></dc-import></div>
+  <div style="position: absolute; left: 312px; top: 335.4px"><dc-import name="X3-Mini" who="yui" width="{{ 44 }}" shade="{{ true }}" hint-size="44px,57px"></dc-import></div>
+  <div style="position: absolute; left: 93px; top: 423px; display: flex; flex-direction: column; white-space: nowrap"><span style="display: flex; align-items: baseline; font-size: 20px; line-height: 29px"><span class="x3num" style="font-weight: 900; font-size: 25px; margin-right: 1px">B</span>ランク<span style="font-size: 14px; margin: 0 3px 0 7px">レート</span><span class="x3num" style="font-size: 17px">3,000〜</span></span><span style="font-size: 18px; line-height: 24px">スプーンのヒロシ</span></div>
+  <div role="img" aria-label="Bランク" style="position: absolute; left: 28px; top: 425px"><dc-import name="X3-Letter" rank="B" tall="{{ 62 }}" hint-size="58px,62px"></dc-import></div>
+  <div style="position: absolute; left: 318px; top: 430.4px"><dc-import name="X3-Mini" who="hiroshi" width="{{ 44 }}" shade="{{ true }}" hint-size="44px,57px"></dc-import></div>
+  <div style="position: absolute; left: 83px; top: 583px; display: flex; flex-direction: column; white-space: nowrap"><span style="display: flex; align-items: baseline; font-size: 20px; line-height: 29px"><span class="x3num" style="font-weight: 900; font-size: 25px; margin-right: 1px">C</span>ランク<span style="font-size: 14px; margin: 0 3px 0 7px">レート</span><span class="x3num" style="font-size: 17px">1,000〜</span></span><span style="font-size: 18px; line-height: 24px">日曜アングラー</span></div>
+  <div role="img" aria-label="Cランク" style="position: absolute; left: 22px; top: 595px"><dc-import name="X3-Letter" rank="C" tall="{{ 58 }}" hint-size="54px,58px"></dc-import></div>
+  <div style="position: absolute; left: 324px; top: 596.4px"><dc-import name="X3-Mini" who="sunday" width="{{ 44 }}" shade="{{ true }}" hint-size="44px,57px"></dc-import></div>
+  <div style="position: absolute; left: 73px; top: 681px; display: flex; flex-direction: column; white-space: nowrap"><span style="display: flex; align-items: baseline; font-size: 20px; line-height: 29px"><span class="x3num" style="font-weight: 900; font-size: 25px; margin-right: 1px">D</span>ランク<span style="font-size: 14px; margin: 0 3px 0 7px">レート</span><span class="x3num" style="font-size: 17px">0〜</span></span><span style="font-size: 18px; line-height: 24px">はじめてのレン</span></div>
+  <div role="img" aria-label="Dランク" style="position: absolute; left: 16px; top: 690px"><dc-import name="X3-Letter" rank="D" tall="{{ 54 }}" hint-size="50px,54px"></dc-import></div>
+  <div style="position: absolute; left: 332px; top: 689.9px"><dc-import name="X3-Mini" who="ren" width="{{ 42 }}" shade="{{ true }}" hint-size="42px,54px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {}
+</script>
+</body>
+</html>

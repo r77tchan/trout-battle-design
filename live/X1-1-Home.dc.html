@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ホーム（X1）</title>
+<script src="./parts-X1.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0 }
+</style>
+</helmet>
+<div class="x1" data-rank="{{ rank }}" style="position: relative; width: 390px; height: 844px; overflow: hidden">
+  <dc-import name="X1-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+  <div style="position: absolute; left: 0; top: 0"><dc-import name="X1-Ground" rank="{{ rank }}" hint-size="390px,844px"></dc-import></div>
+
+  <!-- 奪ったカード。押すと、カードの一覧へ（下の「カード」と同じ） -->
+  <div style="position: absolute; left: 0; top: 0"><dc-import name="X1-Hand" rank="{{ rank }}" hint-size="390px,844px"></dc-import></div>
+  <button type="button" class="x1hit" tabindex="-1" aria-hidden="true" style="position: absolute; left: 260px; top: 70px; width: 130px; height: 376px"></button>
+
+  <!-- 自分のカード -->
+  <div style="position: absolute; left: 16px; top: 104px; transform: rotate(-4deg)"><dc-import name="V-Flip" width="{{ 256 }}" height="{{ 374 }}" flipped="{{ flipped }}" hint-size="256px,374px"><div style="position: relative"><dc-import name="X1-Card" rank="{{ rank }}" hint-size="256px,374px"></dc-import><span style="position: absolute; left: -8px; top: -40px"><dc-import name="X1-Letter" rank="{{ rank }}" hint-size="126px,148px"></dc-import></span><span style="position: absolute; left: 12px; top: 74px; height: 28px; padding: 0 11px; display: flex; align-items: center; border-radius: 14px; background: var(--deep); box-shadow: 0 2px 5px var(--fall); font-size: 16px; color: #ffffff">ランク</span><button type="button" data-flip="" class="x1hit" style="position: absolute; right: 20px; top: 270px; height: 42px; display: flex; align-items: center; gap: 6px; padding: 0 14px 0 11px; border-radius: 21px; background: #ffffff; box-shadow: 0 2px 6px rgba(10,10,30,.45); font-size: 17px"><svg viewBox="0 0 24 24" aria-hidden="true" class="x1line" style="width: 20px; height: 20px"><path d="M4 11A8 8 0 0 1 18.500 7M20 13A8 8 0 0 1 5.500 17M19 2.800V7.200H14.600M5 21.200V16.800H9.400"></path></svg>裏返す</button></div><dc-import name="X1-Back" rank="{{ rank }}" hint-size="256px,374px"></dc-import></dc-import></div>
+
+  <!-- レート。右の「順位」と同じく、ランキングへ -->
+  <a href="X1-3-Ranking.dc.html" draggable="false" class="x1hit" aria-label="{{ d.rateSay }}" style="position: absolute; left: 12px; top: 522px; width: 254px; height: 130px; white-space: nowrap"><span style="position: absolute; left: 6px; top: 8px; font-size: 20px; line-height: 24px">レート</span><span class="x1num" style="position: absolute; left: 3px; top: 32px; font-size: {{ d.fit }}px; line-height: 88px; letter-spacing: -.03em">{{ d.rate }}</span></a>
+
+  <!-- 行き先 -->
+  <button type="button" class="x1hit" aria-label="{{ d.cardsSay }}" style="position: absolute; left: 276px; top: 450px"><dc-import name="X1-Key" width="{{ 104 }}" height="{{ 100 }}" hint-size="104px,100px"><span style="position: absolute; left: 12px; top: 11px; font-size: 18px; line-height: 24px">カード</span><svg viewBox="0 0 24 26" aria-hidden="true" style="position: absolute; right: 8px; top: 11px; width: 22px; height: 24px"><rect x="2" y="4" width="13" height="18" rx="3" transform="rotate(-10 8 13)" fill="var(--body)" opacity=".55"></rect><rect x="8.500" y="4" width="13" height="18" rx="3" transform="rotate(8 15 13)" fill="var(--body)" stroke="#ffffff" stroke-width="1.800"></rect></svg><span style="position: absolute; left: 11px; top: 39px; font-size: 19px; line-height: 44px; white-space: nowrap"><span class="x1num" style="font-size: 40px; margin-right: 3px">{{ d.cards }}</span>枚</span></dc-import></button>
+  <a href="X1-3-Ranking.dc.html" draggable="false" class="x1hit" aria-label="{{ d.placeSay }}" style="position: absolute; left: 276px; top: 560px"><dc-import name="X1-Key" width="{{ 104 }}" height="{{ 100 }}" hint-size="104px,100px"><span style="position: absolute; left: 12px; top: 11px; font-size: 19px; line-height: 24px">順位</span><span style="position: absolute; left: 11px; top: 39px; font-size: 19px; line-height: 44px; white-space: nowrap"><span class="x1num" style="font-size: 40px; margin-right: 3px">{{ d.place }}</span>位</span><svg viewBox="0 0 30 24" aria-hidden="true" style="position: absolute; right: 12px; top: 11px; width: 30px; height: 24px"><path d="M1.500 11H9.500V22.500H1.500Z" fill="var(--body)" opacity=".55"></path><path d="M11 2H19V22.500H11Z" fill="var(--body)"></path><path d="M20.500 14.500H28.500V22.500H20.500Z" fill="var(--body)" opacity=".55"></path></svg></dc-import></a>
+  <button type="button" class="x1hit" aria-label="{{ d.pointsSay }}" style="position: absolute; left: 276px; top: 670px"><dc-import name="X1-Key" width="{{ 104 }}" height="{{ 122 }}" hint-size="104px,122px"><span style="position: absolute; left: 12px; top: 12px; font-size: 19px; line-height: 24px">お題</span><span style="position: absolute; right: 9px; top: 7px"><dc-import name="X1-Wheel" size="{{ 36 }}" hint-size="36px,39px"></dc-import></span><span class="x1num" style="position: absolute; left: 11px; top: 43px; font-size: 40px; line-height: 40px">{{ d.points }}</span><span style="position: absolute; left: 12px; top: 83px; font-size: 15px; line-height: 20px">ポイント</span></dc-import></button>
+
+  <button type="button" class="x1hit" aria-label="対戦する" style="position: absolute; left: 12px; top: 670px"><dc-import name="X1-Go" hint-size="252px,122px"></dc-import></button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"rank":{"editor":"enum","options":["S","A","B","C","D"],"default":"B"},"flipped":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+// 見本の人の、レート、順位、奪ったカードの枚数、お題のポイント（戦績は X1-Back、写真と名前は X1-Card、奪った人は X1-Hand）
+const DATA = { S: ['12,840', 1, 48, 350], A: ['6,630', 5, 21, 120], B: ['4,280', 12, 3, 86], C: ['1,640', 31, 2, 40], D: ['120', 58, 1, 10] };
+class Component extends DCLogic {
+  renderVals() {
+    const rank = this.props.rank ?? 'B', [rate, place, cards, points] = DATA[rank];
+    return { rank, flipped: !!this.props.flipped, d: { rate, place, cards, points, fit: rate.length > 5 ? 68 : 82, rateSay: `レート ${rate}。ランキングへ`, placeSay: `順位 ${place}位。ランキングへ`, cardsSay: `カード ${cards}枚`, pointsSay: `お題 ${points}ポイント` } };
+  }
+}
+</script>
+</body>
+</html>

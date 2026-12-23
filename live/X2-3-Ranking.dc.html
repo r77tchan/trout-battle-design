@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ランキング（X2）</title>
+<script src="./parts-X2.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0 }
+/* 帯が左から走ってきて字になり、その上に人が立つ。上の人から順に、1回だけ */
+@keyframes x2ranking-run { from { transform: translateX(-392px) } to { transform: none } }
+.x2ranking-run { animation: x2ranking-run .5s cubic-bezier(.2, .8, .3, 1) both }
+@keyframes x2ranking-up { 0% { opacity: 0; transform: translateY(16px) } 60% { opacity: 1; transform: translateY(-3px) } 100% { opacity: 1; transform: none } }
+.x2ranking-up { animation: x2ranking-up .34s ease-out both }
+@media (prefers-reduced-motion: reduce) { .x2ranking-run, .x2ranking-up { animation: none } }
+.x2ranking-list { scrollbar-width: none } .x2ranking-list::-webkit-scrollbar { display: none }
+button.x2ranking-tab { border-radius: 13px; font-size: 17px; text-align: center; color: #ffffff }
+button.x2ranking-tab[aria-pressed="true"] { background: linear-gradient(#ffffff 52%, #d9f5f2); color: #03211f }
+</style>
+</helmet>
+<!-- 1行が、1本の帯。左から来た帯が、右でその人のランクの字になる。人は、帯の上に立つ。上の人ほど、帯が太く、色が多い -->
+<div class="x2" style="position: relative; width: 390px; height: 844px; overflow: hidden">
+  <dc-import name="X2-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+  <img src="{{ sky }}" alt="" draggable="false" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px">
+
+  <div class="x2ranking-list" tabindex="0" role="region" aria-label="ランキングの一覧" style="position: absolute; left: 0; top: 106px; width: 390px; height: 534px; overflow-y: auto; overflow-x: hidden; -webkit-mask-image: linear-gradient(180deg, transparent, #000 8px); mask-image: linear-gradient(180deg, transparent, #000 8px)">
+    <ol style="position: relative; height: 606px; margin: 0; padding: 0; list-style: none; overflow: hidden">
+      <sc-for list="{{ rows }}" as="r" hint-placeholder-count="6">
+        <li style="position: absolute; left: 0; top: {{ r.y }}px; width: 390px; height: {{ r.h }}px; white-space: nowrap"><img src="{{ r.rail }}" alt="{{ r.rank }}ランク" draggable="false" class="x2ranking-run" style="position: absolute; left: 0; top: 0; width: 390px; height: {{ r.tall }}px; animation-delay: {{ r.wait }}s; pointer-events: none">
+          <div class="x2ranking-up" style="position: absolute; inset: 0; animation-delay: {{ r.late }}s"><span class="x2num" style="position: absolute; left: 4px; top: {{ r.bigY }}px; width: {{ r.col }}px; text-align: center; font-size: {{ r.big }}px; line-height: 1">{{ r.place }}</span>
+            <span style="position: absolute; left: {{ r.cardX }}px; top: {{ r.cardY }}px"><dc-import name="X2-Card" mini="{{ true }}" rank="{{ r.rank }}" photo="{{ r.photo }}" width="{{ r.card }}" hint-size="46px,58px"></dc-import></span>
+            <span style="position: absolute; left: {{ r.textX }}px; top: {{ r.textY }}px; display: flex; flex-direction: column"><span style="font-size: {{ r.nameSize }}px; line-height: {{ r.nameLine }}px">{{ r.name }}</span><span style="display: flex; align-items: baseline; gap: 6px; font-size: 14px; line-height: {{ r.rateSize }}px">レート<span class="x2num" style="font-size: {{ r.rateSize }}px">{{ r.rate }}</span></span></span></div></li>
+      </sc-for>
+    </ol>
+  </div>
+
+  <h1 style="position: absolute; left: 16px; top: 53px; margin: 0; font-weight: 900; font-size: 29px; line-height: 48px; white-space: nowrap">ランキング</h1>
+  <div role="group" aria-label="順位の種類" style="position: absolute; right: 12px; top: 53px; width: 186px; height: 50px; box-sizing: border-box; padding: 4px; border-radius: 17px; background: #03211f; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr))"><button type="button" class="x2hit x2ranking-tab" aria-pressed="true">レート</button><button type="button" class="x2hit x2ranking-tab" aria-pressed="false">ポイント</button></div>
+
+  <!-- 自分。白い紙の上で、いつも見えている -->
+  <div class="x2paper" style="position: absolute; left: 7px; top: 632px; width: 376px; height: 98px; overflow: hidden; white-space: nowrap"><img src="{{ own }}" alt="Bランク" draggable="false" class="x2ranking-run" style="position: absolute; left: 0; top: 2px; width: 372px; height: 102px; animation-delay: .62s; pointer-events: none">
+    <div class="x2ranking-up" style="position: absolute; inset: 0; animation-delay: .86s"><span class="x2num" style="position: absolute; left: 8px; top: 13px; font-size: 41px; line-height: 1">12<span style="font-family: 'M PLUS 1', sans-serif; font-size: 18px; margin-left: 2px">位</span></span>
+      <span style="position: absolute; left: 78px; top: 4px"><dc-import name="X2-Card" mini="{{ true }}" rank="B" photo="{{ me }}" width="{{ 50 }}" hint-size="50px,63px"></dc-import></span>
+      <span style="position: absolute; left: 137px; top: 6px; display: flex; flex-direction: column"><span style="font-size: 18px; line-height: 23px">スプーンのヒロシ</span><span style="display: flex; align-items: baseline; gap: 6px; font-size: 14px; line-height: 29px">レート<span class="x2num" style="font-size: 29px">4,280</span></span></span></div></div>
+  <div style="position: absolute; left: 12px; top: 744px"><dc-import name="X2-Exit" hint-size="366px,64px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+// 帯の絵は canvas/gen/w/x2/scenes.py の rail
+const PIC = { 'x2-list-sky': '../blob/0641bec0.webp', 'x2-rail-s1': '../blob/846c587e.webp', 'x2-rail-s2': '../blob/f5680fc7.webp', 'x2-rail-a': '../blob/94d236c0.webp', 'x2-rail-b': '../blob/b12d1449.webp', 'x2-rail-own': '../blob/8d1f48f0.webp', 'x2-thumb-minnow': '../blob/6e26ae6e.webp', 'x2-thumb-cat': '../blob/a05fc7e0.webp', 'x2-thumb-brown': '../blob/ab74e768.webp', 'x2-thumb-morning': '../blob/fef7024a.webp', 'x2-thumb-yui': '../blob/428cab26.webp', 'x2-thumb-nushi': '../blob/19a63acf.webp', 'x2-thumb-spoon': '../blob/0707a856.webp' };
+const LIST = [['ミノーのタケ', '12,840', 'S', 'minnow', 's1'], ['クランク名人', '10,950', 'S', 'cat', 's2'], ['大物ねらい', '8,720', 'A', 'brown', 'a'], ['朝イチ一番', '7,410', 'A', 'morning', 'a'], ['トラウト女子ゆい', '6,630', 'A', 'yui', 'a'], ['池のヌシ', '5,160', 'B', 'nushi', 'b']];
+// 行の大きさ（帯の絵の名前ごと）。カードの足は、帯に少しかかる
+const SIZE = {
+  s1: { h: 124, tall: 138, col: 50, big: 68, bigY: 12, cardX: 53, cardY: 5, card: 67, textX: 129, textY: 16, nameSize: 20, nameLine: 26, rateSize: 33 },
+  s2: { h: 106, tall: 120, col: 50, big: 55, bigY: 10, cardX: 56, cardY: 3, card: 59, textX: 124, textY: 11, nameSize: 19, nameLine: 24, rateSize: 30 },
+  a: { h: 84, tall: 98, col: 50, big: 42, bigY: 7, cardX: 58, cardY: 1, card: 47, textX: 114, textY: 3, nameSize: 18, nameLine: 22, rateSize: 27 },
+  b: { h: 84, tall: 98, col: 50, big: 42, bigY: 7, cardX: 58, cardY: 3, card: 47, textX: 114, textY: 5, nameSize: 18, nameLine: 22, rateSize: 27 },
+};
+let y = 0;
+const ROWS = LIST.map(([name, rate, rank, photo, kind], i) => { const row = { ...SIZE[kind], name, rate, rank, place: i + 1, y, photo: PIC['x2-thumb-' + photo], rail: PIC['x2-rail-' + kind], wait: (.05 + i * .09).toFixed(2), late: (.3 + i * .09).toFixed(2) }; y += SIZE[kind].h; return row; });
+class Component extends DCLogic { renderVals() { return { rows: ROWS, sky: PIC['x2-list-sky'], own: PIC['x2-rail-own'], me: PIC['x2-thumb-spoon'] }; } }
+</script>
+</body>
+</html>

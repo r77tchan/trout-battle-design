@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ランキング（W2 太鼓の達人風）</title>
+<script src="./parts-W2.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0 }
+.w2ranking-list { scrollbar-width: none } .w2ranking-list::-webkit-scrollbar { display: none }
+/* 上位の札が、1位から順に立つ。1回だけ */
+@keyframes w2ranking-stand { 0% { opacity: 0; transform: translateY(46px) } 60% { opacity: 1; transform: translateY(-6px) } 100% { opacity: 1; transform: none } }
+.w2ranking-stand { animation: w2ranking-stand .42s cubic-bezier(.3, .7, .4, 1) both }
+@media (prefers-reduced-motion: reduce) { .w2ranking-stand { animation: none } }
+button.w2ranking-tab { height: 40px; border-radius: 10px; font-size: 18px; line-height: 40px; text-align: center }
+button.w2ranking-tab[aria-pressed="true"] { background: #1f1311; color: #fff8e7 }
+</style>
+</helmet>
+<div class="w2" style="position: relative; width: 390px; height: 844px; overflow: hidden">
+  <dc-import name="W2-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+  <div style="position: absolute; left: 0; top: 0"><dc-import name="W2-Ground" rank="B" calm="{{ true }}" hint-size="390px,844px"></dc-import></div>
+
+  <div class="w2ranking-list" tabindex="0" role="region" aria-label="ランキングの一覧" style="position: absolute; left: 0; top: 110px; width: 390px; height: 550px; overflow-y: auto; overflow-x: hidden"><div style="position: relative; height: 580px">
+    <!-- 1〜3位は、縦の札。上の人ほど、高くて広い -->
+    <sc-for list="{{ tops }}" as="t" hint-placeholder-count="3">
+      <div class="w2ranking-stand" style="position: absolute; left: {{ t.x }}px; top: {{ t.y }}px; width: {{ t.w }}px; height: {{ t.h }}px; animation-delay: {{ t.wait }}s; white-space: nowrap">
+        <dc-import name="W2-Row" rank="{{ t.rank }}" w="{{ t.w }}" h="{{ t.h }}" head="{{ t.head }}" lip="{{ 7 }}" r="{{ 17 }}" hint-size="150px,290px"></dc-import>
+        <svg aria-hidden="true" viewBox="{{ t.headBox }}" style="position: absolute; left: 0; top: 0; width: {{ t.w }}px; height: {{ t.headH }}px; overflow: visible"><g stroke="#1f1311" stroke-linejoin="round" style="font-family: 'RocknRoll One', sans-serif"><text x="14" y="{{ t.base }}" fill="#ffffff" stroke-width="{{ t.edge }}" paint-order="stroke" style="font-size: {{ t.big }}px">{{ t.place }}<tspan dx="1" style="font-size: {{ t.unit }}px">位</tspan></text></g></svg>
+        <span style="position: absolute; left: {{ t.cardX }}px; top: {{ t.bodyY }}px"><dc-import name="W2-Card" mini="{{ true }}" rank="{{ t.rank }}" photo="{{ t.photo }}" width="{{ t.card }}" hint-size="80px,104px"></dc-import></span>
+        <span class="w2tate" style="position: absolute; right: {{ t.nameR }}px; top: {{ t.nameY }}px; font-size: {{ t.name }}px; line-height: {{ t.name }}px">{{ t.who }}</span>
+        <span style="position: absolute; left: {{ t.cardX }}px; bottom: {{ t.labelB }}px; font-size: {{ t.label }}px; line-height: 17px">レート</span><span class="w2num" style="position: absolute; left: 0; right: 0; bottom: {{ t.rateB }}px; text-align: center; font-size: {{ t.rateS }}px; line-height: {{ t.rateS }}px">{{ t.rate }}</span>
+        <span style="position: absolute; left: {{ t.noteX }}px; top: {{ t.noteY }}px"><dc-import name="W2-Note" rank="{{ t.rank }}" size="{{ t.note }}" hint-size="60px,60px"></dc-import></span>
+      </div>
+    </sc-for>
+    <!-- 4位から下は、横の札 -->
+    <sc-for list="{{ rows }}" as="r" hint-placeholder-count="3">
+      <div style="position: absolute; left: 12px; top: {{ r.y }}px; width: 366px; height: 66px; white-space: nowrap"><dc-import name="W2-Row" rank="{{ r.rank }}" w="{{ 366 }}" h="{{ 66 }}" left="{{ 56 }}" hint-size="366px,66px"></dc-import>
+        <svg aria-hidden="true" viewBox="0 0 56 60" style="position: absolute; left: 0; top: 0; width: 56px; height: 60px"><text x="30" y="42" text-anchor="middle" fill="#ffffff" stroke="#1f1311" stroke-width="7" stroke-linejoin="round" paint-order="stroke" style="font-family: 'RocknRoll One', sans-serif; font-size: 34px">{{ r.place }}</text></svg>
+        <span style="position: absolute; left: 64px; top: 7px"><dc-import name="W2-Card" mini="{{ true }}" rank="{{ r.rank }}" photo="{{ r.photo }}" width="{{ 35 }}" hint-size="35px,46px"></dc-import></span>
+        <span style="position: absolute; left: 108px; top: 11px; font-size: 18px; line-height: 20px">{{ r.who }}</span><span style="position: absolute; left: 108px; top: 30px; font-size: 14px; line-height: 23px">レート<span class="w2num" style="margin-left: 5px; font-size: 24px">{{ r.rate }}</span></span>
+        <span style="position: absolute; left: 296px; top: 8px"><dc-import name="W2-Note" rank="{{ r.rank }}" size="{{ 44 }}" hint-size="44px,44px"></dc-import></span></div>
+    </sc-for>
+  </div></div>
+
+  <h1 style="position: absolute; left: 0; top: 50px; margin: 0; font-weight: 400"><svg viewBox="0 0 190 56" role="img" aria-label="ランキング" style="display: block; width: 190px; height: 56px"><g stroke="#1f1311" stroke-linejoin="round" stroke-width="8" style="font-family: 'RocknRoll One', 'M PLUS Rounded 1c', sans-serif; font-size: 31px"><text x="15" y="42" fill="#1f1311">ランキング</text><text x="15" y="39" fill="#ffffff" paint-order="stroke">ランキング</text></g></svg></h1>
+  <div role="group" aria-label="順位の種類" style="position: absolute; left: 196px; top: 55px; width: 182px; height: 55px"><dc-import name="W2-Fuda" tone="kinari" w="{{ 182 }}" h="{{ 55 }}" r="{{ 16 }}" lip="{{ 5 }}" line="{{ 3 }}" hint-size="182px,55px"></dc-import><div style="position: absolute; left: 5px; right: 5px; top: 5px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr))"><button type="button" class="w2hit w2ranking-tab" aria-pressed="true">レート</button><button type="button" class="w2hit w2ranking-tab" aria-pressed="false">ポイント</button></div></div>
+
+  <!-- 自分の帯。ホームの上の帯と同じもの。いつも見えている -->
+  <div style="position: absolute; left: -16px; top: 652px; width: 422px; height: 93px; white-space: nowrap"><dc-import name="W2-Fuda" tone="kinari" w="{{ 422 }}" h="{{ 93 }}" r="{{ 0 }}" hint-size="422px,93px"></dc-import>
+    <span style="position: absolute; left: 25px; top: 3px"><dc-import name="W2-Note" rank="B" size="{{ 78 }}" hint-size="78px,78px"></dc-import></span>
+    <span style="position: absolute; left: 130px; top: 13px; font-size: 20px; line-height: 24px">スプーンのヒロシ</span><span style="position: absolute; left: 130px; top: 38px; font-size: 16px; line-height: 38px">レート<span class="w2num" style="margin-left: 6px; font-size: 33px">4,280</span></span>
+    <span style="position: absolute; right: 30px; top: 18px; font-size: 21px; line-height: 50px"><span class="w2num" style="font-size: 45px">12</span><span style="margin-left: 1px">位</span></span></div>
+  <div style="position: absolute; left: 0; top: 740px"><dc-import name="W2-Exit" hint-size="390px,104px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const LIST = [
+  ['ミノーのタケ', '12,840', 'S', '../blob/18fce3ee.webp'], ['クランク名人', '10,950', 'S', '../blob/e913056a.webp'], ['大物ねらい', '8,720', 'A', '../blob/22ba9908.webp'],
+  ['朝イチ一番', '7,410', 'A', '../blob/fd7748e5.webp'], ['トラウト女子ゆい', '6,630', 'A', '../blob/7827121a.webp'], ['池のヌシ', '5,160', 'B', '../blob/bb0d810c.webp'],
+];
+// 縦の札の大きさ（1位、2位、3位）。下をそろえて立てる。head＝順位がのる、ランクの色の頭
+const FOOT = 358, TOPS = [
+  { x: 9, w: 152, h: 300, head: 50, big: 44, unit: 24, base: 41, edge: 9, card: 78, cardX: 18, bodyY: 62, name: 29, nameR: 18, nameY: 61, label: 16, rateS: 33, rateB: 21, labelB: 56, note: 64, noteX: 86, noteY: -36, wait: .05 },
+  { x: 167, w: 116, h: 262, head: 43, big: 36, unit: 20, base: 34, edge: 8, card: 55, cardX: 17, bodyY: 54, name: 25, nameR: 16, nameY: 54, label: 15, rateS: 23, rateB: 21, labelB: 46, note: 48, noteX: 69, noteY: -31, wait: .15 },
+  { x: 289, w: 93, h: 226, head: 39, big: 29, unit: 16, base: 29, edge: 7, card: 40, cardX: 14, bodyY: 49, name: 22, nameR: 13, nameY: 49, label: 14, rateS: 22, rateB: 20, labelB: 43, note: 40, noteX: 55, noteY: -27, wait: .25 },
+];
+class Component extends DCLogic {
+  renderVals() {
+    return { tops: TOPS.map((t, i) => { const [who, rate, rank, photo] = LIST[i]; return { ...t, who, rate, rank, photo, place: i + 1, y: FOOT - t.h, headH: t.head + 10, headBox: `0 0 ${t.w} ${t.head + 10}` }; }),
+      rows: LIST.slice(3).map(([who, rate, rank, photo], i) => ({ who, rate, rank, photo, place: i + 4, y: FOOT + 13 + i * 71 })) };
+  }
+}
+</script>
+</body>
+</html>

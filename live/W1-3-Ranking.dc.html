@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ランキング（W1 ナイキのランニングアプリ風）</title>
+<script src="./parts-W1.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0 }
+.w1rank-list { scrollbar-width: none; outline-offset: -4px } .w1rank-list::-webkit-scrollbar { display: none }
+.w1rank-top { -webkit-mask-image: linear-gradient(#000 118px, transparent 130px); mask-image: linear-gradient(#000 118px, transparent 130px) }
+@keyframes w1rank-in { from { transform: translate(-110px, 92px); opacity: 0 } }
+.w1rank-in { animation: w1rank-in .55s cubic-bezier(.2, 1.15, .4, 1) backwards }
+@media (prefers-reduced-motion: reduce) { .w1rank-in { animation: none } }
+</style>
+</helmet>
+<div class="w1" style="position: relative; width: 390px; height: 844px; overflow: hidden">
+  <dc-import name="W1-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+  <div aria-hidden="true" style="position: absolute; left: 200px; top: 150px"><dc-import name="W1-Trail" rank="D" far="{{ 7 }}" hint-size="262px,382px"></dc-import></div>
+  <!-- 一覧は、縦に流れる -->
+  <div class="w1rank-list" tabindex="0" role="region" aria-label="順位の一覧" style="position: absolute; left: 0; top: 118px; width: 390px; height: 534px; overflow-x: hidden; overflow-y: auto"><div style="position: relative; height: {{ long }}px">
+    <sc-for list="{{ rows }}" as="r" hint-placeholder-count="6"><div class="w1rank-in" style="position: absolute; left: 82px; top: {{ r.y }}px; width: 296px; height: {{ r.h }}px; animation-delay: {{ r.wait }}ms">
+      <span class="w1num" aria-label="{{ r.place }}位" style="position: absolute; right: {{ r.px }}px; top: {{ r.py }}px; font-size: {{ r.ps }}px">{{ r.place }}</span>
+      <dc-import name="W1-Row" kind="{{ r.kind }}" hint-size="296px,64px"></dc-import>
+      <span style="position: absolute; left: {{ r.gx }}px; top: {{ r.gx }}px"><dc-import name="W1-Photo" who="{{ r.who }}" small="{{ true }}" width="{{ r.gw }}" height="{{ r.gh }}" round="{{ r.gr }}" hint-size="60px,80px"></dc-import></span>
+      <span style="position: absolute; left: {{ r.tx }}px; top: {{ r.ny }}px; font-size: {{ r.ns }}px; line-height: 24px; white-space: nowrap">{{ r.name }}</span>
+      <span style="position: absolute; left: {{ r.tx }}px; top: {{ r.ry }}px; display: flex; align-items: baseline; gap: 5px; font-size: 14px; white-space: nowrap">レート<span class="w1num" style="font-size: {{ r.rs }}px">{{ r.rate }}</span></span>
+      <span role="img" aria-label="{{ r.rank }}ランク" style="position: absolute; right: {{ r.lr }}px; top: {{ r.ly }}px"><dc-import name="W1-Letter" rank="{{ r.rank }}" small="{{ true }}" cap="{{ r.lc }}" hint-size="36px,34px"></dc-import></span>
+    </div></sc-for>
+  </div></div>
+  <!-- 流した行は、見出しの下で消える（地と同じ色） -->
+  <div aria-hidden="true" class="w1rank-top" style="position: absolute; left: 0; top: 0; width: 390px; height: 130px; background: linear-gradient(#e6ff58, #d8ff22 38%, #caff00); background-size: 390px 844px; pointer-events: none"></div>
+
+  <h1 class="w1lean" style="position: absolute; left: 20px; top: 60px; margin: 0; font-weight: 900; font-size: 34px; line-height: 50px; letter-spacing: -.02em">ランキング</h1>
+  <div style="position: absolute; left: 192px; top: 56px; width: 186px; height: 60px"><dc-import name="W1-Plate" kind="seg" hint-size="186px,60px"></dc-import><img src="{{ on }}" alt="" draggable="false" style="position: absolute; left: -1px; top: -1px; width: 104px; height: 56px; pointer-events: none">
+    <button type="button" class="w1hit" aria-pressed="true" style="position: absolute; left: 0; top: 0; width: 95px; height: 60px; padding: 0 0 6px 5px; font-size: 18px; text-align: center; color: #d6ff1e">レート</button><button type="button" class="w1hit" aria-pressed="false" style="position: absolute; left: 95px; top: 0; width: 91px; height: 60px; padding: 0 5px 6px 0; font-size: 18px; text-align: center; white-space: nowrap">ポイント</button></div>
+
+  <!-- 自分の行は、一覧の上に重なって、下にとどまる -->
+  <div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 634px; bottom: 0; background: linear-gradient(rgba(206,255,4,0), #cdff03 20px, #caff00); pointer-events: none"></div>
+  <div class="w1rank-in" style="position: absolute; left: 26px; top: 650px; width: 352px; height: 80px; color: #ffffff; animation-delay: 420ms"><dc-import name="W1-Row" kind="own" hint-size="352px,80px"></dc-import>
+    <span style="position: absolute; left: 18px; top: 0; height: 77px; display: flex; align-items: center; font-size: 18px; color: #d6ff1e; white-space: nowrap"><span class="w1num" style="font-size: 50px; margin-right: 4px">12</span>位</span>
+    <span style="position: absolute; left: 102px; top: 13px; border-radius: 9px; box-shadow: 0 0 0 2px #2440ff"><dc-import name="W1-Photo" who="spoon" small="{{ true }}" width="{{ 38 }}" height="{{ 51 }}" round="{{ 9 }}" hint-size="38px,51px"></dc-import></span>
+    <span style="position: absolute; left: 152px; top: 12px; font-size: 18px; line-height: 24px; white-space: nowrap">スプーンのヒロシ</span>
+    <span style="position: absolute; left: 152px; top: 36px; display: flex; align-items: baseline; gap: 5px; font-size: 14px; white-space: nowrap; color: #d6ff1e">レート<span class="w1num" style="font-size: 32px">4,280</span></span>
+    <span role="img" aria-label="Bランク" style="position: absolute; right: 14px; top: 21px"><dc-import name="W1-Letter" rank="B" small="{{ true }}" cap="{{ 34 }}" hint-size="37px,34px"></dc-import></span></div>
+  <div style="position: absolute; left: 12px; top: 744px"><dc-import name="W1-Exit" hint-size="366px,68px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const PIC = { 'w1-seg-on': '../blob/32b1e592.webp' };
+// 1位・2位・3〜5位・6位の、行の形：高さ、写真（左と上、幅、高さ、角）、字の左、名前（上、大きさ）、レート（上、大きさ）、ランクの字（上、右、高さ）、順位の数字（板からの間、上、大きさ）
+const LOOK = {
+  first: { h: 100, gx: 12, gw: 56, gh: 74, gr: 14, tx: 80, ny: 11, ns: 21, ry: 43, rs: 44, ly: 11, lr: 16, lc: 30, px: 322, py: 1, ps: 92 },
+  second: { h: 76, gx: 10, gw: 40, gh: 53, gr: 11, tx: 62, ny: 8, ns: 19, ry: 30, rs: 34, ly: 18, lr: 16, lc: 36, px: 320, py: -2, ps: 78 },
+  third: { h: 64, gx: 9, gw: 33, gh: 44, gr: 9, tx: 56, ny: 6, ns: 18, ry: 28, rs: 27, ly: 15, lr: 16, lc: 31, px: 314, py: 1, ps: 62 },
+};
+LOOK.sixth = LOOK.third;
+const LIST = [['minnow', 'ミノーのタケ', '12,840', 'S', 'first', 12], ['cat', 'クランク名人', '10,950', 'S', 'second', 140], ['brown', '大物ねらい', '8,720', 'A', 'third', 240], ['morning', '朝イチ一番', '7,410', 'A', 'third', 324], ['yui', 'トラウト女子ゆい', '6,630', 'A', 'third', 408], ['nushi', '池のヌシ', '5,160', 'B', 'sixth', 492]];
+class Component extends DCLogic { renderVals() { return { on: PIC['w1-seg-on'], long: LIST.at(-1)[5] + LOOK.sixth.h + 34, rows: LIST.map(([who, name, rate, rank, kind, y], i) => ({ ...LOOK[kind], who, name, rate, rank, kind, y, place: i + 1, wait: 60 * i })) }; } }
+</script>
+</body>
+</html>

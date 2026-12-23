@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ランク（W1 ナイキのランニングアプリ風）</title>
+<script src="./parts-W1.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0 }
+/* 下のランクから順に、上っていく */
+@keyframes w1ranks-in { from { transform: translate(-120px, 100px); opacity: 0 } }
+.w1ranks-in { animation: w1ranks-in .55s cubic-bezier(.2, 1.15, .4, 1) backwards }
+@media (prefers-reduced-motion: reduce) { .w1ranks-in { animation: none } }
+</style>
+</helmet>
+<div class="w1" style="position: relative; width: 390px; height: 844px; overflow: hidden">
+  <dc-import name="W1-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+  <div aria-hidden="true" style="position: absolute; left: 250px; top: 120px"><dc-import name="W1-Trail" rank="D" far="{{ 8 }}" hint-size="262px,382px"></dc-import></div>
+  <h1 class="w1lean" style="position: absolute; left: 20px; top: 60px; margin: 0; font-weight: 900; font-size: 34px; line-height: 50px; letter-spacing: -.02em">ランク</h1>
+  <sc-for list="{{ steps }}" as="r" hint-placeholder-count="5"><section aria-label="{{ r.rank }}ランク" class="w1ranks-in" style="position: absolute; left: 58px; top: {{ r.y }}px; width: {{ r.w }}px; height: {{ r.h }}px; color: {{ r.ink }}; animation-delay: {{ r.wait }}ms">
+    <dc-import name="W1-Row" kind="{{ r.kind }}" hint-size="{{ r.w }}px,{{ r.h }}px"></dc-import>
+    <span style="position: absolute; left: {{ r.lx }}px; top: {{ r.ly }}px"><dc-import name="W1-Letter" rank="{{ r.rank }}" cap="{{ r.lc }}" hint-size="70px,70px"></dc-import></span>
+    <span style="position: absolute; left: 44px; top: {{ r.t1 }}px; font-size: {{ r.s1 }}px; line-height: 26px; white-space: nowrap">{{ r.rank }}ランク</span>
+    <span style="position: absolute; left: 44px; top: {{ r.t2 }}px; display: flex; align-items: baseline; gap: 5px; font-size: 14px; line-height: 24px; white-space: nowrap">レート<span class="w1num" style="font-size: 22px">{{ r.from }}</span><span style="margin-left: -3px">〜</span></span>
+    <span style="position: absolute; left: 44px; top: {{ r.t3 }}px; font-size: 18px; line-height: 24px; white-space: nowrap">{{ r.name }}</span>
+    <span style="position: absolute; right: {{ r.cr }}px; top: {{ r.cy }}px"><dc-import name="W1-Card" mini="{{ true }}" rank="{{ r.rank }}" who="{{ r.who }}" width="{{ r.cw }}" hint-size="56px,72px"></dc-import></span>
+    <sc-if value="{{ r.now }}" hint-placeholder-val="{{ false }}">
+      <span style="position: absolute; left: 118px; top: -15px; height: 28px; padding: 0 11px; border-radius: 9px; background: linear-gradient(#f0ff94, #d3fb1c); box-shadow: inset 0 1px 0 #fdffe6, 0 3px 0 #6c8d00, 0 6px 9px rgba(40,55,0,.50); transform: skewX(-10deg); font-size: 16px; line-height: 27px; color: #0b0d08; white-space: nowrap"><span style="display: inline-block; transform: skewX(10deg)">今のランク</span></span>
+      <span style="position: absolute; left: 22px; right: 22px; top: 84px; height: 32px; display: flex; align-items: baseline; gap: 6px; font-size: 15px; line-height: 32px; color: #d6ff1e; white-space: nowrap">レート<span class="w1num" style="font-size: 36px">4,280</span></span>
+      <span style="position: absolute; left: 20px; top: 125px"><dc-import name="W1-Bar" done="{{ 43 }}" width="{{ 236 }}" dark="{{ true }}" hint-size="236px,14px"></dc-import></span>
+      <span style="position: absolute; left: 22px; right: 24px; top: 139px; display: flex; align-items: baseline; justify-content: space-between; font-size: 15px; line-height: 24px; white-space: nowrap"><span>Aランクまで</span><span>あと<span class="w1num" style="font-size: 22px; margin-left: 4px">1,720</span></span></span>
+    </sc-if>
+  </section></sc-for>
+  <div style="position: absolute; left: 12px; top: 744px"><dc-import name="W1-Exit" back="{{ true }}" hint-size="366px,68px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+// 上のランクほど、板が長く、後ろの板が多く、字が大きい
+const STEPS = [
+  { rank: 'S', from: '10,000', who: 'minnow', name: 'ミノーのタケ', y: 124, w: 320, h: 98, lx: -48, ly: 6, lc: 80, t1: 10, s1: 24, t2: 35, t3: 60, cy: -9, cw: 70 },
+  { rank: 'A', from: '6,000', who: 'yui', name: 'トラウト女子ゆい', y: 251, w: 298, h: 88, lx: -50, ly: 8, lc: 70, t1: 7, s1: 22, t2: 31, t3: 54, cy: -5, cw: 58 },
+  { rank: 'B', from: '3,000', who: 'spoon', name: 'スプーンのヒロシ', y: 371, w: 276, h: 178, lx: -46, ly: 14, lc: 64, t1: 11, s1: 21, t2: 34, t3: 57, cy: 9, cw: 48, now: true },
+  { rank: 'C', from: '1,000', who: 'sunday', name: '日曜アングラー', y: 567, w: 254, h: 82, lx: -42, ly: 11, lc: 56, t1: 5, s1: 20, t2: 28, t3: 50, cy: 3, cw: 50 },
+  { rank: 'D', from: '0', who: 'ren', name: 'はじめてのレン', y: 661, w: 232, h: 74, lx: -38, ly: 10, lc: 49, t1: 3, s1: 19, t2: 24, t3: 44, cy: 4, cw: 45 },
+];
+class Component extends DCLogic { renderVals() { return { steps: STEPS.map((r, i) => ({ ...r, now: !!r.now, cr: r.rank === 'D' ? 11 : 16, kind: 'step-' + r.rank.toLowerCase(), ink: r.now ? '#ffffff' : '#0b0d08', wait: 70 * (4 - i) })) }; } }
+</script>
+</body>
+</html>

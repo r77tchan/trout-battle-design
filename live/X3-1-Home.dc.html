@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ホーム（X3）</title>
+<script src="./parts-X3.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0 }
+@keyframes x3home-shine { 0%, 68% { transform: translateX(-120px) skewX(-18deg) } 90%, 100% { transform: translateX(300px) skewX(-18deg) } }
+.x3home-shine { animation: x3home-shine 6s ease-in-out infinite }
+@media (prefers-reduced-motion: reduce) { .x3home-shine { animation: none; transform: translateX(-120px) } }
+</style>
+</helmet>
+<div class="x3" data-rank="{{ rank }}" style="position: relative; width: 390px; height: 844px; overflow: hidden">
+  <dc-import name="X3-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+  <div style="position: absolute; left: 0; top: 0"><dc-import name="X3-Ground" hint-size="390px,844px"></dc-import></div>
+  <div style="position: absolute; left: 195px; top: {{ y.halo }}px"><dc-import name="X3-Halo" rank="{{ rank }}" hint-size="0px,0px"></dc-import></div>
+  <!-- 山が、後ろの紙と床に落とす影（カードの影は、一緒に回るように X3-Card の中） -->
+  <div aria-hidden="true" style="position: absolute; left: 36px; top: {{ y.rate }}px; width: 318px; height: {{ y.pile }}px; border-radius: 16px; box-shadow: 0 10px 32px 4px rgba(var(--shade), .50)"></div>
+  <div aria-hidden="true" style="position: absolute; left: 18px; top: 744px; width: 242px; height: 58px; border-radius: 18px; box-shadow: 0 9px 12px rgba(var(--shade), .55), 0 16px 30px 2px rgba(var(--shade), .38)"></div>
+  <div aria-hidden="true" style="position: absolute; left: 282px; top: 744px; width: 92px; height: 58px; border-radius: 18px; box-shadow: 0 9px 12px rgba(var(--shade), .55), 0 16px 30px 2px rgba(var(--shade), .38)"></div>
+
+  <!-- 「対戦する」と「お題」。山の、いちばん下の段 -->
+  <button type="button" class="x3hit" aria-label="対戦する" style="position: absolute; left: 10px; top: 730px; width: 258px; height: 78px"><dc-import name="X3-Block" kind="go" hint-size="258px,78px"></dc-import><span aria-hidden="true" style="position: absolute; left: 6px; top: 6px; width: 246px; height: 66px; border-radius: 12px; overflow: hidden"><span class="x3home-shine" style="position: absolute; left: 0; top: 0; width: 70px; height: 66px; background: linear-gradient(90deg, transparent, rgba(255,255,255,.40), transparent)"></span></span><svg viewBox="0 0 258 78" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 258px; height: 78px"><g text-anchor="middle" stroke-linejoin="round" style="font-size: 46px; letter-spacing: .02em"><text x="129" y="58" stroke-width="5" style="fill: var(--red-deep); stroke: var(--red-deep)">対戦する</text><text x="129" y="55.500" stroke-width="5" paint-order="stroke" style="fill: #ffffff; stroke: var(--red-deep)">対戦する</text></g></svg></button>
+  <button type="button" class="x3hit" aria-label="{{ d.pointsSay }}" style="position: absolute; left: 274px; top: 730px; width: 108px; height: 78px"><dc-import name="X3-Block" kind="odai" hint-size="108px,78px"></dc-import><span style="position: absolute; left: 0; right: 0; top: 9px; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 19px"><dc-import name="X3-Wheel" size="{{ 30 }}" hint-size="30px,30px"></dc-import>お題</span><span style="position: absolute; left: 0; right: 0; top: 42px; display: flex; align-items: baseline; justify-content: center; font-size: 14px"><span class="x3num" style="font-size: {{ d.pointsSize }}px; line-height: 28px; margin-right: 2px">{{ d.points }}</span>ポイント</span></button>
+
+  <!-- 奪ったカードの山 -->
+  <button type="button" class="x3hit" aria-label="{{ d.cardsSay }}" style="position: absolute; left: 28px; top: {{ y.stack }}px; width: 346px; height: {{ y.stackH }}px"><dc-import name="X3-Stack" rank="{{ rank }}" hint-size="338px,90px"></dc-import>
+    <sc-if value="{{ y.tall }}" hint-placeholder-val="{{ true }}"><span style="position: absolute; left: 232px; top: {{ y.chip }}px; width: 112px; height: 68px"><span aria-hidden="true" style="position: absolute; left: 6px; right: 6px; top: 12px; bottom: 2px; border-radius: 12px; box-shadow: 0 7px 12px rgba(27,8,80,.55)"></span><dc-import name="X3-Block" kind="chip" hint-size="112px,68px"></dc-import><span style="position: absolute; left: 0; right: 0; top: 9px; text-align: center; font-size: 18px; line-height: 22px">カード</span><span style="position: absolute; left: 0; right: 0; top: 31px; display: flex; align-items: baseline; justify-content: center; font-size: 18px"><span class="x3num" style="font-size: 30px; line-height: 32px; margin-right: 1px">{{ d.cards }}</span>枚<svg viewBox="0 0 12 20" aria-hidden="true" class="x3line" style="width: 9px; height: 15px; margin-left: 7px; stroke-width: 3.8"><path d="M2 2 10 10 2 18"></path></svg></span></span></sc-if>
+    <sc-if value="{{ y.low }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; left: 208px; top: 6px; width: 134px; height: 36px"><span aria-hidden="true" style="position: absolute; left: 6px; right: 6px; top: 10px; bottom: 2px; border-radius: 10px; box-shadow: 0 6px 10px rgba(27,8,80,.50)"></span><dc-import name="X3-Block" kind="chip-1" hint-size="134px,36px"></dc-import><span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 18px">カード<span class="x3num" style="font-size: 25px; margin: 0 1px 0 6px">{{ d.cards }}</span>枚<svg viewBox="0 0 12 20" aria-hidden="true" class="x3line" style="width: 8px; height: 14px; margin-left: 7px; stroke-width: 3.8"><path d="M2 2 10 10 2 18"></path></svg></span></span></sc-if></button>
+
+  <!-- レートと順位 -->
+  <a href="X3-3-Ranking.dc.html" draggable="false" class="x3hit" aria-label="{{ d.say }}" style="position: absolute; left: 25px; top: {{ y.rate }}px; width: 340px; height: 66px"><dc-import name="X3-Block" kind="rate" hint-size="340px,66px"></dc-import><span style="position: absolute; left: 17px; top: 0; height: 64px; display: flex; align-items: center"><span style="font-size: 16px; margin: 11px 7px 0 0">レート</span><span class="x3num" style="font-size: {{ d.rateSize }}px">{{ d.rate }}</span></span><span style="position: absolute; right: 16px; top: 0; height: 64px; display: flex; align-items: center"><span class="x3num" style="font-size: 34px">{{ d.place }}</span><span style="font-size: 20px; margin: 10px 8px 0 2px">位</span><svg viewBox="0 0 12 20" aria-hidden="true" class="x3line" style="width: 11px; height: 18px; stroke-width: 3.600"><path d="M2 2 10 10 2 18"></path></svg></span></a>
+
+  <!-- 自分のカード。山の上に立つ -->
+  <div aria-hidden="true" style="position: absolute; left: 76px; top: {{ y.foot }}px; width: 238px; height: 13px; background: radial-gradient(ellipse 119px 13px at 50% 0, rgba(var(--shade), .62), rgba(var(--shade), .30) 55%, transparent)"></div>
+  <div style="position: absolute; left: 73px; top: {{ y.card }}px"><dc-import name="V-Flip" width="{{ 244 }}" height="{{ 350 }}" flipped="{{ flipped }}" hint-size="244px,350px"><div style="position: relative"><dc-import name="X3-Card" rank="{{ rank }}" hint-size="244px,350px"></dc-import><button type="button" data-flip="" class="x3hit" style="position: absolute; left: 119px; top: 258px; width: 106px; height: 38px"><dc-import name="X3-Block" kind="flip" hint-size="106px,38px"></dc-import><span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 17px"><svg viewBox="0 0 24 24" aria-hidden="true" class="x3line" style="width: 20px; height: 20px"><path d="M4 11A8 8 0 0 1 18.500 7M20 13A8 8 0 0 1 5.500 17M19 2.800V7.200H14.600M5 21.200V16.800H9.400"></path></svg>裏返す</span></button></div><div style="position: relative"><dc-import name="X3-Card" rank="{{ rank }}" back="{{ true }}" hint-size="244px,350px"></dc-import><div style="position: absolute; left: 0; top: 0"><dc-import name="X3-Back" rank="{{ rank }}" hint-size="244px,350px"></dc-import></div></div></dc-import></div>
+
+  <!-- ランクの字。カードの上に立つ。山のてっぺん -->
+  <div role="img" aria-label="{{ d.rankName }}" style="position: absolute; left: 0; width: 390px; top: {{ y.letter }}px; height: 118px; display: flex; align-items: flex-end; justify-content: center; gap: 9px; pointer-events: none"><dc-import name="X3-Letter" rank="{{ rank }}" hint-size="110px,118px"></dc-import><span aria-hidden="true" style="font-size: 30px; line-height: 30px; margin-bottom: 4px">ランク</span></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"rank":{"editor":"enum","options":["S","A","B","C","D"],"default":"B"},"flipped":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+// 見本の人の、レート、順位、奪ったカードの枚数、お題のポイント（戦績は X3-Back、写真と名前は X3-Card、奪ったカードは X3-Stack）
+const DATA = { S: ['12,840', 1, 48, 350], A: ['6,630', 5, 21, 120], B: ['4,280', 12, 3, 86], C: ['1,640', 31, 2, 40], D: ['120', 58, 1, 10] };
+const PILE = { S: 118, A: 104, B: 90, C: 72, D: 46 };       // 奪ったカードの山の高さ（X3-Stack と同じ）。この分だけ、自分のカードが高く立つ
+class Component extends DCLogic {
+  renderVals() {
+    const rank = this.props.rank ?? 'B', [rate, place, cards, points] = DATA[rank], stackH = PILE[rank], stack = 730 - stackH, top = stack - 66, card = top - 5 - 350;
+    return { rank, flipped: !!this.props.flipped, y: { stack, stackH, rate: top, pile: stackH + 60, card, foot: top - 7, halo: card + 36, letter: card - 2 - 118, tall: stackH > 60, low: stackH <= 60, chip: Math.round((stackH - 68) / 2) + 2 },
+      d: { rate, place, cards, points, rateSize: rate.length > 5 ? 46 : 50, pointsSize: points > 99 ? 24 : 27, rankName: `${rank}ランク`, say: `レート ${rate}、順位 ${place}位。ランキングへ`, cardsSay: `カード ${cards}枚`, pointsSay: `お題 ${points}ポイント` } };
+  }
+}
+</script>
+</body>
+</html>

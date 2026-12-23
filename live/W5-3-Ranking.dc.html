@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ランキング（W5 フォールガイズ風）</title>
+<script src="./parts-W5.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0 }
+/* 塔が下からふくらんで、てっぺんに1位が立つ。1回だけ */
+@keyframes w5ranking-swell { 0% { transform: scale(.94, .3) } 58% { transform: scale(1.012, 1.03) } 80% { transform: scale(.997, .988) } 100% { transform: none } }
+.w5ranking-swell { transform-origin: 50% 100%; animation: w5ranking-swell .62s cubic-bezier(.3, .6, .4, 1) both }
+@keyframes w5ranking-hop { 0% { opacity: 0; transform: translateY(150px) scale(.5) } 30% { opacity: 1 } 58% { transform: translateY(-14px) scale(1.03) } 82% { transform: translateY(3px) scale(1.03, .96) } 100% { opacity: 1; transform: none } }
+.w5ranking-hop { transform-origin: 50% 100%; animation: w5ranking-hop .55s cubic-bezier(.3, .5, .5, 1) both }
+.w5ranking-list { scrollbar-width: none } .w5ranking-list::-webkit-scrollbar { display: none }
+button.w5ranking-tab { height: 42px; border-radius: 21px; font-size: 16px; text-align: center }
+button.w5ranking-tab[aria-pressed="true"] { background: #2b0a4d; color: #ffffff }
+@media (prefers-reduced-motion: reduce) { .w5ranking-swell, .w5ranking-hop { animation: none } }
+</style>
+</helmet>
+<!-- 1人1段の塔。段はランクの素材（S 虹の箔、A 金の箔、B 紫）。てっぺんに1位のカードが立つ。自分は、ホームと同じ白い段で、いつも下に見えている -->
+<div class="w5" style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #ff9ec9">
+  <dc-import name="W5-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+  <div aria-hidden="true" style="position: absolute; left: 0; top: 0"><dc-import name="W5-Pic" pic="stage-s" hint-size="390px,844px"></dc-import></div>
+
+  <div class="w5ranking-list" tabindex="0" role="region" aria-label="ランキングの一覧" style="position: absolute; left: 0; top: 110px; width: 390px; height: 546px; overflow-x: hidden; overflow-y: auto">
+    <div class="w5ranking-swell" style="position: relative; width: 390px; height: 560px">
+      <div class="w5ranking-hop" style="position: absolute; left: 88px; top: 7px; z-index: 9; animation-delay: .34s"><dc-import name="W5-Card" mini="{{ true }}" rank="S" photo="{{ top }}" width="{{ 94 }}" hint-size="94px,122px"></dc-import></div>
+      <ol style="margin: 0; padding: 0; list-style: none">
+        <sc-for list="{{ rows }}" as="r" hint-placeholder-count="6">
+          <li style="position: absolute; left: 22px; top: {{ r.y }}px; z-index: {{ r.z }}; width: 346px; height: 99px; white-space: nowrap; color: {{ r.ink }}"><dc-import name="W5-Pic" pic="{{ r.pic }}" hint-size="346px,99px"></dc-import>
+            <span style="position: absolute; left: 14px; top: 34px; width: 48px; height: 55px; display: flex; align-items: center; justify-content: center; font-size: {{ r.big }}px">{{ r.place }}</span>
+            <sc-if value="{{ r.photo }}" hint-placeholder-val="{{ true }}"><span style="position: absolute; left: 62px; top: 35px"><dc-import name="W5-Card" mini="{{ true }}" rank="{{ r.rank }}" photo="{{ r.photo }}" width="{{ 42 }}" hint-size="42px,55px"></dc-import></span></sc-if>
+            <span style="position: absolute; left: {{ r.x }}px; top: 34px; height: 56px; display: flex; flex-direction: column; justify-content: center; gap: 3px"><span style="font-size: {{ r.nameSize }}px; line-height: 1.15">{{ r.name }}</span><span style="display: flex; align-items: baseline; gap: 6px; font-size: 14px; line-height: 1">レート<span style="font-size: {{ r.rateSize }}px; line-height: .95">{{ r.rate }}</span></span></span>
+            <sc-if value="{{ r.photo }}" hint-placeholder-val="{{ true }}"><span style="position: absolute; right: 21px; top: 40px; width: 44px; display: flex; justify-content: center"><dc-import name="W5-Letter" rank="{{ r.rank }}" small="{{ true }}" size="{{ 44 }}" hint-size="38px,44px"></dc-import></span></sc-if>
+          </li>
+        </sc-for>
+      </ol>
+      <div class="w5ranking-hop" role="img" aria-label="Sランク" style="position: absolute; left: 252px; top: 53px; z-index: 9; animation-delay: .46s"><dc-import name="W5-Letter" rank="S" size="{{ 146 }}" hint-size="122px,157px"></dc-import></div>
+    </div>
+  </div>
+
+  <h1 style="position: absolute; left: 18px; top: 58px; margin: 0; font-weight: 400; font-size: 27px; line-height: 48px; white-space: nowrap">ランキング</h1>
+  <div role="group" aria-label="順位の種類" style="position: absolute; right: 14px; top: 57px; width: 186px; height: 50px; box-sizing: border-box; padding: 4px; border-radius: 25px; background: #ffffff; box-shadow: 0 3px 9px rgba(120, 10, 70, .35); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr))"><button type="button" class="w5hit w5ranking-tab" aria-pressed="true">レート</button><button type="button" class="w5hit w5ranking-tab" aria-pressed="false">ポイント</button></div>
+
+  <div style="position: absolute; left: 0; top: 684px"><dc-import name="W5-Exit" hint-size="390px,160px"></dc-import></div>
+  <!-- 自分 -->
+  <div style="position: absolute; left: 16px; top: 612px; width: 358px; height: 118px; pointer-events: none; white-space: nowrap"><dc-import name="W5-Pic" pic="me" hint-size="358px,118px"></dc-import>
+    <span style="position: absolute; left: 13px; top: 33px; width: 74px; height: 68px; display: flex; align-items: baseline; justify-content: center; font-size: 35px; line-height: 68px">12<span style="font-size: 18px; margin-left: 1px">位</span></span>
+    <span style="position: absolute; left: 89px; top: 37px"><dc-import name="W5-Card" mini="{{ true }}" rank="B" width="{{ 46 }}" hint-size="46px,60px"></dc-import></span>
+    <span style="position: absolute; left: 145px; top: 33px; height: 68px; display: flex; flex-direction: column; justify-content: center; gap: 3px"><span style="font-size: 18px; line-height: 1.15">スプーンのヒロシ</span><span style="display: flex; align-items: baseline; gap: 6px; font-size: 14px; line-height: 1">レート<span style="font-size: 28px; line-height: .95">4,280</span></span></span>
+    <span role="img" aria-label="Bランク" style="position: absolute; right: 19px; top: 43px"><dc-import name="W5-Letter" rank="B" small="{{ true }}" size="{{ 47 }}" hint-size="41px,47px"></dc-import></span></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const LIST = [
+  ['ミノーのタケ', '12,840', 'S', '../blob/18fce3ee.webp'], ['クランク名人', '10,950', 'S', '../blob/e913056a.webp'], ['大物ねらい', '8,720', 'A', '../blob/22ba9908.webp'],
+  ['朝イチ一番', '7,410', 'A', '../blob/fd7748e5.webp'], ['トラウト女子ゆい', '6,630', 'A', '../blob/7827121a.webp'], ['池のヌシ', '5,160', 'B', '../blob/bb0d810c.webp'],
+];
+// 1位のカードは、段の上に立つ。段は 57 と、すき間 5
+const ROWS = LIST.map(([name, rate, rank, photo], i) => ({ name, rate, rank, photo: i ? photo : '', place: i + 1, y: 108 + i * 62, z: 8 - i, pic: 'row-' + rank.toLowerCase(), ink: rank === 'B' ? '#ffffff' : '#2b0a4d', x: i ? 116 : 66, big: i ? 32 : 44, nameSize: i ? 18 : 20, rateSize: i ? 26 : 30 }));
+class Component extends DCLogic { renderVals() { return { rows: ROWS, top: LIST[0][3] }; } }
+</script>
+</body>
+</html>

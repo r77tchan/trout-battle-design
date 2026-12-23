@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ランキング（W4 スプラトゥーン風）</title>
+<script src="./parts-W4.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0 }
+.w4ranking-list { scrollbar-width: none }
+.w4ranking-list::-webkit-scrollbar { display: none }
+</style>
+</helmet>
+<!-- 塗った長さが、レート。1位は画面の端まで塗り切る。自分は、下の黄の板（自分の色）に固定。一覧は縦に流れて、上は黄、下は紫のインクの下へもぐる -->
+<div class="w4" style="position: relative; width: 390px; height: 844px; overflow: hidden; background: linear-gradient(#fff06a, #ffe600 26%, #ffde00)">
+  <dc-import name="W4-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+
+  <div class="w4ranking-list" tabindex="0" role="region" aria-label="ランキングの一覧" style="position: absolute; left: 0; top: 0; width: 390px; height: 650px; overflow-y: auto; overflow-x: hidden"><div style="position: relative; height: 746px"><div style="position: absolute; left: 0; top: 114px; width: 390px">
+    <div aria-hidden="true" style="position: absolute; left: 0; top: -64px; width: 390px; height: 184px; overflow: hidden"><div style="position: absolute; left: -36px; top: 30px"><dc-import name="W4-Art" pic="blot-s" width="{{ 272 }}" hint-size="272px,245px"></dc-import></div></div>
+    <sc-for list="{{ rows }}" as="r" hint-placeholder-count="6"><div role="group" aria-label="{{ r.say }}" style="position: absolute; left: 0; top: {{ r.y }}px; width: 390px; height: {{ r.h }}px">
+      <span style="position: absolute; left: {{ r.barX }}px; top: {{ r.barY }}px"><dc-import name="W4-Art" pic="{{ r.bar }}" width="{{ r.barW }}" hint-size="450px,84px"></dc-import></span>
+      <span style="position: absolute; left: {{ r.markX }}px; top: {{ r.markY }}px"><dc-import name="W4-Art" pic="{{ r.mark }}" width="{{ r.markW }}" hint-size="64px,56px"></dc-import></span>
+      <span style="position: absolute; left: {{ r.cardX }}px; top: {{ r.cardY }}px; transform: rotate({{ r.lean }}deg)"><dc-import name="W4-Card" mini="{{ true }}" rank="{{ r.rank }}" photo="{{ r.photo }}" width="{{ r.cardW }}" hint-size="66px,86px"></dc-import></span>
+      <svg aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 60px; height: {{ r.h }}px; overflow: visible"><text x="{{ r.numX }}" y="{{ r.numY }}" text-anchor="middle" class="w4big" fill="#170f33" stroke="{{ r.numEdge }}" stroke-width="6" stroke-linejoin="round" paint-order="stroke" style="font-size: {{ r.num }}px">{{ r.place }}</text></svg>
+      <span style="position: absolute; left: {{ r.textX }}px; top: {{ r.textY }}px; display: flex; flex-direction: column; white-space: nowrap"><span style="font-size: {{ r.nameSize }}px; line-height: 1.250">{{ r.name }}</span><span style="display: flex; align-items: baseline; gap: 5px; font-size: 14px; line-height: 1.100">レート<span class="w4big" style="font-size: {{ r.rateSize }}px">{{ r.rate }}</span></span></span>
+    </div></sc-for>
+  </div></div></div>
+
+  <div style="position: absolute; left: 0; top: 0; pointer-events: none"><dc-import name="W4-Art" pic="cap" hint-size="390px,150px"></dc-import></div>
+
+  <h1 class="w4big" style="position: absolute; left: 18px; top: 52px; margin: 0; font-size: 29px; line-height: 48px; transform: rotate(-2deg) skewX(-6deg); white-space: nowrap">ランキング</h1>
+  <!-- 切り替え -->
+  <div style="position: absolute; left: 186px; top: 48px; width: 192px; height: 54px; font-size: 18px; white-space: nowrap"><dc-import name="W4-Art" pic="seg" hint-size="192px,54px"></dc-import>
+    <button type="button" aria-pressed="true" class="w4hit" style="position: absolute; left: 6px; top: 5px; width: 94px; height: 44px"><dc-import name="W4-Art" pic="seg-on" hint-size="94px,44px"></dc-import><span style="position: absolute; left: 0; top: 0; width: 94px; height: 40px; display: flex; align-items: center; justify-content: center">レート</span></button>
+    <button type="button" aria-pressed="false" class="w4hit" style="position: absolute; left: 100px; top: 0; width: 88px; height: 54px; color: #ffffff; text-align: center">ポイント</button></div>
+
+  <div style="position: absolute; left: 0; top: 580px; pointer-events: none"><dc-import name="W4-Art" pic="floor" hint-size="390px,240px"></dc-import></div><div aria-hidden="true" style="position: absolute; left: 0; top: 819px; width: 390px; height: 25px; background: #4a1cf4"></div>
+  <!-- 自分 -->
+  <div role="group" aria-label="12位 スプーンのヒロシ、レート 4,280、Bランク" style="position: absolute; left: 12px; top: 640px; width: 366px; height: 94px"><dc-import name="W4-Art" pic="own" hint-size="366px,94px"></dc-import>
+    <span style="position: absolute; left: 3px; top: 3px; width: 360px; height: 80px; border-radius: 20px; overflow: hidden"><span style="position: absolute; left: -197px; top: 50px"><dc-import name="W4-Art" pic="bar-b" width="{{ 320 }}" hint-size="320px,60px"></dc-import></span></span>
+    <span style="position: absolute; left: 14px; top: 11px; font-size: 17px; line-height: 44px; white-space: nowrap"><span class="w4big" style="font-size: 34px">12</span>位</span>
+    <span style="position: absolute; left: 86px; top: 5px; transform: rotate(-3deg)"><dc-import name="W4-Card" mini="{{ true }}" rank="B" photo="../blob/21c628da.webp" width="{{ 48 }}" hint-size="48px,63px"></dc-import></span>
+    <span style="position: absolute; left: 142px; top: 9px; display: flex; flex-direction: column; white-space: nowrap"><span style="font-size: 19px; line-height: 25px">スプーンのヒロシ</span><span style="display: flex; align-items: baseline; gap: 5px; font-size: 14px; line-height: 40px">レート<span class="w4big" style="font-size: 31px">4,280</span></span></span>
+    <span style="position: absolute; left: 303px; top: 18px"><dc-import name="W4-Art" pic="mark-b" width="{{ 56 }}" hint-size="56px,49px"></dc-import></span></div>
+  <div style="position: absolute; left: 12px; top: 742px"><dc-import name="W4-Exit" hint-size="366px,66px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const PEOPLE = [
+  [1, 'ミノーのタケ', 12840, 'S', '../blob/18fce3ee.webp'], [2, 'クランク名人', 10950, 'S', '../blob/e913056a.webp'], [3, '大物ねらい', 8720, 'A', '../blob/22ba9908.webp'],
+  [4, '朝イチ一番', 7410, 'A', '../blob/fd7748e5.webp'], [5, 'トラウト女子ゆい', 6630, 'A', '../blob/7827121a.webp'], [6, '池のヌシ', 5160, 'B', '../blob/bb0d810c.webp'],
+];
+// 行の場所と大きさ：上から、カードの幅、塗りの太さ、塗りの上の高さ、名前・レート・順位の字、しるしの場所。上の行ほど大きい
+const FIRST = { y: 8, h: 138, card: 84, thick: 1.12, ink: 96, name: 24, rate: 39, num: 62, mark: [318, -12, 62] }, SECOND = { y: 148, h: 90, card: 56, thick: .86, ink: 62, name: 20, rate: 32, num: 42, mark: [322, 1, 62] }, REST = { h: 82, card: 48, thick: .74, ink: 55, name: 19, rate: 28, num: 34, mark: [326, 4, 54] };
+class Component extends DCLogic {
+  renderVals() {
+    return { rows: PEOPLE.map(([place, name, rate, rank, photo], i) => {
+      const L = i === 0 ? FIRST : i === 1 ? SECOND : { ...REST, y: 238 + (i - 2) * 82 }, tip = 384 * rate / 12840, k = L.thick, numW = i ? 46 : 60, cardX = numW + 2, r = rank.toLowerCase(), n = rate.toLocaleString('en-US');   // tip＝塗りの先。1位が端まで
+      return { place, name, rate: n, rank, photo, y: L.y, h: L.h, say: `${place}位 ${name}、レート ${n}、${rank}ランク`, bar: 'bar-' + r, barW: 450 * k, barX: tip - 440 * k, barY: L.ink - 14 * k, mark: 'mark-' + r, markX: L.mark[0], markY: L.mark[1], markW: L.mark[2],
+        cardW: L.card, cardX, cardY: L.ink + 9 * k - L.card * 86 / 66, lean: [-4, 3, -2, 2, -3, 2][i], num: L.num, numX: numW / 2 + 2, numY: L.ink + (i ? 0 : -2), numEdge: i ? 'none' : '#ffffff', textX: cardX + L.card + (i ? 10 : 12), textY: i ? 0 : 8, nameSize: L.name, rateSize: L.rate };
+    }) };
+  }
+}
+</script>
+</body>
+</html>

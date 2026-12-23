@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ホーム（W3 どうぶつの森風）</title>
+<script src="./parts-W3.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0 }
+</style>
+</helmet>
+<div class="w3" style="position: relative; width: 390px; height: 844px; overflow: hidden">
+  <dc-import name="W3-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+  <div style="position: absolute; left: 0; top: 0"><dc-import name="W3-Ground" shore="{{ 640 }}" hint-size="390px,844px"></dc-import></div>
+
+  <!-- レートの大きさのマスと、定規 -->
+  <div style="position: absolute; left: 0; top: 50px"><dc-import name="W3-Ruler" rank="{{ rank }}" done="{{ d.done }}" hint-size="390px,190px"></dc-import></div>
+
+  <!-- 次のランクまで -->
+  <sc-if value="{{ d.next }}" hint-placeholder-val="{{ true }}"><div style="position: absolute; right: 16px; top: 60px; display: flex; flex-direction: column; align-items: flex-end; gap: 1px; font-size: 16px; line-height: 20px; white-space: nowrap"><span><span class="w3num" style="font-size: 20px; margin-right: 1px">{{ d.next }}</span>ランクまで</span><span style="font-size: 17px; line-height: 28px">あと <span class="w3num" style="font-size: 29px">{{ d.left }}</span></span></div></sc-if>
+
+  <!-- 自分のカード -->
+  <div style="position: absolute; left: 138px; top: 249px; transform: rotate(1.4deg)"><dc-import name="V-Flip" width="{{ 240 }}" height="{{ 357 }}" flipped="{{ flipped }}" hint-size="240px,357px"><div style="position: relative"><dc-import name="W3-Card" rank="{{ rank }}" photo="{{ d.photo }}" label="{{ d.name }}" width="{{ 240 }}" hint-size="240px,357px"></dc-import><button type="button" data-flip="" class="w3hit" style="position: absolute; right: 18px; top: 246px; height: 44px; display: flex; align-items: center; gap: 5px; padding: 0 14px 0 11px; border-radius: 20px; background: #fffcee; box-shadow: 0 4px 0 #cdbb85, 0 7px 8px rgba(20,14,6,.4); font-size: 17px"><svg viewBox="0 0 24 24" aria-hidden="true" class="w3ico" style="width: 20px; height: 20px"><path d="M4 11A8 8 0 0 1 18.500 7M20 13A8 8 0 0 1 5.500 17M19 2.800V7.200H14.600M5 21.200V16.800H9.400"></path></svg>裏返す</button></div><dc-import name="W3-Back" rank="{{ rank }}" hint-size="240px,357px"></dc-import></dc-import></div>
+
+  <!-- レートと順位 -->
+  <a href="W3-3-Ranking.dc.html" draggable="false" class="w3hit" aria-label="{{ d.say }}" style="position: absolute; left: 10px; top: 384px; width: 122px; height: 214px"><dc-import name="W3-Plate" kind="milk" width="{{ 122 }}" height="{{ 214 }}" radius="{{ 30 }}" deep="{{ 9 }}" hint-size="122px,214px"></dc-import><span style="position: absolute; left: 14px; right: 6px; top: 30px; display: flex; flex-direction: column; white-space: nowrap"><span style="font-size: 16px; line-height: 18px; color: var(--sub)">レート</span><span class="w3num" style="font-size: {{ d.fit }}px; line-height: 46px">{{ d.rate }}</span><span style="font-size: 16px; line-height: 18px; margin-top: 23px; color: var(--sub)">順位</span><span class="w3num" style="font-size: 45px; line-height: 46px">{{ d.place }}<span style="font-family: 'Zen Maru Gothic', sans-serif; font-weight: 900; font-size: 19px; margin-left: 2px">位</span></span></span><svg viewBox="0 0 12 20" aria-hidden="true" class="w3ico" style="position: absolute; right: 13px; bottom: 32px; width: 11px; height: 18px; stroke-width: 4"><path d="M2 2 10 10 2 18"></path></svg></a>
+
+  <!-- ランクの字 -->
+  <a href="W3-5-Ranks.dc.html" draggable="false" class="w3hit" aria-label="{{ d.rankSay }}" style="position: absolute; left: {{ d.lx }}px; top: {{ d.ly }}px"><dc-import name="W3-Letter" rank="{{ rank }}" height="{{ d.lh }}" hint-size="126px,126px"></dc-import></a>
+
+  <!-- 奪ったカードと、お題 -->
+  <button type="button" class="w3hit" aria-label="{{ d.cardsSay }}" style="position: absolute; left: 12px; top: 618px; width: 168px; height: 84px"><dc-import name="W3-Plate" kind="sky" width="{{ 168 }}" height="{{ 84 }}" radius="{{ 28 }}" deep="{{ 10 }}" hint-size="168px,84px"></dc-import><sc-for list="{{ taken }}" as="t" hint-placeholder-count="3"><span style="position: absolute; left: {{ t.x }}px; top: {{ t.y }}px; transform: rotate({{ t.lean }}deg)"><dc-import name="W3-Card" mini="{{ true }}" rank="{{ t.rank }}" photo="{{ t.photo }}" width="{{ 47 }}" hint-size="47px,59px"></dc-import></span></sc-for><span style="position: absolute; right: 16px; top: 14px; display: flex; flex-direction: column; align-items: flex-end; font-size: 19px; line-height: 22px; white-space: nowrap">カード<span style="font-size: 16px; line-height: 28px"><span class="w3num" style="font-size: 29px; margin-right: 2px">{{ d.cards }}</span>枚</span></span></button>
+  <button type="button" class="w3hit" aria-label="{{ d.pointsSay }}" style="position: absolute; left: 190px; top: 618px; width: 188px; height: 84px"><dc-import name="W3-Plate" kind="sun" width="{{ 188 }}" height="{{ 84 }}" radius="{{ 28 }}" deep="{{ 10 }}" hint-size="188px,84px"></dc-import><span style="position: absolute; left: -5px; top: -15px"><dc-import name="W3-Wheel" size="{{ 82 }}" hint-size="82px,82px"></dc-import></span><span style="position: absolute; right: 14px; top: 14px; display: flex; flex-direction: column; align-items: flex-end; font-size: 19px; line-height: 22px; white-space: nowrap">お題<span style="font-size: 15px; line-height: 28px"><span class="w3num" style="font-size: 28px; margin-right: 2px">{{ d.points }}</span>ポイント</span></span></button>
+
+  <button type="button" class="w3hit" aria-label="対戦する" style="position: absolute; left: 12px; top: 712px; width: 366px; height: 98px"><dc-import name="W3-Plate" kind="go" width="{{ 366 }}" height="{{ 98 }}" radius="{{ 40 }}" deep="{{ 13 }}" glint="{{ true }}" hint-size="366px,98px"></dc-import><svg viewBox="0 0 366 98" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 366px; height: 98px"><g text-anchor="middle" stroke-linejoin="round" style="font-family: 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', sans-serif; font-weight: 900; font-size: 48px; letter-spacing: .03em"><text x="184" y="64" stroke-width="8" stroke="#8c1804" fill="#8c1804">対戦する</text><text x="184" y="60" stroke-width="8" stroke="#8c1804" fill="#8c1804">対戦する</text><text x="184" y="60" fill="#fffcee">対戦する</text></g></svg></button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"rank":{"editor":"enum","options":["S","A","B","C","D"],"default":"B"},"flipped":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+// 見本の人の、レート、順位、奪ったカードの枚数、お題のポイント、次のランクと、そこまでの進み（%）と残り、名前、写真
+const DATA = {
+  S: ['12,840', 1, 48, 350, '', 100, '', 'ミノーのタケ', '../blob/18fce3ee.webp'], A: ['6,630', 5, 21, 120, 'S', 16, '3,370', 'トラウト女子ゆい', '../blob/7827121a.webp'],
+  B: ['4,280', 12, 3, 86, 'A', 43, '1,720', 'スプーンのヒロシ', '../blob/21c628da.webp'], C: ['1,640', 31, 2, 40, 'B', 32, '1,360', '日曜アングラー', '../blob/daa31ed5.webp'], D: ['120', 58, 1, 10, 'C', 12, '880', 'はじめてのレン', '../blob/1ac70184.webp'],
+};
+// 奪ったカード（新しい順）：ランクと写真
+const P = { hunter: ['A', '../blob/005040f5.webp'], cat: ['S', '../blob/e913056a.webp'], brown: ['A', '../blob/22ba9908.webp'], sunday: ['C', '../blob/daa31ed5.webp'], ren: ['D', '../blob/1ac70184.webp'], nushi: ['B', '../blob/bb0d810c.webp'] };
+const TAKEN = { S: ['cat', 'brown', 'hunter'], A: ['brown', 'nushi', 'sunday'], B: ['hunter', 'sunday', 'ren'], C: ['ren', 'nushi'], D: ['nushi'] };
+const SPOT = { 1: [[22, -5, -5]], 2: [[37, -4, 8], [12, -7, -7]], 3: [[41, -2, 11], [22, -10, 1], [3, -3, -10]] };   // 枚数ごとの場所（左、上、傾き）
+class Component extends DCLogic {
+  renderVals() {
+    const rank = this.props.rank ?? 'B', [rate, place, cards, points, next, done, left, name, photo] = DATA[rank], own = TAKEN[rank], lh = { S: 146, A: 130, B: 132, C: 126, D: 122 }[rank];
+    return { rank, flipped: !!this.props.flipped, taken: own.map((k, i) => ({ rank: P[k][0], photo: P[k][1], x: SPOT[own.length][i][0], y: SPOT[own.length][i][1], lean: SPOT[own.length][i][2] })).reverse(),
+      d: { rate, place, cards, points, next, done, left, name, photo, fit: rate.length > 5 ? 33 : 40, lh, lx: 71 - lh / 2, ly: 397 - lh, rankSay: `${rank}ランク。ランクの画面へ`, say: `レート ${rate}、順位 ${place}位。ランキングへ`, cardsSay: `カード ${cards}枚`, pointsSay: `お題 ${points}ポイント` } };
+  }
+}
+</script>
+</body>
+</html>

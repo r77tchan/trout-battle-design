@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ランク（W4 スプラトゥーン風）</title>
+<script src="./parts-W4.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0 }
+</style>
+</helmet>
+<!-- 5色のインクを塗り重ねた壁。上のランクほど、広く、長く垂れる。いちばん下の紫は、まだ塗っていない所。自分のランクだけ、黄の板（自分の色）が乗る -->
+<div class="w4" style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #5a26ff">
+  <dc-import name="W4-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+  <div style="position: absolute; left: 0; top: 0"><dc-import name="W4-Art" pic="layers" hint-size="390px,844px"></dc-import></div>
+  <h1 style="position: absolute; left: 18px; top: 50px; width: 160px; height: 48px; margin: 0; transform: rotate(-2deg)"><svg viewBox="0 0 160 48" role="img" aria-label="ランク" style="display: block; width: 160px; height: 48px; overflow: visible"><text x="2" y="35" class="w4big" fill="#ffffff" stroke="#2a0f86" stroke-width="7" stroke-linejoin="round" paint-order="stroke" style="font-size: 30px">ランク</text></svg></h1>
+
+  <sc-for list="{{ ranks }}" as="r" hint-placeholder-count="5"><div role="group" aria-label="{{ r.say }}" style="position: absolute; left: 0; top: {{ r.y }}px; width: 390px; height: {{ r.h }}px">
+    <span style="position: absolute; left: {{ r.letterX }}px; top: {{ r.letterY }}px"><dc-import name="W4-Art" pic="{{ r.letter }}" hint-size="130px,130px"></dc-import></span>
+    <svg aria-hidden="true" style="position: absolute; left: 128px; top: 0; width: 180px; height: {{ r.h }}px; overflow: visible"><g fill="{{ r.ink }}" stroke="{{ r.edge }}" stroke-width="5.500" stroke-linejoin="round" paint-order="stroke"><text x="0" y="{{ r.y1 }}" class="w4big" style="font-size: {{ r.s1 }}px">{{ r.title }}</text><text x="0" y="{{ r.y2 }}" style="font-size: 15px; letter-spacing: -.02em">レート</text><text x="49" y="{{ r.y2 }}" class="w4big" style="font-size: 19px">{{ r.from }}</text><text x="0" y="{{ r.y3 }}" style="font-size: 18px">{{ r.name }}</text></g></svg>
+    <span style="position: absolute; left: {{ r.cardX }}px; top: {{ r.cardY }}px; transform: rotate({{ r.lean }}deg)"><dc-import name="W4-Card" mini="{{ true }}" rank="{{ r.rank }}" photo="{{ r.photo }}" width="{{ r.cardW }}" hint-size="66px,86px"></dc-import></span>
+  </div></sc-for>
+
+  <!-- 自分のランク -->
+  <div role="group" aria-label="今のランク。レート 4,280、Aランクまで あと1,720" style="position: absolute; left: 12px; top: 481px; width: 366px; height: 78px; white-space: nowrap"><dc-import name="W4-Art" pic="here" hint-size="366px,78px"></dc-import>
+    <span style="position: absolute; left: 16px; top: -13px; height: 28px; padding: 0 13px; border-radius: 9px; background: #170f33; color: #ffe600; font-size: 16px; line-height: 27px; transform: rotate(-2deg)">今のランク</span>
+    <span style="position: absolute; left: 16px; top: 13px; display: flex; align-items: baseline; gap: 5px; font-size: 14px; line-height: 32px">レート<span class="w4big" style="font-size: 24px">4,280</span></span><span style="position: absolute; right: 16px; top: 13px; display: flex; align-items: baseline; gap: 3px; font-size: 14px; line-height: 32px">Aランクまで あと<span class="w4big" style="font-size: 20px">1,720</span></span>
+    <span style="position: absolute; left: 14px; top: 47px"><dc-import name="W4-Bar" kind="next" rank="B" value="{{ 0.43 }}" w="{{ 338 }}" h="{{ 18 }}" hint-size="338px,18px"></dc-import></span></div>
+
+  <div style="position: absolute; left: 12px; top: 742px"><dc-import name="W4-Exit" back="{{ true }}" hint-size="366px,66px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+// 行：高さの始まりと高さ、字としるしの場所、カードの幅。上のランクほど大きい（壁の塗り分けは canvas/gen/w/w4/scenes.py の LAYER）
+const ROWS = [
+  ['S', '10,000〜', 'ミノーのタケ', '../blob/18fce3ee.webp', { y: 95, h: 138, letter: [2, 4], text: [54, 82, 108], size: 27, card: 88, lean: 4, edge: '#2a0f86' }],
+  ['A', '6,000〜', 'トラウト女子ゆい', '../blob/7827121a.webp', { y: 266, h: 102, letter: [0, -14], text: [34, 60, 84], size: 25, card: 68, lean: -3, edge: '#8a0a72' }],
+  ['B', '3,000〜', 'スプーンのヒロシ', '../blob/21c628da.webp', { y: 391, h: 88, letter: [-1, -20], text: [29, 54, 77], size: 24, card: 60, lean: 3, edge: 'none' }],
+  ['C', '1,000〜', '日曜アングラー', '../blob/daa31ed5.webp', { y: 575, h: 66, letter: [-3, -31], text: [22, 44, 65], size: 21, card: 50, lean: -2, edge: 'none' }],
+  ['D', '0〜', 'はじめてのレン', '../blob/1ac70184.webp', { y: 656, h: 62, letter: [-4, -33], text: [21, 42, 61], size: 20, card: 46, lean: 2, edge: 'none' }],
+];
+class Component extends DCLogic {
+  renderVals() {
+    return { ranks: ROWS.map(([rank, from, name, photo, p]) => ({ rank, from, name, photo, title: rank + 'ランク', say: `${rank}ランク、レート ${from}、${name}`, y: p.y, h: p.h, letter: 'letter-' + rank.toLowerCase(), letterX: p.letter[0], letterY: p.letter[1], y1: p.text[0], y2: p.text[1], y3: p.text[2], s1: p.size, ink: 'SAB'.includes(rank) ? '#ffffff' : '#170f33', edge: p.edge, cardW: p.card, cardX: 378 - p.card - (88 - p.card) / 3, cardY: (p.h - p.card * 86 / 66) / 2, lean: p.lean })) };
+  }
+}
+</script>
+</body>
+</html>

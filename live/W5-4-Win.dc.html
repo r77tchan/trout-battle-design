@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>勝ち（W5 フォールガイズ風）</title>
+<script src="./parts-W5.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0 }
+/* 3.6秒ほどで、1回だけ。要素には終わりの形を書いて、動きの側に始まりの形を書く。
+   .15 2人の塔が、釣った匹数だけふくらむ（1匹で輪が1つ）。5つまでは同時、自分だけ、もう2つふくらむ → .95 勝ち！（後ろの壁が放射に変わる）
+   → 1.15 相手の塔から空気が抜けて、上のカードがはじけ飛ぶ → 1.9 自分の塔に着地して、塔が沈んではずむ（箔のかけら） → 2.15 奪った！
+   → 2.55 レートの台がふくらんで、塔ごと持ち上がる（数字が回り、棒が伸びる） → 3.35 +485 */
+@keyframes w5win-mine { 0% { transform: scale(1, .05) } 26% { transform: scale(1.01, .74) } 31%, 40% { transform: scale(1, .714) } 47% { transform: scale(1.02, 1.07) } 52%, 100% { transform: none } }
+.w5win-mine { transform-origin: 50% 100%; animation: w5win-mine 1.55s linear .15s both }
+@keyframes w5win-sink { 0%, 100% { transform: none } 22% { transform: scale(1.045, .8) } 52% { transform: scale(.985, 1.06) } 76% { transform: scale(1.008, .98) } }
+.w5win-sink { transform-origin: 50% 100%; animation: w5win-sink .62s ease-in-out 1.9s }
+@keyframes w5win-foe { 0% { opacity: 1; transform: scale(1, .05) } 38% { opacity: 1; transform: scale(1.01, 1.04) } 45%, 67% { opacity: 1; transform: none } 72% { transform: scale(.97, 1.09) } 81% { transform: scale(1.09, .62) skewX(-5deg) } 89% { transform: scale(1.03, .48) skewX(5deg) } 98% { opacity: 1; transform: scale(1.06, .3) } 100% { opacity: 0; transform: scale(1.06, .3) } }
+.w5win-foe { opacity: 0; transform-origin: 50% 100%; animation: w5win-foe 1.48s linear .15s both }
+@keyframes w5win-flat { 0% { opacity: 0; transform: scale(1, 1.2) } 12% { opacity: 1 } 45% { transform: scale(1.04, .86) } 100% { opacity: 1; transform: none } }
+.w5win-flat { transform-origin: 50% 100%; animation: w5win-flat .4s ease-out 1.58s both }
+/* 相手のカード：相手の塔に乗っていて、空気が抜けた勢いで飛び、宙で1回まわって、自分の塔に立つ */
+@keyframes w5win-toss {
+  0% { transform: translate(170px, 117px) scale(.52) }
+  32% { transform: translate(170px, 33px) scale(.52) } 38%, 56% { transform: translate(170px, 36px) scale(.52); animation-timing-function: ease-in }
+  60.500% { transform: translate(170px, 56px) scale(.55, .47); animation-timing-function: cubic-bezier(.1, .7, .5, 1) }
+  80% { transform: translate(84px, -118px) scale(.8); animation-timing-function: cubic-bezier(.5, 0, .9, .6) }
+  100% { transform: none } }
+.w5win-toss { transform-origin: 50% 100%; animation: w5win-toss 1.75s linear .15s both }
+@keyframes w5win-spin { 0%, 60.500% { transform: none; animation-timing-function: cubic-bezier(.3, .3, .6, 1) } 100% { transform: rotate(-360deg) } }
+.w5win-spin { animation: w5win-spin 1.75s linear .15s both }
+@keyframes w5win-land { 0%, 100% { transform: none } 22% { transform: translateY(24px) scale(1.05, .92) } 52% { transform: translateY(-13px) scale(.985, 1.03) } 76% { transform: translateY(3px) } }
+.w5win-land { transform-origin: 50% 100%; animation: w5win-land .62s ease-in-out 1.9s }
+@keyframes w5win-slam { 0% { opacity: 0; transform: scale(2.1) rotate(-12deg) } 50% { opacity: 1; transform: scale(.9, .86) rotate(-3deg) } 74% { transform: scale(1.05) rotate(-5deg) } 100% { opacity: 1; transform: rotate(-4deg) } }
+.w5win-word { transform: rotate(-4deg); animation: w5win-slam .46s cubic-bezier(.4, 0, .6, 1) .95s both }
+.w5win-took { transform: rotate(-4deg); animation: w5win-slam .42s cubic-bezier(.4, 0, .6, 1) 2.15s both }
+@keyframes w5win-pop { 0% { opacity: 0; transform: scale(.3) } 60% { opacity: 1; transform: scale(1.12) } 100% { opacity: 1; transform: none } }
+.w5win-pop { animation: w5win-pop .32s ease-out both }
+@keyframes w5win-in { from { opacity: 0 } }
+.w5win-in { animation: w5win-in .35s ease-out backwards }
+/* レートの台が、ふくらむ */
+@keyframes w5win-puff { 0% { transform: scale(1, .84) } 45% { transform: scale(1.012, 1.045) } 72% { transform: scale(.997, .985) } 100% { transform: none } }
+.w5win-puff { transform-origin: 50% 156px; animation: w5win-puff .6s ease-in-out 2.55s both }
+@keyframes w5win-lift { 0% { transform: translateY(19px) } 45% { transform: translateY(-6px) } 72% { transform: translateY(2px) } 100% { transform: none } }
+.w5win-lift { animation: w5win-lift .6s ease-in-out 2.55s both }
+@keyframes w5win-bar { from { transform: translateX(-38.4%) } }
+.w5win-bar { animation: w5win-bar .9s cubic-bezier(.3, .1, .2, 1) 2.65s backwards }
+@keyframes w5win-chip { 0% { opacity: 1; transform: rotate(var(--r)) scale(.4); animation-timing-function: cubic-bezier(.1, .7, .4, 1) } 45% { opacity: 1; transform: translate(var(--dx), var(--dy)) rotate(calc(var(--r) + 200deg)); animation-timing-function: ease-in } 100% { opacity: 0; transform: translate(calc(var(--dx) * 1.3), calc(var(--dy) + 260px)) rotate(calc(var(--r) + 480deg)) } }
+.w5win-chip { position: absolute; border-radius: 4px; opacity: 0; animation: w5win-chip 1.4s linear }
+@media (prefers-reduced-motion: reduce) { .w5win-mine, .w5win-sink, .w5win-foe, .w5win-flat, .w5win-toss, .w5win-spin, .w5win-land, .w5win-word, .w5win-took, .w5win-pop, .w5win-in, .w5win-puff, .w5win-lift, .w5win-bar, .w5win-chip { animation: none } }
+</style>
+</helmet>
+<!-- 釣った数だけ輪がふくらんだ、2つの塔。負けた塔はしぼみ、そのカードが、自分の塔に立つ -->
+<div class="w5" style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #ff9ec9; --reel: 2.65s">
+  <dc-import name="W5-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+  <div aria-hidden="true" style="position: absolute; left: 0; top: 0"><dc-import name="W5-Pic" pic="stage" hint-size="390px,844px"></dc-import></div>
+  <div class="w5win-in" aria-hidden="true" style="position: absolute; left: 0; top: 0; animation-delay: .95s"><dc-import name="W5-Pic" pic="stage-s" hint-size="390px,844px"></dc-import></div>
+  <h1 style="position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%)">勝ち！ Aランクのニジマスハンターのカードを奪った！</h1>
+
+  <div style="position: absolute; left: 0; top: 684px"><dc-import name="W5-Exit" hint-size="390px,160px"></dc-import></div>
+
+  <!-- レート -->
+  <div class="w5win-puff" style="position: absolute; left: 18px; top: 534px; width: 354px; height: 164px; white-space: nowrap"><dc-import name="W5-Pic" pic="plate" hint-size="354px,164px"></dc-import>
+    <div class="w5win-in" style="position: absolute; left: 24px; right: 24px; top: 42px; height: 110px; animation-delay: 2.57s">
+      <span style="position: absolute; left: 0; top: 0; height: 34px; display: flex; align-items: center; gap: 3px; font-size: 16px">格上の<dc-import name="W5-Letter" rank="A" small="{{ true }}" size="{{ 28 }}" hint-size="28px,28px"></dc-import>ランクに勝った！</span>
+      <span style="position: absolute; left: 0; top: 33px; height: 48px; display: flex; align-items: center; gap: 6px; font-size: 15px"><span style="padding-top: 6px">レート</span><span style="padding-top: 4px; font-size: 23px">3,795</span><svg viewBox="0 0 12 16" aria-hidden="true" style="width: 10px; height: 14px"><path d="M2 2 10 8 2 14Z" fill="currentColor" stroke="currentColor" stroke-width="2.500" stroke-linejoin="round"></path></svg><dc-import name="W5-Reel" size="{{ 43 }}" hint-size="114px,52px"></dc-import></span>
+      <span style="position: absolute; left: 0; right: 0; top: 82px; height: 26px; display: flex; align-items: center; justify-content: space-between; font-size: 14px"><span aria-hidden="true" style="position: relative; width: 104px; height: 18px; border-radius: 9px; background: #d9cdee; box-shadow: inset 0 2px 4px rgba(43, 10, 77, .4)"><span style="position: absolute; left: 0; top: 0; width: 45px; height: 18px; border-radius: 9px; overflow: hidden"><span class="w5win-bar" style="position: absolute; left: 0; top: 0; width: 45px; height: 18px; border-radius: 9px; overflow: hidden"><span style="position: absolute; right: -4px; top: -1px"><dc-import name="W5-Pic" pic="bar-b" hint-size="192px,20px"></dc-import></span></span></span></span><span style="display: flex; align-items: baseline">Aランクまで あと<span style="font-size: 23px; margin-left: 5px">1,720</span></span></span>
+    </div>
+    <span class="w5win-pop" style="position: absolute; right: 18px; top: 41px; height: 37px; display: flex; align-items: center; padding: 0 10px; border-radius: 19px; background: linear-gradient(#ffe45c, #ffc400); box-shadow: inset 0 2px 1px #fff6c2, inset 0 -3px 2px #f09a00, 0 3px 7px rgba(60, 10, 60, .38); font-size: 23px; animation-delay: 3.35s">+485</span></div>
+
+  <div class="w5win-lift" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 390px; height: 0">
+    <!-- 相手の塔と、しぼんだ姿 -->
+    <div class="w5win-foe" style="position: absolute; left: 240px; top: 451px; width: 144px; height: 115px"><dc-import name="W5-Pic" pic="foe" hint-size="144px,115px"></dc-import></div>
+    <div class="w5win-flat" style="position: absolute; left: 238px; top: 508px; width: 148px; height: 62px"><dc-import name="W5-Pic" pic="flat" hint-size="148px,62px"></dc-import></div>
+    <!-- 自分の塔 -->
+    <div class="w5win-sink" style="position: absolute; left: 17px; top: 417px; width: 236px; height: 149px"><div class="w5win-mine"><dc-import name="W5-Pic" pic="mine" hint-size="236px,149px"></dc-import></div></div>
+  </div>
+  <div class="w5win-lift" style="position: absolute; left: 0; top: 0; width: 390px; height: 0; pointer-events: none">
+    <!-- 奪ったカード -->
+    <div class="w5win-land" style="position: absolute; left: 36px; top: 157px; width: 190px; height: 280px"><div class="w5win-toss" style="position: absolute; inset: 0"><div class="w5win-spin" style="position: absolute; inset: 0"><dc-import name="W5-Card" rank="A" width="{{ 190 }}" photo="../blob/005040f5.webp" name-text="ニジマスハンター" hint-size="190px,280px"></dc-import><div role="img" aria-label="Aランク" style="position: absolute; left: 141px; top: 159px"><dc-import name="W5-Letter" rank="A" size="{{ 120 }}" hint-size="122px,130px"></dc-import></div></div></div></div>
+    <div aria-hidden="true"><span class="w5win-chip" style="left: 126px; top: 432px; width: 13px; height: 11px; background: #ffd01c; --dx: -124px; --dy: -48px; --r: 274deg; animation-delay: 1.90s"></span><span class="w5win-chip" style="left: 124px; top: 432px; width: 16px; height: 11px; background: #ffffff; --dx: -180px; --dy: -120px; --r: 44deg; animation-delay: 1.92s"></span><span class="w5win-chip" style="left: 123px; top: 432px; width: 19px; height: 11px; background: #6b46ff; --dx: -106px; --dy: -77px; --r: 289deg; animation-delay: 1.91s"></span><span class="w5win-chip" style="left: 126px; top: 430px; width: 13px; height: 15px; background: #3fcff5; --dx: -134px; --dy: -140px; --r: 299deg; animation-delay: 1.92s"></span><span class="w5win-chip" style="left: 125px; top: 431px; width: 15px; height: 13px; background: #ff2f86; --dx: -62px; --dy: -122px; --r: 214deg; animation-delay: 1.91s"></span><span class="w5win-chip" style="left: 125px; top: 432px; width: 15px; height: 11px; background: #ffd01c; --dx: -81px; --dy: -145px; --r: 297deg; animation-delay: 1.93s"></span><span class="w5win-chip" style="left: 125px; top: 430px; width: 14px; height: 15px; background: #ffffff; --dx: -52px; --dy: -136px; --r: 30deg; animation-delay: 1.93s"></span><span class="w5win-chip" style="left: 123px; top: 431px; width: 18px; height: 14px; background: #6b46ff; --dx: -36px; --dy: -196px; --r: 299deg; animation-delay: 1.95s"></span><span class="w5win-chip" style="left: 125px; top: 430px; width: 15px; height: 16px; background: #3fcff5; --dx: -14px; --dy: -166px; --r: 124deg; animation-delay: 1.90s"></span><span class="w5win-chip" style="left: 123px; top: 430px; width: 18px; height: 16px; background: #ff2f86; --dx: 5px; --dy: -196px; --r: 229deg; animation-delay: 1.91s"></span><span class="w5win-chip" style="left: 123px; top: 432px; width: 19px; height: 12px; background: #ffd01c; --dx: 40px; --dy: -144px; --r: 175deg; animation-delay: 1.91s"></span><span class="w5win-chip" style="left: 125px; top: 429px; width: 14px; height: 17px; background: #ffffff; --dx: 42px; --dy: -133px; --r: 285deg; animation-delay: 1.93s"></span><span class="w5win-chip" style="left: 123px; top: 430px; width: 18px; height: 15px; background: #6b46ff; --dx: 81px; --dy: -146px; --r: 254deg; animation-delay: 1.93s"></span><span class="w5win-chip" style="left: 124px; top: 431px; width: 17px; height: 14px; background: #3fcff5; --dx: 119px; --dy: -191px; --r: 356deg; animation-delay: 1.93s"></span><span class="w5win-chip" style="left: 122px; top: 431px; width: 20px; height: 13px; background: #ff2f86; --dx: 119px; --dy: -169px; --r: 197deg; animation-delay: 1.94s"></span><span class="w5win-chip" style="left: 123px; top: 432px; width: 18px; height: 12px; background: #ffd01c; --dx: 164px; --dy: -154px; --r: 312deg; animation-delay: 1.91s"></span><span class="w5win-chip" style="left: 125px; top: 430px; width: 15px; height: 16px; background: #ffffff; --dx: 160px; --dy: -126px; --r: 126deg; animation-delay: 1.92s"></span><span class="w5win-chip" style="left: 125px; top: 431px; width: 15px; height: 14px; background: #6b46ff; --dx: 159px; --dy: -51px; --r: 205deg; animation-delay: 1.93s"></span></div>
+    <div class="w5win-pop" style="position: absolute; left: 254px; top: 455px; width: 120px; display: flex; justify-content: center; animation-delay: .62s"><span class="w5win-tag" style="height: 40px; display: flex; align-items: baseline; gap: 4px; padding: 0 13px; border-radius: 20px; background: #ffffff; box-shadow: 0 3px 8px rgba(20, 4, 40, .35); font-size: 15px; line-height: 40px; white-space: nowrap">相手<span style="font-size: 25px">5</span>匹</span></div>
+    <div class="w5win-pop" style="position: absolute; left: 55px; top: 503px; width: 160px; display: flex; justify-content: center; animation-delay: .86s"><span style="height: 46px; display: flex; align-items: baseline; gap: 5px; padding: 0 17px; border-radius: 23px; background: #ffffff; box-shadow: 0 3px 8px rgba(20, 4, 40, .4); font-size: 17px; line-height: 46px; white-space: nowrap">自分<span style="font-size: 33px">7</span>匹</span></div>
+    <div class="w5win-took" style="position: absolute; left: 4px; top: 405px"><dc-import name="W5-Pic" pic="took" hint-size="230px,90px"></dc-import></div>
+  </div>
+
+  <div class="w5win-word" aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 40px; display: flex; justify-content: center"><dc-import name="W5-Pic" pic="win" hint-size="250px,130px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {}
+</script>
+</body>
+</html>

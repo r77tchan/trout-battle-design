@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>勝ち（X2）</title>
+<script src="./parts-X2.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0 }
+/* 3.6秒ほどで、1回だけ。要素には終わりの形を書いて、動きの側に始まりの形を書く。
+   はじめ：相手の4色の帯が、大きな A の字になっている。左の端は、自分の帯の下に入っている
+   .3 勝ち！（自分の帯の上に、ドンと立つ。A がゆれて、横の棒が外れて落ちる） → .72 匹数 → 1.0 A の字がほどけて、帯が左へ引っぱられる。帯の端に、相手のカードがついてくる
+   → 1.62 カードが、字のてっぺんをこえて、跳ね上がる → 2.0 目の前に着地（輪がひびく） → 2.12 奪った！ → 2.4 レート（2.6 から数字が回り、左の溝の桃色が伸びる） → 3.25 +485
+   ほどける帯（.x2win-cut）と、カード（.x2win-fly）は、同じ道を、同じ速さで動く。道は canvas/gen/w/x2/scenes.py の foe（道の長さ 775、てっぺんまで 461.5。make.py win が書き出す） */
+@keyframes x2win-slam { 0% { opacity: 0; transform: translateY(-46px) scale(1.7) } 45% { opacity: 1; transform: translateY(6px) scale(1.06, .86) } 70% { transform: translateY(-7px) scale(.98, 1.05) } 100% { opacity: 1; transform: none } }
+.x2win-kachi { transform-origin: 50% 88%; animation: x2win-slam .44s cubic-bezier(.4, 0, .5, 1) .3s both }
+.x2win-ubatta { animation: x2win-slam .4s cubic-bezier(.4, 0, .5, 1) 2.12s both }
+@keyframes x2win-jolt { 0%, 100% { transform: none } 16% { transform: translate(0, 9px) } 36% { transform: translate(-4px, -5px) } 58% { transform: translate(3px, 3px) } 80% { transform: translate(-1px, -1px) } }
+.x2win-jolt { animation: x2win-jolt .42s linear .48s }
+@keyframes x2win-fall { 0% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.2, .5, .5, 1) } 18% { transform: translate(2px, -14px) rotate(-7deg); animation-timing-function: cubic-bezier(.5, 0, .9, .6) } 84% { opacity: 1 } 100% { opacity: 0; transform: translate(26px, 330px) rotate(64deg) } }
+.x2win-beam { opacity: 0; animation: x2win-fall .8s linear .5s backwards }
+@keyframes x2win-cut { 0% { stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .8, .82) } 62% { stroke-dashoffset: -461.5px; animation-timing-function: cubic-bezier(.2, .2, .6, 1) } 86%, 100% { stroke-dashoffset: -776px } }
+.x2win-cut { stroke-dasharray: 776px 900px; stroke-dashoffset: -776px; animation: x2win-cut 1s linear 1s both }
+@keyframes x2win-fly { 0% { offset-distance: 0%; animation-timing-function: cubic-bezier(.5, 0, .8, .82) } 62% { offset-distance: 70.6%; animation-timing-function: cubic-bezier(.15, .6, .5, 1) } 84% { offset-distance: 91.5%; animation-timing-function: cubic-bezier(.5, 0, .9, .6) } 100% { offset-distance: 100% } }
+.x2win-fly { offset-path: path('M560 476.7L345.4 476.7A45.3 45.3 0 0 1 300.9 440L276.6 314.8A41.3 41.3 0 0 0 236.1 281.3C200 281 194 172 236 172L236 228'); offset-distance: 100%; offset-anchor: 50% 0%; offset-rotate: 0deg; animation: x2win-fly 1s linear 1s both }
+@keyframes x2win-swing { 0% { transform: rotate(16deg) scale(.72) } 30% { transform: rotate(24deg) scale(.72) } 62% { transform: rotate(-12deg) scale(.8) } 86% { transform: rotate(4deg) scale(1.05) } 100% { transform: none } }
+.x2win-swing { transform-origin: 50% 0; transform-style: preserve-3d; animation: x2win-swing 1s linear 1s both }
+@keyframes x2win-turn { 0%, 50% { transform: rotateY(180deg); animation-timing-function: cubic-bezier(.4, 0, .5, 1) } 92%, 100% { transform: rotateY(0) } }
+.x2win-turn { transform-style: preserve-3d; animation: x2win-turn 1s linear 1s both }
+@keyframes x2win-land { 0%, 100% { transform: none } 28% { transform: scale(1.05, .94) } 62% { transform: scale(.985, 1.02) } }
+.x2win-land { transform-origin: 50% 100%; transform-style: preserve-3d; animation: x2win-land .32s ease-out 1.98s }
+.x2win-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden }
+@keyframes x2win-ring { from { opacity: 1; transform: scale(.92) } to { opacity: 0; transform: scale(1.62, 1.5) } }
+.x2win-ring { position: absolute; left: 138px; top: 230px; width: 196px; height: 278px; box-sizing: border-box; border: 11px solid #ffffff; border-radius: 30px; opacity: 0; animation: x2win-ring .62s cubic-bezier(.1, .6, .4, 1) }
+@keyframes x2win-bar { 0% { opacity: 1; transform: rotate(var(--a)) scaleX(.3); animation-timing-function: cubic-bezier(.1, .7, .3, 1) } 62% { opacity: 1; transform: translate(var(--dx), var(--dy)) rotate(var(--a)) } 100% { opacity: 0; transform: translate(calc(var(--dx) * 1.14), calc(var(--dy) * 1.14 + 22px)) rotate(var(--a)) scaleX(.5) } }
+.x2win-bar { position: absolute; left: 222px; top: 362px; height: 11px; border-radius: 6px; box-shadow: 0 0 0 2px #03211f; opacity: 0; animation: x2win-bar .85s linear }
+@keyframes x2win-pop { 0% { opacity: 0; transform: scale(.4) } 60% { opacity: 1; transform: scale(1.09) } 100% { opacity: 1; transform: none } }
+.x2win-pop { animation: x2win-pop .32s ease-out both }
+@keyframes x2win-lift { from { opacity: 0; transform: translateY(70px) } to { opacity: 1; transform: none } }
+.x2win-panel { animation: x2win-lift .4s cubic-bezier(.2, .9, .3, 1.1) 2.4s both }
+@keyframes x2win-tip { from { transform: translateY(84px) } to { transform: none } }
+.x2win-tip { animation: x2win-tip .8s cubic-bezier(.3, .1, .2, 1) var(--reel) both }
+@media (prefers-reduced-motion: reduce) { .x2win-kachi, .x2win-ubatta, .x2win-jolt, .x2win-beam, .x2win-cut, .x2win-fly, .x2win-swing, .x2win-turn, .x2win-land, .x2win-ring, .x2win-bar, .x2win-pop, .x2win-panel, .x2win-tip { animation: none } }
+</style>
+</helmet>
+<!-- 左の帯と溝は、ホームと同じ場所。相手の A の字がほどけて、帯の端のカードが釣れてくる -->
+<div class="x2" style="position: relative; width: 390px; height: 844px; overflow: hidden; --reel: 2.6s">
+  <dc-import name="X2-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+  <img src="{{ pic.sky }}" alt="" draggable="false" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px">
+  <!-- 次の色（26.5% から 43% へ） -->
+  <div aria-hidden="true" style="position: absolute; left: 1px; top: 240px; width: 22px; height: 604px; overflow: hidden; pointer-events: none"><img src="{{ pic.tip }}" alt="" draggable="false" class="x2win-tip" style="position: absolute; left: 0; top: 136px; width: 22px; height: 560px"></div>
+
+  <!-- 相手の字。横の棒と、ほどける帯 -->
+  <div aria-hidden="true" class="x2win-jolt" style="position: absolute; inset: 0; pointer-events: none"><img src="{{ pic.beam }}" alt="" draggable="false" class="x2win-beam" style="position: absolute; left: 161px; top: 396px; width: 150px; height: 70px">
+    <svg viewBox="84 238 306 306" style="position: absolute; left: 84px; top: 238px; width: 306px; height: 306px; overflow: hidden"><defs><mask id="x2win-mask" maskUnits="userSpaceOnUse" x="84" y="238" width="306" height="306"><path class="x2win-cut" d="M560 476.7L345.4 476.7A45.3 45.3 0 0 1 300.9 440L276.6 314.8A41.3 41.3 0 0 0 195.4 314.8L171.1 440A45.3 45.3 0 0 1 126.6 476.7L60 476.7" transform="translate(0 6)" fill="none" stroke="#ffffff" stroke-width="98"></path></mask></defs><image href="{{ pic.foe }}" x="84" y="238" width="306" height="306" mask="url(#x2win-mask)"></image></svg></div>
+
+  <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none"><span class="x2win-ring" style="animation-delay: 1.97s"></span><span class="x2win-ring" style="animation-delay: 2.09s"></span><span class="x2win-bar" style="width: 34px; background: #ffd200; --dx: 171px; --dy: -28px; --a: -2deg; animation-delay: 1.96s"></span><span class="x2win-bar" style="width: 34px; background: #ff8800; --dx: 152px; --dy: 57px; --a: 24deg; animation-delay: 1.96s"></span><span class="x2win-bar" style="width: 28px; background: #f5303a; --dx: 125px; --dy: 97px; --a: 40deg; animation-delay: 1.98s"></span><span class="x2win-bar" style="width: 22px; background: #ee2f9c; --dx: 108px; --dy: 160px; --a: 56deg; animation-delay: 2.00s"></span><span class="x2win-bar" style="width: 34px; background: #6a3cf2; --dx: 46px; --dy: 167px; --a: 75deg; animation-delay: 1.99s"></span><span class="x2win-bar" style="width: 22px; background: #ffd200; --dx: -13px; --dy: 198px; --a: 94deg; animation-delay: 2.01s"></span><span class="x2win-bar" style="width: 28px; background: #ff8800; --dx: -86px; --dy: 197px; --a: 114deg; animation-delay: 1.98s"></span><span class="x2win-bar" style="width: 34px; background: #f5303a; --dx: -152px; --dy: 118px; --a: 141deg; animation-delay: 2.00s"></span><span class="x2win-bar" style="width: 34px; background: #ee2f9c; --dx: -180px; --dy: 70px; --a: 156deg; animation-delay: 1.97s"></span><span class="x2win-bar" style="width: 34px; background: #6a3cf2; --dx: -204px; --dy: 2px; --a: 174deg; animation-delay: 1.96s"></span><span class="x2win-bar" style="width: 28px; background: #ffd200; --dx: -196px; --dy: -82px; --a: 196deg; animation-delay: 2.00s"></span><span class="x2win-bar" style="width: 28px; background: #ff8800; --dx: -169px; --dy: -174px; --a: 220deg; animation-delay: 1.97s"></span><span class="x2win-bar" style="width: 22px; background: #f5303a; --dx: -89px; --dy: -224px; --a: 244deg; animation-delay: 1.96s"></span><span class="x2win-bar" style="width: 28px; background: #ee2f9c; --dx: -43px; --dy: -227px; --a: 257deg; animation-delay: 2.00s"></span><span class="x2win-bar" style="width: 22px; background: #6a3cf2; --dx: 27px; --dy: -264px; --a: 277deg; animation-delay: 1.99s"></span><span class="x2win-bar" style="width: 28px; background: #ffd200; --dx: 78px; --dy: -202px; --a: 295deg; animation-delay: 1.98s"></span><span class="x2win-bar" style="width: 34px; background: #ff8800; --dx: 139px; --dy: -122px; --a: 326deg; animation-delay: 1.99s"></span><span class="x2win-bar" style="width: 34px; background: #f5303a; --dx: 175px; --dy: -71px; --a: 345deg; animation-delay: 1.98s"></span></div>
+
+  <div class="x2win-kachi" role="img" aria-label="勝ち！" style="position: absolute; left: 106px; top: 38px; width: 249px; height: 138px"><img src="{{ pic.kachi }}" alt="" draggable="false" style="display: block; width: 249px; height: 138px"></div>
+  <!-- 匹数。帯の上に乗せる -->
+  <div style="position: absolute; left: 98px; top: 171px; display: flex; gap: 10px; font-size: 17px; line-height: 38px; white-space: nowrap"><span class="x2win-pop" style="box-sizing: border-box; width: 134px; height: 40px; border-radius: 14px; background: #03211f; color: #ffffff; display: flex; align-items: baseline; justify-content: center; gap: 5px; animation-delay: .72s">自分<span class="x2num" style="font-size: 31px">7</span>匹</span><span class="x2win-pop" style="box-sizing: border-box; width: 134px; height: 40px; border-radius: 14px; border: 2.400px solid #03211f; background: #ffffff; line-height: 34px; display: flex; align-items: baseline; justify-content: center; gap: 5px; animation-delay: .8s">相手<span class="x2num" style="font-size: 31px">5</span>匹</span></div>
+
+  <!-- 奪ったカード -->
+  <div class="x2win-fly" style="position: absolute; left: 0; top: 0; width: 196px; height: 280px; perspective: 1300px"><div class="x2win-swing" style="position: absolute; inset: 0"><div class="x2win-land" style="position: absolute; inset: 0"><div class="x2win-turn" style="position: absolute; inset: 0">
+    <div class="x2win-face" style="transform: translateZ(1px)"><dc-import name="X2-Card" rank="A" width="{{ 196 }}" photo="../blob/005040f5.webp" name-text="ニジマスハンター" hint-size="196px,280px"></dc-import></div>
+    <div class="x2win-face" aria-hidden="true" style="transform: rotateY(180deg) translateZ(1px)"><dc-import name="X2-Card" rank="A" width="{{ 196 }}" back="{{ true }}" hint-size="196px,280px"></dc-import><span style="position: absolute; left: 17px; top: 17px; width: 162px; height: 246px; border-radius: 5px; background: radial-gradient(closest-side, #ffffff, #b4ece5)"></span><span style="position: absolute; left: 34px; top: 68px"><dc-import name="X2-Mark" rank="A" height="{{ 144 }}" hint-size="128px,144px"></dc-import></span></div>
+  </div></div></div></div>
+  <div class="x2win-ubatta" role="img" aria-label="奪った！" style="position: absolute; left: 120px; top: 490px; width: 231px; height: 96px"><img src="{{ pic.ubatta }}" alt="" draggable="false" style="display: block; width: 231px; height: 96px"></div>
+
+  <!-- レート -->
+  <div class="x2paper x2win-panel" style="position: absolute; left: 12px; top: 590px; width: 366px; height: 140px; white-space: nowrap">
+    <span style="position: absolute; left: 0; right: 0; top: 5px; height: 36px; display: flex; align-items: center; justify-content: center; font-size: 18px">格上の<span style="margin: 0 3px 0 6px"><dc-import name="X2-Mark" rank="A" height="{{ 36 }}" hint-size="32px,36px"></dc-import></span>ランクに勝った！</span>
+    <span style="position: absolute; left: 14px; top: 43px; height: 48px; display: flex; align-items: baseline; gap: 6px; font-size: 15px; line-height: 48px">レート<span class="x2num" style="font-size: 21px">3,795</span><svg viewBox="0 0 12 16" aria-hidden="true" style="width: 11px; height: 15px"><path d="M2 2 10 8 2 14Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path></svg><dc-import name="X2-Reel" size="{{ 42 }}" hint-size="112px,42px"></dc-import></span>
+    <span class="x2num x2win-pop" style="position: absolute; right: 12px; top: 47px; height: 40px; box-sizing: border-box; padding: 0 12px; border: 2.400px solid #03211f; border-radius: 14px; background: #ffd200; font-size: 27px; line-height: 35px; animation-delay: 3.25s">+485</span>
+    <span style="position: absolute; left: 14px; right: 14px; top: 95px; height: 32px; display: flex; align-items: center; justify-content: space-between; font-size: 15px"><dc-import name="X2-Gauge" rank="B" width="{{ 146 }}" height="{{ 29 }}" was="{{ 26.5 }}" hint-size="146px,29px"></dc-import><span>Aランクまで あと<span class="x2num" style="font-size: 23px; margin-left: 5px">1,720</span></span></span></div>
+  <div style="position: absolute; left: 12px; top: 744px"><dc-import name="X2-Exit" hint-size="366px,64px"></dc-import></div>
+  <h1 style="position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%)">勝ち！ Aランクのニジマスハンターのカードを奪った！</h1>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const PIC = { 'x2-win': '../blob/791aeb6b.webp', 'x2-win-tip': '../blob/d58d2b74.webp', 'x2-win-foe': '../blob/43b13392.webp', 'x2-win-bar': '../blob/b6c015e3.webp', 'x2-word-kachi': '../blob/4e850e0f.webp', 'x2-word-ubatta': '../blob/ccff1c31.webp' };
+class Component extends DCLogic { renderVals() { return { pic: { sky: PIC['x2-win'], tip: PIC['x2-win-tip'], foe: PIC['x2-win-foe'], beam: PIC['x2-win-bar'], kachi: PIC['x2-word-kachi'], ubatta: PIC['x2-word-ubatta'] } }; } }
+</script>
+</body>
+</html>

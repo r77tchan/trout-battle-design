@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ホーム（X2）</title>
+<script src="./parts-X2.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0 }
+</style>
+</helmet>
+<div class="x2" style="position: relative; width: 390px; height: 844px; overflow: hidden">
+  <dc-import name="X2-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+  <div style="position: absolute; left: 0; top: 0"><dc-import name="X2-Stage" rank="{{ rank }}" hint-size="390px,844px"></dc-import></div>
+
+  <!-- レート、順位、ランク（ランクの字は X2-Stage の絵） -->
+  <div style="position: absolute; left: 17px; top: 48px; font-size: 18px; line-height: 20px">レート</div>
+  <div class="x2num" style="position: absolute; left: 14px; top: 67px; font-size: {{ d.fit }}px; line-height: 62px; letter-spacing: -.02em">{{ d.rate }}</div>
+  <div style="position: absolute; left: 208px; top: 48px; font-size: 18px; line-height: 20px">ランク</div>
+  <a href="X2-3-Ranking.dc.html" draggable="false" class="x2hit x2pad" aria-label="{{ d.say }}" style="position: absolute; left: 13px; top: 139px; width: 174px; height: 47px; display: flex; align-items: center; justify-content: center; font-size: 17px; white-space: nowrap"><span aria-hidden="true" style="position: absolute; inset: -5px -8px -10px"></span>ランキング<span class="x2num" style="font-size: 28px; margin: 0 2px 0 8px">{{ d.place }}</span>位<svg viewBox="0 0 12 20" aria-hidden="true" class="x2line" style="width: 9px; height: 15px; margin-left: 7px; stroke-width: 3.800"><path d="M2 2 10 10 2 18"></path></svg></a>
+  <a href="X2-5-Ranks.dc.html" draggable="false" class="x2hit x2lit" aria-label="{{ d.rankSay }}" style="position: absolute; left: 200px; top: 69px; width: 184px; height: 208px"></a>
+
+  <!-- 自分のカード -->
+  <div style="position: absolute; left: 93px; top: 285px"><dc-import name="V-Flip" width="{{ 286 }}" height="{{ 408 }}" flipped="{{ flipped }}" hint-size="286px,408px"><div style="position: relative"><dc-import name="X2-Card" rank="{{ rank }}" hint-size="286px,408px"></dc-import><button type="button" data-flip="" class="x2hit x2pad" style="--lip: 4px; position: absolute; right: 31px; top: 288px; height: 42px; display: flex; align-items: center; gap: 5px; padding: 0 13px 0 11px; border-radius: 15px; font-size: 17px"><svg viewBox="0 0 24 24" aria-hidden="true" class="x2line" style="width: 19px; height: 19px"><path d="M4 11A8 8 0 0 1 18.500 7M20 13A8 8 0 0 1 5.500 17M19 2.800V7.200H14.600M5 21.200V16.800H9.400"></path></svg>裏返す</button></div><dc-import name="X2-Back" rank="{{ rank }}" hint-size="286px,408px"></dc-import></dc-import></div>
+
+  <!-- 奪ったカードと、お題。帯に通した板 -->
+  <button type="button" class="x2hit x2pad" aria-label="{{ d.cardsSay }}" style="position: absolute; left: 20px; top: 358px; width: 68px; height: 104px"><sc-for list="{{ taken }}" as="t" hint-placeholder-count="3"><span style="position: absolute; left: {{ t.x }}px; top: {{ t.y }}px; transform: rotate({{ t.lean }}deg)"><dc-import name="X2-Card" mini="{{ true }}" rank="{{ t.rank }}" photo="{{ t.photo }}" width="{{ 36 }}" hint-size="36px,46px"></dc-import></span></sc-for><span style="position: absolute; left: 0; right: 0; top: 44px; text-align: center; font-size: 18px; line-height: 22px">カード</span><span style="position: absolute; left: 0; right: 0; top: 65px; text-align: center; font-size: 16px; line-height: 30px"><span class="x2num" style="font-size: 28px; margin-right: 1px">{{ d.cards }}</span>枚</span></button>
+  <button type="button" class="x2hit x2pad" aria-label="{{ d.pointsSay }}" style="position: absolute; left: 20px; top: 528px; width: 68px; height: 114px"><span style="position: absolute; left: 8.600px; top: -15px"><dc-import name="X2-Wheel" size="{{ 46 }}" hint-size="46px,50px"></dc-import></span><span style="position: absolute; left: 0; right: 0; top: 37px; text-align: center; font-size: 18px; line-height: 22px">お題</span><span class="x2num" style="position: absolute; left: 0; right: 0; top: 58px; text-align: center; font-size: 28px; line-height: 28px">{{ d.points }}</span><span style="position: absolute; left: 0; right: 0; top: 85px; text-align: center; font-size: 14px; line-height: 16px">ポイント</span></button>
+
+  <div style="position: absolute; left: 14px; bottom: 35px"><dc-import name="X2-Go" rank="{{ rank }}" hint-size="362px,90px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"rank":{"editor":"enum","options":["S","A","B","C","D"],"default":"B"},"flipped":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+// 見本の人の、レート、順位、奪ったカードの枚数、お題のポイント（戦績は X2-Back、写真と名前は X2-Card）
+const DATA = { S: ['12,840', 1, 48, 350], A: ['6,630', 5, 21, 120], B: ['4,280', 12, 3, 86], C: ['1,640', 31, 2, 40], D: ['120', 58, 1, 10] };
+// 奪ったカード（新しい順）：ランクと写真
+const PIC = { 'x2-thumb-hunter': '../blob/356a3a0f.webp', 'x2-thumb-cat': '../blob/a05fc7e0.webp', 'x2-thumb-brown': '../blob/ab74e768.webp', 'x2-thumb-sunday': '../blob/22b0f15e.webp', 'x2-thumb-ren': '../blob/cab9df0a.webp', 'x2-thumb-nushi': '../blob/19a63acf.webp' };
+const P = { hunter: 'A', cat: 'S', brown: 'A', sunday: 'C', ren: 'D', nushi: 'B' };
+const TAKEN = { S: ['cat', 'brown', 'hunter'], A: ['brown', 'nushi', 'sunday'], B: ['hunter', 'sunday', 'ren'], C: ['ren', 'nushi'], D: ['nushi'] };
+const SPOT = { 1: [[14, -10, -4]], 2: [[23, -9, 8], [4, -9, -8]], 3: [[31, -7, 11], [14, -14, 0], [-4, -7, -11]] };   // 枚数ごとの場所（左、上、傾き）
+class Component extends DCLogic {
+  renderVals() {
+    const rank = this.props.rank ?? 'B', [rate, place, cards, points] = DATA[rank], own = TAKEN[rank];
+    return { rank, flipped: !!this.props.flipped, taken: own.map((k, i) => ({ rank: P[k], photo: PIC['x2-thumb-' + k], x: SPOT[own.length][i][0], y: SPOT[own.length][i][1], lean: SPOT[own.length][i][2] })).reverse(),
+      d: { rate, place, cards, points, fit: rate.length > 5 ? 56 : 60, say: `レート ${rate}、順位 ${place}位。ランキングへ`, rankSay: `${rank}ランク。ランクの画面へ`, cardsSay: `カード ${cards}枚`, pointsSay: `お題 ${points}ポイント` } };
+  }
+}
+</script>
+</body>
+</html>

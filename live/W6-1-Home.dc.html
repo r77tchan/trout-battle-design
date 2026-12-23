@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ホーム（W6 UNO風）</title>
+<script src="./parts-W6.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0 }
+@keyframes w6home-shine { 0%, 64% { transform: translateX(-190px) skewX(-20deg) } 86%, 100% { transform: translateX(440px) skewX(-20deg) } }
+.w6home-shine { transform: translateX(-190px) skewX(-20deg); animation: w6home-shine 6s ease-in-out infinite }
+@media (prefers-reduced-motion: reduce) { .w6home-shine { animation: none } }
+</style>
+</helmet>
+<div class="w6" style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #ffffff">
+  <dc-import name="W6-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+  <div style="position: absolute; left: 0; top: 0"><dc-import name="W6-Ground" rank="{{ rank }}" hint-size="390px,844px"></dc-import></div>
+
+  <!-- レートと、順位 -->
+  <div style="position: absolute; left: 20px; top: 50px; font-size: 18px; line-height: 20px">レート</div>
+  <div role="img" aria-label="{{ d.rateSay }}" style="position: absolute; left: 20px; top: 71px"><dc-import name="W6-Print" say="{{ d.rate }}" fill="{{ d.print }}" size="{{ d.fit }}" line="{{ .11 }}" deep="{{ .12 }}" hint-size="10px,70px"></dc-import></div>
+  <a href="W6-3-Ranking.dc.html" draggable="false" class="w6hit" aria-label="{{ d.placeSay }}" style="position: absolute; left: 262px; top: 62px; width: 118px; height: 74px"><span class="w6tag" style="right: 2px; top: 2px; padding: 0 11px; height: 66px; flex-direction: column"><span style="font-size: 18px; line-height: 20px">ランキング</span><span style="display: flex; align-items: baseline; gap: 2px; font-size: 18px; line-height: 32px"><span class="w6num" style="font-size: 32px">{{ d.place }}</span>位</span></span></a>
+
+  <!-- 奪ったカード。自分のカードの後ろに、手札のように開く -->
+  <button type="button" class="w6hit" aria-label="{{ d.cardsSay }}" style="position: absolute; left: 0; top: 160px; width: 160px; height: 420px">
+    <span style="position: absolute; left: 0; top: 0"><dc-import name="W6-Hand" rank="{{ rank }}" width="{{ 240 }}" x="{{ 360 }}" y="{{ 426 }}" hint-size="0px,0px"></dc-import></span>
+    <span class="w6tag" style="left: 14px; top: -4px; padding: 0 12px; height: 66px; flex-direction: column"><span style="font-size: 18px; line-height: 20px">カード</span><span style="display: flex; align-items: baseline; gap: 2px; font-size: 18px; line-height: 32px"><span class="w6num" style="font-size: 32px">{{ d.cards }}</span>枚</span></span></button>
+
+  <!-- 自分のカード -->
+  <div style="position: absolute; left: 120px; top: 208px; transform: rotate(3deg); transform-origin: 100% 100%"><dc-import name="V-Flip" width="{{ 240 }}" height="{{ 378 }}" flipped="{{ flipped }}" hint-size="240px,378px"><div style="position: relative"><dc-import name="W6-Card" rank="{{ rank }}" width="{{ 240 }}" hint-size="240px,378px"></dc-import><button type="button" data-flip="" class="w6hit" style="position: absolute; right: 20px; top: 270px; width: 112px; height: 50px"><span class="w6tag" style="left: 4px; top: 2px; width: 106px; height: 42px; gap: 5px; border-radius: 12px; font-size: 17px"><svg viewBox="0 0 24 24" aria-hidden="true" class="w6line" style="width: 20px; height: 20px"><path d="M4 11A8 8 0 0 1 18.500 7M20 13A8 8 0 0 1 5.500 17M19 2.800V7.200H14.600M5 21.200V16.800H9.400"></path></svg>裏返す</span></button></div><dc-import name="W6-Back" rank="{{ rank }}" width="{{ 240 }}" hint-size="240px,378px"></dc-import></dc-import></div>
+
+  <!-- お題 -->
+  <button type="button" class="w6hit" aria-label="{{ d.pointsSay }}" style="position: absolute; left: 8px; top: 560px; width: 252px; height: 106px; pointer-events: none"><span style="position: absolute; left: 70px; right: 0; top: 34px; bottom: 6px; pointer-events: auto"></span><span class="w6tag" style="pointer-events: auto; left: 74px; top: 42px; height: 50px; padding: 0 14px 0 32px; gap: 4px; font-size: 18px">お題<span class="w6num" style="font-size: 26px">{{ d.points }}</span><span style="font-size: 15px">ポイント</span></span><span style="position: absolute; left: 0; top: 0; pointer-events: auto"><dc-import name="W6-Wheel" size="{{ 98 }}" hint-size="98px,104px"></dc-import></span></button>
+
+  <!-- 対戦する。いま出す、赤い札 -->
+  <button type="button" class="w6hit" aria-label="対戦する" style="position: absolute; left: 7px; top: 672px; width: 376px; height: 242px; transform: rotate(-3deg)"><dc-import name="W6-Slab" kind="go" hint-size="376px,242px"></dc-import><span aria-hidden="true" style="position: absolute; left: 11px; top: 11px; width: 354px; height: 215px; border-radius: 21px; overflow: hidden"><span class="w6home-shine" style="position: absolute; left: 0; top: 0; width: 90px; height: 215px; background: linear-gradient(90deg, transparent, rgba(255,255,255,.38) 45%, rgba(255,255,255,.38) 55%, transparent)"></span></span><span style="position: absolute; left: 194px; top: 30px"><dc-import name="W6-Print" say="対戦する" kana="{{ true }}" center="{{ true }}" size="{{ 79 }}" deep="{{ .1 }}" hint-size="10px,72px"></dc-import></span></button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"rank":{"editor":"enum","options":["S","A","B","C","D"],"default":"B"},"flipped":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+// 見本の人の、レート、順位、奪ったカードの枚数、お題のポイント（奪ったカードは W6-Hand、戦績は W6-Back、写真と名前は W6-Card）
+const DATA = { S: ['12,840', 1, 48, 350], A: ['6,630', 5, 21, 120], B: ['4,280', 12, 3, 86], C: ['1,640', 31, 2, 40], D: ['120', 58, 1, 10] };
+class Component extends DCLogic {
+  renderVals() {
+    const rank = this.props.rank ?? 'B', [rate, place, cards, points] = DATA[rank];
+    return { rank, flipped: !!this.props.flipped, d: { print: 'SA'.includes(rank) ? 'white' : rank, rate, place, cards, points, fit: rate.length > 5 ? 59 : 68, rateSay: `レート ${rate}`, placeSay: `ランキング ${place}位`, cardsSay: `カード ${cards}枚`, pointsSay: `お題 ${points}ポイント` } };
+  }
+}
+</script>
+</body>
+</html>

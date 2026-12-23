@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>勝ち（W6 UNO風）</title>
+<script src="./parts-W6.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0 }
+/* 3.5秒ほどで、1回だけ。要素には終わりの形を書いて、動きの側に始まりの形を書く。
+   はじめ：真ん中に相手のカード、下に自分の手札（閉じている）
+   .1 相手が 5 を出す → .36 自分が 7 を叩きつける（5 が弾かれる） → .66 勝ち！と、4色の風車 → 1.05 手札が上がって、ぱっと開く。相手のカードは宙で1回転
+   → 1.72 落ちてきたカードを、手札がつかむ（紙ふぶき、ゆれ） → 1.95 奪った！ → 2.3 レート（2.5 から数字が回る） → 3.1 +485 */
+@keyframes w6win-party { from { opacity: 0; transform: scale(.12) rotate(-70deg) } 40% { opacity: 1 } }
+.w6win-party { animation: w6win-party .55s cubic-bezier(.15, .8, .3, 1) .64s backwards }
+@keyframes w6win-hand { from { transform: translateY(262px) } }
+.w6win-hand { animation: w6win-hand .34s cubic-bezier(.2, 1.1, .4, 1) 1.05s backwards }
+@keyframes w6win-side { 0% { transform: rotate(var(--shut)); animation-timing-function: cubic-bezier(.2, .8, .3, 1) } 36% { transform: rotate(var(--wide)) } 64% { transform: rotate(var(--wide)); animation-timing-function: cubic-bezier(.7, 0, .9, .6) } 74% { transform: rotate(var(--grip)); animation-timing-function: ease-out } }
+.w6win-side { animation: w6win-side 1s linear 1.05s backwards }
+@keyframes w6win-card { 0% { transform: translate(-8px, 46px) rotate(-6deg) scale(.84); animation-timing-function: cubic-bezier(.2, .7, .4, 1) } 38% { transform: translate(0, -92px) rotate(5deg) scale(1.06); animation-timing-function: cubic-bezier(.6, 0, .9, .6) } 73% { transform: translateY(20px) rotate(2deg) scale(1.02, .97); animation-timing-function: ease-out } 86% { transform: translateY(-8px) rotate(2deg) scale(.99, 1.015) } 100% { transform: rotate(2deg) } }
+.w6win-card { transform: rotate(2deg); transform-style: preserve-3d; animation: w6win-card .9s linear 1.07s backwards }
+@keyframes w6win-spin { from { transform: rotateY(-360deg) } }
+.w6win-spin { transform-style: preserve-3d; animation: w6win-spin .62s cubic-bezier(.35, .1, .5, 1) 1.09s backwards }
+.w6win-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden }
+@keyframes w6win-five { 0% { opacity: 0; transform: translate(40px, -60px) rotate(30deg) scale(1.3) } 26% { opacity: 1; transform: translate(-52px, 6px) rotate(-3deg) scale(1.12) } 58% { transform: translate(-52px, 6px) rotate(-3deg) scale(1.12); animation-timing-function: cubic-bezier(.1, .7, .3, 1) } 78% { transform: translate(8px, -7px) rotate(20deg) } 100% { opacity: 1; transform: rotate(11deg) } }
+.w6win-five { animation: w6win-five .72s ease-out .08s backwards }
+@keyframes w6win-seven { 0% { opacity: 0; transform: translate(120px, 420px) rotate(-60deg) scale(.7); animation-timing-function: cubic-bezier(.3, 0, .8, .8) } 20% { opacity: 1 } 38% { transform: translate(62px, 8px) rotate(3deg) scale(1.42); animation-timing-function: cubic-bezier(.5, 0, .8, .5) } 52% { transform: translate(40px, 8px) rotate(-3deg) scale(1.12); animation-timing-function: ease-out } 100% { opacity: 1; transform: rotate(-7deg) } }
+.w6win-seven { animation: w6win-seven .62s linear .22s backwards }
+@keyframes w6win-slam { 0% { opacity: 0; transform: rotate(-12deg) scale(2.3) } 55% { opacity: 1; transform: rotate(-3deg) scale(.92) } 78% { transform: rotate(-4.500deg) scale(1.05) } 100% { opacity: 1; transform: rotate(-4deg) } }
+.w6win-kachi { transform-origin: 0 50%; animation: w6win-slam .42s cubic-bezier(.4, 0, .6, 1) .66s backwards }
+.w6win-ubatta { transform-origin: 0 50%; animation: w6win-slam .4s cubic-bezier(.4, 0, .6, 1) 1.93s backwards }
+@keyframes w6win-lift { from { opacity: 0; transform: translateY(80px) } }
+.w6win-panel { animation: w6win-lift .4s cubic-bezier(.2, .9, .3, 1.1) 2.28s backwards }
+@keyframes w6win-bar { from { transform: translateX(-38%) } }
+.w6win-bar { animation: w6win-bar .9s cubic-bezier(.3, .1, .2, 1) 2.500s backwards }
+@keyframes w6win-pop { 0% { opacity: 0; transform: scale(.4) } 60% { opacity: 1; transform: scale(1.12) } }
+.w6win-plus { animation: w6win-pop .34s ease-out 3.1s backwards }
+@keyframes w6win-shake { 14% { transform: translate(0, 9px) } 38% { transform: translate(-3px, -5px) } 62% { transform: translate(2px, 3px) } 82% { transform: translate(-1px, -1px) } }
+.w6win-room { animation: w6win-shake .32s linear 1.72s }
+/* 紙ふぶき（小さい札） */
+@keyframes w6win-chip { 0% { opacity: 1; transform: rotate(var(--r)) scale(.5); animation-timing-function: cubic-bezier(.1, .7, .4, 1) } 48% { opacity: 1; transform: translate(var(--dx), var(--dy)) rotate(calc(var(--r) + 190deg)); animation-timing-function: ease-in } 100% { opacity: 0; transform: translate(calc(var(--dx) * 1.2), calc(var(--dy) + 230px)) rotate(calc(var(--r) + 420deg)) } }
+.w6win-chip { position: absolute; left: 201px; top: 350px; box-sizing: border-box; border: 3px solid #ffffff; border-radius: 4px; box-shadow: 0 1px 3px rgba(20,28,44,.5); opacity: 0; pointer-events: none; animation: w6win-chip 1.2s linear }
+@media (prefers-reduced-motion: reduce) { .w6win-party, .w6win-hand, .w6win-side, .w6win-card, .w6win-spin, .w6win-five, .w6win-seven, .w6win-kachi, .w6win-ubatta, .w6win-panel, .w6win-bar, .w6win-plus, .w6win-room, .w6win-chip { animation: none } }
+</style>
+</helmet>
+<!-- 奪ったカードが、自分の手札に加わる。手札がぱっと開いて、落ちてきたカードを、つかむ -->
+<div class="w6" style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #ffffff; --reel: 2.500s">
+  <dc-import name="W6-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+  <h1 style="position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%)">勝ち！ Aランクのニジマスハンターのカードを奪った！</h1>
+  <div class="w6win-party" style="position: absolute; left: -346px; top: -210px; width: 1120px; height: 1120px; pointer-events: none"><dc-import name="W6-Party" hint-size="1120px,1120px"></dc-import></div>
+
+  <div class="w6win-room" style="position: absolute; inset: 0">
+  <!-- 自分の手札：D・C と、右に自分のカード -->
+  <div class="w6win-hand" style="position: absolute; left: 0; top: 0">
+    <div class="w6win-side" style="position: absolute; left: 129px; top: 274px; transform-origin: 50% 126%; transform: rotate(-20deg); --shut: -9deg; --wide: -30deg; --grip: -14deg"><dc-import name="W6-Card" hand="{{ true }}" rank="D" width="{{ 170 }}" hint-size="170px,268px"></dc-import></div>
+    <div class="w6win-side" style="position: absolute; left: 129px; top: 274px; transform-origin: 50% 126%; transform: rotate(-11deg); --shut: -3deg; --wide: -21deg; --grip: -6deg"><dc-import name="W6-Card" hand="{{ true }}" rank="C" width="{{ 170 }}" hint-size="170px,268px"></dc-import></div>
+    <div class="w6win-side" style="position: absolute; left: 129px; top: 274px; transform-origin: 50% 126%; transform: rotate(15deg); --shut: 5deg; --wide: 27deg; --grip: 10deg"><dc-import name="W6-Card" hand="{{ true }}" corner="right" rank="B" width="{{ 170 }}" hint-size="170px,268px"></dc-import></div>
+  </div>
+  <span aria-hidden="true" class="w6win-chip" style="width: 18px; height: 25px; background: #ea1a30; --dx: 219px; --dy: -20px; --r: -14deg; animation-delay: 1.72s"></span><span aria-hidden="true" class="w6win-chip" style="width: 21px; height: 29px; background: #ffc60a; --dx: 194px; --dy: 10px; --r: 15deg; animation-delay: 1.74s"></span><span aria-hidden="true" class="w6win-chip" style="width: 15px; height: 21px; background: #0a9a42; --dx: 163px; --dy: 66px; --r: 25deg; animation-delay: 1.77s"></span><span aria-hidden="true" class="w6win-chip" style="width: 21px; height: 29px; background: #1160ea; --dx: 77px; --dy: 105px; --r: 61deg; animation-delay: 1.75s"></span><span aria-hidden="true" class="w6win-chip" style="width: 21px; height: 29px; background: #ea1a30; --dx: 22px; --dy: 175px; --r: -58deg; animation-delay: 1.76s"></span><span aria-hidden="true" class="w6win-chip" style="width: 18px; height: 25px; background: #ffc60a; --dx: -20px; --dy: 125px; --r: -16deg; animation-delay: 1.74s"></span><span aria-hidden="true" class="w6win-chip" style="width: 21px; height: 29px; background: #0a9a42; --dx: -65px; --dy: 121px; --r: -6deg; animation-delay: 1.72s"></span><span aria-hidden="true" class="w6win-chip" style="width: 21px; height: 29px; background: #1160ea; --dx: -152px; --dy: 136px; --r: 12deg; animation-delay: 1.74s"></span><span aria-hidden="true" class="w6win-chip" style="width: 21px; height: 29px; background: #ea1a30; --dx: -161px; --dy: 3px; --r: 48deg; animation-delay: 1.77s"></span><span aria-hidden="true" class="w6win-chip" style="width: 21px; height: 29px; background: #ffc60a; --dx: -179px; --dy: -13px; --r: 30deg; animation-delay: 1.74s"></span><span aria-hidden="true" class="w6win-chip" style="width: 21px; height: 29px; background: #0a9a42; --dx: -147px; --dy: -101px; --r: 54deg; animation-delay: 1.73s"></span><span aria-hidden="true" class="w6win-chip" style="width: 21px; height: 29px; background: #1160ea; --dx: -129px; --dy: -161px; --r: -30deg; animation-delay: 1.74s"></span><span aria-hidden="true" class="w6win-chip" style="width: 21px; height: 29px; background: #ea1a30; --dx: -114px; --dy: -213px; --r: 53deg; animation-delay: 1.72s"></span><span aria-hidden="true" class="w6win-chip" style="width: 18px; height: 25px; background: #ffc60a; --dx: -14px; --dy: -198px; --r: 62deg; animation-delay: 1.77s"></span><span aria-hidden="true" class="w6win-chip" style="width: 18px; height: 25px; background: #0a9a42; --dx: 37px; --dy: -221px; --r: 55deg; animation-delay: 1.74s"></span><span aria-hidden="true" class="w6win-chip" style="width: 15px; height: 21px; background: #1160ea; --dx: 94px; --dy: -266px; --r: -33deg; animation-delay: 1.74s"></span><span aria-hidden="true" class="w6win-chip" style="width: 18px; height: 25px; background: #ea1a30; --dx: 149px; --dy: -153px; --r: -18deg; animation-delay: 1.76s"></span><span aria-hidden="true" class="w6win-chip" style="width: 18px; height: 25px; background: #ffc60a; --dx: 179px; --dy: -136px; --r: 34deg; animation-delay: 1.76s"></span>
+
+  <!-- 奪ったカード -->
+  <div style="position: absolute; left: 106px; top: 184px; width: 210px; height: 331px; perspective: 1300px; pointer-events: none"><div class="w6win-card" style="position: absolute; inset: 0"><div class="w6win-spin" style="position: absolute; inset: 0">
+    <div class="w6win-face" style="transform: translateZ(1px)"><dc-import name="W6-Card" rank="A" width="{{ 210 }}" photo="../blob/005040f5.webp" name-text="ニジマスハンター" hint-size="210px,331px"></dc-import></div>
+    <div class="w6win-face" aria-hidden="true" style="transform: rotateY(180deg) translateZ(1px)"><dc-import name="W6-Card" rank="A" width="{{ 210 }}" back="{{ true }}" hint-size="210px,331px"></dc-import><span style="position: absolute; left: 105px; top: 92px"><dc-import name="W6-Print" say="A" rank="A" center="{{ true }}" size="{{ 140 }}" hint-size="10px,140px"></dc-import></span></div>
+  </div></div></div>
+  </div>
+
+  <!-- 匹数。7 の札が、5 の札に勝つ -->
+  <div class="w6win-five" role="img" aria-label="相手 5匹" style="position: absolute; left: 306px; top: 164px; width: 80px; height: 98px; transform: rotate(11deg)"><dc-import name="W6-Slab" kind="num-a" hint-size="80px,98px"></dc-import><span style="position: absolute; left: 0; right: 0; top: 9px; text-align: center; font-size: 16px; line-height: 20px">相手</span><span style="position: absolute; left: 33px; top: 27px"><dc-import name="W6-Print" say="5" center="{{ true }}" size="{{ 54 }}" hint-size="10px,54px"></dc-import></span><span style="position: absolute; left: 53px; top: 62px; font-size: 16px; line-height: 20px">匹</span></div>
+  <div class="w6win-seven" role="img" aria-label="自分 7匹" style="position: absolute; left: 5px; top: 166px; width: 92px; height: 112px; transform: rotate(-7deg)"><dc-import name="W6-Slab" kind="num-b" front="{{ true }}" hint-size="92px,112px"></dc-import><span style="position: absolute; left: 0; right: 0; top: 10px; text-align: center; font-size: 17px; line-height: 21px; color: #ffffff">自分</span><span style="position: absolute; left: 38px; top: 29px"><dc-import name="W6-Print" say="7" center="{{ true }}" size="{{ 66 }}" hint-size="10px,66px"></dc-import></span><span style="position: absolute; left: 62px; top: 73px; font-size: 18px; line-height: 22px; color: #ffffff">匹</span></div>
+
+  <div class="w6win-kachi" aria-hidden="true" style="position: absolute; left: 205px; top: 34px; width: 0; height: 94px; transform: rotate(-4deg)"><dc-import name="W6-Print" say="勝ち!" rank="S" kana="{{ true }}" center="{{ true }}" size="{{ 94 }}" hint-size="10px,94px"></dc-import></div>
+  <div class="w6win-ubatta" aria-hidden="true" style="position: absolute; left: 212px; top: 502px; width: 0; height: 70px; transform: rotate(-4deg)"><dc-import name="W6-Print" say="奪った!" fill="A" kana="{{ true }}" center="{{ true }}" size="{{ 70 }}" deep="{{ .11 }}" hint-size="10px,68px"></dc-import></div>
+
+  <!-- レート -->
+  <div class="w6win-panel" style="position: absolute; left: 14px; top: 586px; width: 364px; height: 146px; box-sizing: border-box; border: 3px solid var(--ink); border-radius: 20px; background: #ffffff; box-shadow: -1px 2px 0 var(--ink), -2px 4px 0 var(--ink); white-space: nowrap">
+    <span style="position: absolute; left: 0; right: 0; top: 7px; height: 34px; display: flex; align-items: center; justify-content: center; font-size: 19px">格上の<span role="img" aria-label="A" style="width: 32px; height: 30px; padding-left: 5px; box-sizing: border-box"><dc-import name="W6-Print" say="A" fill="A" size="{{ 32 }}" line="{{ .12 }}" hint-size="10px,32px"></dc-import></span>ランクに勝った！</span>
+    <span style="position: absolute; left: 14px; right: 12px; top: 45px; height: 46px; display: flex; align-items: baseline; gap: 5px; font-size: 15px; line-height: 46px">レート<span class="w6num" style="font-size: 19px">3,795</span><svg viewBox="0 0 12 16" aria-hidden="true" style="width: 11px; height: 15px"><path d="M2 2 10 8 2 14Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path></svg><dc-import name="W6-Reel" size="{{ 37 }}" hint-size="111px,37px"></dc-import></span>
+    <span class="w6win-plus w6num" style="position: absolute; right: 12px; top: 49px; height: 38px; padding: 0 8px; box-sizing: border-box; border: 3px solid var(--ink); border-radius: 12px; background: #e0152b; color: #ffffff; font-size: 23px; line-height: 32px">+485</span>
+    <span style="position: absolute; left: 14px; right: 13px; top: 99px; height: 32px; display: flex; align-items: center; justify-content: space-between; font-size: 15px"><span style="position: relative; box-sizing: border-box; width: 128px; height: 20px; border: 3px solid var(--ink); border-radius: 10px; background: #dfe5ed; overflow: hidden"><span class="w6win-bar" style="position: absolute; left: 0; top: 0; width: 43%; height: 14px; background: #1160ea; box-shadow: 3px 0 0 var(--ink)"></span></span><span style="display: flex; align-items: baseline; gap: 3px">Aランクまで あと<span class="w6num" style="font-size: 25px; line-height: 26px">1,720</span></span></span></div>
+  <div style="position: absolute; left: 12px; top: 746px"><dc-import name="W6-Exit" hint-size="366px,64px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {}
+</script>
+</body>
+</html>
