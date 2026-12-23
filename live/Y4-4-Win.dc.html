@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>勝ち（Y4）</title>
+<script src="./parts-Y4.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0 }
+/* 3.3秒ほどで、1回だけ。要素には終わりの形を、動きの側に始まりの形を書く。
+   .05 勝ち！ が1文字ずつ立ち上がる → .45 匹数 → .95 自分のカードが、身を引いて → 1.24 頭突き → 相手のカードが倒れて、1.76 前に倒した2枚の上に落ちる（床がゆれる） → 1.80 奪った！ → 2.10 ひとこと、レート → 2.95 +485
+   相手のカードは、場面の絵と同じカメラ（perspective）の中の、本物の立体。倒れきった所で、計算した絵（win-2）に入れ替わる */
+@keyframes y4win-rise { from { transform: perspective(420px) rotateX(86deg) } }
+.y4win-rise { animation: y4win-rise .46s cubic-bezier(.3, 1.6, .5, 1) backwards }
+.y4win-stage { position: absolute; left: 0; top: 0; width: 390px; height: 640px; perspective: 1500px; perspective-origin: 195px -700px }
+@keyframes y4win-hit { 0% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .4, 1) } 40% { transform: translate3d(-12px, 0, 26px) rotateX(-13deg); animation-timing-function: cubic-bezier(.7, 0, .9, .6) } 58% { transform: translate3d(34px, 0, -30px) rotateX(27deg) rotateZ(4deg); animation-timing-function: cubic-bezier(.2, .7, .4, 1) } 80% { transform: rotateX(-6deg); animation-timing-function: ease-in-out } 100% { transform: none } }
+.y4win-me { transform-origin: 50% 100% -10px; animation: y4win-hit .5s linear .95s }
+@keyframes y4win-fall { 0% { transform: rotateX(0.00deg) } 18% { transform: rotateX(4.00deg) } 34% { transform: rotateX(14.00deg) } 50% { transform: rotateX(30.00deg) } 64% { transform: rotateX(48.00deg) } 76% { transform: rotateX(66.00deg) } 86% { transform: rotateX(85.85deg) } 93% { transform: rotateX(79.85deg) } 100% { transform: rotateX(85.85deg) } }
+.y4win-foe { position: absolute; left: 134px; top: 274.92px; width: 184px; height: 265.08px; transform-style: preserve-3d; transform-origin: 50% 100% -16px; transform: rotateX(85.85deg); animation: y4win-fall .6s linear 1.24s both }
+.y4win-foe i { position: absolute; inset: 0; border-radius: 15.600px }
+@keyframes y4win-solid { from { visibility: visible } to { visibility: visible } }
+.y4win-solid { position: absolute; inset: 0; transform-style: preserve-3d; visibility: hidden; animation: y4win-solid 1.84s linear }
+@keyframes y4win-shade { 0% { transform: rotateX(90deg) matrix(1, 0, -0.5789, 0.7579, 0, 0) } 18% { transform: rotateX(90deg) matrix(1, 0, -0.5775, 0.8258, 0, 0) } 34% { transform: rotateX(90deg) matrix(1, 0, -0.5618, 0.9773, 0, 0) } 50% { transform: rotateX(90deg) matrix(1, 0, -0.5014, 1.1564, 0, 0) } 64% { transform: rotateX(90deg) matrix(1, 0, -0.3874, 1.2503, 0, 0) } 76% { transform: rotateX(90deg) matrix(1, 0, -0.2355, 1.2218, 0, 0) } 86% { transform: rotateX(90deg) matrix(1, 0, -0.0419, 1.0522, 0, 0) } 93% { transform: rotateX(90deg) matrix(1, 0, -0.1020, 1.1179, 0, 0) } 100% { transform: rotateX(90deg) matrix(1, 0, -0.0419, 1.0522, 0, 0) } }
+.y4win-shade { position: absolute; left: 138px; top: 274.92px; width: 176px; height: 265.08px; border-radius: 14px; background: rgba(196,92,0,.62); box-shadow: 0 0 9px 3px rgba(196,92,0,.62); transform-origin: 0 100% -4px; visibility: hidden; transform: rotateX(90deg) matrix(1, 0, -0.0419, 1.0522, 0, 0); animation: y4win-shade .6s linear 1.24s both, y4win-solid 1.84s linear }
+@keyframes y4win-was { from { opacity: 1 } to { opacity: 1 } }
+.y4win-was { opacity: 0; animation: y4win-was 1.84s linear }
+@keyframes y4win-now { from { opacity: 0 } to { opacity: 0 } }
+.y4win-now { animation: y4win-now 1.84s linear }
+@keyframes y4win-thud { 0%, 100% { transform: none } 14% { transform: translateY(9px) } 36% { transform: translateY(-5px) } 58% { transform: translateY(3px) } 80% { transform: translateY(-1px) } }
+.y4win-room { animation: y4win-thud .36s linear 1.76s }
+@keyframes y4win-ring { from { opacity: 1; transform: rotateX(90deg) scale(.55) } to { opacity: 0; transform: rotateX(90deg) scale(1.55) } }
+.y4win-ring { position: absolute; border: 13px solid #fffbe0; opacity: 0; animation: y4win-ring .5s cubic-bezier(.1, .7, .4, 1) 1.76s }
+@keyframes y4win-burst { 0% { opacity: 0; transform: rotate(var(--a)) translateX(var(--r)) scaleX(.2) } 25% { opacity: 1 } 100% { opacity: 0; transform: rotate(var(--a)) translateX(calc(var(--r) + 52px)) scaleX(1) } }
+.y4win-burst { position: absolute; left: 226px; top: 425px; width: 46px; height: 13px; margin: -6px 0 0; border-radius: 2px; background: #141116; clip-path: polygon(0 0, 100% 50%, 0 100%); transform-origin: 0 50%; opacity: 0; animation: y4win-burst .36s ease-out 1.77s }
+@keyframes y4win-slam { 0% { opacity: 0; transform: scale(2.2) rotate(-7deg) } 55% { opacity: 1; transform: scale(.92) } 78% { transform: scale(1.05) } 100% { opacity: 1; transform: none } }
+.y4win-take { transform-origin: 50% 70%; animation: y4win-slam .36s cubic-bezier(.4, 0, .6, 1) 1.82s both }
+.y4win-plus { transform-origin: 50% 60%; animation: y4win-slam .34s cubic-bezier(.4, 0, .6, 1) 2.98s both }
+@keyframes y4win-lift { from { opacity: 0; transform: translateY(26px) } }
+.y4win-lift { animation: y4win-lift .32s cubic-bezier(.2, .9, .3, 1.1) backwards }
+.y4win-d { position: relative; display: inline-block; height: 1em; line-height: 1em; clip-path: inset(.04em -.1em 0); -webkit-text-fill-color: transparent }
+.y4win-d > span { position: absolute; left: 0; top: 0; -webkit-text-fill-color: currentColor; animation: y4win-reel .8s cubic-bezier(.3, .1, .2, 1) 2.2s backwards }
+.y4win-d i { display: block; height: 1em; font-style: normal }
+@keyframes y4win-reel { from { transform: none } }
+@media (prefers-reduced-motion: reduce) { .y4win-rise, .y4win-me, .y4win-foe, .y4win-solid, .y4win-shade, .y4win-was, .y4win-now, .y4win-room, .y4win-ring, .y4win-burst, .y4win-take, .y4win-plus, .y4win-lift, .y4win-d > span { animation: none } }
+</style>
+</helmet>
+<div class="y4" data-rank="B" style="position: relative; width: 390px; height: 844px; overflow: hidden; --gauge: 2.35s">
+  <dc-import name="Y4-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+  <div class="y4win-room" style="position: absolute; left: 0; top: 0; width: 390px; height: 640px">
+    <!-- 場面。win-1＝倒れる前、win-2＝倒れたあと -->
+    <img class="y4win-was" src="{{ was }}" alt="" draggable="false" style="position: absolute; left: 0; top: 0; width: 390px; height: 640px; pointer-events: none"><img class="y4win-now" src="{{ now }}" alt="ニジマスハンターのカードが、自分の列に加わった" draggable="false" style="position: absolute; left: 0; top: 0; width: 390px; height: 640px; pointer-events: none">
+    <img class="y4win-rise" src="{{ kachi0 }}" alt="" draggable="false" style="animation-delay: 0.05s; transform-origin: 75px 142px; position: absolute; left: 0; top: 56px; width: 300px; height: 150px; pointer-events: none"><img class="y4win-rise" src="{{ kachi1 }}" alt="" draggable="false" style="animation-delay: 0.15s; transform-origin: 196px 142px; position: absolute; left: 0; top: 56px; width: 300px; height: 150px; pointer-events: none"><img class="y4win-rise" src="{{ kachi2 }}" alt="" draggable="false" style="animation-delay: 0.25s; transform-origin: 262px 142px; position: absolute; left: 0; top: 56px; width: 300px; height: 150px; pointer-events: none">
+    <div class="y4win-stage" aria-hidden="true">
+      <div class="y4win-ring" style="left: 76.0px; top: 270px; width: 300px; height: 300px; box-sizing: border-box; border-radius: 50%; transform-origin: 50% 50% 0"></div>
+      <div class="y4win-shade"></div>
+      <!-- 相手のカード。厚みは、同じ形を重ねて作る -->
+      <div class="y4win-foe"><div class="y4win-solid"><i style="transform: translateZ(-2px); background: #d91405"></i><i style="transform: translateZ(-4px); background: #d91405"></i><i style="transform: translateZ(-6px); background: #d91405"></i><i style="transform: translateZ(-8px); background: #d91405"></i><i style="transform: translateZ(-10px); background: #d91405"></i><i style="transform: translateZ(-12px); background: #d91405"></i><i style="transform: translateZ(-14px); background: #d91405"></i><i style="transform: translateZ(-16px); background: #d91405"></i><div style="position: absolute; inset: 0; border-radius: 15.600px; overflow: hidden"><div style="width: 236px; height: 340px; transform: scale(0.77966); transform-origin: 0 0"><dc-import name="Y4-Card" rank="A" photo="../blob/005040f5.webp" name-text="" hint-size="236px,340px"></dc-import></div></div></div><span style="position: absolute; left: 0; right: 0; bottom: 5px; transform: translateZ(1px); text-align: center; font-size: 18px; line-height: 28px; color: #ffffff; white-space: nowrap">ニジマスハンター</span></div>
+    </div>
+    <!-- 自分のカード -->
+    <div class="y4win-stage" style="pointer-events: none"><div class="y4win-me" style="position: absolute; left: 14px; top: 429.800px; width: 114px; height: 164.200px"><div style="width: 236px; height: 340px; transform: scale(.48305); transform-origin: 0 0"><dc-import name="Y4-Card" rank="B" photo="{{ face }}" hint-size="236px,340px"></dc-import></div></div></div>
+    <div aria-hidden="true"><span class="y4win-burst" style="--a: -168deg; --r: 104px"></span><span class="y4win-burst" style="--a: -146deg; --r: 112px"></span><span class="y4win-burst" style="--a: -118deg; --r: 120px"></span><span class="y4win-burst" style="--a: -92deg; --r: 122px"></span><span class="y4win-burst" style="--a: -64deg; --r: 120px"></span><span class="y4win-burst" style="--a: -36deg; --r: 112px"></span><span class="y4win-burst" style="--a: -12deg; --r: 104px"></span><span class="y4win-burst" style="--a: 10deg; --r: 108px"></span><span class="y4win-burst" style="--a: 168deg; --r: 108px"></span><span class="y4win-burst" style="--a: 28deg; --r: 122px"></span><span class="y4win-burst" style="--a: 150deg; --r: 122px"></span></div>
+    <img class="y4win-take" src="{{ ubatta }}" alt="奪った！" draggable="false" style="position: absolute; left: 128px; top: 510px; width: 262px; height: 110px; pointer-events: none">
+    <!-- 匹数。ドミノの1枚の、上と下 -->
+    <div class="y4win-rise" style="animation-delay: .45s; transform-origin: 50% 100%; position: absolute; left: 292px; top: 64px; width: 84px; height: 134px; white-space: nowrap; text-align: center"><dc-import name="Y4-Tile" kind="score" hint-size="84px,134px"></dc-import><span style="position: absolute; left: 0; right: 0; top: 4px; font-size: 16px; line-height: 20px">自分</span><span style="position: absolute; left: 0; right: 0; top: 23px; font-size: 18px; line-height: 38px"><span class="y4num" style="font-size: 40px; margin-right: 1px">7</span>匹</span><span style="position: absolute; left: 0; right: 0; top: 71px; font-size: 16px; line-height: 20px">相手</span><span style="position: absolute; left: 0; right: 0; top: 90px; font-size: 18px; line-height: 38px"><span class="y4num" style="font-size: 40px; margin-right: 1px">5</span>匹</span></div>
+  </div>
+  <!-- レート -->
+  <div class="y4win-lift" style="animation-delay: 2.1s; position: absolute; left: 16px; top: 622px; height: 30px; display: flex; align-items: center; white-space: nowrap; font-size: 20px">格上の<span class="y4rank" style="font-size: 27px; line-height: 30px; color: var(--r-a); margin: 0 2px 0 4px">A</span>ランクに勝った！</div>
+  <div class="y4win-lift" style="animation-delay: 2.18s; position: absolute; left: 16px; top: 655px; width: 358px; height: 46px; white-space: nowrap; font-size: 16px"><span style="position: absolute; left: 0; top: 14px; line-height: 26px">レート</span><span class="y4num" style="position: absolute; left: 53px; top: 14px; font-size: 25px; line-height: 26px">3,795</span><svg viewBox="0 0 12 16" aria-hidden="true" style="position: absolute; left: 127px; top: 20px; width: 11px; height: 15px"><path d="M2 2 10 8 2 14Z" fill="currentColor" stroke="currentColor" stroke-width="2.500" stroke-linejoin="round"></path></svg><span role="text" aria-label="4,280" class="y4num" style="position: absolute; left: 143px; top: 1px; font-size: 45px; line-height: 45px"><span class="y4win-d">4<span style="transform: translateY(-1em)"><i>3</i><i>4</i></span></span>,<span class="y4win-d">2<span style="transform: translateY(-5em)"><i>7</i><i>8</i><i>9</i><i>0</i><i>1</i><i>2</i></span></span><span class="y4win-d">8<span style="transform: translateY(-9em)"><i>9</i><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i></span></span><span class="y4win-d">0<span style="transform: translateY(-15em)"><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>0</i></span></span></span></div>
+  <div class="y4win-plus" style="position: absolute; left: 298px; top: 658px; width: 80px; height: 36px"><dc-import name="Y4-Tile" kind="plus" hint-size="80px,36px"></dc-import><span class="y4num" style="position: absolute; inset: -2px 0 2px; display: flex; align-items: center; justify-content: center; font-size: 25px; color: var(--ground)">+485</span></div>
+  <div class="y4win-lift" style="animation-delay: 2.26s; position: absolute; left: 16px; top: 705px; width: 358px; height: 28px; display: flex; align-items: flex-end; justify-content: space-between; white-space: nowrap; font-size: 16px"><dc-import name="Y4-Gauge" rank="B" part="{{ 43 }}" was="{{ 26.5 }}" track="rgba(90,58,0,.42)" width="{{ 150 }}" height="{{ 24 }}" hint-size="150px,24px"></dc-import><span style="line-height: 24px">Aランクまで あと<span class="y4num" style="font-size: 25px; margin-left: 4px">1,720</span></span></div>
+  <div class="y4win-lift" style="animation-delay: 2.34s; position: absolute; left: 12px; top: 751px"><dc-import name="Y4-Exit" hint-size="366px,58px"></dc-import></div>
+  <h1 style="position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%)">勝ち！ Aランクのニジマスハンターのカードを奪った！</h1>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const PIC = { 'y4-win-1': '../blob/a35bee0e.webp', 'y4-win-2': '../blob/1b459049.webp', 'y4-word-kachi-0': '../blob/f25dd2d4.webp', 'y4-word-kachi-1': '../blob/d7db89a8.webp', 'y4-word-kachi-2': '../blob/e4022a54.webp', 'y4-word-ubatta': '../blob/ab80dfe2.webp', 'y4-face': '../blob/2c13d1a3.webp' };
+class Component extends DCLogic { renderVals() { return { was: PIC['y4-win-1'], now: PIC['y4-win-2'], kachi0: PIC['y4-word-kachi-0'], kachi1: PIC['y4-word-kachi-1'], kachi2: PIC['y4-word-kachi-2'], ubatta: PIC['y4-word-ubatta'], face: PIC['y4-face'] }; } }
+</script>
+</body>
+</html>

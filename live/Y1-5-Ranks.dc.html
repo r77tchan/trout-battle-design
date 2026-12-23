@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ランク（Y1）</title>
+<script src="./parts-Y1.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0 }
+/* 下のランクから順に、壁が滑りこんで、カードと字が立つ。1回だけ */
+@keyframes y1ranks-wall { from { transform: translateX(392px) } }
+@keyframes y1ranks-top { from { transform: translateY(-160px) } }
+@keyframes y1ranks-pop { from { transform: scale(0) rotate(-10deg) } }
+@keyframes y1ranks-me { from { transform: translateX(-392px) } }
+.y1ranks-wall { animation: y1ranks-wall .6s cubic-bezier(.16, 1, .3, 1) var(--at) both }
+.y1ranks-top { animation: y1ranks-top .65s cubic-bezier(.16, 1, .3, 1) .3s both }
+.y1ranks-pop { transform-origin: 40% 80%; animation: y1ranks-pop .42s cubic-bezier(.3, 1.5, .5, 1) calc(var(--at) + .15s) both }
+.y1ranks-me { animation: y1ranks-me .6s cubic-bezier(.16, 1, .3, 1) .15s both }
+@media (prefers-reduced-motion: reduce) { .y1ranks-wall, .y1ranks-top, .y1ranks-pop, .y1ranks-me { animation: none } }
+/* 壁の左の端。区画の線と同じ向きに傾ける */
+.y1ranks-cut { clip-path: polygon(10px 0, 100% 0, 100% 100%, 0 100%) }
+</style>
+</helmet>
+<!-- 段の右が、そのランクの人の壁。D は1人、C は2人、B は3人、A は21人、S は48人で、いちばん上を画面の幅いっぱいに占める。今のランクだけ、紫の厚い板 -->
+<div class="y1" data-rank="B" style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #ffa51f; white-space: nowrap">
+  <dc-import name="Y1-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+  <div style="position: absolute; left: 0; top: 0; width: 390px; height: 150px; overflow: hidden"><div class="y1ranks-top"><img src="{{ top }}" alt="" draggable="false" style="display: block; width: 390px; height: 156px"></div></div>
+  <div style="position: absolute; left: 0; top: 149px; width: 390px; height: 3px; background: #fff0cf"></div>
+
+  <sc-for list="{{ rows }}" as="r" hint-placeholder-count="4">
+    <section style="position: absolute; left: 0; top: {{ r.y }}px; width: 390px; height: {{ r.h }}px; z-index: {{ r.z }}; --at: {{ r.at }}">
+      <sc-if value="{{ r.pic }}" hint-placeholder-val="{{ true }}"><div style="position: absolute; left: 0; top: 0; width: 390px; height: 3px; background: #fff0cf"></div><div style="position: absolute; left: 261px; top: 0; width: 129px; height: {{ r.h }}px; overflow: hidden"><div class="y1ranks-wall y1ranks-cut" style="width: 129px; height: {{ r.h }}px; background: #fff0cf"><div class="y1ranks-cut" style="position: absolute; left: 3px; top: 3px; width: 130px; height: {{ r.h }}px; overflow: hidden"><img src="{{ r.pic }}" alt="" draggable="false" style="display: block; width: 130px"></div></div></div></sc-if>
+      <div class="y1ranks-pop" style="position: absolute; left: {{ r.cx }}px; top: {{ r.cy }}px"><dc-import name="Y1-Mini" who="{{ r.who }}" width="{{ r.card }}" hint-size="56px,84px"></dc-import><div aria-hidden="true" style="position: absolute; left: {{ r.lx }}px; top: {{ r.ly }}px"><dc-import name="Y1-Letter" rank="{{ r.rank }}" tall="{{ r.mark }}" hint-size="60px,70px"></dc-import></div></div>
+      <div style="position: absolute; left: {{ r.tx }}px; top: {{ r.ty }}px; display: flex; flex-direction: column; gap: {{ r.gap }}px"><h2 style="margin: 0; font-weight: 900; font-size: {{ r.title }}px; line-height: 1.1">{{ r.label }}</h2><span style="display: flex; align-items: baseline; gap: 4px; font-size: 14.500px; line-height: 1.1">レート<span class="y1num" style="font-size: {{ r.num }}px">{{ r.from }}</span>〜</span><span style="font-size: {{ r.nameSize }}px; line-height: 1.15">{{ r.name }}</span></div>
+    </section>
+  </sc-for>
+
+  <!-- 今のランク -->
+  <section class="y1ranks-me" style="position: absolute; z-index: 9; left: 5px; top: 358px; width: 380px; height: 176px; color: #ffffff; --at: .35s">
+    <img src="{{ me }}" alt="" draggable="false" style="position: absolute; left: -20px; top: -14px; width: 432px; height: 244px; pointer-events: none">
+    <div style="position: absolute; left: 258px; top: 12px; width: 110px; height: 92px; border-radius: 0 16px 0 0; overflow: hidden"><div class="y1ranks-cut" style="position: absolute; inset: 0; background: #fff0cf"><div class="y1ranks-cut" style="position: absolute; left: 3px; top: 3px; right: 3px; bottom: 3px; border-radius: 0 13px 0 0; overflow: hidden"><img src="{{ three }}" alt="" draggable="false" style="position: absolute; left: -4px; top: 0; width: 112px"></div></div></div>
+    <div class="y1ranks-pop" style="position: absolute; left: 11px; top: 14px"><dc-import name="Y1-Mini" who="07" width="{{ 60 }}" hint-size="60px,90px"></dc-import><div aria-hidden="true" style="position: absolute; left: 46px; top: 20px"><dc-import name="Y1-Letter" rank="B" tall="{{ 66 }}" hint-size="64px,74px"></dc-import></div></div>
+    <div style="position: absolute; left: 122px; top: 24px; display: flex; flex-direction: column; gap: 5px; text-shadow: 0 2px 0 #35078c, 0 0 9px rgba(44,4,120,.75)"><h2 style="margin: 0; font-weight: 900; font-size: 24px; line-height: 1.1">Bランク</h2><span style="display: flex; align-items: baseline; gap: 4px; font-size: 14.500px; line-height: 1.1">レート<span class="y1num" style="font-size: 21px">3,000</span>〜</span><span style="font-size: 15.500px; line-height: 1.15">スプーンのヒロシ</span></div>
+    <span style="position: absolute; left: 122px; top: -13px; height: 28px; padding: 0 12px; display: flex; align-items: center; border-radius: 14px; background: var(--ink); font-size: 15px">今のランク</span>
+    <div style="position: absolute; left: 16px; right: 16px; top: 111px; height: 34px; display: flex; align-items: baseline; justify-content: space-between; font-size: 15px; line-height: 34px; text-shadow: 0 2px 0 #35078c, 0 0 9px rgba(44,4,120,.75)"><span style="display: flex; align-items: baseline; gap: 5px">レート<span class="y1num" style="font-size: 33px">4,280</span></span><span style="display: flex; align-items: baseline; gap: 4px">Aランクまで あと<span class="y1num" style="font-size: 23px">1,720</span></span></div>
+    <div style="position: absolute; left: 16px; right: 16px; top: 150px; height: 18px; box-sizing: border-box; padding: 4px; border-radius: 9px; background: #ffffff; box-shadow: inset 0 0 0 2.500px var(--ink)"><div style="width: 43%; height: 100%; border-radius: 5px; background: var(--body)"></div></div>
+  </section>
+
+  <h1 style="position: absolute; z-index: 9; left: 0; top: 50px; margin: 0; padding: 0 20px 0 16px; height: 50px; border: 3px solid #fff0cf; border-left: 0; background: #ffa51f; font-weight: 900; font-size: 30px; line-height: 49px">ランク</h1>
+  <div style="position: absolute; z-index: 9; left: 12px; top: 744px"><dc-import name="Y1-Exit" back="{{ true }}" hint-size="366px,60px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const PIC = { 'y1-rank-s': '../blob/5d044eb3.webp', 'y1-rank-a': '../blob/8d78fdd3.webp', 'y1-rank-b': '../blob/38050ab0.webp', 'y1-rank-c': '../blob/75814d68.webp', 'y1-rank-d': '../blob/ce677777.webp', 'y1-me-band': '../blob/d90bf46e.webp' };
+// y・h＝段の場所と高さ、card＝カードの幅、mark＝ランクの字の高さ（lx・ly は、カードからの場所）、tx・ty＝字の場所
+const S = { y: 0, h: 242, card: 86, cx: 14, cy: 110, mark: 116, lx: 72, ly: 9, tx: 198, ty: 157, title: 28, num: 24, nameSize: 18, gap: 3 }, A = { card: 62, cx: 14, cy: 11, mark: 74, lx: 43, ly: 17, tx: 131, ty: 18, title: 24, num: 21, nameSize: 14.5, gap: 6 }, LOW = { card: 54, cx: 14, cy: 6, mark: 56, lx: 41, ly: 21, tx: 122, ty: 12, title: 22, num: 20, nameSize: 15.5, gap: 4 };
+const ROWS = [
+  { rank: 'S', name: 'ミノーのタケ', from: '10,000', who: '03', ...S }, { rank: 'A', name: 'トラウト女子ゆい', from: '6,000', who: '08', y: 242, h: 116, ...A },
+  { rank: 'C', name: '日曜アングラー', from: '1,000', who: '11', y: 556, h: 90, ...LOW }, { rank: 'D', name: 'はじめてのレン', from: '0', who: '09', y: 646, h: 90, ...LOW },
+].map((r, i) => ({ ...r, label: `${r.rank}ランク`, z: 5 - i, pic: i ? PIC['y1-rank-' + r.rank.toLowerCase()] : '', at: `${[.45, .3, .08, 0][i]}s` }));
+class Component extends DCLogic { renderVals() { return { rows: ROWS, top: PIC['y1-rank-s'], three: PIC['y1-rank-b'], me: PIC['y1-me-band'] }; } }
+</script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ランキング（Z4）</title>
+<script src="./parts-Z4.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0 }
+/* 上から順に、谷が開いて、人が出てくる。1回だけ */
+@keyframes z4ranking-open { from { transform: scale(var(--from)) } }
+.z4ranking-open { animation: z4ranking-open .7s cubic-bezier(.2, 1.35, .4, 1) backwards }
+@keyframes z4ranking-in { from { opacity: 0; transform: translateX(-26px) } }
+.z4ranking-in { animation: z4ranking-in .34s cubic-bezier(.2, .9, .3, 1) backwards }
+@keyframes z4ranking-shine { 0%, 45% { transform: translateX(-160px) skewX(-24deg) } 82%, 100% { transform: translateX(440px) skewX(-24deg) } }
+.z4ranking-shine { transform: translateX(440px) skewX(-24deg); animation: z4ranking-shine 5.5s ease-in-out .9s infinite backwards }
+@media (prefers-reduced-motion: reduce) { .z4ranking-open, .z4ranking-in, .z4ranking-shine { animation: none } }
+.z4ranking-list { scrollbar-width: none } .z4ranking-list::-webkit-scrollbar { display: none }
+</style>
+</helmet>
+<!-- 同じランクの人が、同じ谷にいる。S は幅いっぱいで48段、下へ行くほど、右の端の狭く浅い谷になる。谷も人も、一緒に流れる。自分の谷は、上に重ねた白い板の中にあって、いつも見えている -->
+<div class="z4" data-rank="B" style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #ffffff">
+  <dc-import name="Z4-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+  <div class="z4ranking-list" tabindex="0" role="region" aria-label="ランキングの一覧" style="position: absolute; left: 0; top: 104px; width: 390px; height: 530px; overflow-y: auto; overflow-x: hidden">
+    <div style="position: relative; height: 604px; overflow: hidden">
+      <div aria-hidden="true" style="pointer-events: none">
+        <img src="{{ pic.b }}" alt="" draggable="false" class="z4ranking-open" style="position: absolute; left: 250px; top: 472px; width: 140px; height: 118px; max-width: none; transform-origin: 140px 60px; --from: .5; animation-delay: .4s">
+        <img src="{{ pic.a }}" alt="" draggable="false" class="z4ranking-open" style="position: absolute; left: 250px; top: 250px; width: 140px; height: 232px; max-width: none; transform-origin: 140px 116px; --from: .5; animation-delay: .22s">
+        <div style="position: absolute; left: 0; top: 0; width: 390px; height: 262px; overflow: hidden"><img src="{{ pic.s }}" alt="" draggable="false" class="z4ranking-open" style="position: absolute; left: 0; top: 0; width: 390px; height: 262px; max-width: none; transform-origin: 195px 140px; --from: 1, .3; animation-delay: .04s"><div class="z4ranking-shine" style="position: absolute; left: 0; top: 0; width: 110px; height: 262px; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.38) 45%, rgba(255,255,255,.38) 55%, rgba(255,255,255,0))"></div></div>
+      </div>
+      <ol style="margin: 0; padding: 0; list-style: none">
+        <sc-for list="{{ rows }}" as="r" hint-placeholder-count="6">
+          <li class="z4ranking-in" style="position: absolute; left: 0; top: {{ r.y }}px; width: 390px; height: 78px; animation-delay: {{ r.wait }}s; white-space: nowrap; color: {{ r.ink }}">
+            <span class="z4num" style="position: absolute; left: 0; top: 0; width: 60px; height: 78px; display: flex; align-items: center; justify-content: center; font-size: {{ r.big }}px">{{ r.place }}</span>
+            <span style="position: absolute; left: {{ r.cardX }}px; top: {{ r.cardY }}px"><dc-import name="Z4-Mini" who="{{ r.name }}" width="{{ r.card }}" hint-size="54px,70px"></dc-import></span>
+            <span style="position: absolute; left: {{ r.textX }}px; top: 0; height: 78px; display: flex; flex-direction: column; justify-content: center; gap: 7px"><span style="font-size: {{ r.nameSize }}px; line-height: 1.2">{{ r.name }}</span><span style="display: flex; align-items: baseline; gap: 5px; font-size: 15px; line-height: 1">レート<span class="z4num" style="font-size: {{ r.rateSize }}px; line-height: .84">{{ r.rate }}</span></span></span>
+          </li>
+        </sc-for>
+      </ol>
+    </div>
+  </div>
+
+  <div style="position: absolute; left: 0; top: 0; width: 390px; height: 104px; background: linear-gradient(#ffffff 92%, rgba(255,255,255,0))"></div>
+  <h1 style="position: absolute; left: 16px; top: 52px; margin: 0; font-weight: 900; font-size: 30px; line-height: 50px; white-space: nowrap">ランキング</h1>
+  <div role="group" aria-label="順位の種類" style="position: absolute; left: 184px; top: 52px; width: 194px; height: 50px"><img src="{{ pic.track }}" alt="" draggable="false" style="position: absolute; left: -4px; top: -4px; width: 202px; height: 58px; max-width: none"><img src="{{ pic.knob }}" alt="" draggable="false" style="position: absolute; left: -6px; top: -7px; width: 112px; height: 62px; max-width: none"><button type="button" class="z4hit" aria-pressed="true" style="position: absolute; left: 0; top: 0; width: 98px; height: 50px; text-align: center; font-size: 18px; line-height: 48px; color: #ffffff">レート</button><button type="button" class="z4hit" aria-pressed="false" style="position: absolute; left: 98px; top: 0; width: 96px; height: 50px; text-align: center; font-size: 17px; line-height: 50px">ポイント</button></div>
+
+  <!-- 自分 -->
+  <div style="position: absolute; left: 0; top: 622px; width: 390px; height: 222px; background: #ffffff; box-shadow: 0 -3px 5px rgba(24,8,44,.20), 0 -12px 22px rgba(24,8,44,.26); white-space: nowrap; color: #ffffff">
+    <div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 390px; height: 130px; overflow: hidden"><img src="{{ pic.own }}" alt="" draggable="false" style="position: absolute; left: 0; top: 0; width: 390px; height: 130px; max-width: none"></div>
+    <div class="z4ranking-in" style="position: absolute; left: 0; top: 33px; width: 390px; height: 78px; animation-delay: .6s">
+      <span class="z4num" style="position: absolute; left: 12px; top: 0; height: 78px; display: flex; align-items: center; font-size: 42px"><span style="display: flex; align-items: baseline">12<span style="font-family: 'Murecho', sans-serif; font-size: 18px; letter-spacing: 0; margin-left: 2px">位</span></span></span>
+      <span style="position: absolute; left: 88px; top: 2px"><dc-import name="Z4-Mini" who="スプーンのヒロシ" width="{{ 57 }}" hint-size="57px,73px"></dc-import></span>
+      <span style="position: absolute; left: 156px; top: 0; height: 78px; display: flex; flex-direction: column; justify-content: center; gap: 8px"><span style="font-size: 18px; line-height: 1.2">スプーンのヒロシ</span><span style="display: flex; align-items: baseline; gap: 5px; font-size: 15px; line-height: 1">レート<span class="z4num" style="font-size: 35px; line-height: .84">4,280</span></span></span></div>
+    <a href="Z4-1-Home.dc.html" draggable="false" class="z4hit" style="position: absolute; left: 12px; top: 124px; padding-bottom: 7px; color: var(--ink)"><dc-import name="Z4-Key" kind="exit" hint-size="366px,60px"><span style="position: absolute; left: 0; top: 0; width: 366px; height: 59px; display: flex; align-items: center; justify-content: center; gap: 9px; font-size: 22px"><svg viewBox="0 0 24 24" aria-hidden="true" class="z4line" style="width: 25px; height: 25px"><path d="M3.500 11.500L12 4L20.500 11.500M6 10V20H18V10"></path></svg>ホームへ</span></dc-import></a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const PIC = { 'z4-bay-s': '../blob/de929c02.webp', 'z4-bay-a': '../blob/90f16441.webp', 'z4-bay-b': '../blob/0ff7198b.webp', 'z4-bay-own': '../blob/8bae98e4.webp', 'z4-track-b': '../blob/a85f616b.webp', 'z4-knob': '../blob/94837618.webp' };
+const LIST = [['ミノーのタケ', '12,840'], ['クランク名人', '10,950'], ['大物ねらい', '8,720'], ['朝イチ一番', '7,410'], ['トラウト女子ゆい', '6,630'], ['池のヌシ', '5,160']];
+const TOP = [76, 152, 256, 328, 400, 486];                        // 行の上。S の2人は、谷の底に立つ
+const FIRST = { big: 70, card: 59, cardX: 64, cardY: 0, textX: 134, nameSize: 21, rateSize: 35, ink: '#ffffff' }, NEXT = { big: 52, card: 55, cardX: 66, cardY: 3, textX: 134, nameSize: 19, rateSize: 31, ink: '#ffffff' }, REST = { big: 44, card: 51, cardX: 62, cardY: 6, textX: 126, nameSize: 18, rateSize: 30, ink: '#15122e' };
+const ROWS = LIST.map(([name, rate], i) => ({ ...[FIRST, NEXT, REST][Math.min(i, 2)], name, rate, place: i + 1, y: TOP[i], wait: (.16 + i * .07).toFixed(2) }));
+class Component extends DCLogic { renderVals() { return { rows: ROWS, pic: { s: PIC['z4-bay-s'], a: PIC['z4-bay-a'], b: PIC['z4-bay-b'], own: PIC['z4-bay-own'], track: PIC['z4-track-b'], knob: PIC['z4-knob'] } }; } }
+</script>
+</body>
+</html>

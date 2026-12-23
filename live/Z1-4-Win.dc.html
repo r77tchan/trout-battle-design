@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>勝ち（Z1）</title>
+<script src="./parts-Z1.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0 }
+/* 3.5秒ほどで、1回だけ。要素には終わりの形を書いて、動きの側に始まりの形を書く。
+   はじめ：板の向こうは、相手の光（A の赤）。まん中に、相手のカード
+   .10 勝ち！ → .50 匹数 → .80 相手の光が、外からカードへ吸い込まれて消える → 1.22 真っ暗（黒い画面だけが出来る、間）
+   → 1.42 カードが回る。うしろの窓から、自分の光がもれる → 2.02 着地と一緒に、自分の光（橙）が外へ広がる → 2.08 奪った！ → 2.45 一言とレート（2.65 から数が回る） → 2.85 増えた分だけ、光がもう一段、画面の端まで届く → 3.30 +485 */
+.z1win-light { position: absolute; left: 0; top: 0; width: 390px; height: 844px }
+@keyframes z1win-theirs { 0%, 96% { opacity: 1 } 100% { opacity: 0 } }
+.z1win-theirs { opacity: 0; animation: z1win-theirs 1.26s linear both }
+@keyframes z1win-mine { 0%, 99% { opacity: 0 } 100% { opacity: 1 } }
+.z1win-mine { animation: z1win-mine 1.34s linear both }
+.z1win-far { position: absolute; left: -185px; top: -301px; width: 760px; height: 1300px; max-width: none; pointer-events: none; transform: scale(3.4) }
+@keyframes z1win-shade { 0%, 23.5% { transform: scale(3.4); animation-timing-function: cubic-bezier(.5, .1, .8, .7) } 36% { transform: scale(.92); animation-timing-function: linear } 59.4% { transform: scale(.92); animation-timing-function: cubic-bezier(.1, .8, .3, 1) } 72% { transform: scale(2.1); animation-timing-function: linear } 84% { transform: scale(2.1); animation-timing-function: cubic-bezier(.4, 0, .3, 1) } 100% { transform: scale(3.4) } }
+.z1win-shade, .z1win-ring, .z1win-room, .z1win-card, .z1win-spin, .z1win-kachi, .z1win-take, .z1win-lift { will-change: transform }
+.z1win-shade { animation: z1win-shade 3.4s linear both }
+.z1win-ring { position: absolute; left: 39px; top: -116px; width: 312px; height: 931px; max-width: none; pointer-events: none; opacity: 0 }
+@keyframes z1win-pull { 0% { opacity: 0; transform: scale(3.2) } 25% { opacity: .9 } 100% { opacity: 1; transform: scale(.9) } }
+.z1win-pull { animation: z1win-pull .44s cubic-bezier(.45, 0, .85, .6) .8s }
+@keyframes z1win-push { 0% { opacity: 1; transform: scale(.95) } 60% { opacity: .9 } 100% { opacity: 0; transform: scale(3.4) } }
+.z1win-push { animation: z1win-push .62s cubic-bezier(.15, .7, .4, 1) 2.02s }
+.z1win-push2 { animation: z1win-push .8s cubic-bezier(.2, .5, .5, 1) 2.85s }
+@keyframes z1win-wave { 0% { transform: scale(.9); opacity: 0 } 8% { opacity: .9 } 52% { opacity: .55 } 70%, 100% { transform: scale(3.3); opacity: 0 } }
+.z1win-wave { animation: z1win-wave 5s linear 5s infinite }
+
+@keyframes z1win-card { 0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .85, .6) } 34% { transform: scale(.88); animation-timing-function: linear } 42% { transform: translateX(-3px) scale(.88) } 46% { transform: translateX(3px) scale(.88) } 51% { transform: scale(.87); animation-timing-function: cubic-bezier(.2, .7, .4, 1) } 78% { transform: translateY(-14px) scale(1.16); animation-timing-function: cubic-bezier(.6, 0, .9, .6) } 100% { transform: none } }
+.z1win-card { transform-style: preserve-3d; animation: z1win-card 1.22s linear .8s }
+@keyframes z1win-spin { from { transform: rotateY(0) } to { transform: rotateY(360deg) } }
+.z1win-spin { transform-style: preserve-3d; animation: z1win-spin .58s cubic-bezier(.35, .1, .5, 1) 1.42s }
+.z1win-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden }
+@keyframes z1win-dim { 0% { opacity: 0 } 45%, 99% { opacity: .82 } 100% { opacity: 0 } }
+.z1win-dim { opacity: 0; animation: z1win-dim .92s linear .8s }
+@keyframes z1win-flash { 0% { opacity: .95 } 100% { opacity: 0 } }
+.z1win-flash { opacity: 0; animation: z1win-flash .34s ease-out 2.02s }
+@keyframes z1win-shake { 0%, 100% { transform: none } 14% { transform: translate(0, 9px) } 36% { transform: translate(0, -5px) } 60% { transform: translate(0, 3px) } 80% { transform: translate(0, -1px) } }
+.z1win-room { animation: z1win-shake .34s linear 2.02s }
+
+@keyframes z1win-slam { 0% { opacity: 0; transform: scale(2.2) } 55% { opacity: 1; transform: scale(.93) } 78% { transform: scale(1.035) } 100% { opacity: 1; transform: none } }
+.z1win-kachi { animation: z1win-slam .42s cubic-bezier(.4, 0, .6, 1) .1s backwards }
+.z1win-take { animation: z1win-slam .4s cubic-bezier(.4, 0, .6, 1) 2.08s backwards }
+@keyframes z1win-pop { 0% { opacity: 0; transform: scale(.4) } 60% { opacity: 1; transform: scale(1.09) } 100% { opacity: 1; transform: none } }
+.z1win-score { animation: z1win-pop .32s ease-out .5s backwards }
+.z1win-plus { animation: z1win-pop .34s ease-out 3.3s backwards }
+@keyframes z1win-out { from { opacity: 1 } to { opacity: 0 } }
+.z1win-lost { opacity: 0; animation: z1win-out .4s ease-in .82s backwards }
+@keyframes z1win-lift { from { opacity: 0; transform: translateY(40px) } }
+.z1win-lift { animation: z1win-lift .4s cubic-bezier(.2, .9, .3, 1.1) 2.45s backwards }
+@media (prefers-reduced-motion: reduce) { .z1win-theirs, .z1win-mine, .z1win-shade, .z1win-pull, .z1win-push, .z1win-push2, .z1win-wave, .z1win-card, .z1win-spin, .z1win-dim, .z1win-flash, .z1win-room, .z1win-kachi, .z1win-take, .z1win-score, .z1win-plus, .z1win-lost, .z1win-lift { animation: none } }
+</style>
+</helmet>
+<div class="z1" data-rank="B" style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #000000; --reel: 2.65s">
+  <dc-import name="Z1-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+  <div class="z1win-room" style="position: absolute; inset: 0">
+    <!-- 板の向こう：自分の光、相手の光、走る波、暗がり -->
+    <img src="{{ mine }}" alt="" draggable="false" class="z1win-light z1win-mine">
+    <img src="{{ theirs }}" alt="" draggable="false" class="z1win-light z1win-theirs">
+    <img src="{{ wave }}" alt="" draggable="false" class="z1win-ring z1win-pull"><img src="{{ wave }}" alt="" draggable="false" class="z1win-ring z1win-push"><img src="{{ wave }}" alt="" draggable="false" class="z1win-ring z1win-push2"><img src="{{ wave }}" alt="" draggable="false" class="z1win-ring z1win-wave">
+    <img src="{{ shade }}" alt="" draggable="false" class="z1win-far z1win-shade">
+    <img src="{{ plate }}" alt="" draggable="false" class="z1win-light">
+  </div>
+
+  <div class="z1win-kachi" style="position: absolute; left: 73px; top: 43px"><img src="{{ win }}" alt="" draggable="false" style="display: block; width: 244px; height: 120px"></div>
+  <div class="z1win-score" style="position: absolute; left: 66px; top: 160px; width: 258px; height: 36px; white-space: nowrap"><span style="position: absolute; left: 0; top: 0; width: 124px; height: 36px"><span style="position: absolute; inset: 0; border-radius: 18px; background: var(--warm); box-shadow: inset 0 1.500px 0 #fff3a6; color: #000000; display: flex; align-items: baseline; justify-content: center; gap: 5px; font-size: 17px; line-height: 35px">自分<span class="z1num" style="font-size: 27px">7</span>匹</span></span><span style="position: absolute; left: 134px; top: 0; width: 124px; height: 36px"><span style="position: absolute; inset: 0; border-radius: 18px; background: #30343d;  color: #ffffff; display: flex; align-items: baseline; justify-content: center; gap: 5px; font-size: 17px; line-height: 35px">相手<span class="z1num" style="font-size: 27px">5</span>匹</span><span class="z1win-lost" aria-hidden="true" style="position: absolute; inset: 0"><span style="position: absolute; inset: 0; border-radius: 18px; background: #ff4b52; box-shadow: inset 0 1.500px 0 #ffb9ac; color: #000000; display: flex; align-items: baseline; justify-content: center; gap: 5px; font-size: 17px; line-height: 35px">相手<span class="z1num" style="font-size: 27px">5</span>匹</span></span></span></div>
+  <!-- 奪ったカード（跳び上がるので、字と札より手前） -->
+  <div style="position: absolute; left: 99px; top: 204px; width: 192px; height: 290px; perspective: 1300px"><div class="z1win-card" style="position: absolute; inset: 0"><div class="z1win-spin" style="position: absolute; inset: 0">
+    <div class="z1win-face" style="transform: translateZ(1px)"><div style="width: 240px; height: 362px; transform: scale(.8); transform-origin: 0 0"><dc-import name="Z1-Card" rank="A" photo="../blob/005040f5.webp" name-text="ニジマスハンター" hint-size="240px,362px"></dc-import></div><span class="z1" data-rank="A" role="img" aria-label="Aランク" style="position: absolute; left: -18px; top: -6px; width: 52px; height: 52px; border-radius: 50%; background: var(--warm); box-shadow: 0 0 0 4px #000000, inset 0 2px 0 rgba(255,255,255,.75); color: #000000; display: flex; align-items: center; justify-content: center"><span class="z1num" style="font-size: 36px; line-height: 1; letter-spacing: 0">A</span></span><span aria-hidden="true" class="z1win-dim" style="position: absolute; left: -1px; top: -1px; right: -1px; bottom: -1px; border-radius: 18px; background: #000000"></span><span aria-hidden="true" class="z1win-dim" style="position: absolute; left: -23px; top: -11px; width: 62px; height: 62px; border-radius: 50%; background: #000000"></span><span aria-hidden="true" class="z1win-flash" style="position: absolute; left: 0; top: 0; width: 192px; height: 284px; border-radius: 18px; background: #fff3a6"></span></div>
+    <div class="z1win-face" aria-hidden="true" style="transform: rotateY(180deg) translateZ(1px)"><div style="width: 240px; height: 362px; transform: scale(.8); transform-origin: 0 0"><dc-import name="Z1-Card" rank="A" back="{{ true }}" hint-size="240px,362px"></dc-import></div></div>
+  </div></div></div>
+  <div class="z1win-take" style="position: absolute; left: 58px; top: 474px"><img src="{{ take }}" alt="" draggable="false" style="display: block; width: 274px; height: 104px"></div>
+
+  <!-- レート -->
+  <div class="z1win-lift" style="position: absolute; left: 0; top: 575px; width: 390px; height: 165px; white-space: nowrap">
+    <span style="position: absolute; left: 0; right: 0; top: 0; height: 32px; display: flex; align-items: center; justify-content: center; font-size: 20px">格上の<span class="z1" data-rank="A" style="width: 30px; height: 30px; margin: 0 5px 0 6px; border-radius: 50%; background: var(--warm); color: #000000; display: flex; align-items: center; justify-content: center"><span class="z1num" style="font-size: 21px; line-height: 1; letter-spacing: 0">A</span></span>ランクに勝った！</span>
+    <span style="position: absolute; left: 18px; top: 41px; font-size: 16px; line-height: 20px">レート</span><span class="z1num" style="position: absolute; left: 17px; top: 63px; font-size: 26px; line-height: 28px">3,795</span><svg viewBox="0 0 12 16" aria-hidden="true" style="position: absolute; left: 96px; top: 69px; width: 13px; height: 17px"><path d="M2 2 10 8 2 14Z" fill="var(--warm)" stroke="var(--warm)" stroke-width="2.500" stroke-linejoin="round"></path></svg>
+    <span style="position: absolute; left: 117px; top: 42px"><dc-import name="Z1-Reel" size="{{ 57 }}" hint-size="170px,60px"></dc-import></span>
+    <span class="z1win-plus z1num" style="position: absolute; right: 16px; top: 48px; height: 40px; padding: 0 10px; border-radius: 20px; background: var(--hot); color: #000000; font-size: 26px; line-height: 40px">+485</span>
+    <span style="position: absolute; left: 17px; top: 113px"><dc-import name="Z1-Gauge" rank="B" fill="{{ 0.43 }}" was="{{ 0.265 }}" hint-size="206px,30px"></dc-import></span>
+    <span style="position: absolute; left: 238px; top: 105px; font-size: 17px; line-height: 20px">Aランクまで</span><span style="position: absolute; left: 238px; top: 125px; font-size: 17px; line-height: 26px">あと <span class="z1num" style="font-size: 25px">1,720</span></span>
+  </div>
+  <a href="Z1-1-Home.dc.html" draggable="false" class="z1hit z1win-lift" style="position: absolute; left: 16px; top: 749px"><dc-import name="Z1-Key" shape="wide" rank="B" hint-size="358px,61px"><span style="position: absolute; left: 0; right: 0; top: 0; height: 53px; display: flex; align-items: center; justify-content: center; gap: 9px; white-space: nowrap; font-size: 21px"><svg viewBox="0 0 24 24" aria-hidden="true" class="z1line" style="width: 24px; height: 24px"><path d="M3.500 11.500L12 4L20.500 11.500M6 10V20H18V10"></path></svg>ホームへ</span></dc-import></a>
+  <h1 style="position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%)">勝ち！ Aランクのニジマスハンターのカードを奪った！</h1>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const PIC = { 'z1-plate-win': '../blob/92eee350.webp', 'z1-light-win-a': '../blob/79129d05.webp', 'z1-light-win-b': '../blob/8847335f.webp', 'z1-shade-win': '../blob/4de493f6.webp', 'z1-wave': '../blob/30f2bc57.webp', 'z1-word-win': '../blob/6b193ce0.webp', 'z1-word-take': '../blob/d884ed9a.webp' };
+class Component extends DCLogic { renderVals() { return { plate: PIC['z1-plate-win'], theirs: PIC['z1-light-win-a'], mine: PIC['z1-light-win-b'], shade: PIC['z1-shade-win'], wave: PIC['z1-wave'], win: PIC['z1-word-win'], take: PIC['z1-word-take'] }; } }
+</script>
+</body>
+</html>

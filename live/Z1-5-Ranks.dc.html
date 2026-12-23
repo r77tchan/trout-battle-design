@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ランク（Z1）</title>
+<script src="./parts-Z1.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0 }
+/* 下の段から順に灯っていく。1回だけ */
+@keyframes z1ranks-in { from { opacity: 0; transform: translateY(14px) } }
+.z1ranks-in { animation: z1ranks-in .4s cubic-bezier(.2, .9, .3, 1) backwards }
+@keyframes z1ranks-dark { from { opacity: 1 } to { opacity: 0 } }
+.z1ranks-dark { position: absolute; left: 0; width: 390px; background: #000000; opacity: 0; pointer-events: none; animation: z1ranks-dark .5s ease-out backwards }
+@keyframes z1ranks-flow { from { transform: scale(1) } to { transform: scale(2.4) } }
+.z1ranks-flow { animation: z1ranks-flow 14s linear infinite }
+@media (prefers-reduced-motion: reduce) { .z1ranks-in, .z1ranks-dark, .z1ranks-flow { animation: none } }
+</style>
+</helmet>
+<!-- 1枚の黒い板に、5つの段。穴は、ランクの字の形に沿った輪で広がる。上の段ほど、遠くまで光が届く。光る溝で囲んだ段が、今のランク -->
+<div class="z1" data-rank="B" style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #000000">
+  <dc-import name="Z1-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+  <img src="{{ light }}" alt="" draggable="false" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px">
+  <div style="position: absolute; left: 0; top: 0; width: 390px; height: 264px; overflow: hidden"><img src="{{ rainbow }}" alt="" draggable="false" class="z1ranks-flow" style="position: absolute; left: -256px; top: -804px; width: 663px; height: 1979px; max-width: none"></div>
+  <img src="{{ plate }}" alt="" draggable="false" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px">
+  <div class="z1ranks-dark" style="top: 650px; height: 90px; animation-delay: .1s"></div><div class="z1ranks-dark" style="top: 556px; height: 94px; animation-delay: .22s"></div><div class="z1ranks-dark" style="top: 380px; height: 176px; animation-delay: .34s"></div><div class="z1ranks-dark" style="top: 264px; height: 116px; animation-delay: .46s"></div><div class="z1ranks-dark" style="top: 0; height: 264px; animation-delay: .6s; animation-duration: .8s"></div>
+
+  <h1 style="position: absolute; left: 18px; top: 60px; margin: 0; font-size: 30px; line-height: 44px; font-weight: 900; white-space: nowrap">ランク</h1>
+  <div class="z1ranks-in" style="position: absolute; left: 0; top: 0; width: 390px; height: 0; animation-delay: 0.62s"><span style="position: absolute; left: 16.0px; top: 117.9px"><dc-import name="Z1-Letter" rank="S" height="{{ 124 }}" hint-size="120px,136px"></dc-import></span><span style="position: absolute; left: 148px; top: 146px; white-space: nowrap; display: block; font-size: 17px"><span style="display: block; font-size: 27px; line-height: 33px">Sランク</span><span style="display: block; line-height: 25px">レート <span class="z1num" style="font-size: 21px">10,000〜</span></span><span style="display: block; line-height: 22px">ミノーのタケ</span></span><span style="position: absolute; left: 296px; top: 134px"><dc-import name="Z1-Mini" rank="S" who="takeshi" width="{{ 80 }}" badge="{{ false }}" hint-size="80px,108px"></dc-import></span></div>
+  <div class="z1ranks-in" style="position: absolute; left: 0; top: 0; width: 390px; height: 0; animation-delay: 0.51s"><span style="position: absolute; left: 20.0px; top: 273.8px"><dc-import name="Z1-Letter" rank="A" height="{{ 86 }}" hint-size="112px,94px"></dc-import></span><span style="position: absolute; left: 152px; top: 284px; white-space: nowrap; display: block; font-size: 16px"><span style="display: block; font-size: 23px; line-height: 29px">Aランク</span><span style="display: block; line-height: 25px">レート <span class="z1num" style="font-size: 21px">6,000〜</span></span><span style="display: block; line-height: 21px">トラウト女子ゆい</span></span><span style="position: absolute; left: 296px; top: 277px"><dc-import name="Z1-Mini" rank="A" who="yui" width="{{ 68 }}" badge="{{ false }}" hint-size="68px,92px"></dc-import></span></div>
+  <div class="z1ranks-in" style="position: absolute; left: 0; top: 0; width: 390px; height: 0; animation-delay: 0.40s"><span style="position: absolute; left: 32.4px; top: 398.1px"><dc-import name="Z1-Letter" rank="B" height="{{ 80 }}" hint-size="87px,88px"></dc-import></span><span style="position: absolute; left: 152px; top: 406px; white-space: nowrap; display: block; font-size: 16px"><span style="display: block; font-size: 21px; line-height: 27px">Bランク</span><span style="display: block; line-height: 24px">レート <span class="z1num" style="font-size: 20px">3,000〜</span></span><span style="display: block; line-height: 21px">スプーンのヒロシ</span></span><span style="position: absolute; left: 299px; top: 402px"><dc-import name="Z1-Mini" rank="B" who="hiroshi" width="{{ 62 }}" badge="{{ false }}" hint-size="62px,84px"></dc-import></span></div>
+  <div class="z1ranks-in" style="position: absolute; left: 0; top: 0; width: 390px; height: 0; animation-delay: 0.29s"><span style="position: absolute; left: 43.0px; top: 570.0px"><dc-import name="Z1-Letter" rank="C" height="{{ 62 }}" hint-size="66px,68px"></dc-import></span><span style="position: absolute; left: 152px; top: 568px; white-space: nowrap; display: block; font-size: 16px"><span style="display: block; font-size: 21px; line-height: 27px">Cランク</span><span style="display: block; line-height: 24px">レート <span class="z1num" style="font-size: 20px">1,000〜</span></span><span style="display: block; line-height: 21px">日曜アングラー</span></span><span style="position: absolute; left: 302px; top: 568px"><dc-import name="Z1-Mini" rank="C" who="sunday" width="{{ 56 }}" badge="{{ false }}" hint-size="56px,75px"></dc-import></span></div>
+  <div class="z1ranks-in" style="position: absolute; left: 0; top: 0; width: 390px; height: 0; animation-delay: 0.18s"><span style="position: absolute; left: 46.0px; top: 663.4px"><dc-import name="Z1-Letter" rank="D" height="{{ 52 }}" hint-size="60px,57px"></dc-import></span><span style="position: absolute; left: 152px; top: 656px; white-space: nowrap; display: block; font-size: 16px"><span style="display: block; font-size: 21px; line-height: 27px">Dランク</span><span style="display: block; line-height: 24px">レート <span class="z1num" style="font-size: 20px">0〜</span></span><span style="display: block; line-height: 21px">はじめてのレン</span></span><span style="position: absolute; left: 304px; top: 659px"><dc-import name="Z1-Mini" rank="D" who="ren" width="{{ 52 }}" badge="{{ false }}" hint-size="52px,70px"></dc-import></span></div>
+  <!-- 今のランク -->
+  <span class="z1ranks-in" style="position: absolute; left: 150px; top: 375px; height: 26px; padding: 0 14px; border-radius: 13px; background: var(--hot); box-shadow: 0 0 0 4px #000000; color: #000000; font-size: 16px; line-height: 26px; white-space: nowrap; animation-delay: .4s">今のランク</span>
+  <div class="z1ranks-in" style="position: absolute; left: 24px; top: 490px; width: 342px; height: 60px; white-space: nowrap; animation-delay: .4s"><span style="position: absolute; left: 0; top: 0; font-size: 16px; line-height: 20px">レート</span><span role="img" aria-label="4,280" style="position: absolute; left: -1px; top: 19px"><dc-import name="Z1-Num" text="4,280" size="{{ 38 }}" width="{{ 110 }}" hint-size="110px,40px"></dc-import></span><span style="position: absolute; left: 136px; top: 0; width: 206px; display: flex; align-items: baseline; justify-content: space-between; font-size: 16px; line-height: 20px"><span>Aランクまで</span><span>あと <span class="z1num" style="font-size: 21px">1,720</span></span></span><span style="position: absolute; left: 136px; top: 25px"><dc-import name="Z1-Gauge" rank="B" fill="{{ 0.43 }}" hint-size="206px,30px"></dc-import></span></div>
+  <a href="Z1-2-CardBack.dc.html" draggable="false" class="z1hit" style="position: absolute; left: 16px; top: 746px"><dc-import name="Z1-Key" shape="wide" rank="B" hint-size="358px,61px"><span style="position: absolute; left: 0; right: 0; top: 0; height: 53px; display: flex; align-items: center; justify-content: center; gap: 9px; white-space: nowrap; font-size: 21px"><svg viewBox="0 0 12 20" aria-hidden="true" class="z1line" style="width: 12px; height: 20px"><path d="M10 2L2 10L10 18"></path></svg>戻る</span></dc-import></a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const PIC = { 'z1-plate-ranks': '../blob/81e0be27.webp', 'z1-light-ranks': '../blob/c4dacd69.webp', 'z1-light-s': '../blob/aa8be8f3.webp' };
+class Component extends DCLogic { renderVals() { return { plate: PIC['z1-plate-ranks'], light: PIC['z1-light-ranks'], rainbow: PIC['z1-light-s'] }; } }
+</script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ランク（Z4）</title>
+<script src="./parts-Z4.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0 }
+/* 下の D から順に、谷が開いていく。1回だけ */
+@keyframes z4ranks-open { from { transform: scale(var(--from, .4)); opacity: 0 } 30% { opacity: 1 } }
+.z4ranks-open { animation: z4ranks-open .6s cubic-bezier(.2, 1.4, .4, 1) backwards }
+@keyframes z4ranks-in { from { opacity: 0; transform: translateX(22px) } }
+.z4ranks-in { animation: z4ranks-in .34s cubic-bezier(.2, .9, .3, 1) backwards }
+@keyframes z4ranks-shine { 0%, 45% { transform: translateX(-160px) skewX(-24deg) } 82%, 100% { transform: translateX(440px) skewX(-24deg) } }
+.z4ranks-shine { transform: translateX(440px) skewX(-24deg); animation: z4ranks-shine 5.5s ease-in-out 1.2s infinite backwards }
+@media (prefers-reduced-motion: reduce) { .z4ranks-open, .z4ranks-in, .z4ranks-shine { animation: none } }
+</style>
+</helmet>
+<!-- 上のランクほど、谷が深く、層が多い（D 1段、C 2段、B 3段、A 21段、S 48段で幅いっぱい）。今のランクだけ、谷が堀になって、まわりを囲む -->
+<div class="z4" data-rank="B" style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #ffffff">
+  <dc-import name="Z4-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+  <div aria-hidden="true" style="position: absolute; left: 0; top: 0; pointer-events: none">
+    <img src="{{ pic.d }}" alt="" draggable="false" class="z4ranks-open" style="position: absolute; left: 0; top: 650px; width: 180px; height: 82px; max-width: none; transform-origin: 70px 41px; animation-delay: 0.05s">
+    <img src="{{ pic.c }}" alt="" draggable="false" class="z4ranks-open" style="position: absolute; left: 0; top: 563px; width: 180px; height: 88px; max-width: none; transform-origin: 70px 44px; animation-delay: 0.13s">
+    <img src="{{ pic.b }}" alt="" draggable="false" class="z4ranks-open" style="position: absolute; left: 0; top: 334px; width: 390px; height: 228px; max-width: none; transform-origin: 195px 114px; animation-delay: 0.21s">
+    <img src="{{ pic.a }}" alt="" draggable="false" class="z4ranks-open" style="position: absolute; left: 0; top: 232px; width: 180px; height: 104px; max-width: none; transform-origin: 70px 52px; animation-delay: 0.32s">
+    <div style="position: absolute; left: 0; top: 76px; width: 390px; height: 162px; overflow: hidden"><img src="{{ pic.s }}" alt="" draggable="false" class="z4ranks-open" style="position: absolute; left: 0; top: 0px; width: 390px; height: 162px; max-width: none; transform-origin: 66px 80px; --from: 1, .2; animation-delay: 0.42s"><div class="z4ranks-shine" style="position: absolute; left: 0; top: 0; width: 100px; height: 162px; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.38) 45%, rgba(255,255,255,.38) 55%, rgba(255,255,255,0))"></div></div>
+  </div>
+  <h1 style="position: absolute; left: 16px; top: 48px; margin: 0; font-weight: 900; font-size: 30px; line-height: 44px; white-space: nowrap">ランク</h1>
+
+  <div class="z4ranks-in" style="position: absolute; left: 0; top: 76px; width: 390px; height: 162px; animation-delay: {{ wait.s }}s; white-space: nowrap; color: #ffffff"><span style="position: absolute; left: 128px; top: 66px; font-size: 22px; line-height: 27px"><span class="z4num" style="font-size: 25px; margin-right: 1px">S</span>ランク</span><span style="position: absolute; left: 128px; top: 93px; font-size: 15px; line-height: 24px">レート <span class="z4num" style="font-size: 21px">10,000</span>〜</span><span style="position: absolute; left: 128px; top: 117px; font-size: 16px; line-height: 21px">ミノーのタケ</span><span style="position: absolute; left: 316px; top: 65px"><dc-import name="Z4-Mini" who="ミノーのタケ" width="{{ 57 }}" hint-size="57px,73px"></dc-import></span></div>
+  <div class="z4ranks-in" style="position: absolute; left: 0; top: 232px; width: 390px; height: 104px; animation-delay: {{ wait.a }}s; white-space: nowrap; color: #15122e"><span style="position: absolute; left: 164px; top: 15px; font-size: 22px; line-height: 27px"><span class="z4num" style="font-size: 25px; margin-right: 1px">A</span>ランク</span><span style="position: absolute; left: 164px; top: 42px; font-size: 15px; line-height: 24px">レート <span class="z4num" style="font-size: 21px">6,000</span>〜</span><span style="position: absolute; left: 164px; top: 66px; font-size: 16px; line-height: 21px">トラウト女子ゆい</span><span style="position: absolute; left: 318px; top: 17px"><dc-import name="Z4-Mini" who="トラウト女子ゆい" width="{{ 54 }}" hint-size="54px,69px"></dc-import></span></div>
+  <div class="z4ranks-in" style="position: absolute; left: 0; top: 334px; width: 390px; height: 228px; animation-delay: {{ wait.b }}s; white-space: nowrap; color: #15122e"><span style="position: absolute; left: 150px; top: 48px; font-size: 22px; line-height: 27px"><span class="z4num" style="font-size: 25px; margin-right: 1px">B</span>ランク</span><span style="position: absolute; left: 150px; top: 75px; font-size: 15px; line-height: 24px">レート <span class="z4num" style="font-size: 21px">3,000</span>〜</span><span style="position: absolute; left: 150px; top: 99px; font-size: 16px; line-height: 21px">スプーンのヒロシ</span><span style="position: absolute; left: 298px; top: 51px"><dc-import name="Z4-Mini" who="スプーンのヒロシ" width="{{ 50 }}" hint-size="50px,64px"></dc-import></span></div>
+  <div class="z4ranks-in" style="position: absolute; left: 0; top: 563px; width: 390px; height: 88px; animation-delay: {{ wait.c }}s; white-space: nowrap; color: #15122e"><span style="position: absolute; left: 164px; top: 8px; font-size: 22px; line-height: 27px"><span class="z4num" style="font-size: 25px; margin-right: 1px">C</span>ランク</span><span style="position: absolute; left: 164px; top: 35px; font-size: 15px; line-height: 24px">レート <span class="z4num" style="font-size: 21px">1,000</span>〜</span><span style="position: absolute; left: 164px; top: 59px; font-size: 16px; line-height: 21px">日曜アングラー</span><span style="position: absolute; left: 320px; top: 11px"><dc-import name="Z4-Mini" who="日曜アングラー" width="{{ 50 }}" hint-size="50px,64px"></dc-import></span></div>
+  <div class="z4ranks-in" style="position: absolute; left: 0; top: 650px; width: 390px; height: 82px; animation-delay: {{ wait.d }}s; white-space: nowrap; color: #15122e"><span style="position: absolute; left: 164px; top: 4px; font-size: 22px; line-height: 27px"><span class="z4num" style="font-size: 25px; margin-right: 1px">D</span>ランク</span><span style="position: absolute; left: 164px; top: 31px; font-size: 15px; line-height: 24px">レート <span class="z4num" style="font-size: 21px">0</span>〜</span><span style="position: absolute; left: 164px; top: 55px; font-size: 16px; line-height: 21px">はじめてのレン</span><span style="position: absolute; left: 320px; top: 8px"><dc-import name="Z4-Mini" who="はじめてのレン" width="{{ 50 }}" hint-size="50px,64px"></dc-import></span></div>
+
+  <!-- 今のランク -->
+  <span class="z4ranks-in" style="position: absolute; left: 143px; top: 338px; width: 104px; height: 30px; border-radius: 15px; background: #ffffff; box-shadow: 0 2px 4px rgba(24,8,44,.36), 0 6px 10px rgba(24,8,44,.26); text-align: center; font-size: 17px; line-height: 29px; animation-delay: .45s">今のランク</span>
+  <div class="z4ranks-in" style="position: absolute; left: 44px; top: 334px; width: 302px; height: 228px; animation-delay: .4s; white-space: nowrap">
+    <span style="position: absolute; left: -5px; right: -5px; top: 127px; display: flex; align-items: baseline; justify-content: space-between; font-size: 15px; line-height: 38px"><span>レート <span class="z4num" style="font-size: 31px">4,280</span></span><span style="font-size: 14px">Aランクまで あと <span class="z4num" style="font-size: 21px">1,720</span></span></span>
+    <div style="position: absolute; left: 0; top: 168px; width: 302px; height: 16px"><img src="{{ pic.groove }}" alt="" draggable="false" style="position: absolute; left: -4px; top: -4px; width: 310px; height: 24px; max-width: none"><div style="position: absolute; left: -4px; top: -4px; width: 134px; height: 24px; overflow: hidden"><img src="{{ pic.gauge }}" alt="" draggable="false" style="position: absolute; left: 0; top: 0; width: 310px; height: 24px; max-width: none"></div><img src="{{ pic.pin }}" alt="" draggable="false" style="position: absolute; left: 104px; top: -18px; width: 52px; height: 52px; max-width: none"></div>
+  </div>
+
+  <a href="Z4-2-CardBack.dc.html" draggable="false" class="z4hit" style="position: absolute; left: 12px; top: 740px; padding-bottom: 7px"><dc-import name="Z4-Key" kind="exit" hint-size="366px,60px"><span style="position: absolute; left: 0; top: 0; width: 366px; height: 59px; display: flex; align-items: center; justify-content: center; gap: 7px; font-size: 22px"><svg viewBox="0 0 24 24" aria-hidden="true" class="z4line" style="width: 22px; height: 22px"><path d="M15 4.500L7.500 12L15 19.500"></path></svg>戻る</span></dc-import></a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const PIC = { 'z4-tier-s': '../blob/2aa09249.webp', 'z4-tier-a': '../blob/66292918.webp', 'z4-tier-b': '../blob/a4e61181.webp', 'z4-tier-c': '../blob/47cff38e.webp', 'z4-tier-d': '../blob/75ecdb1e.webp', 'z4-gauge-b': '../blob/a7aa98cf.webp', 'z4-gauge-groove-b': '../blob/0edb4541.webp', 'z4-key-pin-b': '../blob/614d2f27.webp' };
+const WAIT = { d: '.12', c: '.2', b: '.3', a: '.4', s: '.5' };
+class Component extends DCLogic { renderVals() { return { wait: WAIT, pic: { s: PIC['z4-tier-s'], a: PIC['z4-tier-a'], b: PIC['z4-tier-b'], c: PIC['z4-tier-c'], d: PIC['z4-tier-d'], gauge: PIC['z4-gauge-b'], groove: PIC['z4-gauge-groove-b'], pin: PIC['z4-key-pin-b'] } }; } }
+</script>
+</body>
+</html>

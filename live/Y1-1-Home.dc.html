@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ホーム（Y1）</title>
+<script src="./parts-Y1.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0 }
+@keyframes y1home-card { from { transform: translateY(46px) scale(.94) } }
+@keyframes y1home-go { from { transform: translateY(170px) } }
+@keyframes y1home-letter { from { transform: scale(0) rotate(-16deg) } }
+.y1home-card { animation: y1home-card .6s cubic-bezier(.2, 1.3, .4, 1) .12s both }
+.y1home-go { animation: y1home-go .55s cubic-bezier(.2, 1.1, .4, 1) .1s both }
+.y1home-letter { animation: y1home-letter .5s cubic-bezier(.3, 1.6, .5, 1) .4s both }
+@media (prefers-reduced-motion: reduce) { .y1home-card, .y1home-go, .y1home-letter { animation: none } }
+</style>
+</helmet>
+<div class="y1" data-rank="{{ rank }}" style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #ffa51f">
+  <dc-import name="Y1-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+  <div style="position: absolute; left: 0; top: 0"><dc-import name="Y1-Wall" rank="{{ rank }}" hint-size="390px,844px"></dc-import></div>
+
+  <!-- 奪ったカード。後ろの壁が、その中身 -->
+  <button type="button" class="y1hit" aria-label="{{ d.cardsSay }}" style="position: absolute; left: 266px; top: 226px"><dc-import name="Y1-Key" kind="cards" hint-size="114px,78px"><span style="position: absolute; left: 13px; top: 9px; font-size: 18px; line-height: 24px">カード</span><svg viewBox="0 0 26 26" aria-hidden="true" style="position: absolute; right: 11px; top: 10px; width: 25px; height: 25px"><rect x="2.500" y="4.500" width="13" height="18" rx="3" transform="rotate(-12 9 13.500)" fill="#ffc163"></rect><rect x="9.500" y="4" width="13" height="18" rx="3" transform="rotate(9 16 13)" fill="#ef7000" stroke="#ffffff" stroke-width="2"></rect></svg><span style="position: absolute; left: 12px; top: 33px; font-size: 18px; line-height: 40px; white-space: nowrap"><span class="y1num" style="font-size: 34px; margin-right: 3px">{{ d.cards }}</span>枚</span></dc-import></button>
+
+  <!-- 自分のカード -->
+  <div class="y1home-card" style="position: absolute; left: 12px; top: 214px"><dc-import name="V-Flip" width="{{ 244 }}" height="{{ 364 }}" flipped="{{ flipped }}" hint-size="244px,364px"><div style="position: relative"><dc-import name="Y1-Card" rank="{{ rank }}" hint-size="244px,364px"></dc-import><button type="button" data-flip="" class="y1hit" style="position: absolute; left: 24px; top: 248px; height: 44px; display: flex; align-items: center; gap: 6px; padding: 0 15px 0 12px; border-radius: 22px; background: #ffffff; box-shadow: 0 2px 7px rgba(10,4,36,.5); font-size: 17px; white-space: nowrap"><svg viewBox="0 0 24 24" aria-hidden="true" class="y1line" style="width: 20px; height: 20px"><path d="M4 11A8 8 0 0 1 18.500 7M20 13A8 8 0 0 1 5.500 17M19 2.800V7.200H14.600M5 21.200V16.800H9.400"></path></svg>裏返す</button></div><dc-import name="Y1-Back" rank="{{ rank }}" hint-size="244px,364px"></dc-import></dc-import></div>
+
+  <!-- ランク -->
+  <div class="y1home-letter" role="img" aria-label="{{ d.rankSay }}" style="position: absolute; left: {{ d.lx }}px; top: {{ d.ly }}px; pointer-events: none"><dc-import name="Y1-Letter" rank="{{ rank }}" tall="{{ d.tall }}" hint-size="150px,150px"></dc-import></div>
+  <span aria-hidden="true" style="position: absolute; left: 282px; top: 516px; width: 82px; height: 30px; display: flex; align-items: center; justify-content: center; border-radius: 15px; background: var(--ink); font-size: 17px; color: #ffffff; pointer-events: none">ランク</span>
+
+  <!-- レートと順位。どちらも、ランキングへ -->
+  <a href="Y1-3-Ranking.dc.html" draggable="false" class="y1hit" aria-label="{{ d.rateSay }}" style="position: absolute; left: 12px; top: 586px; width: 256px; height: 98px; white-space: nowrap"><span style="position: absolute; left: 6px; top: 0; font-size: 20px; line-height: 24px">レート</span><span class="y1num" style="position: absolute; left: 1px; top: 25px; font-size: {{ d.fit }}px; line-height: 74px; letter-spacing: -.02em">{{ d.rate }}</span></a>
+  <a href="Y1-3-Ranking.dc.html" draggable="false" class="y1hit" aria-label="{{ d.placeSay }}" style="position: absolute; left: 276px; top: 592px"><dc-import name="Y1-Key" kind="place" hint-size="104px,78px"><span style="position: absolute; left: 13px; top: 9px; font-size: 18px; line-height: 24px">順位</span><svg viewBox="0 0 30 24" aria-hidden="true" style="position: absolute; right: 11px; top: 11px; width: 28px; height: 22px"><path d="M1 10.500H9.500V23H1Z" fill="#ffc163"></path><path d="M10.700 2H19.300V23H10.700Z" fill="#ef7000"></path><path d="M20.500 14H29V23H20.500Z" fill="#ffc163"></path></svg><span style="position: absolute; left: 12px; top: 33px; font-size: 18px; line-height: 40px; white-space: nowrap"><span class="y1num" style="font-size: 34px; margin-right: 3px">{{ d.place }}</span>位</span></dc-import></a>
+
+  <!-- 対戦する（まだ奪っていない相手）と、お題 -->
+  <div class="y1home-go" style="position: absolute; left: 0; top: 694px; width: 390px; height: 150px">
+  <button type="button" class="y1hit" aria-label="対戦する" style="position: absolute; left: 0; top: 0; width: 268px; height: 150px"><dc-import name="Y1-Go" rank="{{ rank }}" hint-size="390px,150px"></dc-import></button>
+  <button type="button" class="y1hit" aria-label="{{ d.pointsSay }}" style="position: absolute; left: 276px; top: 14px"><dc-import name="Y1-Key" kind="odai" hint-size="104px,92px"><span style="position: absolute; left: 13px; top: 10px; font-size: 18px; line-height: 24px">お題</span><span style="position: absolute; right: 9px; top: 6px"><dc-import name="Y1-Wheel" size="{{ 33 }}" hint-size="33px,36px"></dc-import></span><span class="y1num" style="position: absolute; left: 12px; top: 38px; font-size: 32px; line-height: 32px">{{ d.points }}</span><span style="position: absolute; left: 13px; top: 69px; font-size: 14px; line-height: 18px">ポイント</span></dc-import></button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"rank":{"editor":"enum","options":["S","A","B","C","D"],"default":"B"},"flipped":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+// 見本の人の、レート、順位、奪ったカードの枚数、お題のポイント（戦績は Y1-Back、写真と名前は Y1-Card、奪った相手は canvas/gen/y/y1/wall.py）
+const DATA = { S: ['12,840', 1, 48, 350], A: ['6,630', 5, 21, 120], B: ['4,280', 12, 3, 86], C: ['1,640', 31, 2, 40], D: ['120', 58, 1, 10] };
+const MARK = { S: [247, 330, 172], A: [235, 342, 158], B: [245, 340, 160], C: [243, 350, 148], D: [243, 350, 148] };   // ランクの字の、左・上・高さ
+class Component extends DCLogic {
+  renderVals() {
+    const rank = this.props.rank ?? 'B', [rate, place, cards, points] = DATA[rank], [lx, ly, tall] = MARK[rank];
+    return { rank, flipped: !!this.props.flipped, d: { rate, place, cards, points, lx, ly, tall, fit: rate.length > 5 ? 74 : 81, rankSay: `${rank}ランク`, rateSay: `レート ${rate}。ランキングへ`, placeSay: `順位 ${place}位。ランキングへ`, cardsSay: `カード ${cards}枚`, pointsSay: `お題 ${points}ポイント` } };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ホーム（Z6）</title>
+<script src="./parts-Z6.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0 }
+/* 画面が出るとき、かたまりが、ぷるんと1回だけ揺れる */
+@keyframes z6home-plop { 0% { transform: scale(.92) } 38% { transform: scale(1.022, .984) } 66% { transform: scale(.993, 1.008) } 100% { transform: none } }
+.z6home-plop { animation: z6home-plop .7s cubic-bezier(.3, .1, .3, 1) both; transform-origin: 145px 380px }
+@keyframes z6home-shine { 0%, 62% { transform: translateX(-140px) skewX(-20deg) } 84%, 100% { transform: translateX(400px) skewX(-20deg) } }
+.z6home-shine { position: absolute; left: 0; top: 0; width: 90px; height: 112px; background: linear-gradient(90deg, transparent, rgba(255,255,255,.26), transparent); transform: translateX(-140px) skewX(-20deg); animation: z6home-shine 6s ease-in-out infinite }
+@media (prefers-reduced-motion: reduce) { .z6home-plop, .z6home-shine { animation: none } }
+</style>
+</helmet>
+<div class="z6" style="position: relative; width: 390px; height: 844px; overflow: hidden">
+  <dc-import name="Z6-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+  <div class="z6home-plop" style="position: absolute; left: 0; top: 0"><dc-import name="Z6-Mass" rank="{{ rank }}" flipped="{{ flipped }}" hint-size="390px,610px"><div><dc-import name="Z6-Back" rank="{{ rank }}" hint-size="226px,302px"></dc-import></div></dc-import></div>
+  <button type="button" class="z6hit" aria-label="{{ d.cardsSay }}" style="position: absolute; left: 285px; top: 192px; width: 93px; height: {{ d.takenH }}px"></button>
+  <a href="Z6-3-Ranking.dc.html" draggable="false" class="z6hit" aria-label="{{ d.rateSay }}" style="position: absolute; left: 158px; top: 48px; width: 224px; height: 116px"><span style="position: absolute; left: 6px; top: 6px; font-size: 18px; line-height: 24px">レート</span><span class="z6num" style="position: absolute; left: 4px; top: 26px; font-size: {{ d.rateSize }}px; line-height: 80px">{{ d.rate }}</span></a>
+
+  <a href="Z6-3-Ranking.dc.html" draggable="false" class="z6hit" style="position: absolute; left: 12px; top: 584px; width: 104px; height: 68px; color: #fff"><dc-import name="Z6-Slab" kind="key" hint-size="104px,68px"></dc-import><span style="position: absolute; left: 0; right: 0; top: 13px; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 15px; line-height: 20px"><dc-import name="Z6-Icon" kind="bars" hint-size="20px,20px"></dc-import>順位</span><span style="position: absolute; left: 0; right: 0; top: 32px; display: flex; align-items: baseline; justify-content: center; font-size: 17px"><span class="z6num" style="font-size: 29px; line-height: 32px; margin-right: 1px">{{ d.place }}</span>位</span></a>
+  <button type="button" class="z6hit" style="position: absolute; left: 124px; top: 584px; width: 142px; height: 68px; color: #fff"><dc-import name="Z6-Slab" kind="key2" hint-size="142px,68px"></dc-import><span style="position: absolute; left: 0; right: 0; top: 13px; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 15px; line-height: 20px"><dc-import name="Z6-Icon" kind="wheel" hint-size="20px,20px"></dc-import>お題</span><span style="position: absolute; left: 0; right: 0; top: 32px; display: flex; align-items: baseline; justify-content: center; font-size: 14px"><span class="z6num" style="font-size: 29px; line-height: 32px; margin-right: 1px">{{ d.points }}</span>ポイント</span></button>
+  <button type="button" class="z6hit" style="position: absolute; left: 274px; top: 584px; width: 104px; height: 68px; color: #fff"><dc-import name="Z6-Slab" kind="key" hint-size="104px,68px"></dc-import><span style="position: absolute; left: 0; right: 0; top: 13px; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 15px; line-height: 20px"><dc-import name="Z6-Icon" kind="cards" hint-size="20px,20px"></dc-import>カード</span><span style="position: absolute; left: 0; right: 0; top: 32px; display: flex; align-items: baseline; justify-content: center; font-size: 17px"><span class="z6num" style="font-size: 29px; line-height: 32px; margin-right: 1px">{{ d.cards }}</span>枚</span></button>
+  <button type="button" class="z6hit" aria-label="対戦する" style="position: absolute; left: 12px; top: 666px; width: 366px; height: 112px; color: #fff"><dc-import name="Z6-Slab" kind="go" rank="{{ rank }}" hint-size="366px,112px"></dc-import><span aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 366px; height: 112px; border-radius: 46px; overflow: hidden"><span class="z6home-shine"></span></span><span style="position: absolute; left: 0; right: 0; top: 7px; bottom: 0; display: flex; align-items: center; justify-content: center; font-size: 54px; letter-spacing: .02em">対戦する</span></button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"rank":{"editor":"enum","options":["S","A","B","C","D"],"default":"B"},"flipped":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+// 見本の人の、レート、順位、奪ったカードの枚数、お題のポイント（戦績は Z6-Back、写真と名前は Z6-Mass）
+const DATA = { S: ['12,840', 1, 48, 350], A: ['6,630', 5, 21, 120], B: ['4,280', 12, 3, 86], C: ['1,640', 31, 2, 40], D: ['120', 58, 1, 10] };
+class Component extends DCLogic {
+  renderVals() { const rank = this.props.rank ?? 'B', [rate, place, cards, points] = DATA[rank]; return { rank, flipped: !!this.props.flipped, d: { rate, place, cards, points, rateSize: rate.length > 5 ? 62 : 72, rateSay: `レート ${rate}。ランキングへ`, cardsSay: `カード ${cards}枚`, takenH: Math.min(cards, 3) * 126.75 - 7 } }; }
+}
+</script>
+</body>
+</html>

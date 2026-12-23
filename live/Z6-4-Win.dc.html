@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>勝ち（Z6）</title>
+<script src="./parts-Z6.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0 }
+/* 3.2秒ほどで、1回だけ。要素には終わりの形を書いて、動きの側に始まりの形を書く。
+   はじめ：自分のかたまりと、離れて立つ相手のカード → .15 勝ち！ → .80 自分の枠から腕がのびて、つかまえる → 1.05 引きよせる
+   → 1.28 当たる。首が太くなり、自分の色が相手の枠へ流れこんで、波が伝わる（z6-win-flow の14枚。1.84 まで） → 1.62 奪った！ → 2.05 ひとこととレート（2.30 から数字が回る） → 3.05 +485 */
+@keyframes z6win-slam { 0% { opacity: 0; transform: scale(2.1) rotate(-8deg) } 50% { opacity: 1; transform: scale(.92, .88) } 74% { transform: scale(1.04, 1.06) } 100% { opacity: 1; transform: none } }
+.z6win-kachi { animation: z6win-slam .44s cubic-bezier(.4, 0, .6, 1) .15s backwards }
+.z6win-ubatta { animation: z6win-slam .42s cubic-bezier(.4, 0, .6, 1) 1.62s backwards }
+@keyframes z6win-foe { 0% { transform: translate(34px, -3px) rotate(4.500deg) } 14% { transform: translate(35px, -8px) rotate(6deg) } 30% { transform: translate(33px, 1px) rotate(3.500deg) } 46% { transform: translate(35px, -5px) rotate(5.500deg) } 72% { transform: translate(34px, -2px) rotate(4deg); animation-timing-function: ease-out } 80% { transform: translate(41px, -2px) rotate(2deg); animation-timing-function: cubic-bezier(.7, 0, .95, .6) } 100% { transform: none } }
+.z6win-foe { transform-origin: 277px 400px; animation: z6win-foe 1.28s ease-in-out backwards }
+@keyframes z6win-arm { 0% { opacity: 1; transform: scaleX(.1); animation-timing-function: cubic-bezier(.2, .8, .3, 1) } 46% { opacity: 1; transform: scaleX(.67); animation-timing-function: cubic-bezier(.7, 0, .95, .6) } 99% { opacity: 1; transform: scaleX(.33) } 100% { opacity: 0; transform: scaleX(.33) } }
+.z6win-arm { opacity: 0; transform-origin: 0 50%; animation: z6win-arm .48s linear .8s }
+/* 当たるまで見せる物、くっつく間だけ見せる物、おさまってから見せる物 */
+@keyframes z6win-till { 0%, 99.990% { opacity: 1 } 100% { opacity: 0 } }
+.z6win-till { opacity: 0; animation: z6win-till 1.28s linear backwards }
+.z6win-side { opacity: 0; animation: z6win-till 1.84s linear backwards }
+@keyframes z6win-flow { 0%, 69.560% { opacity: .01 } 69.570%, 99.990% { opacity: 1 } 100% { opacity: 0 } }
+.z6win-flow { opacity: 0; animation: z6win-flow 1.84s linear backwards }
+@keyframes z6win-reel { from { transform: translateY(0) } to { transform: translateY(-5590px) } }
+.z6win-reel { transform: translateY(-5590px); animation: z6win-reel .56s steps(14, jump-none) 1.28s backwards }
+@keyframes z6win-done { from, 99.990% { opacity: 0 } }
+.z6win-done { animation: z6win-done 1.84s linear backwards }
+@keyframes z6win-thud { 0% { transform: none } 12% { transform: translateX(-9px) scale(.955, 1.022) } 34% { transform: translateX(4px) scale(1.022, .984) } 56% { transform: translateX(-2px) scale(.992, 1.007) } 78% { transform: scale(1.004, .997) } 100% { transform: none } }
+.z6win-thud { transform-origin: 50% 90%; animation: z6win-thud .85s ease-out 1.28s }
+@keyframes z6win-drop { 0% { opacity: 1; transform: scale(.4); animation-timing-function: cubic-bezier(.1, .7, .4, 1) } 55% { opacity: 1; transform: translate(var(--dx), var(--dy)); animation-timing-function: ease-in } 100% { opacity: 1; transform: translate(calc(var(--dx) * 1.2), calc(var(--dy) + 70px)) scale(0) } }
+.z6win-drop { position: absolute; opacity: 0; animation: z6win-drop .75s linear }
+@keyframes z6win-lift { from { opacity: 0; transform: translateY(46px) } }
+.z6win-rate { animation: z6win-lift .42s cubic-bezier(.2, .9, .3, 1.1) 2.05s backwards }
+.z6win-exit { animation: z6win-lift .42s cubic-bezier(.2, .9, .3, 1.1) 2.15s backwards }
+@keyframes z6win-pop { 0% { opacity: 0; transform: scale(.3) } 60% { opacity: 1; transform: scale(1.12, 1.06) } 100% { opacity: 1; transform: none } }
+.z6win-plus { animation: z6win-pop .36s ease-out 3.05s backwards }
+@media (prefers-reduced-motion: reduce) { .z6win-kachi, .z6win-ubatta, .z6win-foe, .z6win-arm, .z6win-till, .z6win-side, .z6win-flow, .z6win-reel, .z6win-done, .z6win-thud, .z6win-drop, .z6win-rate, .z6win-exit, .z6win-plus { animation: none } }
+</style>
+</helmet>
+<div class="z6" style="position: relative; width: 390px; height: 844px; overflow: hidden; --reel: 2.3s">
+  <dc-import name="Z6-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+  <h1 style="position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%)">勝ち！ Aランクのニジマスハンターのカードを奪った！</h1>
+
+  <div class="z6win-thud" style="position: absolute; left: 0; top: 0; width: 390px; height: 600px; pointer-events: none">
+    <!-- 自分の写真と、前に奪った2枚 -->
+    <img src="../blob/21c628da.webp" alt="自分のカード" draggable="false" style="position: absolute; left: 25px; top: 241px; width: 124px; height: 166px; object-fit: cover; border-radius: 19px">
+    <div style="position: absolute; left: 24px; top: 470px"><dc-import name="Z6-Face" who="日曜アングラー" width="{{ 48 }}" height="{{ 64 }}" r="{{ 13 }}" hint-size="48px,64px"></dc-import></div><div style="position: absolute; left: 102px; top: 470px"><dc-import name="Z6-Face" who="はじめてのレン" width="{{ 48 }}" height="{{ 64 }}" r="{{ 13 }}" hint-size="48px,64px"></dc-import></div>
+    <!-- 相手のカード。引きよせられて、当たるまでは、自分の枠と離れている。写真の下の方は、白い名前が乗るので、暗くする -->
+    <div class="z6win-foe" style="position: absolute; left: 0; top: 0; width: 390px; height: 600px"><img src="../blob/005040f5.webp" alt="ニジマスハンターのカード" draggable="false" style="position: absolute; left: 190px; top: 248px; width: 174px; height: 232px; object-fit: cover; border-radius: 20px"><div aria-hidden="true" style="position: absolute; left: 190px; top: 420px; width: 174px; height: 60px; border-radius: 0 0 20px 20px; background: linear-gradient(rgba(4,4,20,0), rgba(4,4,20,.8) 62%)"></div><img src="{{ pic.foe }}" alt="" draggable="false" class="z6win-till" style="position: absolute; left: 0; top: 130px; width: 390px; height: 430px"></div>
+    <img src="{{ pic.arm }}" alt="" draggable="false" class="z6win-arm" style="position: absolute; left: 150px; top: 292px; width: 120px; height: 80px">
+    <!-- 自分のかたまり。くっつく間だけ、左の端を残して、右がぱらぱら漫画に替わる -->
+    <div class="z6win-side" style="position: absolute; left: 0; top: 130px; width: 120px; height: 430px; overflow: hidden"><img src="{{ pic.mine }}" alt="" draggable="false" style="position: absolute; left: 0; top: 0; width: 390px; height: 430px; max-width: none"></div>
+    <div class="z6win-till" style="position: absolute; left: 120px; top: 130px; width: 270px; height: 430px; overflow: hidden"><img src="{{ pic.mine }}" alt="" draggable="false" style="position: absolute; left: -120px; top: 0; width: 390px; height: 430px; max-width: none"></div>
+    <div class="z6win-flow" aria-hidden="true" style="position: absolute; left: 120px; top: 130px; width: 270px; height: 430px; overflow: hidden"><img src="{{ pic.flow }}" alt="" draggable="false" class="z6win-reel" style="position: absolute; left: 0; top: 0; width: 270px; height: 6020px; max-width: none"></div>
+    <img src="{{ pic.done }}" alt="" draggable="false" class="z6win-done" style="position: absolute; left: 0; top: 130px; width: 390px; height: 430px">
+    <!-- 何匹か -->
+    <div style="position: absolute; left: 12px; top: 406px; width: 150px; height: 42px; display: flex; align-items: baseline; justify-content: center; gap: 4px; white-space: nowrap; font-size: 16px; line-height: 42px">自分<span class="z6num" style="font-size: 38px; margin-left: 2px">7</span>匹</div>
+    <div class="z6win-foe" style="position: absolute; left: 0; top: 0; width: 390px; height: 600px; white-space: nowrap; pointer-events: none"><div style="position: absolute; left: 176px; top: 448px; width: 202px; text-align: center; font-size: 19px; line-height: 24px; color: #fff">ニジマスハンター</div><div style="position: absolute; left: 176px; top: 485px; width: 202px; height: 42px; display: flex; align-items: baseline; justify-content: center; gap: 4px; font-size: 16px; line-height: 42px">相手<span class="z6num" style="font-size: 38px; margin-left: 2px">5</span>匹</div></div>
+    <div aria-hidden="true"><img src="{{ pic.dropA }}" alt="" draggable="false" class="z6win-drop" style="left: 154.5px; top: 317.5px; width: 29px; height: 29px; --dx: 28px; --dy: 206px; animation-delay: 1.32s"><img src="{{ pic.dropB }}" alt="" draggable="false" class="z6win-drop" style="left: 146.0px; top: 309.0px; width: 46px; height: 46px; --dx: -67px; --dy: -93px; animation-delay: 1.29s"><img src="{{ pic.dropA }}" alt="" draggable="false" class="z6win-drop" style="left: 151.5px; top: 314.5px; width: 35px; height: 35px; --dx: 28px; --dy: -129px; animation-delay: 1.31s"><img src="{{ pic.dropB }}" alt="" draggable="false" class="z6win-drop" style="left: 155.0px; top: 318.0px; width: 28px; height: 28px; --dx: -72px; --dy: -145px; animation-delay: 1.29s"><img src="{{ pic.dropA }}" alt="" draggable="false" class="z6win-drop" style="left: 152.0px; top: 315.0px; width: 34px; height: 34px; --dx: -77px; --dy: -87px; animation-delay: 1.33s"><img src="{{ pic.dropB }}" alt="" draggable="false" class="z6win-drop" style="left: 153.5px; top: 316.5px; width: 31px; height: 31px; --dx: 9px; --dy: 157px; animation-delay: 1.34s"><img src="{{ pic.dropA }}" alt="" draggable="false" class="z6win-drop" style="left: 152.0px; top: 315.0px; width: 34px; height: 34px; --dx: -88px; --dy: -115px; animation-delay: 1.32s"><img src="{{ pic.dropB }}" alt="" draggable="false" class="z6win-drop" style="left: 151.0px; top: 314.0px; width: 36px; height: 36px; --dx: -36px; --dy: -146px; animation-delay: 1.32s"><img src="{{ pic.dropA }}" alt="" draggable="false" class="z6win-drop" style="left: 154.5px; top: 317.5px; width: 29px; height: 29px; --dx: 80px; --dy: -117px; animation-delay: 1.28s"></div>
+  </div>
+
+  <!-- 上の端は y 56 より下（その上は、スマホの切り欠き）。相手の A の先をよけて、少し左に寄せてある -->
+  <img src="{{ pic.kachi }}" alt="" draggable="false" class="z6win-kachi" style="position: absolute; left: 30px; top: 39px; width: 273px; height: 137px">
+  <img src="{{ pic.ubatta }}" alt="" draggable="false" class="z6win-ubatta" style="position: absolute; left: 66.500px; top: 513px; width: 257px; height: 106px">
+
+  <div class="z6win-rate" style="position: absolute; left: 0; top: 608px; width: 390px; height: 130px; white-space: nowrap; pointer-events: none">
+    <span style="position: absolute; left: 0; right: 0; top: 0; height: 30px; display: flex; align-items: center; justify-content: center; font-size: 19px">格上の<img src="{{ pic.mark }}" alt="A" draggable="false" style="height: 42px; margin: -8px -2px 0 0">ランクに勝った！</span>
+    <span style="position: absolute; left: 16px; top: 38px; display: flex; flex-direction: column; gap: 1px; font-size: 16px; line-height: 20px">レート<span style="display: flex; align-items: center; gap: 6px"><span class="z6num" style="font-size: 24px; line-height: 26px">3,795</span><svg viewBox="0 0 12 16" aria-hidden="true" style="width: 12px; height: 16px"><path d="M2 2 10 8 2 14Z" fill="currentColor" stroke="currentColor" stroke-width="2.500" stroke-linejoin="round"></path></svg></span></span>
+    <span style="position: absolute; left: 106px; top: 34px"><dc-import name="Z6-Reel" size="{{ 56 }}" hint-size="160px,56px"></dc-import></span>
+    <span class="z6win-plus" style="position: absolute; left: 282px; top: 42px; width: 96px; height: 40px"><dc-import name="Z6-Slab" kind="plus" hint-size="96px,40px"></dc-import><span class="z6num" style="position: absolute; left: 0; right: 0; top: 2px; text-align: center; font-size: 27px; line-height: 40px">+485</span></span>
+    <span style="position: absolute; left: 16px; right: 14px; top: 98px; height: 28px; display: flex; align-items: center; justify-content: space-between; font-size: 16px"><dc-import name="Z6-Gauge" rank="B" part="{{ 43 }}" was="{{ 26.5 }}" width="{{ 150 }}" hint-size="150px,18px"></dc-import><span style="display: flex; align-items: baseline; gap: 4px">Aランクまで あと<span class="z6num" style="font-size: 26px; line-height: 28px">1,720</span></span></span>
+  </div>
+  <div class="z6win-exit" style="position: absolute; left: 12px; top: 746px"><dc-import name="Z6-Exit" hint-size="366px,62px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const PIC = { 'z6-win-mine': '../blob/599b441f.webp', 'z6-win-foe': '../blob/df117336.webp', 'z6-win-done': '../blob/57427e6f.webp', 'z6-win-flow': '../blob/3b8a9a98.webp', 'z6-kachi': '../blob/d3ca0408.webp', 'z6-ubatta': '../blob/0ef729f1.webp', 'z6-arm': '../blob/0f04a6cf.webp', 'z6-drop-a': '../blob/b9b167de.webp', 'z6-drop-b': '../blob/d6faebc2.webp', 'z6-mark-a': '../blob/14a8134b.webp' };
+class Component extends DCLogic { renderVals() { return { pic: { mine: PIC['z6-win-mine'], foe: PIC['z6-win-foe'], done: PIC['z6-win-done'], flow: PIC['z6-win-flow'], kachi: PIC['z6-kachi'], ubatta: PIC['z6-ubatta'], arm: PIC['z6-arm'], dropA: PIC['z6-drop-a'], dropB: PIC['z6-drop-b'], mark: PIC['z6-mark-a'] } }; } }
+</script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ランキング（Y1）</title>
+<script src="./parts-Y1.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0 }
+/* 1人ずつの壁が、互いちがいに滑りこんで、カードが立つ。1回だけ */
+@keyframes y1ranking-wall { from { transform: translateX(var(--fx)) } }
+@keyframes y1ranking-card { from { transform: scale(0) rotate(-10deg) } }
+@keyframes y1ranking-me { from { transform: translateY(230px) } }
+.y1ranking-wall { animation: y1ranking-wall .6s cubic-bezier(.16, 1, .3, 1) both; animation-delay: var(--at) }
+.y1ranking-card { transform-origin: 50% 80%; animation: y1ranking-card .42s cubic-bezier(.3, 1.5, .5, 1) both; animation-delay: calc(var(--at) + .28s) }
+.y1ranking-me { animation: y1ranking-me .55s cubic-bezier(.2, 1.1, .4, 1) .1s both }
+@media (prefers-reduced-motion: reduce) { .y1ranking-wall, .y1ranking-card, .y1ranking-me { animation: none } }
+.y1ranking-list { scrollbar-width: none } .y1ranking-list::-webkit-scrollbar { display: none }
+button.y1ranking-tab { position: absolute; top: 0; isolation: isolate; width: 97px; height: 50px; font-size: 17px; text-align: center }
+button.y1ranking-tab[aria-pressed="true"] { color: #ffffff }
+button.y1ranking-tab[aria-pressed="true"]::before { content: ""; position: absolute; inset: 5px 1px 5px 5px; z-index: -1; border-radius: 12px; background: var(--ink) }
+</style>
+</helmet>
+<!-- 1人ずつの地が、その人が奪った相手の壁。上の人ほど、顔の数が多く、細かくなる（48枚 → 5枚）。自分だけ、紫の厚い板で、いつも手前に見えている -->
+<div class="y1" data-rank="B" style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #ffa51f">
+  <dc-import name="Y1-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+
+  <div class="y1ranking-list" tabindex="0" role="region" aria-label="ランキングの一覧" style="position: absolute; left: 0; top: 112px; width: 390px; height: 560px; overflow-y: auto; overflow-x: hidden">
+    <ol style="margin: 0; padding: 0 0 52px; list-style: none">
+      <sc-for list="{{ rows }}" as="r" hint-placeholder-count="6">
+        <li style="position: relative; height: {{ r.h }}px; overflow: hidden; white-space: nowrap; --fx: {{ r.fx }}; --at: {{ r.at }}">
+          <div class="y1ranking-wall" style="position: absolute; left: 0; top: 0; width: 390px; height: {{ r.wall }}px"><img src="{{ r.pic }}" alt="" draggable="false" style="display: block; width: 390px; height: {{ r.wall }}px"></div>
+          <div style="position: absolute; left: 0; top: 0; width: 390px; height: 3px; background: #fff0cf"></div><div style="position: absolute; left: 0; top: {{ r.wall }}px; width: 390px; height: 3px; background: #fff0cf"></div>
+          <span class="y1num" style="position: absolute; left: 0; top: {{ r.floor }}px; width: 74px; height: {{ r.fh }}px; display: flex; align-items: center; justify-content: center; font-size: {{ r.big }}px; line-height: 1">{{ r.place }}</span>
+          <span style="position: absolute; left: 78px; top: {{ r.floor }}px; height: {{ r.fh }}px; display: flex; flex-direction: column; justify-content: center; gap: {{ r.gap }}px"><span style="font-size: {{ r.nameSize }}px; line-height: 1.15">{{ r.name }}</span><span style="display: flex; align-items: baseline; gap: 5px; font-size: 15px; line-height: 1">レート<span class="y1num" style="font-size: {{ r.rateSize }}px; line-height: .86">{{ r.rate }}</span></span></span>
+          <div class="y1ranking-card" style="position: absolute; left: {{ r.cx }}px; top: {{ r.cy }}px"><dc-import name="Y1-Mini" who="{{ r.who }}" width="{{ r.card }}" hint-size="66px,98px"></dc-import><div role="img" aria-label="{{ r.rankSay }}" style="position: absolute; left: {{ r.lx }}px; top: {{ r.ly }}px"><dc-import name="Y1-Letter" rank="{{ r.rank }}" tall="{{ r.mark }}" hint-size="50px,54px"></dc-import></div></div>
+        </li>
+      </sc-for>
+    </ol>
+  </div>
+
+  <h1 style="position: absolute; left: 16px; top: 51px; margin: 0; font-weight: 900; font-size: 30px; line-height: 52px; white-space: nowrap">ランキング</h1>
+  <div role="group" aria-label="順位の種類" style="position: absolute; left: 184px; top: 50px"><dc-import name="Y1-Key" kind="tab" hint-size="194px,50px"><button type="button" class="y1hit y1ranking-tab" aria-pressed="true" style="left: 0">レート</button><button type="button" class="y1hit y1ranking-tab" aria-pressed="false" style="left: 97px">ポイント</button></dc-import></div>
+
+  <!-- 自分。面の刷りは、自分の写真 -->
+  <div class="y1ranking-me" style="position: absolute; left: 0; top: 632px; width: 390px; height: 212px; color: #ffffff; white-space: nowrap; --at: .3s">
+    <img src="{{ me }}" alt="" draggable="false" style="position: absolute; left: -8px; top: -26px; width: 406px; height: 238px; pointer-events: none">
+    <div style="position: absolute; left: 0; top: 4px; width: 390px; height: 106px; text-shadow: 0 2px 0 #35078c, 0 0 10px rgba(44,4,120,.75)">
+      <span class="y1num" style="position: absolute; left: 12px; top: 0; height: 106px; display: flex; align-items: center; font-size: 46px"><span style="display: flex; align-items: baseline">12<span style="font-family: 'M PLUS 1', sans-serif; font-size: 20px; letter-spacing: 0; margin-left: 3px">位</span></span></span>
+      <span style="position: absolute; left: 100px; top: 0; height: 106px; display: flex; flex-direction: column; justify-content: center; gap: 10px"><span style="font-size: 18.500px; line-height: 1.15">スプーンのヒロシ</span><span style="display: flex; align-items: baseline; gap: 5px; font-size: 15px; line-height: 1">レート<span class="y1num" style="font-size: 36px; line-height: .86">4,280</span></span></span>
+    </div>
+    <div class="y1ranking-card" style="position: absolute; left: 258px; top: -22px"><dc-import name="Y1-Mini" who="07" width="{{ 84 }}" hint-size="84px,125px"></dc-import><div role="img" aria-label="Bランク" style="position: absolute; left: 68px; top: 48px"><dc-import name="Y1-Letter" rank="B" tall="{{ 66 }}" hint-size="57px,66px"></dc-import></div></div>
+    <div class="y1" data-rank="B" style="position: absolute; left: 12px; top: 114px"><dc-import name="Y1-Exit" hint-size="366px,60px"></dc-import></div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const PIC = { 'y1-row-1': '../blob/2a5eb0cf.webp', 'y1-row-2': '../blob/884e3b52.webp', 'y1-row-3': '../blob/d15255fd.webp', 'y1-row-4': '../blob/c42787b0.webp', 'y1-row-5': '../blob/8e4abcf3.webp', 'y1-row-6': '../blob/a9239e68.webp', 'y1-me-list': '../blob/9aa9ba6e.webp' };
+const LIST = [['ミノーのタケ', '12,840', 'S', '03'], ['クランク名人', '10,950', 'S', '02'], ['大物ねらい', '8,720', 'A', '04'], ['朝イチ一番', '7,410', 'A', '05'], ['トラウト女子ゆい', '6,630', 'A', '08'], ['池のヌシ', '5,160', 'B', '06']];
+// 行の大きさ（1位、2位、3位から下）。wall＝壁の高さ、fh＝字の乗る地の高さ、card＝カードの幅（cx・cy は場所、lx・ly はランクの字の、カードからの場所）
+const FIRST = { wall: 112, fh: 88, big: 82, nameSize: 21, rateSize: 36, gap: 11, card: 94, cx: 251, cy: 44, mark: 80, lx: 73, ly: 66 }, NEXT = { wall: 86, fh: 74, big: 62, nameSize: 19.5, rateSize: 34, gap: 9, card: 80, cx: 258, cy: 26, mark: 66, lx: 66, ly: 58 }, REST = { wall: 70, fh: 64, big: 50, nameSize: 18, rateSize: 30, gap: 7, card: 66, cx: 270, cy: 20, mark: 54, lx: 55, ly: 50 };
+const ROWS = LIST.map(([name, rate, rank, who], i) => { const s = [FIRST, NEXT, REST][Math.min(i, 2)]; return { ...s, name, rate, rank, who, place: i + 1, h: s.wall + s.fh, floor: s.wall + 2, pic: PIC['y1-row-' + (i + 1)], rankSay: `${rank}ランク`, fx: i % 2 ? '392px' : '-392px', at: `${(i * .07).toFixed(2)}s` }; });
+class Component extends DCLogic { renderVals() { return { rows: ROWS, me: PIC['y1-me-list'] }; } }
+</script>
+</body>
+</html>

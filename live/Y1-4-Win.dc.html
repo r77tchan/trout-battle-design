@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>勝ち（Y1）</title>
+<script src="./parts-Y1.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0 }
+/* 3.5秒ほどで、1回だけ。要素には終わりの形を書いて、動きの側に始まりの形を書く。
+   はじめ：画面いっぱいに、相手の顔。まだ奪っていないので、青（ホームの「対戦する」と同じ刷り）
+   .15 勝ち！ → .55 匹数 → 1.05 斜めの線が画面を横切って、青い顔が、みかん色に刷りかわる（奪った） → 1.45 大きい顔が、自分の壁の1枚に縮んで、前からいた2人が、右から並ぶ。同時に、下から、字の乗る地が上がる（2人の壁が、3人になる。ホームの壁と同じ並び）
+   → 1.50 カードが飛び出して回り、1.98 手前に落ちる。壁のかけらが散る → 2.02 奪った！ → 2.35 レートと出口（2.5 から数字が回る） → 3.2 +485 */
+@keyframes y1win-swipe { from { transform: skewX(-14deg) translateX(-800px) } }
+@keyframes y1win-unswipe { from { transform: translateX(800px) skewX(14deg) } }
+.y1win-swipe { transform: skewX(-14deg) translateX(0); animation: y1win-swipe .36s cubic-bezier(.6, 0, .5, 1) 1.05s both }
+.y1win-unswipe { transform: translateX(0) skewX(14deg); animation: y1win-unswipe .36s cubic-bezier(.6, 0, .5, 1) 1.05s both }
+/* 顔（絵の 250, 330）を軸に、壁の左の区画へ */
+.y1win-face { position: absolute; left: -55px; top: 0; width: 720px; height: 1380px; transform-origin: 250px 330px }
+@keyframes y1win-zoom { 0% { transform: scale(1.14) } 100% { transform: none } }
+.y1win-foe { animation: y1win-zoom 1.2s cubic-bezier(.2, .8, .3, 1) both }
+@keyframes y1win-settle { from { transform: none } }
+.y1win-taken { transform: translate(-127.600px, -118px) scale(.3395); animation: y1win-settle .46s cubic-bezier(.5, 0, .2, 1) 1.45s both }
+@keyframes y1win-join { from { transform: translateX(300px) } }
+.y1win-join { animation: y1win-join .42s cubic-bezier(.2, .9, .3, 1) both }
+@keyframes y1win-card { 0% { transform: translate(0, 20px) scale(0) } 48% { transform: translate(0, -46px) scale(1.36) rotate(-5deg); animation-timing-function: cubic-bezier(.6, 0, .9, .6) } 100% { transform: rotate(0) } }
+.y1win-card { transform-style: preserve-3d; animation: y1win-card .5s cubic-bezier(.2, .8, .4, 1) 1.5s both }
+@keyframes y1win-spin { from { transform: rotateY(-360deg) } to { transform: rotateY(0) } }
+.y1win-spin { transform-style: preserve-3d; animation: y1win-spin .44s cubic-bezier(.3, .2, .5, 1) 1.5s both }
+.y1win-side { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden }
+@keyframes y1win-thud { 0%, 100% { transform: none } 35% { transform: scale(1.045, .95) } 70% { transform: scale(.985, 1.015) } }
+.y1win-thud { transform-origin: 50% 90%; animation: y1win-thud .3s ease-out 1.98s }
+@keyframes y1win-slam { 0% { opacity: 0; transform: scale(2.3) rotate(-9deg) } 55% { opacity: 1; transform: scale(.93) rotate(-2deg) } 78% { transform: scale(1.04) rotate(-3deg) } 100% { opacity: 1; transform: rotate(-3deg) } }
+.y1win-kachi { transform: rotate(-3deg); animation: y1win-slam .42s cubic-bezier(.4, 0, .6, 1) .15s both }
+.y1win-take { transform: rotate(-3deg); animation: y1win-slam .4s cubic-bezier(.4, 0, .6, 1) 2.02s both }
+@keyframes y1win-pop { 0% { opacity: 0; transform: scale(.3) } 60% { opacity: 1; transform: scale(1.1) } 100% { opacity: 1; transform: none } }
+.y1win-chip { animation: y1win-pop .32s ease-out .55s both }
+.y1win-mark { animation: y1win-pop .32s ease-out 2.2s both }
+.y1win-plus { animation: y1win-pop .34s ease-out 3.2s both }
+@keyframes y1win-floor { from { transform: translateY(330px) } }
+.y1win-floor { animation: y1win-floor .42s cubic-bezier(.3, .7, .2, 1) 1.42s both }
+@keyframes y1win-lift { from { opacity: 0; transform: translateY(46px) } }
+.y1win-lift { animation: y1win-lift .4s cubic-bezier(.2, .9, .3, 1.1) 2.35s both }
+@keyframes y1win-bar { from { transform: scaleX(.616) } }
+.y1win-bar { transform-origin: 0 50%; animation: y1win-bar .8s cubic-bezier(.3, .1, .2, 1) 2.5s both }
+@keyframes y1win-shake { 0%, 100% { transform: none } 14% { transform: translate(8px, -5px) } 34% { transform: translate(-6px, 5px) } 55% { transform: translate(4px, -2px) } 76% { transform: translate(-2px, 1px) } }
+.y1win-room { animation: y1win-shake .32s linear .4s, y1win-shake .32s linear 1.98s }
+@keyframes y1win-bit { 0% { opacity: 0; transform: translate(0, 0) skewX(-6deg) scale(.4) } 12% { opacity: 1 } 70% { opacity: 1 } 100% { opacity: 0; transform: translate(var(--tx), var(--ty)) rotate(var(--r)) scale(1) } }
+.y1win-bit { position: absolute; left: -9px; top: -12px; opacity: 0; border-radius: 3px; animation: y1win-bit .75s cubic-bezier(.1, .7, .3, 1) 1.98s backwards }
+@media (prefers-reduced-motion: reduce) { .y1win-swipe, .y1win-unswipe, .y1win-foe, .y1win-taken, .y1win-join, .y1win-card, .y1win-spin, .y1win-thud, .y1win-kachi, .y1win-take, .y1win-chip, .y1win-mark, .y1win-plus, .y1win-floor, .y1win-lift, .y1win-bar, .y1win-room, .y1win-bit { animation: none } }
+</style>
+</helmet>
+<div class="y1" data-rank="B" style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #ffa51f; white-space: nowrap; --reel: 2.5s">
+  <dc-import name="Y1-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+
+  <div class="y1win-room" aria-hidden="true" style="position: absolute; inset: 0">
+    <!-- まだ奪っていない相手 -->
+    <div style="position: absolute; left: -10px; top: -10px; width: 410px; height: 864px; overflow: hidden; background: #1c49f0"><div style="position: absolute; left: 10px; top: 10px"><img src="{{ foe }}" alt="" class="y1win-face y1win-foe"></div></div>
+    <!-- 奪った相手。左の区画に収まり、前からいた2人が並ぶ -->
+    <div class="y1win-swipe" style="position: absolute; left: -200px; top: -10px; width: 790px; height: 864px; overflow: hidden; background: #fff0cf"><div style="position: absolute; left: 0; top: 0; width: 778px; height: 864px; overflow: hidden; background: #ffa51f"><div class="y1win-unswipe" style="position: absolute; left: 200px; top: 10px; width: 390px; height: 844px; transform-origin: 195px 422px">
+      <img src="{{ mine }}" alt="" class="y1win-face y1win-taken">
+      <img src="{{ wall }}" alt="" class="y1win-join" style="position: absolute; left: 0; top: 0; width: 390px; height: 524px; clip-path: polygon(140.6px 0, 271px 0, 252.200px 524px, 121.800px 524px); animation-delay: 1.45s">
+      <img src="{{ wall }}" alt="" class="y1win-join" style="position: absolute; left: 0; top: 0; width: 390px; height: 524px; clip-path: polygon(270.600px 0, 390px 0, 390px 524px, 251.800px 524px); animation-delay: 1.56s">
+    </div></div></div>
+    <div class="y1win-floor" style="position: absolute; left: 0; top: 520px; width: 390px; height: 340px; border-top: 3px solid #fff0cf; background: #ffa51f"></div>
+
+    <!-- 匹数 -->
+    <div class="y1win-chip" style="position: absolute; left: 11px; top: 366px; color: #ffffff"><dc-import name="Y1-Key" kind="chip-me" hint-size="90px,84px"><span style="position: absolute; left: 0; right: 0; top: 9px; text-align: center; font-size: 17px; line-height: 22px">自分</span><span style="position: absolute; left: 0; right: 0; top: 27px; display: flex; align-items: baseline; justify-content: center; gap: 3px; font-size: 19px; line-height: 50px"><span class="y1num" style="font-size: 46px">7</span>匹</span></dc-import></div>
+    <div class="y1win-chip" style="position: absolute; left: 289px; top: 366px; color: #ffffff"><dc-import name="Y1-Key" kind="chip-foe" hint-size="90px,84px"><span style="position: absolute; left: 0; right: 0; top: 9px; text-align: center; font-size: 17px; line-height: 22px">相手</span><span style="position: absolute; left: 0; right: 0; top: 27px; display: flex; align-items: baseline; justify-content: center; gap: 3px; font-size: 19px; line-height: 50px"><span class="y1num" style="font-size: 46px">5</span>匹</span></dc-import></div>
+
+    <!-- 奪ったカード -->
+    <div style="position: absolute; left: 195px; top: 372px"><span class="y1win-bit" style="width: 17px; height: 22px; background: #ffffff; --tx: 147px; --ty: 34px; --r: -180deg"></span><span class="y1win-bit" style="width: 12px; height: 16px; background: #7a16ee; --tx: 163px; --ty: 142px; --r: -113deg"></span><span class="y1win-bit" style="width: 21px; height: 27px; background: #ffd584; --tx: 81px; --ty: 182px; --r: -46deg"></span><span class="y1win-bit" style="width: 17px; height: 22px; background: #1c49f0; --tx: 4px; --ty: 172px; --r: 21deg"></span><span class="y1win-bit" style="width: 12px; height: 16px; background: #ffffff; --tx: -84px; --ty: 215px; --r: 88deg"></span><span class="y1win-bit" style="width: 21px; height: 27px; background: #7a16ee; --tx: -136px; --ty: 131px; --r: 155deg"></span><span class="y1win-bit" style="width: 17px; height: 22px; background: #ffd584; --tx: -145px; --ty: 42px; --r: -138deg"></span><span class="y1win-bit" style="width: 12px; height: 16px; background: #1c49f0; --tx: -201px; --ty: -47px; --r: -71deg"></span><span class="y1win-bit" style="width: 21px; height: 27px; background: #ffffff; --tx: -142px; --ty: -124px; --r: -4deg"></span><span class="y1win-bit" style="width: 17px; height: 22px; background: #7a16ee; --tx: -68px; --ty: -154px; --r: 63deg"></span><span class="y1win-bit" style="width: 12px; height: 16px; background: #ffd584; --tx: -5px; --ty: -236px; --r: 130deg"></span><span class="y1win-bit" style="width: 21px; height: 27px; background: #1c49f0; --tx: 73px; --ty: -187px; --r: -163deg"></span><span class="y1win-bit" style="width: 17px; height: 22px; background: #ffffff; --tx: 115px; --ty: -111px; --r: -96deg"></span><span class="y1win-bit" style="width: 12px; height: 16px; background: #7a16ee; --tx: 199px; --ty: -58px; --r: -29deg"></span></div>
+    <div class="y1win-thud" style="position: absolute; left: 111px; top: 242px; width: 168px; height: 251px; perspective: 1300px"><div class="y1win-card" style="position: absolute; inset: 0"><div class="y1win-spin" style="position: absolute; inset: 0">
+      <div class="y1win-side" style="transform: translateZ(1px)"><dc-import name="Y1-Card" rank="A" width="{{ 168 }}" photo="../blob/005040f5.webp" name-text="ニジマスハンター" hint-size="168px,251px"></dc-import></div>
+      <div class="y1win-side" style="transform: rotateY(180deg) translateZ(1px)"><dc-import name="Y1-Card" rank="A" width="{{ 168 }}" back="{{ true }}" photo="{{ back }}" hint-size="168px,251px"></dc-import></div>
+    </div></div></div>
+    <div class="y1win-mark" style="position: absolute; left: 256px; top: 272px"><dc-import name="Y1-Letter" rank="A" tall="{{ 78 }}" hint-size="75px,78px"></dc-import></div>
+  </div>
+
+  <img src="{{ kachi }}" alt="" aria-hidden="true" class="y1win-kachi" style="position: absolute; left: {{ k.x }}px; top: 35px; width: {{ k.w }}px; height: {{ k.h }}px">
+  <img src="{{ take }}" alt="" aria-hidden="true" class="y1win-take" style="position: absolute; left: {{ t.x }}px; top: 469px; width: {{ t.w }}px; height: 147px">
+
+  <!-- レート -->
+  <div class="y1win-lift" style="position: absolute; left: 0; top: 584px; width: 390px; height: 126px">
+    <span style="position: absolute; left: 0; right: 0; top: -2px; height: 30px; display: flex; align-items: center; justify-content: center; gap: 5px; font-size: 18.500px">格上の<dc-import name="Y1-Letter" rank="A" tall="{{ 28 }}" hint-size="27px,28px"></dc-import>ランクに勝った！</span>
+    <span style="position: absolute; left: 16px; top: 38px; display: flex; flex-direction: column; gap: 1px; font-size: 16px; line-height: 21px"><span>レート</span><span style="display: flex; align-items: center; gap: 6px"><span class="y1num" style="font-size: 24px; line-height: 26px">3,795</span><svg viewBox="0 0 12 16" aria-hidden="true" style="width: 12px; height: 16px"><path d="M2 2 10 8 2 14Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path></svg></span></span>
+    <span style="position: absolute; left: 116px; top: 35px"><dc-import name="Y1-Reel" size="{{ 54 }}" hint-size="150px,54px"></dc-import></span>
+    <span class="y1win-plus y1num" style="position: absolute; right: 14px; top: 43px; height: 40px; padding: 0 12px; border-radius: 20px; background: var(--body); box-shadow: inset 0 1.500px 0 rgba(255,255,255,.45), 0 4px 0 #4a0cac, 0 7px 8px rgba(154,50,0,.45); font-size: 24px; line-height: 40px; color: #ffffff">+485</span>
+    <span style="position: absolute; left: 16px; right: 16px; top: 98px; height: 28px; display: flex; align-items: center; justify-content: space-between; font-size: 16px"><span style="width: 138px; height: 18px; box-sizing: border-box; padding: 4.500px; border-radius: 9px; background: #ffffff; box-shadow: inset 0 0 0 2.500px var(--ink); overflow: hidden"><span class="y1win-bar" style="display: block; width: 43%; height: 100%; border-radius: 4.500px; background: var(--body)"></span></span><span style="display: flex; align-items: baseline; gap: 4px">Aランクまで あと<span class="y1num" style="font-size: 25px; line-height: 28px">1,720</span></span></span></div>
+  <div class="y1win-lift" style="position: absolute; left: 12px; top: 738px; animation-delay: 2.45s"><dc-import name="Y1-Exit" hint-size="366px,60px"></dc-import></div>
+  <h1 style="position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%)">勝ち！ 自分 7匹、相手 5匹。Aランクのニジマスハンターのカードを奪った！</h1>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const PIC = { 'y1-win-back': '../blob/cdc960df.webp', 'y1-win-foe': '../blob/7b8838b1.webp', 'y1-win-mine': '../blob/3ba215bb.webp', 'y1-win-wall': '../blob/48adeffe.webp', 'y1-word-win': '../blob/400347a3.webp', 'y1-word-take': '../blob/cea9ae64.webp' };
+const KACHI = 271, TAKE = 237, FIT = .94;                                                         // 言葉の幅（影を除く）。高さは 112 と 70。「勝ち！」は、傾いた角まで切り欠き（上の 56px）の下に収まるように、FIT 倍で使う
+class Component extends DCLogic { renderVals() { return { back: PIC['y1-win-back'], foe: PIC['y1-win-foe'], mine: PIC['y1-win-mine'], wall: PIC['y1-win-wall'], kachi: PIC['y1-word-win'], take: PIC['y1-word-take'], k: { w: (KACHI + 66) * FIT, h: 196 * FIT, x: 195 - (KACHI / 2 + 26) * FIT }, t: { w: TAKE + 66, x: (390 - TAKE) / 2 - 26 } }; } }
+</script>
+</body>
+</html>

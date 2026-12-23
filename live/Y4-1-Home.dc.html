@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ホーム（Y4）</title>
+<script src="./parts-Y4.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0 }
+/* 札が、床に寝た形から、順に立ち上がる（1回だけ） */
+@keyframes y4home-rise { from { transform: perspective(420px) rotateX(78deg) } }
+.y4home-rise { transform-origin: 50% 100%; animation: y4home-rise .5s cubic-bezier(.3, 1.5, .5, 1) backwards }
+.y4home-rate { transform-origin: 0 100%; transition: transform .12s ease-out }
+.y4hit:active .y4home-rate { transform: scale(.96) }
+@keyframes y4home-shine { 0%, 62% { transform: translateX(-150px) skewX(-28deg) } 88%, 100% { transform: translateX(420px) skewX(-28deg) } }
+.y4home-shine { animation: y4home-shine 6s ease-in-out infinite }
+/* 字の厚みと影は、面の右下へ */
+.y4home-go { text-shadow: 1px 1px 0 #7d0900, 2px 2px 0 #7d0900, 3px 3px 0 #7d0900, 4px 5px 5px rgba(80,0,0,.55) }
+@media (prefers-reduced-motion: reduce) { .y4home-rise { animation: none } .y4home-shine { animation: none; transform: translateX(-150px) } }
+</style>
+</helmet>
+<div class="y4" data-rank="{{ rank }}" style="position: relative; width: 390px; height: 844px; overflow: hidden">
+  <dc-import name="Y4-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+  <div style="position: absolute; left: 0; top: 0"><dc-import name="Y4-Scene" rank="{{ rank }}" hint-size="390px,640px"></dc-import></div>
+  <span role="img" aria-label="{{ d.rankName }}" style="position: absolute; left: 200px; top: 56px; width: 184px; height: 178px; pointer-events: none"></span>
+
+  <!-- 倒した相手（奪ったカード）の列。列ごと押せる -->
+  <button type="button" class="y4hit" aria-label="{{ d.cardsSay }}" style="position: absolute; left: 0; top: 330px; width: 140px; height: 286px"><div class="y4home-rise" style="position: absolute; left: 10px; top: 236px; width: 126px; height: 44px"><div class="y4tip" style="position: absolute; inset: 0"><dc-import name="Y4-Tile" kind="cards" hint-size="126px,44px"></dc-import><span style="position: absolute; inset: -4px 0 4px; display: flex; align-items: center; justify-content: center; font-size: 18px"><span>カード</span><span class="y4num" style="font-size: 28px; margin: 0 1px 0 7px">{{ d.cards }}</span>枚</span></div></div></button>
+
+  <!-- 自分のカード。立っている -->
+  <div style="position: absolute; left: 142px; top: 266px"><dc-import name="V-Flip" width="{{ 236 }}" height="{{ 340 }}" flipped="{{ flipped }}" hint-size="236px,340px"><div style="position: relative"><dc-import name="Y4-Card" rank="{{ rank }}" hint-size="236px,340px"></dc-import><button type="button" data-flip="" class="y4hit" style="position: absolute; left: 112px; top: 249px; width: 104px; height: 38px"><span aria-hidden="true" class="y4drop" style="border-radius: 9px"></span><dc-import name="Y4-Tile" kind="flip" hint-size="104px,38px"></dc-import><span style="position: absolute; inset: -2px 0 2px; display: flex; align-items: center; justify-content: center; gap: 5px; font-size: 18px"><svg viewBox="0 0 24 24" aria-hidden="true" class="y4line" style="width: 20px; height: 20px"><path d="M4 11A8 8 0 0 1 18.500 7M20 13A8 8 0 0 1 5.500 17M19 2.800V7.200H14.600M5 21.200V16.800H9.400"></path></svg>裏返す</span></button></div><div style="position: relative"><dc-import name="Y4-Card" rank="{{ rank }}" back="{{ true }}" hint-size="236px,340px"></dc-import><div style="position: absolute; left: 0; top: 0"><dc-import name="Y4-Back" rank="{{ rank }}" hint-size="236px,340px"></dc-import></div></div></dc-import></div>
+
+  <!-- カードの上に立つ札 -->
+  <div aria-hidden="true" style="position: absolute; left: 150px; top: 234px; width: 70px; height: 27px; pointer-events: none"><dc-import name="Y4-Tile" kind="rank" hint-size="70px,27px"></dc-import><span style="position: absolute; inset: -2px 0 2px; display: flex; align-items: center; justify-content: center; font-size: 17px; color: #ffffff">ランク</span></div>
+
+  <!-- レートは、床にじかに書いた大きい数字 -->
+  <a href="Y4-3-Ranking.dc.html" draggable="false" class="y4hit" aria-label="{{ d.rateSay }}" style="position: absolute; left: 0; top: 612px; width: 224px; height: 96px"><span class="y4home-rate" style="position: absolute; left: 17px; top: 3px"><span style="display: block; font-size: 18px; line-height: 22px">レート</span><span class="y4num" style="display: block; font-size: {{ d.rateSize }}px; line-height: 62px; margin-left: -3px">{{ d.rate }}</span></span></a>
+  <!-- 順位とお題。ドミノの1枚を、真ん中の溝で半分ずつ -->
+  <div class="y4home-rise" style="animation-delay: .09s; position: absolute; left: 228px; top: 624px; width: 154px; height: 80px"><dc-import name="Y4-Tile" kind="pair" hint-size="154px,80px"></dc-import>
+    <a href="Y4-3-Ranking.dc.html" draggable="false" class="y4hit" aria-label="{{ d.placeSay }}" style="position: absolute; left: 0; top: 0; width: 77px; height: 80px; text-align: center"><span style="position: absolute; left: 0; right: 0; top: 11px; font-size: 16px; line-height: 20px">順位</span><span style="position: absolute; left: 0; right: 0; top: 33px; font-size: 16px; line-height: 34px"><span class="y4num" style="font-size: 30px; margin-right: 1px">{{ d.place }}</span>位</span></a>
+    <button type="button" class="y4hit" aria-label="{{ d.pointsSay }}" style="position: absolute; left: 77px; top: 0; width: 77px; height: 80px; text-align: center"><span style="position: absolute; left: 0; right: 0; top: 6px; display: flex; align-items: center; justify-content: center; gap: 3px; font-size: 15px; line-height: 20px"><svg viewBox="0 0 24 24" aria-hidden="true" style="width: 17px; height: 17px"><path d="M12 12L12.00 2.40A9.600 9.600 0 0 1 20.31 7.20Z" fill="#ea1c0a"></path><path d="M12 12L20.31 7.20A9.600 9.600 0 0 1 20.31 16.80Z" fill="#ffd012"></path><path d="M12 12L20.31 16.80A9.600 9.600 0 0 1 12.00 21.60Z" fill="#008a43"></path><path d="M12 12L12.00 21.60A9.600 9.600 0 0 1 3.69 16.80Z" fill="#4db4ea"></path><path d="M12 12L3.69 16.80A9.600 9.600 0 0 1 3.69 7.20Z" fill="#1148ff"></path><path d="M12 12L3.69 7.20A9.600 9.600 0 0 1 12.00 2.40Z" fill="#ffffff"></path><circle cx="12" cy="12" r="9.900" fill="none" stroke="#141116" stroke-width="2.400"></circle><circle cx="12" cy="12" r="2.600" fill="#141116"></circle></svg>お題</span><span class="y4num" style="position: absolute; left: 0; right: 0; top: 26px; font-size: 26px; line-height: 27px">{{ d.points }}</span><span style="position: absolute; left: 0; right: 0; top: 52px; font-size: 14px; line-height: 17px">ポイント</span></button></div>
+
+  <button type="button" class="y4hit" style="position: absolute; left: 12px; top: 728px; width: 366px; height: 82px"><div class="y4home-rise" style="animation-delay: .18s; position: absolute; inset: 0"><div class="y4tip" style="position: absolute; inset: 0"><dc-import name="Y4-Tile" kind="go" hint-size="366px,82px"></dc-import><span aria-hidden="true" style="position: absolute; left: 8px; top: 8px; right: 8px; bottom: 8px; border-radius: 9px; overflow: hidden"><span class="y4home-shine" style="position: absolute; left: 0; top: 0; width: 80px; height: 66px; background: linear-gradient(90deg, transparent, rgba(255,255,255,.45) 55%, transparent)"></span></span><span class="y4home-go" style="position: absolute; left: 0; right: 0; top: 10px; height: 56px; display: flex; align-items: center; justify-content: center; font-size: 47px; line-height: 56px; letter-spacing: .05em; color: #ffffff">対戦する</span></div></div></button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"rank":{"editor":"enum","options":["S","A","B","C","D"],"default":"B"},"flipped":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+// 見本の人の、レート、順位、奪ったカードの枚数、お題のポイント（戦績は Y4-Back、写真と名前は Y4-Card、奪ったカードの列は Y4-Scene）
+const DATA = { S: ['12,840', 1, 48, 350], A: ['6,630', 5, 21, 120], B: ['4,280', 12, 3, 86], C: ['1,640', 31, 2, 40], D: ['120', 58, 1, 10] };
+class Component extends DCLogic {
+  renderVals() {
+    const rank = this.props.rank ?? 'B', [rate, place, cards, points] = DATA[rank];
+    return { rank, flipped: !!this.props.flipped, d: { rate, place, cards, points, rateSize: rate.length > 5 ? 61 : 74, rankName: `${rank}ランク`, rateSay: `レート ${rate}。ランキングへ`, placeSay: `順位 ${place}位。ランキングへ`, cardsSay: `カード ${cards}枚`, pointsSay: `お題 ${points}ポイント` } };
+  }
+}
+</script>
+</body>
+</html>

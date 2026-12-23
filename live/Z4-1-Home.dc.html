@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ホーム（Z4）</title>
+<script src="./parts-Z4.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0 }
+</style>
+</helmet>
+<div class="z4" data-rank="{{ rank }}" style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #ffffff">
+  <dc-import name="Z4-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+  <div style="position: absolute; left: 0; top: 140px; pointer-events: none"><dc-import name="Z4-Valley" rank="{{ rank }}" hint-size="390px,570px"></dc-import></div>
+  <span style="position: absolute; left: 282px; top: {{ d.tag }}px; width: 78px; height: 30px; border-radius: 15px; background: #ffffff; box-shadow: 0 2px 4px rgba(24,8,44,.36), 0 6px 10px rgba(24,8,44,.26); text-align: center; font-size: 18px; line-height: 29px">ランク</span>
+
+  <!-- レートと順位。どちらも、ランキングへ -->
+  <a href="Z4-3-Ranking.dc.html" draggable="false" class="z4hit" aria-label="{{ d.rateSay }}" style="position: absolute; left: 12px; top: 56px; width: 262px; height: 102px; white-space: nowrap"><span style="position: absolute; left: 8px; top: 2px; font-size: 19px; line-height: 24px">レート</span><span class="z4num" style="position: absolute; left: 4px; top: 22px; font-size: {{ d.fit }}px; line-height: 78px">{{ d.rate }}</span></a>
+  <a href="Z4-3-Ranking.dc.html" draggable="false" class="z4hit" aria-label="{{ d.placeSay }}" style="position: absolute; left: 284px; top: 60px; padding-bottom: 8px"><dc-import name="Z4-Key" kind="place" rank="{{ rank }}" hint-size="94px,78px"><span style="position: absolute; left: 14px; top: 9px; font-size: 17px; line-height: 24px">順位</span><svg viewBox="0 0 24 24" aria-hidden="true" class="z4line" style="position: absolute; right: 9px; top: 12px; width: 18px; height: 18px"><path d="M9 4.500L16.500 12L9 19.500"></path></svg><span style="position: absolute; left: 12px; top: 32px; font-size: 18px; line-height: 38px; white-space: nowrap"><span class="z4num" style="font-size: 35px; margin-right: 2px">{{ d.place }}</span>位</span></dc-import></a>
+
+  <!-- 自分のカード -->
+  <div style="position: absolute; left: 12px; top: 190px"><dc-import name="V-Flip" width="{{ 240 }}" height="{{ 338 }}" flipped="{{ flipped }}" hint-size="240px,338px"><div style="position: relative"><dc-import name="Z4-Card" rank="{{ rank }}" hint-size="240px,338px"></dc-import><button type="button" data-flip="" class="z4hit" style="position: absolute; right: 19px; top: 250px; height: 42px; display: flex; align-items: center; gap: 6px; padding: 0 14px 0 11px; border-radius: 21px; background: #ffffff; box-shadow: 0 2px 5px rgba(10,10,30,.5), 0 6px 12px rgba(10,10,30,.35); font-size: 17px"><svg viewBox="0 0 24 24" aria-hidden="true" class="z4line" style="width: 20px; height: 20px"><path d="M4 11A8 8 0 0 1 18.500 7M20 13A8 8 0 0 1 5.500 17M19 2.800V7.200H14.600M5 21.200V16.800H9.400"></path></svg>裏返す</button></div><dc-import name="Z4-Back" rank="{{ rank }}" hint-size="240px,338px"></dc-import></dc-import></div>
+
+  <!-- 行き先 -->
+  <button type="button" class="z4hit" aria-label="{{ d.cardsSay }}" style="position: absolute; left: 12px; top: 590px; padding-bottom: 9px"><dc-import name="Z4-Key" kind="cards" rank="{{ rank }}" hint-size="206px,88px"><span style="position: absolute; left: 16px; top: 11px; font-size: 19px; line-height: 24px">カード</span><span style="position: absolute; left: 14px; top: 36px; font-size: 19px; line-height: 42px; white-space: nowrap"><span class="z4num" style="font-size: 40px; margin-right: 3px">{{ d.cards }}</span>枚</span><sc-for list="{{ d.minis }}" as="m" hint-placeholder-count="3"><span style="position: absolute; left: {{ m.x }}px; top: {{ m.y }}px; transform: rotate({{ m.turn }}deg)"><dc-import name="Z4-Mini" who="{{ m.who }}" width="{{ 49 }}" hint-size="49px,63px"></dc-import></span></sc-for></dc-import></button>
+  <button type="button" class="z4hit" aria-label="{{ d.pointsSay }}" style="position: absolute; left: 230px; top: 590px; padding-bottom: 9px"><dc-import name="Z4-Key" kind="odai" rank="{{ rank }}" hint-size="148px,88px"><span style="position: absolute; left: 16px; top: 11px; font-size: 19px; line-height: 24px">お題</span><span style="position: absolute; right: 9px; top: -14px"><dc-import name="Z4-Wheel" size="{{ 58 }}" hint-size="58px,58px"></dc-import></span><span style="position: absolute; left: 14px; top: 38px; font-size: 14px; line-height: 40px; white-space: nowrap"><span class="z4num" style="font-size: 36px; margin-right: 3px">{{ d.points }}</span>ポイント</span></dc-import></button>
+
+  <button type="button" class="z4hit" aria-label="対戦する" style="position: absolute; left: 14px; top: 698px"><dc-import name="Z4-Go" rank="{{ rank }}" hint-size="362px,106px"></dc-import></button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"rank":{"editor":"enum","options":["S","A","B","C","D"],"default":"B"},"flipped":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+// 見本の人の、レート、順位、奪ったカードの枚数、お題のポイント、奪った人（新しい順に3人まで。戦績は Z4-Back、自分の写真と名前は Z4-Card、層の数は絵の中）
+const DATA = {
+  S: ['12,840', 1, 48, 350, ['クランク名人', '大物ねらい', 'ニジマスハンター']], A: ['6,630', 5, 21, 120, ['大物ねらい', '池のヌシ', '日曜アングラー']], B: ['4,280', 12, 3, 86, ['ニジマスハンター', '日曜アングラー', 'はじめてのレン']],
+  C: ['1,640', 31, 2, 40, ['はじめてのレン', '池のヌシ']], D: ['120', 58, 1, 10, ['池のヌシ']],
+};
+const TAG = { S: 418, A: 400, B: 390, C: 378, D: 374 };              // 「ランク」の札の高さ（字の柱の下）
+const LAY = { 1: [[134, 10, 5]], 2: [[102, 12, -7], [142, 10, 6]], 3: [[92, 15, -9], [119, 11, -1], [146, 13, 7]] };
+class Component extends DCLogic {
+  renderVals() {
+    const rank = this.props.rank ?? 'B', [rate, place, cards, points, who] = DATA[rank], lay = LAY[who.length];
+    return { rank, flipped: !!this.props.flipped, d: { rate, place, cards, points, tag: TAG[rank], fit: rate.length > 5 ? 71 : 80, minis: who.map((w, i) => { const [x, y, turn] = lay[who.length - 1 - i]; return { who: w, x, y, turn }; }).reverse(), rateSay: `レート ${rate}。ランキングへ`, placeSay: `順位 ${place}位。ランキングへ`, cardsSay: `カード ${cards}枚`, pointsSay: `お題 ${points}ポイント` } };
+  }
+}
+</script>
+</body>
+</html>
