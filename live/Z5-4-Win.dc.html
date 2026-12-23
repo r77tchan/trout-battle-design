@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>勝ち（Z5）</title>
+<script src="./parts-Z5.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0 }
+/* 3.4秒ほどで、1回だけ。要素には終わりの形を書いて、動きの側に始まりの形を書く。
+   はじめ：白い床。奥に相手のカード（まだ光はない）、左右に、もう奪っていた2枚（光は短い）
+   .15 勝ち！（.48 自分の青い光が床に走る） → .75 匹数 → 1.20 相手のカードが跳んで、回りながら手前へ → 1.68 自分の前に立つ。橙の光が A の形で、床を手前へ一気に走る。前の2枚の光も一緒に伸びる
+   → 1.98 奪った！ → 2.35 レートと出口（2.5 から数字が回る） → 3.15 +485 */
+@keyframes z5win-slam { 0% { opacity: 0; transform: translateY(-46px) scale(1.7) } 50% { opacity: 1; transform: scale(1.05, .92) } 74% { transform: scale(.98, 1.04) } 100% { opacity: 1; transform: none } }
+.z5win-kachi { transform-origin: 50% 94%; animation: z5win-slam .42s cubic-bezier(.4, 0, .6, 1) .15s both }
+.z5win-take { transform-origin: 50% 90%; animation: z5win-slam .4s cubic-bezier(.4, 0, .6, 1) 1.98s both }
+@keyframes z5win-reach { from { opacity: 0; transform: scaleY(.03) } 30% { opacity: 1 } }
+.z5win-mine { transform-origin: 195px 40px; animation: z5win-reach .5s cubic-bezier(.14, .85, .3, 1) .46s backwards }
+@keyframes z5win-burst { 0% { opacity: 0; transform: scale(.7, .02) } 12% { opacity: 1 } 62% { transform: scale(1.03, 1.07) } 100% { transform: none } }
+.z5win-burst { transform-origin: 195px 40px; animation: z5win-burst .62s cubic-bezier(.12, .8, .3, 1) 1.68s backwards }
+@keyframes z5win-longer { from { transform: scaleY(.26) } }
+.z5win-longer { animation: z5win-longer .6s cubic-bezier(.12, .8, .3, 1) 1.74s backwards }
+@keyframes z5win-card { 0%, 68% { transform: translateY(-34px) scale(.78); animation-timing-function: ease-out } 74% { transform: translateY(-28px) scale(.80, .73); animation-timing-function: cubic-bezier(.2, .8, .4, 1) } 88% { transform: translateY(-78px) scale(1.12); animation-timing-function: cubic-bezier(.7, 0, .9, .6) } 100% { transform: none } }
+.z5win-card { transform-style: preserve-3d; transform-origin: 50% 100%; animation: z5win-card 1.7s linear backwards }
+@keyframes z5win-spin { from { transform: rotateY(0) } to { transform: rotateY(360deg) } }
+.z5win-spin { transform-style: preserve-3d; animation: z5win-spin .44s cubic-bezier(.35, .1, .5, 1) 1.25s both }
+.z5win-face { position: absolute; left: 0; top: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden }
+@keyframes z5win-thud { 0%, 100% { transform: none } 32% { transform: scale(1.06, .93) } 68% { transform: scale(.98, 1.02) } }
+.z5win-thud { transform-origin: 50% 100%; animation: z5win-thud .32s ease-out 1.7s }
+@keyframes z5win-shake { 0%, 100% { transform: none } 16% { transform: translateY(7px) } 40% { transform: translateY(-5px) } 66% { transform: translateY(3px) } 84% { transform: translateY(-1px) } }
+.z5win-room { animation: z5win-shake .34s linear 1.7s }
+@keyframes z5win-flash { 0%, 100% { opacity: 0 } 22% { opacity: 1 } }
+.z5win-flash { opacity: 0; animation: z5win-flash .5s linear 1.62s }
+@keyframes z5win-chip { 0% { opacity: 1; transform: scale(.4) } 60% { opacity: 1 } 100% { opacity: 0; transform: var(--to) } }
+.z5win-chip { position: absolute; left: 189px; top: 420px; border-radius: 3px; opacity: 0; animation: z5win-chip .75s cubic-bezier(.12, .75, .4, 1) }
+@keyframes z5win-pop { 0% { opacity: 0; transform: scale(.4) } 60% { opacity: 1; transform: scale(1.1) } 100% { opacity: 1; transform: none } }
+.z5win-score { animation: z5win-pop .32s ease-out .75s both }
+.z5win-rank { transform-origin: 50% 100%; animation: z5win-pop .34s ease-out 1.84s both }
+.z5win-plus { animation: z5win-pop .34s ease-out 3.15s both }
+@keyframes z5win-lift { from { opacity: 0; transform: translateY(40px) } }
+.z5win-rate { animation: z5win-lift .4s cubic-bezier(.2, .9, .3, 1.1) 2.35s backwards }
+.z5win-exit { animation: z5win-lift .4s cubic-bezier(.2, .9, .3, 1.1) 2.45s backwards }
+@media (prefers-reduced-motion: reduce) { .z5win-kachi, .z5win-take, .z5win-mine, .z5win-burst, .z5win-longer, .z5win-card, .z5win-spin, .z5win-thud, .z5win-room, .z5win-flash, .z5win-chip, .z5win-score, .z5win-rank, .z5win-plus, .z5win-rate, .z5win-exit { animation: none } }
+</style>
+</helmet>
+<div class="z5" data-rank="B" style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #ffffff; --reel: 2.5s">
+  <dc-import name="Z5-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+  <div class="z5win-room" style="position: absolute; inset: 0">
+    <!-- 床の光：「勝ち！」の青、前に奪った2枚の緑と水色、いま奪った A の橙 -->
+    <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none">
+      <img src="{{ p.mine }}" alt="" draggable="false" class="z5win-mine" style="position: absolute; left: 0; top: 114px; width: 390px; height: 260px">
+      <img src="{{ p.c }}" alt="" draggable="false" class="z5win-longer" style="position: absolute; left: 0; top: 352px; width: 390px; height: 492px; transform-origin: 54px 40px">
+      <img src="{{ p.d }}" alt="" draggable="false" class="z5win-longer" style="position: absolute; left: 0; top: 352px; width: 390px; height: 492px; transform-origin: 336px 40px">
+      <img src="{{ p.a }}" alt="" draggable="false" class="z5win-burst" style="position: absolute; left: 0; top: 416px; width: 390px; height: 520px">
+      <div class="z5win-flash" style="position: absolute; left: -45px; top: 266px; width: 480px; height: 380px; background: radial-gradient(closest-side, #ffffff 18%, rgba(255,214,90,.95) 40%, rgba(255,170,20,.5) 66%, rgba(255,160,0,0))"></div>
+    </div>
+
+    <!-- 前に奪った2枚 -->
+    <span style="position: absolute; left: 15px; top: 284px"><dc-import name="Z5-Mini" rank="C" photo="../blob/daa31ed5.webp" width="{{ 78 }}" hint-size="78px,109px"></dc-import></span>
+    <span style="position: absolute; left: 297px; top: 284px"><dc-import name="Z5-Mini" rank="D" photo="../blob/1ac70184.webp" width="{{ 78 }}" hint-size="78px,109px"></dc-import></span>
+
+    <!-- 奪ったカード。170×250 -->
+    <div class="z5win-thud" style="position: absolute; left: 110px; top: 206px; width: 170px; height: 250px; perspective: 1300px"><div class="z5win-card" style="position: absolute; inset: 0"><div class="z5win-spin" style="position: absolute; inset: 0">
+      <div class="z5win-face" style="transform: translateZ(1px) scale(.7391); transform-origin: 0 0"><dc-import name="Z5-Card" rank="A" photo="../blob/005040f5.webp" name-text="ニジマスハンター" hint-size="230px,338px"></dc-import></div>
+      <div class="z5win-face" aria-hidden="true" style="width: 170px; height: 250px; transform: rotateY(180deg) translateZ(1px)"><div style="transform: scale(.7391); transform-origin: 0 0; width: 230px; height: 338px"><dc-import name="Z5-Card" rank="A" back="{{ true }}" hint-size="230px,338px"></dc-import><div style="position: absolute; left: 10px; top: 10px; width: 210px; height: 280px; border-radius: 11px; background: linear-gradient(160deg, #ffd44a, #ff9d1c 62%, #ff7d0a)"></div><div style="position: absolute; left: 27px; top: 34px"><dc-import name="Z5-Letter" rank="A" hint-size="176px,208px"></dc-import></div></div></div>
+    </div></div></div>
+    <div class="z5win-rank" style="position: absolute; left: -3px; top: 264px; width: 176px; height: 208px"><dc-import name="Z5-Letter" rank="A" tall="{{ 76 }}" hint-size="176px,208px"></dc-import></div>
+    <div aria-hidden="true" style="pointer-events: none"><span class="z5win-chip" style="width: 15px; height: 22px; background: #ffb400; --to: translate(-175px, 75px) rotate(-60deg); animation-delay: 1.68s"></span><span class="z5win-chip" style="width: 15px; height: 22px; background: #ffe08a; --to: translate(-195px, 20px) rotate(92deg); animation-delay: 1.69s"></span><span class="z5win-chip" style="width: 9px; height: 14px; background: #ff8a00; --to: translate(-196px, -28px) rotate(188deg); animation-delay: 1.70s"></span><span class="z5win-chip" style="width: 9px; height: 14px; background: #2fe39a; --to: translate(-135px, -50px) rotate(92deg); animation-delay: 1.72s"></span><span class="z5win-chip" style="width: 9px; height: 14px; background: #8fdcff; --to: translate(-79px, -52px) rotate(-184deg); animation-delay: 1.73s"></span><span class="z5win-chip" style="width: 9px; height: 14px; background: #ffd23c; --to: translate(-62px, -91px) rotate(-48deg); animation-delay: 1.68s"></span><span class="z5win-chip" style="width: 15px; height: 22px; background: #ffb400; --to: translate(-23px, -115px) rotate(-116deg); animation-delay: 1.69s"></span><span class="z5win-chip" style="width: 9px; height: 14px; background: #ffe08a; --to: translate(17px, -72px) rotate(-32deg); animation-delay: 1.70s"></span><span class="z5win-chip" style="width: 12px; height: 18px; background: #ff8a00; --to: translate(59px, -84px) rotate(-160deg); animation-delay: 1.72s"></span><span class="z5win-chip" style="width: 9px; height: 14px; background: #2fe39a; --to: translate(122px, -97px) rotate(-172deg); animation-delay: 1.73s"></span><span class="z5win-chip" style="width: 12px; height: 18px; background: #8fdcff; --to: translate(146px, -57px) rotate(-176deg); animation-delay: 1.68s"></span><span class="z5win-chip" style="width: 9px; height: 14px; background: #ffd23c; --to: translate(125px, -7px) rotate(-136deg); animation-delay: 1.69s"></span><span class="z5win-chip" style="width: 9px; height: 14px; background: #ffb400; --to: translate(193px, 20px) rotate(204deg); animation-delay: 1.70s"></span><span class="z5win-chip" style="width: 12px; height: 18px; background: #ffe08a; --to: translate(133px, 64px) rotate(-140deg); animation-delay: 1.72s"></span></div>
+  </div>
+
+  <div class="z5win-kachi" style="position: absolute; left: 69px; top: 51px; width: 252px; height: 109px"><img src="{{ p.kachi }}" alt="" draggable="false" style="display: block; width: 252px; height: 109px"></div>
+  <div class="z5win-score" style="position: absolute; left: 6px; top: 214px"><dc-import name="Z5-Plate" kind="chip" rank="B" hint-size="100px,42px"><span style="position: absolute; inset: 0; display: flex; align-items: baseline; justify-content: center; gap: 4px; font-size: 16px; line-height: 41px; color: #ffffff; white-space: nowrap">自分<span class="z5num" style="font-size: 27px">7</span>匹</span></dc-import></div>
+  <div class="z5win-score" style="position: absolute; left: 284px; top: 214px"><dc-import name="Z5-Plate" kind="chip" rank="A" hint-size="100px,42px"><span style="position: absolute; inset: 0; display: flex; align-items: baseline; justify-content: center; gap: 4px; font-size: 16px; line-height: 41px; white-space: nowrap">相手<span class="z5num" style="font-size: 27px">5</span>匹</span></dc-import></div>
+  <div class="z5win-take" style="position: absolute; left: 47px; top: 448px; width: 296px; height: 104px"><img src="{{ p.take }}" alt="" draggable="false" style="display: block; width: 296px; height: 104px"></div>
+
+  <!-- レート -->
+  <div class="z5win-rate" style="position: absolute; left: 0; top: 562px; width: 390px; height: 160px; white-space: nowrap">
+    <span style="position: absolute; left: 0; right: 0; top: 0; text-align: center; font-size: 20px; line-height: 30px">格上の<span class="z5num" style="font-size: 25px; margin: 0 1px 0 3px">A</span>ランクに勝った！</span>
+    <span style="position: absolute; left: 16px; top: 44px; display: flex; flex-direction: column; gap: 2px; font-size: 16px; line-height: 22px"><span>レート</span><span style="display: flex; align-items: center; gap: 6px"><span class="z5num" style="font-size: 25px; line-height: 26px">3,795</span><svg viewBox="0 0 12 16" aria-hidden="true" style="width: 12px; height: 16px"><path d="M2 2 10 8 2 14Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path></svg></span></span>
+    <span style="position: absolute; left: 112px; top: 39px"><dc-import name="Z5-Reel" size="{{ 58 }}" hint-size="150px,58px"></dc-import></span>
+    <span class="z5win-plus" style="position: absolute; left: 290px; top: 51px"><dc-import name="Z5-Plate" kind="pick" rank="B" hint-size="88px,38px"><span class="z5num" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 25px; color: #ffffff">+485</span></dc-import></span>
+    <span style="position: absolute; left: 16px; right: 16px; top: 112px; height: 30px; display: flex; align-items: center; justify-content: space-between; font-size: 16px"><dc-import name="Z5-Gauge" full="{{ 43 }}" was="{{ 26.5 }}" width="{{ 142 }}" hint-size="142px,15px"></dc-import><span>Aランクまで あと<span class="z5num" style="font-size: 26px; margin-left: 4px">1,720</span></span></span></div>
+  <div class="z5win-exit" style="position: absolute; left: 12px; top: 746px"><dc-import name="Z5-Exit" hint-size="366px,60px"></dc-import></div>
+  <h1 style="position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%)">勝ち！ Aランクのニジマスハンターのカードを奪った！</h1>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const PIC = { 'z5-kachi': '../blob/6e25ee71.webp', 'z5-ubatta': '../blob/e879c231.webp', 'z5-kachi-lit': '../blob/15a69950.webp', 'z5-sign-a-lit': '../blob/0fea0797.webp', 'z5-sign-c-lit': '../blob/165884f7.webp', 'z5-sign-d-lit': '../blob/32c247b1.webp' };
+class Component extends DCLogic { renderVals() { return { p: { kachi: PIC['z5-kachi'], take: PIC['z5-ubatta'], mine: PIC['z5-kachi-lit'], a: PIC['z5-sign-a-lit'], c: PIC['z5-sign-c-lit'], d: PIC['z5-sign-d-lit'] } }; } }
+</script>
+</body>
+</html>

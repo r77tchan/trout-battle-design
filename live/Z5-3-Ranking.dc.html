@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ランキング（Z5）</title>
+<script src="./parts-Z5.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0 }
+@keyframes z5ranking-in { from { opacity: 0; transform: translateX(-26px) } }
+.z5ranking-in { animation: z5ranking-in .4s cubic-bezier(.2, .9, .3, 1) var(--wait, 0s) backwards }
+@media (prefers-reduced-motion: reduce) { .z5ranking-in { animation: none } }
+.z5ranking-list { scrollbar-width: none } .z5ranking-list::-webkit-scrollbar { display: none }
+</style>
+</helmet>
+<!-- 1人ずつ、カードとランクの字が、床に落ちた光の上に立つ。光の長さが、レート（名前とレートは、いつも光の中に収まる）。1位の七色は、画面の外まで届く。自分は、いつも下の青いガラスの上に見えている -->
+<div class="z5" data-rank="B" style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #ffffff">
+  <dc-import name="Z5-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+
+  <div class="z5ranking-list" tabindex="0" role="region" aria-label="ランキングの一覧" style="position: absolute; left: 0; top: 110px; width: 390px; height: 526px; overflow-y: auto; overflow-x: hidden; -webkit-mask-image: linear-gradient(180deg, transparent, #000 8px, #000 494px, transparent 522px); mask-image: linear-gradient(180deg, transparent, #000 8px, #000 494px, transparent 522px)">
+    <div style="position: relative; height: 676px; overflow: hidden">
+      <sc-for list="{{ rows }}" as="r" hint-placeholder-count="6"><div style="position: absolute; left: 84px; top: {{ r.mid }}px; --wait: {{ r.light }}s"><dc-import name="Z5-Beam" rank="{{ r.rank }}" reach="{{ r.reach }}" high="{{ r.high }}" hint-size="0px,0px"></dc-import></div></sc-for>
+      <ol style="margin: 0; padding: 0; list-style: none">
+        <sc-for list="{{ rows }}" as="r" hint-placeholder-count="6">
+          <li class="z5ranking-in" style="position: absolute; left: 0; top: {{ r.top }}px; width: 390px; height: {{ r.h }}px; --wait: {{ r.wait }}s; white-space: nowrap">
+            <span class="z5num" style="position: absolute; left: 0; bottom: 0; width: 54px; text-align: center; font-size: {{ r.big }}px; line-height: {{ r.h }}px">{{ r.place }}</span>
+            <span style="position: absolute; left: 52px; bottom: 0"><dc-import name="Z5-Mini" rank="{{ r.rank }}" photo="{{ r.photo }}" width="{{ r.card }}" hint-size="56px,78px"></dc-import></span>
+            <span style="position: absolute; left: {{ r.letter }}px; bottom: -5px"><dc-import name="Z5-Letter" rank="{{ r.rank }}" tall="{{ r.tall }}" hint-size="176px,208px"></dc-import></span>
+            <span style="position: absolute; left: {{ r.text }}px; bottom: {{ r.lift }}px; display: flex; flex-direction: column; gap: {{ r.gap }}px"><span style="font-size: {{ r.nameSize }}px; line-height: 1.2">{{ r.name }}</span><span style="display: flex; align-items: baseline; gap: 5px; font-size: 15px; line-height: 1">レート<span class="z5num" style="font-size: {{ r.rateSize }}px; line-height: .84">{{ r.rate }}</span></span></span>
+          </li>
+        </sc-for>
+      </ol>
+    </div>
+  </div>
+
+  <h1 style="position: absolute; left: 16px; top: 54px; margin: 0; font-weight: 900; font-size: 30px; line-height: 50px; white-space: nowrap">ランキング</h1>
+  <div role="group" aria-label="順位の種類" style="position: absolute; left: 188px; top: 54px; width: 190px; height: 50px; font-size: 17px"><dc-import name="Z5-Plate" kind="tab" rank="B" hint-size="190px,50px"></dc-import><span style="position: absolute; left: 7px; top: 6px"><dc-import name="Z5-Plate" kind="pick" rank="B" hint-size="88px,38px"></dc-import></span><button type="button" class="z5hit" aria-pressed="true" style="position: absolute; left: 7px; top: 0; width: 88px; height: 50px; text-align: center; color: #ffffff">レート</button><button type="button" class="z5hit" aria-pressed="false" style="position: absolute; left: 95px; top: 0; width: 95px; height: 50px; padding-right: 5px; text-align: center">ポイント</button></div>
+
+  <!-- 自分 -->
+  <img src="{{ lit }}" alt="" draggable="false" style="position: absolute; left: 0; top: 686px; width: 390px; height: 158px; pointer-events: none">
+  <div class="z5ranking-in" style="position: absolute; left: 12px; top: 642px; --wait: .6s; white-space: nowrap"><dc-import name="Z5-Plate" kind="own" rank="B" hint-size="366px,84px">
+    <div style="position: absolute; inset: 0; color: #ffffff"><span style="position: absolute; left: 17px; top: -4px; height: 84px; display: flex; align-items: center"><span style="display: flex; align-items: baseline; font-size: 19px"><span class="z5num" style="font-size: 44px; line-height: 1; margin-right: 3px">12</span>位</span></span>
+    <span style="position: absolute; left: 96px; top: -13px"><dc-import name="Z5-Mini" rank="B" width="{{ 62 }}" hint-size="62px,86px"></dc-import></span>
+    <span style="position: absolute; left: 168px; top: -5px; height: 84px; display: flex; flex-direction: column; justify-content: center; gap: 9px"><span style="font-size: 18px; line-height: 1.2">スプーンのヒロシ</span><span style="display: flex; align-items: baseline; gap: 5px; font-size: 15px; line-height: 1">レート<span class="z5num" style="font-size: 32px; line-height: .84">4,280</span></span></span>
+    <span class="z5num" role="img" aria-label="Bランク" style="position: absolute; right: 14px; top: -4px; font-size: 48px; line-height: 86px">B</span></div></dc-import></div>
+  <div style="position: absolute; left: 12px; top: 746px"><dc-import name="Z5-Exit" hint-size="366px,60px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const PIC = { 'z5-own-b-lit': '../blob/f446948d.webp' };
+const LIST = [
+  ['ミノーのタケ', '12,840', 'S', '../blob/18fce3ee.webp'], ['クランク名人', '10,950', 'S', '../blob/e913056a.webp'], ['大物ねらい', '8,720', 'A', '../blob/22ba9908.webp'],
+  ['朝イチ一番', '7,410', 'A', '../blob/fd7748e5.webp'], ['トラウト女子ゆい', '6,630', 'A', '../blob/7827121a.webp'], ['池のヌシ', '5,160', 'B', '../blob/bb0d810c.webp'],
+];
+// 1位、2位、3位から下。high＝光の面の高さ、h・card＝カードの高さと幅、at＝ランクの字の真ん中、text＝名前とレートの左
+const FIRST = { high: 142, h: 125, card: 90, tall: 98, big: 76, at: 145, text: 199, lift: 26, gap: 14, nameSize: 21, rateSize: 36 }, NEXT = { high: 106, h: 95, card: 68, tall: 72, big: 56, at: 124, text: 167, lift: 17, gap: 11, nameSize: 19, rateSize: 34 }, REST = { high: 85, h: 78, card: 56, tall: 56, big: 44, at: 112, text: 150, lift: 12, gap: 9, nameSize: 18, rateSize: 31 };
+const MID = [78, 212, 318, 412, 506, 600];
+const ROWS = LIST.map(([name, rate, rank, photo], i) => { const s = [FIRST, NEXT, REST][Math.min(i, 2)], n = Number(rate.replace(',', '')); return { ...s, name, rate, rank, photo, place: i + 1, mid: MID[i], top: MID[i] + s.high / 2 - s.h - 7, letter: s.at - 88, reach: Math.round(208 + n * .0095), wait: (.05 + i * .07).toFixed(2), light: (.2 + i * .08).toFixed(2) }; });
+class Component extends DCLogic { renderVals() { return { rows: ROWS, lit: PIC['z5-own-b-lit'] }; } }
+</script>
+</body>
+</html>

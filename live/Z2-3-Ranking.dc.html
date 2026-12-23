@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ランキング（Z2）</title>
+<script src="./parts-Z2.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0 }
+.z2ranking-list { scrollbar-width: none } .z2ranking-list::-webkit-scrollbar { display: none }
+</style>
+</helmet>
+<!-- 1人が、輪1本。上のランクほど大きくて、S と A の輪には、奪ったカードが下がる。輪が、縦に流れる。自分の輪だけ、いつも下に見えている -->
+<div class="z2" data-rank="B" style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #000000">
+  <dc-import name="Z2-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+  <div class="z2ranking-list" tabindex="0" role="region" aria-label="ランキングの一覧" style="position: absolute; left: 0; top: 104px; width: 390px; height: 506px; overflow-y: auto; overflow-x: hidden; -webkit-mask-image: linear-gradient(180deg, transparent, #000 8px, #000 470px, transparent 502px); mask-image: linear-gradient(180deg, transparent, #000 8px, #000 470px, transparent 502px)">
+    <ol style="position: relative; height: 836px; margin: 0; padding: 0; list-style: none; overflow: hidden">
+      <sc-for list="{{ rows }}" as="r" hint-placeholder-count="6"><li aria-label="{{ r.say }}" style="position: absolute; left: 0; top: {{ r.y }}px; width: 390px; height: 150px"><dc-import name="Z2-Band" rank="{{ r.rank }}" k="{{ r.k }}" face="{{ r.face }}" big="{{ r.place }}" title="{{ r.name }}" rate="{{ r.rate }}" tail="{{ true }}" curtain="{{ r.many }}" wait="{{ r.wait }}" hint-size="390px,150px"></dc-import></li></sc-for>
+    </ol>
+  </div>
+  <h1 style="position: absolute; left: 16px; top: 50px; margin: 0; font-weight: 900; font-size: 30px; line-height: 52px; white-space: nowrap">ランキング</h1>
+  <div role="group" aria-label="順位の種類" style="position: absolute; right: 12px; top: 50px; width: 196px; height: 52px; box-sizing: border-box; border-radius: 18px; border: 2.500px solid #8d9cad; background: #000000"><button type="button" class="z2hit" aria-pressed="true" style="position: absolute; left: 3px; top: 3px; width: 92px; height: 42px"><dc-import name="Z2-Key" size="tab" hint-size="92px,42px"><span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 18px">レート</span></dc-import></button><button type="button" class="z2hit" aria-pressed="false" style="position: absolute; left: 96px; top: 0; width: 95px; height: 47px; text-align: center; font-size: 18px; color: #ffffff">ポイント</button></div>
+
+  <!-- 自分 -->
+  <div role="img" aria-label="自分は12位。スプーンのヒロシ、レート 4,280、Bランク" style="position: absolute; left: 0; top: 602px"><dc-import name="Z2-Band" rank="B" face="hiroshi" big="12" title="スプーンのヒロシ" rate="4,280" tail="{{ true }}" wait="{{ .62 }}" hint-size="390px,150px"></dc-import></div>
+  <div style="position: absolute; left: 0; top: 752px"><dc-import name="Z2-Exit" hint-size="390px,74px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const LIST = [['ミノーのタケ', '12,840', 'S', 'take'], ['クランク名人', '10,950', 'S', 'crank'], ['大物ねらい', '8,720', 'A', 'big'], ['朝イチ一番', '7,410', 'A', 'asa'], ['トラウト女子ゆい', '6,630', 'A', 'yui'], ['池のヌシ', '5,160', 'B', 'nushi']];
+const MID = [88, 238, 372, 492, 612, 724], K = [1.02, .94, .86, .86, .86, .8];   // 輪の真ん中の高さと、大きさ
+const ROWS = LIST.map(([name, rate, rank, face], i) => ({ name, rate, rank, face, place: i + 1, k: K[i], y: MID[i] - 66, many: rank !== 'B', wait: +(.05 + i * .08).toFixed(2), say: `${i + 1}位 ${name}、レート ${rate}、${rank}ランク` }));
+class Component extends DCLogic { renderVals() { return { rows: ROWS }; } }
+</script>
+</body>
+</html>

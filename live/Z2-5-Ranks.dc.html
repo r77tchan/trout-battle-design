@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ランク（Z2）</title>
+<script src="./parts-Z2.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0 }
+</style>
+</helmet>
+<!-- 5本の輪。上のランクほど大きい。今のランクの輪の下に、レートと、次のランクまでの目もり -->
+<div class="z2" data-rank="B" style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #000000">
+  <dc-import name="Z2-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+  <h1 style="position: absolute; left: 16px; top: 44px; margin: 0; font-weight: 900; font-size: 30px; line-height: 40px; white-space: nowrap">ランク</h1>
+  <ol style="margin: 0; padding: 0; list-style: none"><sc-for list="{{ rows }}" as="r" hint-placeholder-count="5"><li aria-label="{{ r.say }}" style="position: absolute; left: 0; top: {{ r.y }}px; width: 390px; height: 150px; --from: -46px"><dc-import name="Z2-Band" rank="{{ r.rank }}" k="{{ r.k }}" face="{{ r.face }}" big="{{ r.rank }}" title="{{ r.title }}" sub="{{ r.name }}" rate="{{ r.rate }}" more="〜" curtain="{{ r.many }}" wait="{{ r.wait }}" hint-size="390px,150px"></dc-import></li></sc-for></ol>
+
+  <!-- 今のランク -->
+  <div class="z2band-in" style="position: absolute; left: 0; top: 0; width: 390px; --from: 0px; --wait: .6s; white-space: nowrap">
+    <span style="position: absolute; left: 126px; top: 355px; height: 27px; padding: 0 12px; border-radius: 14px; background: #ffffff; color: var(--ink); font-size: 16px; line-height: 27px">今のランク</span>
+    <span style="position: absolute; left: 24px; top: 478px; display: flex; align-items: baseline; gap: 5px; font-size: 16px; line-height: 26px">レート<span class="z2num" style="font-size: 28px">4,280</span></span>
+    <span style="position: absolute; right: 24px; top: 478px; display: flex; align-items: baseline; gap: 4px; font-size: 16px; line-height: 26px">Aランクまで あと<span class="z2num" style="font-size: 24px">1,720</span></span>
+    <span style="position: absolute; left: 18px; top: 504px"><dc-import name="Z2-Gauge" rank="B" full="{{ 43 }}" width="{{ 268 }}" hint-size="268px,44px"></dc-import></span>
+  </div>
+  <div style="position: absolute; left: 0; top: 752px"><dc-import name="Z2-Exit" back="{{ true }}" hint-size="390px,74px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const LIST = [['S', '10,000', 'ミノーのタケ', 'take', 142, 1.02], ['A', '6,000', 'トラウト女子ゆい', 'yui', 280, .91], ['B', '3,000', 'スプーンのヒロシ', 'hiroshi', 401, .91], ['C', '1,000', '日曜アングラー', 'sunday', 582, .82], ['D', '0', 'はじめてのレン', 'ren', 690, .74]];   // 最後の2つは、輪の真ん中の高さと、大きさ
+const ROWS = LIST.map(([rank, rate, name, face, mid, k], i) => ({ rank, rate, name, face, k, y: mid - 66, title: rank + 'ランク', many: rank === 'S' || rank === 'A', wait: +(.45 - i * .1).toFixed(2), say: `${rank}ランク。レート ${rate}から。${name}` }));   // 下から積んで、S が最後
+class Component extends DCLogic { renderVals() { return { rows: ROWS }; } }
+</script>
+</body>
+</html>

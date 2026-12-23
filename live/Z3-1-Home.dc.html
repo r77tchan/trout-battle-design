@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ホーム（Z3）</title>
+<script src="./parts-Z3.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0 }
+/* 「対戦する」の面を、ときどき光がなでる */
+@keyframes z3home-sweep { 0%, 58% { transform: translateX(-170px) skewX(-18deg) } 82%, 100% { transform: translateX(430px) skewX(-18deg) } }
+.z3home-sweep { animation: z3home-sweep 5.2s ease-in-out infinite }
+@media (prefers-reduced-motion: reduce) { .z3home-sweep { animation: none; opacity: 0 } }
+</style>
+</helmet>
+<div class="z3" style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #000000">
+  <dc-import name="Z3-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+
+  <!-- ランクの字。カードと同じ背の高さで並ぶ -->
+  <div style="position: absolute; left: 12px; top: 60px"><dc-import name="Z3-Letter" rank="{{ rank }}" still="{{ flipped }}" hint-size="128px,300px"></dc-import></div>
+  <div style="position: absolute; left: 12px; top: 373px; width: 128px; text-align: center; font-size: 27px; line-height: 34px">ランク</div>
+
+  <!-- 自分のカード -->
+  <div style="position: absolute; left: 148px; top: 60px"><dc-import name="V-Flip" width="{{ 230 }}" height="{{ 346 }}" flipped="{{ flipped }}" hint-size="230px,346px"><div style="position: relative"><dc-import name="Z3-Card" rank="{{ rank }}" hint-size="230px,346px"></dc-import><button type="button" data-flip="" class="z3hit" style="position: absolute; right: 18px; top: 236px; width: 108px; height: 42px; font-size: 17px; color: #000000"><img src="{{ d.flip }}" alt="" draggable="false" class="z3pic" style="left: -4px; top: -4px; width: 116px; height: 56px"><span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 6px"><svg viewBox="0 0 24 24" aria-hidden="true" class="z3line" style="width: 20px; height: 20px"><path d="M4 11A8 8 0 0 1 18.500 7M20 13A8 8 0 0 1 5.500 17M19 2.800V7.200H14.600M5 21.200V16.800H9.400"></path></svg>裏返す</span></button></div><dc-import name="Z3-Back" rank="{{ rank }}" hint-size="230px,346px"></dc-import></dc-import></div>
+
+  <!-- レート。右の「順位」と同じく、ランキングへ -->
+  <a href="Z3-3-Ranking.dc.html" draggable="false" class="z3hit z3push" aria-label="{{ d.rateSay }}" style="position: absolute; left: 12px; top: 424px; width: 250px; height: 118px; white-space: nowrap"><span style="position: absolute; left: 2px; top: 0; font-size: 19px; line-height: 24px">レート</span><span style="position: absolute; left: 1px; top: 29px"><dc-import name="Z3-Digits" text="{{ d.rate }}" hint-size="210px,84px"></dc-import></span></a>
+  <a href="Z3-3-Ranking.dc.html" draggable="false" class="z3hit z3push" aria-label="{{ d.placeSay }}" style="position: absolute; left: 268px; top: 440px"><dc-import name="Z3-Key" width="{{ 110 }}" rank="{{ rank }}" hint-size="110px,90px"><span style="position: absolute; left: 14px; top: 12px; font-size: 18px; line-height: 24px">順位</span><svg viewBox="0 0 12 20" aria-hidden="true" class="z3line" style="position: absolute; right: 14px; top: 16px; width: 10px; height: 16px"><path d="M2.500 2.500L9.500 10L2.500 17.500"></path></svg><span style="position: absolute; left: 14px; top: 38px; font-size: 19px; line-height: 44px; white-space: nowrap"><span class="z3num" style="font-size: 36px; margin-right: 4px">{{ d.place }}</span>位</span></dc-import></a>
+
+  <!-- 行き先 -->
+  <button type="button" class="z3hit z3push" aria-label="{{ d.cardsSay }}" style="position: absolute; left: 12px; top: 558px"><dc-import name="Z3-Key" rank="{{ rank }}" hint-size="178px,90px"><span style="position: absolute; left: 14px; top: 11px; font-size: 18px; line-height: 24px">カード</span><span style="position: absolute; left: 14px; top: 36px; font-size: 19px; line-height: 44px; white-space: nowrap"><span class="z3num" style="font-size: 36px; margin-right: 4px">{{ d.cards }}</span>枚</span><sc-for list="{{ d.minis }}" as="m" hint-placeholder-count="3"><span style="position: absolute; left: {{ m.x }}px; top: {{ m.y }}px; transform: rotate({{ m.r }}deg)"><dc-import name="Z3-Mini" who="{{ m.who }}" width="{{ 46 }}" hint-size="46px,64px"></dc-import></span></sc-for></dc-import></button>
+  <button type="button" class="z3hit z3push" aria-label="{{ d.pointsSay }}" style="position: absolute; left: 200px; top: 558px"><dc-import name="Z3-Key" rank="{{ rank }}" hint-size="178px,90px"><span style="position: absolute; left: 14px; top: 11px; font-size: 18px; line-height: 24px">お題</span><span style="position: absolute; left: 14px; top: 36px; font-size: 15px; line-height: 44px; white-space: nowrap"><span class="z3num" style="font-size: 36px; margin-right: 4px">{{ d.points }}</span>ポイント</span><img src="{{ d.wheel }}" alt="" draggable="false" class="z3pic" style="right: 5px; top: -21px; width: 68px; height: 83px"></dc-import></button>
+
+  <button type="button" class="z3hit z3push" style="position: absolute; left: 12px; top: 671px; width: 366px; height: 120px; color: #000000"><img src="{{ d.go }}" alt="" draggable="false" class="z3pic" style="left: -4px; top: -4px; width: 374px; height: 142px"><span aria-hidden="true" style="position: absolute; left: 4px; top: 5px; right: 4px; bottom: 7px; border-radius: 28px; overflow: hidden; pointer-events: none"><span class="z3home-sweep" style="position: absolute; left: 0; top: -10px; width: 110px; height: 140px; transform: translateX(-170px); background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.7) 45%, rgba(255,255,255,.7) 55%, rgba(255,255,255,0))"></span></span><span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 66px; line-height: 1; letter-spacing: .01em; white-space: nowrap; text-shadow: 0 1.5px 0 rgba(255,250,190,.75)">対戦する</span></button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"rank":{"editor":"enum","options":["S","A","B","C","D"],"default":"B"},"flipped":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+const PIC = { 'z3-flip': '../blob/b35f70e2.webp', 'z3-go': '../blob/8655eb35.webp', 'z3-wheel': '../blob/b5f1b825.webp' };
+// 見本の人の、レート、順位、奪ったカードの枚数、お題のポイント、新しく奪った3枚（戦績は Z3-Back、写真と名前は Z3-Card）
+const DATA = { S: ['12,840', 1, 48, 350, ['cat', 'big', 'hunter']], A: ['6,630', 5, 21, 120, ['big', 'nushi', 'sunday']], B: ['4,280', 12, 3, 86, ['hunter', 'sunday', 'ren']], C: ['1,640', 31, 2, 40, ['ren', 'nushi']], D: ['120', 58, 1, 10, ['nushi']] };
+class Component extends DCLogic {
+  renderVals() {
+    const rank = this.props.rank ?? 'B', [rate, place, cards, points, took] = DATA[rank], n = took.length;
+    const minis = took.map((who, i) => ({ who, x: 123 - (n - 1 - i) * 18, y: Math.abs(i - (n - 1) / 2) * 3 - 5, r: (i - (n - 1) / 2) * 7 })).reverse();
+    return { rank, flipped: !!this.props.flipped, d: { rate, place, cards, points, minis, flip: PIC['z3-flip'], go: PIC['z3-go'], wheel: PIC['z3-wheel'], rateSay: `レート ${rate}。ランキングへ`, placeSay: `順位 ${place}位。ランキングへ`, cardsSay: `カード ${cards}枚`, pointsSay: `お題 ${points}ポイント` } };
+  }
+}
+</script>
+</body>
+</html>

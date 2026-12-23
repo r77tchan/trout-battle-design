@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>勝ち（Z2）</title>
+<script src="./parts-Z2.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0 }
+/* 3.6秒ほどで、1回だけ。要素には終わりの形を書いて、動きの側に始まりの形を書く。
+   はじめ：相手のカードが、まん中に立っている
+   .15 勝ち！ → .60 匹数 → 1.00 自分の輪（レートは 3,795）が、輪投げのように上から落ちてきて、1.32 相手のカードにはまる（ゆれる、かけらが飛ぶ）
+   → 1.52 輪が上がり、カードは輪の下に下がる → 1.86 輪の下のカードが、みんなでぐるっと1周 → 2.45 奪った！ → 2.60 レートが上がる → 3.35 +485 */
+@keyframes z2win-ring { 0% { transform: translateY(-560px) rotate(-15deg); animation-timing-function: cubic-bezier(.5, 0, .9, .7) } 36% { transform: translateY(184px) rotate(4deg); animation-timing-function: ease-out } 45% { transform: translateY(160px) rotate(-2deg); animation-timing-function: ease-in } 56% { transform: translateY(180px); animation-timing-function: cubic-bezier(.5, 0, .2, 1) } 90% { transform: translateY(-12px) } 100% { transform: none } }
+.z2win-ring { transform-origin: 195px 130px; animation: z2win-ring .9s linear 1s both }
+@keyframes z2win-loot { 0%, 74% { transform: translateY(-66px) rotateX(24deg) rotateZ(6deg) scale(1.28) } 77% { transform: translateY(-52px) rotateX(24deg) rotateZ(6deg) scale(1.36, 1.18) } 80% { transform: translateY(-72px) rotateX(24deg) rotateZ(3deg) scale(1.25, 1.31) } 85% { transform: translateY(-66px) rotateX(24deg) rotateZ(6deg) scale(1.28); animation-timing-function: cubic-bezier(.5, 0, .3, 1) } 96% { transform: translateY(8px) rotateX(-8deg) } 100% { transform: none } }
+.z2win-loot { animation: z2win-loot 1.8s linear .0s both }
+@keyframes z2win-spin { from { transform: rotateY(0) } to { transform: rotateY(-360deg) } }
+.z2win-spin { animation: z2win-spin .8s cubic-bezier(.45, .05, .25, 1) 1.8s both }
+.z2win-stage, .z2win-stage div { transform-style: preserve-3d }
+.z2win-stage .z2win-face { position: absolute; left: 0; top: 0; width: 124px; height: 186px; backface-visibility: hidden; -webkit-backface-visibility: hidden; transform-style: flat }
+@keyframes z2win-slam { 0% { opacity: 0; transform: scale(2.3) rotate(-9deg) } 55% { opacity: 1; transform: scale(.93) rotate(-3deg) } 78% { transform: scale(1.04) rotate(-5deg) } 100% { opacity: 1; transform: rotate(-4deg) } }
+.z2win-kachi { transform: rotate(-4deg); animation: z2win-slam .42s cubic-bezier(.4, 0, .6, 1) .15s both }
+.z2win-take { transform: rotate(-4deg); animation: z2win-slam .4s cubic-bezier(.4, 0, .6, 1) 2.45s both }
+@keyframes z2win-pop { 0% { opacity: 0; transform: scale(.4) } 60% { opacity: 1; transform: scale(1.09) } 100% { opacity: 1; transform: none } }
+.z2win-score { animation: z2win-pop .32s ease-out .6s both }
+.z2win-plus { animation: z2win-pop .34s ease-out 3.3s both }
+@keyframes z2win-lift { from { opacity: 0; transform: translateY(40px) } }
+.z2win-rate { animation: z2win-lift .4s cubic-bezier(.2, .9, .3, 1.1) 2.6s both }
+.z2win-exit { animation: z2win-lift .4s cubic-bezier(.2, .9, .3, 1.1) 2.75s both }
+@keyframes z2win-shake { 0%, 100% { transform: none } 14% { transform: translate(6px, -5px) } 34% { transform: translate(-5px, 5px) } 55% { transform: translate(4px, -2px) } 76% { transform: translate(-2px, 1px) } }
+.z2win-room { animation: z2win-shake .32s linear 1.32s }
+@keyframes z2win-wave { from { opacity: 1; transform: scale(.75) } to { opacity: 0; transform: scale(1.5) } }
+.z2win-wave { opacity: 0; animation: z2win-wave .5s ease-out 1.32s }
+@keyframes z2win-chip { 0% { opacity: 1; transform: scale(.4) } 60% { opacity: 1 } 100% { opacity: 0; transform: translate(var(--x), var(--y)) rotate(var(--r)) } }
+.z2win-chip { position: absolute; left: 189px; top: 440px; border-radius: 3px; opacity: 0; animation: z2win-chip .75s cubic-bezier(.15, .8, .4, 1) 1.32s }
+@media (prefers-reduced-motion: reduce) { .z2win-ring, .z2win-loot, .z2win-spin, .z2win-kachi, .z2win-take, .z2win-score, .z2win-plus, .z2win-rate, .z2win-exit, .z2win-room, .z2win-wave, .z2win-chip { animation: none } }
+</style>
+</helmet>
+<div class="z2" data-rank="B" style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #000000; --reel: 2.7s">
+  <dc-import name="Z2-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+  <!-- 匹数。輪とカードが、手前を通る -->
+  <div class="z2win-score" style="position: absolute; left: 0; width: 104px; top: 470px; text-align: center; white-space: nowrap; font-size: 17px; line-height: 22px">自分<br><span style="font-size: 20px; line-height: 44px"><span class="z2num" style="font-size: 48px; margin-right: 2px">7</span>匹</span></div>
+  <div class="z2win-score" style="position: absolute; right: 0; width: 104px; top: 470px; text-align: center; white-space: nowrap; font-size: 17px; line-height: 22px; color: #aebccb">相手<br><span style="font-size: 20px; line-height: 44px"><span class="z2num" style="font-size: 48px; margin-right: 2px">5</span>匹</span></div>
+  <!-- 奥の輪、自分が前から持っているカード、奪ったカード、手前の輪の順に重ねる（ホームと同じ並び）。輪の真ん中は (195, 238) -->
+  <div class="z2win-room" style="position: absolute; inset: 0">
+    <div class="z2win-ring" style="position: absolute; left: 0; top: 108px"><dc-import name="Z2-Ring" rank="B" part="back" hint-size="390px,300px"></dc-import></div>
+    <div class="z2win-ring" style="position: absolute; left: 0; top: 108px"><dc-import name="Z2-Orbit" rank="B" older="{{ true }}" move="z2win-spin" hint-size="390px,300px"></dc-import></div>
+    <div class="z2win-stage" style="position: absolute; left: 0; top: 108px; width: 390px; height: 300px; perspective: 900px; perspective-origin: 195px 130px"><div style="position: absolute; left: 195px; top: 130px; width: 0; height: 0; transform: rotateZ(-6deg) rotateX(-24deg)"><div class="z2win-spin"><div style="position: absolute; left: -62px; top: 37px; width: 124px; height: 186px; transform: translateZ(158px)"><div class="z2win-loot" style="position: absolute; inset: 0">
+      <div class="z2win-face"><img src="{{ photo }}" alt="ニジマスハンターのカードの写真" draggable="false" style="position: absolute; left: 7px; top: 7px; width: 110px; height: 146px; object-fit: cover; border-radius: 8px"><img src="{{ loot }}" alt="" draggable="false" style="position: absolute; left: -2px; top: -7px; width: 128px; height: 195px; max-width: none"><span style="position: absolute; left: 6px; right: 6px; top: 153px; height: 28px; display: flex; align-items: center; justify-content: center; font-size: 14.500px; white-space: nowrap; color: var(--ink)">ニジマスハンター</span><img src="{{ letter }}" alt="" draggable="false" style="position: absolute; left: -23px; top: 82px; width: 58px; height: 59.500px; max-width: none; transform: rotate(-6deg)"></div>
+      <div class="z2win-face" aria-hidden="true" style="transform: rotateY(180deg)"><img src="{{ lootBack }}" alt="" draggable="false" style="position: absolute; left: -2px; top: -7px; width: 128px; height: 195px; max-width: none"><img src="{{ letter }}" alt="" draggable="false" style="position: absolute; left: 14px; top: 34px; width: 96px; height: 98px"></div>
+    </div></div></div></div></div>
+    <svg viewBox="-200 -110 400 220" aria-hidden="true" class="z2win-wave" style="position: absolute; left: -5px; top: 330px; width: 400px; height: 220px"><ellipse rx="185" ry="90" fill="none" stroke="#ffffff" stroke-width="12"></ellipse></svg>
+    <div class="z2win-ring" style="position: absolute; left: 0; top: 108px"><dc-import name="Z2-Ring" rank="B" part="front" rate="4,280" was="3,795" hint-size="390px,300px"></dc-import></div>
+    <div aria-hidden="true"><i class="z2win-chip" style="width: 15px; height: 15px; background: #ffb60a; --x: 187px; --y: -36px; --r: 76deg"></i><i class="z2win-chip" style="width: 9px; height: 9px; background: #1ba6ff; --x: 130px; --y: 6px; --r: -285deg"></i><i class="z2win-chip" style="width: 12px; height: 12px; background: #ffffff; --x: 156px; --y: 58px; --r: 187deg"></i><i class="z2win-chip" style="width: 12px; height: 7px; background: #ff4a1a; --x: 102px; --y: 84px; --r: -214deg"></i><i class="z2win-chip" style="width: 9px; height: 9px; background: #ffb60a; --x: 14px; --y: 111px; --r: -258deg"></i><i class="z2win-chip" style="width: 9px; height: 9px; background: #1ba6ff; --x: -32px; --y: 85px; --r: -395deg"></i><i class="z2win-chip" style="width: 9px; height: 9px; background: #ffffff; --x: -61px; --y: 60px; --r: -104deg"></i><i class="z2win-chip" style="width: 15px; height: 15px; background: #ff4a1a; --x: -102px; --y: 35px; --r: -214deg"></i><i class="z2win-chip" style="width: 12px; height: 7px; background: #ffb60a; --x: -177px; --y: -5px; --r: -378deg"></i><i class="z2win-chip" style="width: 9px; height: 5px; background: #1ba6ff; --x: -135px; --y: -36px; --r: -334deg"></i><i class="z2win-chip" style="width: 15px; height: 15px; background: #ffffff; --x: -184px; --y: -87px; --r: 210deg"></i><i class="z2win-chip" style="width: 12px; height: 7px; background: #ff4a1a; --x: -111px; --y: -121px; --r: -87deg"></i><i class="z2win-chip" style="width: 12px; height: 7px; background: #ffb60a; --x: -75px; --y: -143px; --r: 321deg"></i><i class="z2win-chip" style="width: 9px; height: 5px; background: #1ba6ff; --x: -36px; --y: -151px; --r: 13deg"></i><i class="z2win-chip" style="width: 12px; height: 7px; background: #ffffff; --x: 11px; --y: -192px; --r: 192deg"></i><i class="z2win-chip" style="width: 15px; height: 15px; background: #ff4a1a; --x: 91px; --y: -146px; --r: 238deg"></i><i class="z2win-chip" style="width: 9px; height: 5px; background: #ffb60a; --x: 114px; --y: -101px; --r: -48deg"></i><i class="z2win-chip" style="width: 12px; height: 7px; background: #1ba6ff; --x: 188px; --y: -94px; --r: -290deg"></i></div>
+  </div>
+
+  <div class="z2win-kachi" style="position: absolute; left: {{ winX }}px; top: 48px"><img src="{{ win }}" alt="" draggable="false" style="display: block; width: {{ winW }}px; height: {{ winH }}px"></div>
+  <div class="z2win-take" style="position: absolute; left: {{ takeX }}px; top: 508px"><img src="{{ take }}" alt="" draggable="false" style="display: block; width: {{ takeW }}px; height: {{ takeH }}px"></div>
+
+  <!-- レート -->
+  <div class="z2win-rate" style="position: absolute; left: 0; top: 606px; width: 390px; height: 140px; white-space: nowrap">
+    <span style="position: absolute; left: 0; right: 0; top: 0; height: 26px; display: flex; align-items: center; justify-content: center; font-size: 19px">格上の<span class="z2num" style="font-size: 24px; margin: 0 1px 0 4px; color: #ffbe1c">A</span>ランクに勝った！</span>
+    <span style="position: absolute; left: 0; right: 0; top: 34px; height: 40px; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 17px">レート<span class="z2num" style="font-size: 25px">3,795</span><svg viewBox="0 0 12 16" aria-hidden="true" style="width: 13px; height: 17px"><path d="M2 2 10 8 2 14Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path></svg><span class="z2num" style="font-size: 36px">4,280</span><span class="z2win-plus z2num" style="height: 36px; padding: 0 11px; border-radius: 18px; background: linear-gradient(#ff5a28, #ee2a0c); font-size: 25px; line-height: 35px">+485</span></span>
+    <span style="position: absolute; left: 14px; top: 84px"><dc-import name="Z2-Gauge" rank="B" full="{{ 43 }}" was="{{ 26.5 }}" width="{{ 146 }}" hint-size="146px,44px"></dc-import></span>
+    <span style="position: absolute; right: 18px; top: 86px; height: 30px; display: flex; align-items: baseline; gap: 4px; font-size: 17px; line-height: 30px">Aランクまで あと<span class="z2num" style="font-size: 26px">1,720</span></span>
+  </div>
+  <div class="z2win-exit" style="position: absolute; left: 0; top: 752px"><dc-import name="Z2-Exit" hint-size="390px,74px"></dc-import></div>
+  <h1 style="position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%)">勝ち！ Aランクのニジマスハンターのカードを奪った！</h1>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const PIC = { 'z2-word-win': '../blob/e1c5963a.webp', 'z2-word-take': '../blob/a874d4ba.webp', 'z2-loot-front': '../blob/00aa89a4.webp', 'z2-loot-back': '../blob/4efb9ac9.webp', 'z2-letter-a': '../blob/c0781542.webp', 'z2-face-hunter-l': '../blob/8c5822a8.webp' };
+const WIN = [256, 127], TAKE = [207, 83];   // 字の絵の大きさ
+class Component extends DCLogic { renderVals() { return { win: PIC['z2-word-win'], take: PIC['z2-word-take'], loot: PIC['z2-loot-front'], lootBack: PIC['z2-loot-back'], letter: PIC['z2-letter-a'], photo: PIC['z2-face-hunter-l'], winW: WIN[0], winH: WIN[1], winX: (390 - WIN[0]) / 2, takeW: TAKE[0], takeH: TAKE[1], takeX: (390 - TAKE[0]) / 2 }; } }
+</script>
+</body>
+</html>

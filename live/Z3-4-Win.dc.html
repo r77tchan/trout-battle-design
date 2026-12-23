@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>勝ち（Z3）</title>
+<script src="./parts-Z3.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0 }
+/* 3.5秒ほどで、1回だけ。要素には終わりの形を書いて、動きの側に始まりの形を書く。
+   はじめ：自分の B は、いちばん上のかけらが欠けている（黒いまま）。右に、相手のカード
+   .10 勝ち！ → .50 匹数 → .95 カードが沈んで、跳び上がりながら裏返る。裏は、金のかけら → 1.62 かけらが、欠けた所へ飛ぶ → 1.94 はまる。光って、B が下まで順に明るくなる
+   → 2.04 はまったかけらから、カードが出てくる（自分のものになった） → 2.24 奪った！ → 2.55 一言とレート（2.7 から数が回る） → 3.15 進み具合のかけらが点く → 3.35 +485 */
+.z3win-room, .z3win-fly, .z3win-spin, .z3win-own, .z3win-kachi, .z3win-take, .z3win-lift { will-change: transform }
+@keyframes z3win-slam { 0% { opacity: 0; transform: scale(2.1) } 55% { opacity: 1; transform: scale(.94) } 78% { transform: scale(1.03) } 100% { opacity: 1; transform: none } }
+.z3win-kachi { animation: z3win-slam .42s cubic-bezier(.4, 0, .6, 1) .1s backwards }
+.z3win-take { animation: z3win-slam .4s cubic-bezier(.4, 0, .6, 1) 2.24s backwards }
+@keyframes z3win-pop { 0% { opacity: 0; transform: scale(.4) } 60% { opacity: 1; transform: scale(1.1) } 100% { opacity: 1; transform: none } }
+.z3win-score { animation: z3win-pop .32s ease-out .5s backwards }
+.z3win-plus { animation: z3win-pop .34s ease-out 3.35s backwards }
+
+/* 相手のカード → 裏返って、かけら → 欠けた所へ。終わったら消える（終わりの形は、下の「はまったかけら」と「自分のものになったカード」） */
+@keyframes z3win-fly { 0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .7, 1) } 14% { transform: translateY(8px) scale(.93); animation-timing-function: cubic-bezier(.2, .7, .4, 1) } 46% { transform: translate(-28px, -34px) scale(1.12) rotate(-5deg); animation-timing-function: linear } 67% { transform: translate(-32px, -38px) scale(1.1) rotate(-7deg); animation-timing-function: cubic-bezier(.6, 0, .95, .6) } 100% { transform: translate(-154px, -98px) scale(.5594) } }
+.z3win-fly { transform-style: preserve-3d; animation: z3win-fly 1s linear .95s both }
+@keyframes z3win-spin { from { transform: rotateY(0) } to { transform: rotateY(-180deg) } }
+.z3win-spin { transform-style: preserve-3d; animation: z3win-spin .42s cubic-bezier(.4, 0, .3, 1) 1.1s both }
+.z3win-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden }
+@keyframes z3win-gone { 0%, 99.9% { opacity: 1 } 100% { opacity: 0 } }
+.z3win-gone { opacity: 0; animation: z3win-gone 1.95s linear backwards }
+
+/* はまる */
+@keyframes z3win-set { 0%, 99.9% { opacity: 0 } 100% { opacity: 1 } }
+.z3win-set { animation: z3win-set 1.94s linear backwards }
+@keyframes z3win-shake { 0%, 100% { transform: none } 14% { transform: translate(-5px, 6px) } 36% { transform: translate(3px, -4px) } 60% { transform: translate(-2px, 2px) } 80% { transform: translate(1px, -1px) } }
+.z3win-room { animation: z3win-shake .34s linear 1.94s }
+@keyframes z3win-ring { 0% { opacity: 1; transform: scale(.35) } 60% { opacity: .8 } 100% { opacity: 0; transform: scale(2.5) } }
+.z3win-ring { opacity: 0; animation: z3win-ring .5s cubic-bezier(.15, .7, .4, 1) 1.94s }
+@keyframes z3win-burst { 0% { opacity: 1; transform: scale(.4) } 100% { opacity: 0; transform: scale(1.5) } }
+.z3win-burst { opacity: 0; animation: z3win-burst .5s ease-out 1.92s }
+@keyframes z3win-chip { 0% { opacity: 1; transform: translate(0, 0) rotate(0) scale(1) } 70% { opacity: 1 } 100% { opacity: 0; transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(.5) } }
+.z3win-chip { opacity: 0; animation: z3win-chip .75s cubic-bezier(.15, .6, .5, 1) 1.94s }
+@keyframes z3win-wave { 0% { opacity: 0 } 25%, 45% { opacity: 1 } 100% { opacity: 0 } }
+@keyframes z3win-lit { 0%, 6% { opacity: 0 } 16%, 26% { opacity: 1 } 44%, 100% { opacity: 0 } }
+
+/* カードが、はまったかけらから出てくる */
+@keyframes z3win-own { 0% { opacity: 0; transform: translate(-154px, -98px) scale(.24) rotate(-24deg) } 18% { opacity: 1 } 68% { transform: translate(5px, -7px) scale(1.07) rotate(3deg) } 100% { opacity: 1; transform: none } }
+.z3win-own { animation: z3win-own .46s cubic-bezier(.25, .8, .4, 1) 2.04s backwards }
+
+@keyframes z3win-lift { from { opacity: 0; transform: translateY(34px) } }
+.z3win-lift { animation: z3win-lift .4s cubic-bezier(.2, .9, .3, 1.1) 2.55s backwards }
+@keyframes z3win-more { 0% { opacity: 0 } 30% { opacity: 1 } 50% { opacity: .35 } 75%, 100% { opacity: 1 } }
+.z3win-more { animation: z3win-more .5s linear 3.15s backwards }
+@media (prefers-reduced-motion: reduce) { .z3win-kachi, .z3win-take, .z3win-score, .z3win-plus, .z3win-fly, .z3win-spin, .z3win-gone, .z3win-set, .z3win-room, .z3win-ring, .z3win-burst, .z3win-chip, .z3win-wave, .z3win-own, .z3win-lift, .z3win-more { animation: none !important } }
+</style>
+</helmet>
+<div class="z3" style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #000000; --reel: 2.7s">
+  <dc-import name="Z3-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+  <div class="z3win-kachi" style="position: absolute; left: 77px; top: 54px; width: 237px; height: 104px"><img src="{{ win }}" alt="" draggable="false" class="z3pic" style="left: -4px; top: -4px; width: 241px; height: 104px"></div>
+  <div class="z3win-score" style="position: absolute; left: 60px; top: 155px; width: 270px; height: 38px; white-space: nowrap"><span style="position: absolute; left: 0; top: 0; width: 130px; height: 38px; color: #000000"><img src="{{ slab }}" alt="" draggable="false" class="z3pic" style="left: -4px; top: -4px; width: 139px; height: 50px"><span style="position: absolute; inset: 0; display: flex; align-items: baseline; justify-content: center; gap: 5px; font-size: 17px; line-height: 36px">自分<span class="z3num" style="font-size: 27px">7</span>匹</span></span><span style="position: absolute; left: 140px; top: 0; width: 130px; height: 38px"><span style="position: absolute; left: 0; top: 0; transform: scale(.74); transform-origin: 0 0"><dc-import name="Z3-Key" thin="{{ true }}" width="{{ 176 }}" rank="A" hint-size="176px,50px"></dc-import></span><span style="position: absolute; inset: 0; display: flex; align-items: baseline; justify-content: center; gap: 5px; font-size: 17px; line-height: 36px">相手<span class="z3num" style="font-size: 27px">5</span>匹</span></span></div>
+
+  <div class="z3win-room" style="position: absolute; left: 0; top: 0; width: 390px; height: 500px">
+    <!-- はまるときの光（字のうしろ） -->
+    <span aria-hidden="true" class="z3win-burst" style="position: absolute; left: -53px; top: 94px; width: 300px; height: 300px; border-radius: 50%; background: radial-gradient(circle, rgba(255,190,80,.95), rgba(255,138,0,.55) 38%, rgba(255,120,0,0) 70%); pointer-events: none"></span>
+    <!-- 自分の B。上のかけらは、はまるまで黒い -->
+    <div role="img" aria-label="Bランク" style="position: absolute; left: 47px; top: 206px; width: 128px; height: 300px; transform: scale(.8); transform-origin: 0 0">
+      <img src="{{ slot }}" alt="" draggable="false" class="z3pic" style="left: -4px; top: -4px; width: 136px; height: 129px">
+      <sc-for list="{{ parts }}" as="p" hint-placeholder-count="3"><span class="{{ p.set }}" style="position: absolute; left: -4px; top: -4px; width: 136px; height: 317px; overflow: hidden"><img src="{{ letter }}" alt="" draggable="false" class="z3pic" style="left: {{ p.x }}px; top: 0; width: 408px; height: 317px"><img src="{{ lit }}" alt="" draggable="false" class="z3pic z3win-wave" style="left: {{ p.x }}px; top: 0; width: 408px; height: 317px; opacity: 0; animation: {{ p.lit }}"></span></sc-for>
+    </div>
+    <span style="position: absolute; left: 47px; top: 455px; width: 102px; text-align: center; font-size: 22px; line-height: 28px">ランク</span>
+    <!-- 自分のものになったカード -->
+    <div class="z3win-own" style="position: absolute; left: 159px; top: 206px; width: 184px; height: 277px"><div style="width: 230px; height: 346px; transform: scale(.8); transform-origin: 0 0"><dc-import name="Z3-Card" rank="A" photo="../blob/005040f5.webp" name-text="ニジマスハンター" plain="{{ true }}" hint-size="230px,346px"></dc-import></div><span style="position: absolute; right: -17px; top: -8px; width: 52px; height: 60px; box-sizing: border-box; border: 3.500px solid #ff9a14; border-radius: 16px; background: #000000"><span style="position: absolute; left: 6px; top: 5px"><dc-import name="Z3-Mark" of="A" width="{{ 33 }}" hint-size="33px,43px"></dc-import></span></span></div>
+    <!-- 相手のカード（表）と、かけら（裏） -->
+    <div class="z3win-gone" aria-hidden="true" style="position: absolute; left: 159px; top: 206px; width: 184px; height: 277px; perspective: 1200px; pointer-events: none"><div class="z3win-fly" style="position: absolute; inset: 0"><div class="z3win-spin" style="position: absolute; inset: 0">
+      <div class="z3win-face" style="transform: translateZ(1px)"><div style="width: 230px; height: 346px; transform: scale(.8); transform-origin: 0 0"><dc-import name="Z3-Card" rank="A" photo="../blob/005040f5.webp" name-text="ニジマスハンター" plain="{{ true }}" hint-size="230px,346px"></dc-import></div><span style="position: absolute; right: -17px; top: -8px; width: 52px; height: 60px; box-sizing: border-box; border: 3.500px solid #ff9a14; border-radius: 16px; background: #000000"><span style="position: absolute; left: 6px; top: 5px"><dc-import name="Z3-Mark" of="A" width="{{ 33 }}" hint-size="33px,43px"></dc-import></span></span></div>
+      <div class="z3win-face" style="transform: rotateY(180deg) translateZ(1px)"><span style="position: absolute; left: -68px; top: -22px; width: 320px; height: 320px; border-radius: 50%; background: radial-gradient(circle, rgba(255,160,40,.75), rgba(255,138,0,.35) 45%, rgba(255,120,0,0) 70%)"></span><span style="position: absolute; left: 3px; top: 67px; width: 128px; height: 112px; transform: scale(1.43); transform-origin: 0 0"><span style="position: absolute; left: -4px; top: -4px; width: 136px; height: 129px; overflow: hidden"><img src="{{ lit }}" alt="" draggable="false" class="z3pic" style="left: 0; top: 0; width: 408px; height: 317px"></span></span></div>
+    </div></div></div>
+    <!-- はまった瞬間の、輪と、飛び散るかけら -->
+    <span aria-hidden="true" class="z3win-ring" style="position: absolute; left: 32px; top: 181px; width: 130px; height: 130px; box-sizing: border-box; border: 7px solid #ffc861; border-radius: 50%; pointer-events: none"></span>
+    <sc-for list="{{ chips }}" as="c" hint-placeholder-count="12"><span aria-hidden="true" class="z3win-chip" style="{{ c }}"></span></sc-for>
+  </div>
+
+  <div class="z3win-take" style="position: absolute; left: 84px; top: 493px; width: 222px; height: 76px"><img src="{{ take }}" alt="" draggable="false" class="z3pic" style="left: -4px; top: -4px; width: 226px; height: 76px"></div>
+
+  <!-- レート -->
+  <div class="z3win-lift" style="position: absolute; left: 0; top: 570px; width: 390px; height: 164px; white-space: nowrap">
+    <span style="position: absolute; left: 0; right: 0; top: 0; text-align: center; font-size: 20px; line-height: 32px">格上の<span class="z3num" style="margin: 0 4px 0 5px; font-size: 28px; line-height: 32px; color: #ff9a14; vertical-align: -2px">A</span>ランクに勝った！</span>
+    <span style="position: absolute; left: 15px; top: 40px; font-size: 16px; line-height: 20px">レート</span><span class="z3num" style="position: absolute; left: 15px; top: 60px; font-size: 27px; line-height: 34px">3,795</span><svg viewBox="0 0 12 16" aria-hidden="true" style="position: absolute; left: 88px; top: 69px; width: 13px; height: 17px"><path d="M2 2 10 8 2 14Z" fill="#ffffff" stroke="#ffffff" stroke-width="2.500" stroke-linejoin="round"></path></svg>
+    <span style="position: absolute; left: 112px; top: 38px"><dc-import name="Z3-Reel" size="{{ 56 }}" hint-size="136px,56px"></dc-import></span>
+    <span class="z3win-plus z3num" style="position: absolute; left: 266px; top: 46px; width: 108px; height: 42px; font-size: 27px; line-height: 40px; text-align: center; color: #000000"><img src="{{ slab }}" alt="" draggable="false" class="z3pic" style="left: -4px; top: -4px; width: 116px; height: 56px"><span style="position: relative">+485</span></span>
+    <span style="position: absolute; left: 15px; top: 121px"><dc-import name="Z3-Bar" rank="B" part="{{ 0.265 }}" hint-size="196px,20px"></dc-import></span><span class="z3win-more" aria-hidden="true" style="position: absolute; left: 15px; top: 121px"><dc-import name="Z3-Bar" rank="B" part="{{ 0.4267 }}" over="{{ true }}" hint-size="196px,20px"></dc-import></span>
+    <span style="position: absolute; left: 226px; top: 106px; font-size: 17px; line-height: 22px">Aランクまで</span><span style="position: absolute; left: 226px; top: 127px; font-size: 17px; line-height: 28px">あと<span class="z3num" style="margin-left: 6px; font-size: 27px">1,720</span></span>
+  </div>
+  <div class="z3win-lift" style="position: absolute; left: 12px; top: 742px"><dc-import name="Z3-Exit" hint-size="366px,58px"></dc-import></div>
+  <h1 style="position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%)">勝ち！ Aランクのニジマスハンターのカードを奪った！</h1>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const PIC = { 'z3-word-win': '../blob/83ee2bd4.webp', 'z3-word-take': '../blob/45c4a48a.webp', 'z3-slot': '../blob/48930000.webp', 'z3-letter-b': '../blob/7fdeadef.webp', 'z3-letter-b2': '../blob/99cb2a91.webp', 'z3-flip': '../blob/b35f70e2.webp' };
+// 飛び散るかけら：向き（度）、遠さ、大きさ、色。はまる所の真ん中は (97, 246)
+const CHIPS = [[-168, 92, 15, 0], [-140, 128, 11, 1], [-112, 104, 17, 0], [-84, 136, 12, 2], [-58, 118, 15, 1], [-30, 150, 11, 0], [-6, 126, 14, 2], [24, 142, 12, 0], [58, 110, 10, 1], [122, 98, 11, 2], [150, 120, 14, 0], [176, 128, 10, 1]];
+const TINT = ['#ff9410', '#ffc35a', '#fff0c8'];
+class Component extends DCLogic {
+  renderVals() {
+    const lit = (from, first) => `z3win-wave .5s ease-out ${first}s, z3win-lit 5.2s ease-in-out ${from}s infinite`;
+    return {
+      win: PIC['z3-word-win'], take: PIC['z3-word-take'], slot: PIC['z3-slot'], letter: PIC['z3-letter-b'], lit: PIC['z3-letter-b2'], slab: PIC['z3-flip'],
+      parts: [0, 1, 2].map((i) => ({ x: -136 * i, set: i ? '' : 'z3win-set', lit: lit(5 + (2 - i) * .34, 1.94 + i * .13) })),
+      chips: CHIPS.map(([a, far, size, c], i) => ({ position: 'absolute', left: 97 - size / 2, top: 246 - size / 2, width: size, height: size, background: TINT[c], clipPath: i % 2 ? 'polygon(12% 0, 100% 24%, 78% 100%, 0 70%)' : 'polygon(0 18%, 88% 0, 100% 82%, 26% 100%)', pointerEvents: 'none', '--x': `${Math.round(Math.cos(a * Math.PI / 180) * far)}px`, '--y': `${Math.round(Math.sin(a * Math.PI / 180) * far)}px`, '--r': `${(i % 2 ? 1 : -1) * (160 + i * 20)}deg` })),
+    };
+  }
+}
+</script>
+</body>
+</html>

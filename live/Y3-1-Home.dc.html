@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ホーム（Y3）</title>
+<script src="./parts-Y3.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0 }
+/* 札とカードも、字のあとに、同じ1点から出てくる（1回だけ） */
+.y3home-pop { animation: y3home-pop .5s cubic-bezier(.2, 1.5, .5, 1) var(--in, .2s) backwards }
+@keyframes y3home-pop { from { transform: scale(.88) } }
+.y3home-shine { transform: translateX(-160px) skewX(-20deg); animation: y3home-shine 6s ease-in-out 1.6s infinite }
+@keyframes y3home-shine { 0%, 62% { transform: translateX(-160px) skewX(-20deg) } 86%, 100% { transform: translateX(420px) skewX(-20deg) } }
+@media (prefers-reduced-motion: reduce) { .y3home-pop, .y3home-shine { animation: none } }
+</style>
+</helmet>
+<div class="y3" data-rank="{{ rank }}" style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #45d268">
+  <dc-import name="Y3-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+  <div role="img" aria-label="{{ d.rankName }}" style="position: absolute; left: 0; top: 0"><dc-import name="Y3-Scene" rank="{{ rank }}" hint-size="390px,844px"></dc-import></div>
+
+  <div aria-hidden="true" style="position: absolute; left: 226px; top: 62px; font-size: 26px; line-height: 32px">ランク</div>
+
+  <!-- レートと順位。どちらも、ランキングへ -->
+  <a href="Y3-3-Ranking.dc.html" draggable="false" class="y3hit" aria-label="{{ d.rateSay }}" style="position: absolute; left: 222px; top: 102px; width: 166px; height: 84px; transform-origin: 40px 458px"><span style="position: absolute; left: 4px; top: 2px; font-size: 18px; line-height: 24px">レート</span><span class="y3num" style="position: absolute; left: 2px; top: 25px; font-size: {{ d.fit }}px; line-height: 58px; letter-spacing: -.04em">{{ d.rate }}</span></a>
+  <a href="Y3-3-Ranking.dc.html" draggable="false" class="y3hit y3home-pop" aria-label="{{ d.placeSay }}" style="--in: .28s; position: absolute; left: 224px; top: 194px; width: 158px; height: 60px; transform-origin: 38px 366px"><dc-import name="Y3-Key" kind="place" hint-size="158px,60px"></dc-import><span style="position: absolute; left: 14px; right: 14px; top: 0; height: 60px; display: flex; align-items: center; justify-content: space-between"><span style="font-size: 17px">順位</span><span style="display: flex; align-items: baseline; font-size: 19px"><span class="y3num" style="font-size: 33px; margin-right: 2px">{{ d.place }}</span>位</span><svg viewBox="0 0 12 20" aria-hidden="true" class="y3line" style="width: 11px; height: 18px; stroke-width: 3.800"><path d="M2 2 10 10 2 18"></path></svg></span></a>
+
+  <!-- 奪ったカードと、お題 -->
+  <button type="button" class="y3hit y3home-pop" aria-label="{{ d.cardsSay }}" style="--in: .34s; position: absolute; left: 8px; top: 378px; width: 126px; height: 142px; transform-origin: 254px 182px"><span style="position: absolute; left: -8px; top: -378px"><dc-import name="Y3-Took" rank="{{ rank }}" hint-size="390px,844px"></dc-import></span><span style="position: absolute; left: 0; top: 62px; width: 124px; height: 80px"><dc-import name="Y3-Key" kind="cards" hint-size="124px,80px"></dc-import><span style="position: absolute; left: 14px; top: 11px; font-size: 17px; line-height: 22px">カード</span><span style="position: absolute; left: 13px; top: 33px; font-size: 18px; line-height: 38px"><span class="y3num" style="font-size: 35px; margin-right: 3px">{{ d.cards }}</span>枚</span><span style="position: absolute; right: 13px; top: 44px"><svg viewBox="0 0 12 20" aria-hidden="true" class="y3line" style="width: 10px; height: 16px; stroke-width: 3.800"><path d="M2 2 10 10 2 18"></path></svg></span></span></button>
+  <button type="button" class="y3hit y3home-pop" aria-label="{{ d.pointsSay }}" style="--in: .40s; position: absolute; left: 8px; top: 530px; width: 124px; height: 80px; transform-origin: 254px 30px"><dc-import name="Y3-Key" kind="odai" hint-size="124px,80px"></dc-import><span style="position: absolute; left: 14px; top: 11px; font-size: 17px; line-height: 22px">お題</span><span style="position: absolute; right: 9px; top: 6px"><dc-import name="Y3-Wheel" size="{{ 36 }}" hint-size="36px,36px"></dc-import></span><span style="position: absolute; left: 13px; top: 37px; font-size: 14px; line-height: 36px"><span class="y3num" style="font-size: {{ d.ptsSize }}px; margin-right: 2px">{{ d.points }}</span><span style="letter-spacing: -.04em">ポイント</span></span></button>
+
+  <!-- 自分のカード -->
+  <div class="y3home-pop" style="--in: .16s; position: absolute; left: 142px; top: 264px; width: 240px; height: 350px; transform-origin: 120px 296px"><dc-import name="V-Flip" width="{{ 240 }}" height="{{ 350 }}" flipped="{{ flipped }}" hint-size="240px,350px"><div style="position: relative"><dc-import name="Y3-Card" rank="{{ rank }}" hint-size="240px,350px"></dc-import><button type="button" data-flip="" class="y3hit" style="position: absolute; right: 22px; top: 248px; height: 42px; display: flex; align-items: center; gap: 6px; padding: 0 13px 0 10px; border-radius: 12px; background: #ffffff; box-shadow: 0 3px 0 #b9c2cc, -7px 10px 0 0 rgba(0,8,24,.55); font-size: 17px"><svg viewBox="0 0 24 24" aria-hidden="true" class="y3line" style="width: 20px; height: 20px"><path d="M4 11A8 8 0 0 1 18.500 7M20 13A8 8 0 0 1 5.500 17M19 2.800V7.200H14.600M5 21.200V16.800H9.400"></path></svg>裏返す</button></div><div style="position: relative"><dc-import name="Y3-Card" rank="{{ rank }}" back="{{ true }}" hint-size="240px,350px"></dc-import><div style="position: absolute; left: 0; top: 0"><dc-import name="Y3-Back" rank="{{ rank }}" hint-size="240px,350px"></dc-import></div></div></dc-import></div>
+
+  <button type="button" class="y3hit y3home-pop" aria-label="対戦する" style="--in: .46s; position: absolute; left: 12px; top: 656px; width: 366px; height: 124px; transform-origin: 250px -96px"><dc-import name="Y3-Key" kind="go" hint-size="366px,124px"></dc-import><span aria-hidden="true" style="position: absolute; left: 4px; top: 4px; width: 358px; height: 115px; border-radius: 24px; overflow: hidden; pointer-events: none"><span class="y3home-shine" style="position: absolute; left: 0; top: -10px; width: 84px; height: 140px; background: linear-gradient(90deg, transparent, rgba(255,255,255,.62), transparent)"></span></span><span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: 'Dela Gothic One', 'M PLUS 1', sans-serif; font-weight: 400; font-size: 66px; letter-spacing: -.02em">対戦する</span></button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"rank":{"editor":"enum","options":["S","A","B","C","D"],"default":"B"},"flipped":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+// 見本の人の、レート、順位、奪ったカードの枚数、お題のポイント（戦績は Y3-Back、写真と名前は Y3-Card、奪った人は Y3-Took）
+const DATA = { S: ['12,840', 1, 48, 350], A: ['6,630', 5, 21, 120], B: ['4,280', 12, 3, 86], C: ['1,640', 31, 2, 40], D: ['120', 58, 1, 10] };
+class Component extends DCLogic {
+  renderVals() {
+    const rank = this.props.rank ?? 'B', [rate, place, cards, points] = DATA[rank];
+    return { rank, flipped: !!this.props.flipped, d: { rate, place, cards, points, ptsSize: points > 99 ? 25 : 32, fit: rate.length > 5 ? 45 : 55, rankName: `${rank}ランク`, rateSay: `レート ${rate}。ランキングへ`, placeSay: `順位 ${place}位。ランキングへ`, cardsSay: `カード ${cards}枚`, pointsSay: `お題 ${points}ポイント` } };
+  }
+}
+</script>
+</body>
+</html>

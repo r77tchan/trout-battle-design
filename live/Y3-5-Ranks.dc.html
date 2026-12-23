@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ランク（Y3）</title>
+<script src="./parts-Y3.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0 }
+@keyframes y3ranks-pop { 0% { opacity: 0; transform: scale(.3) } 60% { opacity: 1; transform: scale(1.08) } 100% { opacity: 1; transform: none } }
+.y3ranks-pop { animation: y3ranks-pop .36s ease-out .75s both }
+@media (prefers-reduced-motion: reduce) { .y3ranks-pop { animation: none } }
+</style>
+</helmet>
+<div class="y3" data-rank="B" style="position: relative; width: 390px; height: 844px; overflow: hidden">
+  <dc-import name="Y3-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+  <div style="position: absolute; left: 0; top: 0"><dc-import name="Y3-Ground" hint-size="390px,844px"></dc-import></div>
+  <h1 style="position: absolute; left: 14px; top: 60px; margin: 0; font-size: 30px; line-height: 46px; font-weight: 900; white-space: nowrap">ランク</h1>
+  <dc-import name="Y3-Tier" rank="S" hint-size="0px,0px"></dc-import><dc-import name="Y3-Tier" rank="A" hint-size="0px,0px"></dc-import><dc-import name="Y3-Tier" rank="B" hint-size="0px,0px"></dc-import><dc-import name="Y3-Tier" rank="C" hint-size="0px,0px"></dc-import><dc-import name="Y3-Tier" rank="D" hint-size="0px,0px"></dc-import>
+
+  <!-- 今のランクの印と、次まで -->
+  <div class="y3ranks-pop" style="position: absolute; left: 326px; top: 391px; width: 58px; height: 46px; transform-origin: 0 50%"><svg viewBox="0 0 66 50" aria-hidden="true" style="position: absolute; left: -7px; top: 0; width: 58px; height: 44px; overflow: visible"><path d="M22 1H64Q75 1 75 12V38Q75 49 64 49H22Q11 49 11 38V33L1 25 11 17V12Q11 1 22 1Z" fill="rgba(0,46,24,.45)" transform="translate(5 6)"></path><path d="M22 1H64Q75 1 75 12V38Q75 49 64 49H22Q11 49 11 38V33L1 25 11 17V12Q11 1 22 1Z" fill="#ffdf1f"></path></svg><span style="position: absolute; left: 1px; right: 0; top: 4px; text-align: center; font-size: 15px; line-height: 18px">今の<br>ランク</span></div>
+  <div style="position: absolute; left: 12px; top: 468px; width: 366px; height: 56px; border-radius: 15px; background: #ffffff; box-shadow: 0 5px 0 #0c1c9c, 9px 13px 0 rgba(0,46,24,.45); white-space: nowrap"><div style="position: absolute; left: 14px; right: 14px; top: 4px; display: flex; align-items: baseline; justify-content: space-between; font-size: 15px; line-height: 28px"><span>レート<span class="y3num" style="font-size: 25px; margin-left: 5px">4,280</span></span><span>Aランクまで あと<span class="y3num" style="font-size: 25px; margin-left: 4px">1,720</span></span></div><div style="position: absolute; left: 14px; right: 14px; top: 34px; height: 14px; border-radius: 7px; overflow: hidden; background: #cfd8ff"><div style="width: 43%; height: 14px; border-radius: 7px; background: #2141f0; box-shadow: inset 0 3px 0 rgba(255,255,255,.35)"></div></div></div>
+  <dc-import name="Y3-Exit" back="{{ true }}" hint-size="0px,0px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {}
+</script>
+</body>
+</html>

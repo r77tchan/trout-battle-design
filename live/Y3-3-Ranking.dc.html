@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ランキング（Y3）</title>
+<script src="./parts-Y3.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0 }
+.y3rank-list { scrollbar-width: none; outline-offset: -4px }
+.y3rank-list::-webkit-scrollbar { display: none }
+.y3rank-tab { flex: 1; height: 56px; display: flex; align-items: center; justify-content: center; font-size: 18px }
+.y3rank-tab:active { transform: none }
+</style>
+</helmet>
+<div class="y3" data-rank="B" style="position: relative; width: 390px; height: 844px; overflow: hidden">
+  <dc-import name="Y3-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+  <div style="position: absolute; left: 0; top: 0"><dc-import name="Y3-Ground" hint-size="390px,844px"></dc-import></div>
+  <h1 style="position: absolute; left: 14px; top: 60px; margin: 0; font-size: 30px; line-height: 46px; font-weight: 900; white-space: nowrap">ランキング</h1>
+  <div aria-hidden="true" style="position: absolute; left: 192px; top: 60px; width: 184px; height: 44px; border-radius: 14px; background: #ffffff; box-shadow: 0 5px 0 #0b7a40, -5px 11px 0 rgba(0,46,24,.42)"><span style="position: absolute; left: 4px; top: 4px; width: 88px; height: 36px; border-radius: 10px; background: #0a1033"></span></div>
+  <div style="position: absolute; left: 192px; top: 55px; width: 184px; display: flex"><button type="button" aria-pressed="true" class="y3hit y3rank-tab" style="display: flex; color: #ffffff">レート</button><button type="button" aria-pressed="false" class="y3hit y3rank-tab" style="display: flex">ポイント</button></div>
+
+  <!-- 見出しの下から、自分の段の後ろまでが、縦に流れる。中の場所は、画面の上からの px のまま（top: -112px で戻している） -->
+  <div class="y3rank-list" tabindex="0" role="region" aria-label="ランキングの一覧" style="position: absolute; left: 0; top: 112px; width: 390px; height: 530px; overflow-x: hidden; overflow-y: auto"><div style="position: relative; height: 660px"><div style="position: absolute; left: 0; top: -112px"><dc-import name="Y3-Row" who="take" hint-size="0px,0px"></dc-import><dc-import name="Y3-Row" who="cat" hint-size="0px,0px"></dc-import><dc-import name="Y3-Row" who="big" hint-size="0px,0px"></dc-import><dc-import name="Y3-Row" who="asa" hint-size="0px,0px"></dc-import><dc-import name="Y3-Row" who="yui" hint-size="0px,0px"></dc-import><dc-import name="Y3-Row" who="nushi" hint-size="0px,0px"></dc-import></div></div></div>
+
+  <div aria-hidden="true" style="position: absolute; left: 0; top: 112px; width: 390px; height: 16px; overflow: hidden; -webkit-mask-image: linear-gradient(#000, transparent); mask-image: linear-gradient(#000, transparent); pointer-events: none"><div style="position: absolute; left: 0; top: -112px"><dc-import name="Y3-Ground" hint-size="390px,844px"></dc-import></div></div>
+
+  <!-- 自分。流しても、下の段に残る -->
+  <div aria-hidden="true" style="position: absolute; left: -12px; top: 606px; width: 414px; height: 80px; border-radius: 26px 26px 0 0; background: #0f8e47"></div>
+  <div style="position: absolute; left: -12px; top: 618px; width: 414px; height: 240px; border-radius: 26px 26px 0 0; overflow: hidden"><div style="position: absolute; left: 12px; top: -618px"><dc-import name="Y3-Ground" hint-size="390px,844px"></dc-import></div></div>
+  <dc-import name="Y3-Row" who="own" hint-size="0px,0px"></dc-import>
+  <dc-import name="Y3-Exit" hint-size="0px,0px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {}
+</script>
+</body>
+</html>

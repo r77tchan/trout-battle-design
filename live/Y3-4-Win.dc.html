@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>勝ち（Y3）</title>
+<script src="./parts-Y3.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0 }
+/* 3.4秒ほどで、1回だけ。要素には終わりの形を、動きの側に始まりの形を書く。どれも、奥の1点（195, 330）から、目の前へ飛び出してくる
+   .1 勝ち！ → .5 匹数 → .75 奥に相手のカードが見える → 1.2 一度さがって、手前へ引き抜かれる（1.4 で届く。色の塊が飛び散り、画面がゆれる） → 1.5 A → 1.65 奪った！
+   → 2.05 格上に勝った → 2.25 レート（2.4 から、数字が回って、自分の B が右へ伸びる） → 3.1 +485 */
+@keyframes y3win-out { 0% { opacity: 0; transform: scale(.12) } 14% { opacity: 1 } 62% { transform: scale(1.12) } 82% { transform: scale(.97) } 100% { opacity: 1; transform: none } }
+.y3win-out { animation: y3win-out .5s cubic-bezier(.3, .3, .5, 1) var(--in, .1s) both }
+@keyframes y3win-pull { 0% { opacity: 0; transform: scale(.10) } 14% { opacity: 1; transform: scale(.30) } 24% { transform: scale(.28) rotate(-3deg) } 34% { transform: scale(.30) rotate(3deg) } 44% { transform: scale(.28) rotate(-2deg) } 54% { transform: scale(.20); animation-timing-function: cubic-bezier(.5, 0, .7, .4) } 74% { transform: scale(1.24) rotate(-5deg); animation-timing-function: ease-out } 87% { transform: scale(.96) rotate(1deg) } 100% { opacity: 1; transform: none } }
+.y3win-pull { animation: y3win-pull 1s ease-in-out .75s both }
+@keyframes y3win-shake { 0%, 100% { transform: none } 18% { transform: scale(1.025) translateY(6px) } 42% { transform: scale(.995) translateY(-4px) } 68% { transform: translateY(2px) } }
+.y3win-room { transform-origin: 195px 330px; animation: y3win-shake .36s linear 1.46s }
+@keyframes y3win-in { from { opacity: 0; transform: translateY(8px) } }
+.y3win-in { animation: y3win-in .3s ease-out var(--in, 2s) backwards }
+@keyframes y3win-grow { from { transform: translateX(-44px) } }
+.y3win-grow { animation: y3win-grow .9s cubic-bezier(.3, .1, .2, 1.25) 2.4s backwards }
+@keyframes y3win-pop { 0% { opacity: 0; transform: scale(.3) } 60% { opacity: 1; transform: scale(1.14) } 100% { opacity: 1; transform: none } }
+.y3win-pop { animation: y3win-pop .34s ease-out 3.1s both }
+@media (prefers-reduced-motion: reduce) { .y3win-out, .y3win-pull, .y3win-room, .y3win-in, .y3win-grow, .y3win-pop { animation: none } }
+</style>
+</helmet>
+<div class="y3" data-rank="B" style="position: relative; width: 390px; height: 844px; overflow: hidden; --reel: 2.4s">
+  <dc-import name="Y3-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+  <div style="position: absolute; left: 0; top: 0"><dc-import name="Y3-Ground" hint-size="390px,844px"></dc-import></div>
+  <h1 style="position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%)">勝ち！ Aランクのニジマスハンターのカードを奪った！</h1>
+  <div class="y3win-room" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px">
+    <img src="{{ pic.burst }}" alt="" draggable="false" class="y3win-out" style="position: absolute; left: -20px; top: 150px; width: 430px; height: 340px; max-width: none; transform-origin: 215px 180px; pointer-events: none; --in: 1.34s">
+    <img src="{{ pic.kachi }}" alt="" draggable="false" class="y3win-out" style="position: absolute; left: 30px; top: 52px; width: 330px; height: 192px; max-width: none; transform-origin: 165px 278px; pointer-events: none; --in: .1s">
+    <div class="y3win-pull" aria-hidden="true" style="position: absolute; left: 109px; top: 184px; width: 172px; height: 251px; transform-origin: 86px 146px"><svg viewBox="0 0 192 280" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 172px; height: 251px; overflow: visible"><path d="M20 0H172A20 20 0 0 1 192 20V260A20 20 0 0 1 186 274L170 288A20 20 0 0 1 156 294H4A20 20 0 0 1 -16 274V34A20 20 0 0 1 -10 20L6 6A20 20 0 0 1 20 0Z" fill="#002e18" fill-opacity=".52"></path></svg></div>
+    <div class="y3win-out" style="--in: .5s; position: absolute; left: 0; top: 0; width: 390px; height: 660px; transform-origin: 195px 330px"><img src="{{ pic.mine }}" alt="" draggable="false" class="" style="position: absolute; left: -18px; top: 282px; width: 134px; height: 104px; max-width: none; transform-origin: 213px 48px; pointer-events: none"><img src="{{ pic.foe }}" alt="" draggable="false" class="" style="position: absolute; left: 272px; top: 282px; width: 118px; height: 104px; max-width: none; transform-origin: -77px 48px; pointer-events: none"><div style="position: absolute; left: 6px; top: 288px; width: 86px; height: 82px; text-align: center; color: #ffffff"><span style="position: absolute; left: 0; right: 0; top: 9px; font-size: 18px; line-height: 22px">自分</span><span style="position: absolute; left: 0; right: 0; top: 30px; font-size: 19px; line-height: 44px"><span class="y3num" style="font-size: 41px; margin-right: 2px">7</span>匹</span></div><div style="position: absolute; left: 298px; top: 288px; width: 86px; height: 82px; text-align: center"><span style="position: absolute; left: 0; right: 0; top: 9px; font-size: 18px; line-height: 22px">相手</span><span style="position: absolute; left: 0; right: 0; top: 30px; font-size: 19px; line-height: 44px"><span class="y3num" style="font-size: 41px; margin-right: 2px">5</span>匹</span></div></div>
+    <div class="y3win-pull" style="position: absolute; left: 109px; top: 184px; width: 172px; height: 251px; transform-origin: 86px 146px"><dc-import name="Y3-Card" rank="A" width="{{ 172 }}" photo="../blob/005040f5.webp" name-text="ニジマスハンター" hint-size="172px,251px"></dc-import></div>
+    <img src="{{ pic.badge_a }}" alt="" draggable="false" class="y3win-out" style="position: absolute; left: 18px; top: 166px; width: 134px; height: 106px; max-width: none; transform-origin: 177px 164px; pointer-events: none; --in: 1.5s">
+    <img src="{{ pic.ubatta }}" alt="" draggable="false" class="y3win-out" style="position: absolute; left: 30px; top: 425px; width: 330px; height: 134px; max-width: none; transform-origin: 165px -95px; pointer-events: none; --in: 1.65s">
+  </div>
+  <div class="y3win-in" style="--in: 2.05s; position: absolute; left: 0; right: 0; top: 547px; height: 28px; display: flex; align-items: center; justify-content: center; font-size: 20px; white-space: nowrap">格上の<span style="margin: 0 1px 0 4px"><dc-import name="Y3-Mark" rank="A" width="{{ 35 }}" hint-size="35px,32px"></dc-import></span>ランクに勝った！</div>
+  <div class="y3win-in" style="--in: 2.25s; position: absolute; left: 14px; right: 12px; top: 576px; height: 46px; display: flex; align-items: center; white-space: nowrap"><span style="font-size: 15px; margin-top: 11px">レート</span><span class="y3num" style="font-size: 23px; margin: 8px 0 0 5px">3,795</span><svg viewBox="0 0 12 16" aria-hidden="true" style="width: 12px; height: 16px; margin: 8px 7px 0 8px"><path d="M2 2 10 8 2 14Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path></svg><dc-import name="Y3-Reel" size="{{ 43 }}" hint-size="124px,43px"></dc-import><span class="y3win-pop y3num" style="margin-left: auto; padding: 0 9px; border-radius: 11px; background: #ffdf1f; box-shadow: 0 4px 0 #f08a00, -4px 9px 0 rgba(0,46,24,.42); font-size: 23px; line-height: 36px">+485</span></div>
+  <!-- 自分の B が、Aランクへ向かって伸びる（3,000 が左、6,000 が A。3,795 から 4,280 の分だけ、右へ） -->
+  <div class="y3win-in" style="--in: 2.25s; position: absolute; left: 0; top: -6px; width: 390px; height: 730px; pointer-events: none"><div aria-hidden="true" style="position: absolute; left: -20px; top: 652px; width: 366px; height: 20px; border-radius: 10px; background: #0c8a45; box-shadow: inset 0 4px 0 rgba(0,46,24,.45)"></div><img src="{{ pic.gain }}" alt="" draggable="false" class="y3win-grow" style="position: absolute; left: -24px; top: 637px; width: 228px; height: 68px; max-width: none"><div style="position: absolute; left: 324px; top: 636px"><dc-import name="Y3-Mark" rank="A" width="{{ 60 }}" hint-size="60px,55px"></dc-import></div><div style="position: absolute; right: 14px; top: 694px; font-size: 17px; line-height: 28px; white-space: nowrap">Aランクまで あと<span class="y3num" style="font-size: 27px; margin-left: 5px">1,720</span></div></div>
+  <dc-import name="Y3-Exit" hint-size="0px,0px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const PIC = { 'y3-kachi': '../blob/6a3aef01.webp', 'y3-ubatta': '../blob/d0c5b3d7.webp', 'y3-badge-a': '../blob/57368a89.webp', 'y3-mine': '../blob/ba400a38.webp', 'y3-foe': '../blob/9b8dee5a.webp', 'y3-burst': '../blob/3d631d74.webp', 'y3-gain': '../blob/d0e62d01.webp' };
+class Component extends DCLogic { renderVals() { return { pic: { kachi: PIC['y3-kachi'], ubatta: PIC['y3-ubatta'], badge_a: PIC['y3-badge-a'], mine: PIC['y3-mine'], foe: PIC['y3-foe'], burst: PIC['y3-burst'], gain: PIC['y3-gain'] } }; } }
+</script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ランク（Z3）</title>
+<script src="./parts-Z3.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0 }
+/* 下のランクから順に、積み上がるように出てくる。1回だけ */
+@keyframes z3ranks-in { 0% { opacity: 0; transform: translateY(-30px) scale(1.05) } 60% { opacity: 1 } 78% { transform: scale(.99) } 100% { opacity: 1; transform: none } }
+.z3ranks-in { animation: z3ranks-in .46s cubic-bezier(.25, .9, .35, 1) backwards }
+@media (prefers-reduced-motion: reduce) { .z3ranks-in { animation: none } }
+</style>
+</helmet>
+<!-- 字の大きさと、かけらの数（48、21、3、2、1）が、上ほど増える。今のランクは、光るふちの板に乗る -->
+<div class="z3" style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #000000">
+  <dc-import name="Z3-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+  <h1 style="position: absolute; left: 14px; top: 56px; margin: 0; font-size: 27px; line-height: 38px; font-weight: 900">ランク</h1>
+  <div class="z3ranks-in" style="position: absolute; left: 12px; top: 389px; animation-delay: .2s"><dc-import name="Z3-Plate" kind="now" hint-size="366px,162px"><span style="position: absolute; left: 14px; top: 104px; font-size: 15px; line-height: 28px; white-space: nowrap">レート<span class="z3num" style="margin-left: 6px; font-size: 27px">4,280</span></span><span style="position: absolute; left: 14px; top: 134px"><dc-import name="Z3-Bar" rank="B" part="{{ 0.4267 }}" hint-size="196px,20px"></dc-import></span><span style="position: absolute; right: 16px; top: 108px; font-size: 16px; line-height: 20px; white-space: nowrap">Aランクまで</span><span style="position: absolute; right: 16px; top: 127px; font-size: 16px; line-height: 28px; white-space: nowrap">あと<span class="z3num" style="margin-left: 5px; font-size: 26px">1,720</span></span></dc-import></div>
+  <sc-for list="{{ rows }}" as="r" hint-placeholder-count="5"><div class="z3ranks-in" style="position: absolute; left: 0; top: {{ r.y }}px; width: 390px; height: {{ r.h }}px; animation-delay: {{ r.at }}s; white-space: nowrap">
+    <span style="position: absolute; left: {{ r.mx }}px; top: 0"><dc-import name="Z3-Mark" of="{{ r.rank }}" width="{{ r.w }}" hint-size="96px,146px"></dc-import><span style="position: absolute; left: 0; top: 0"><dc-import name="Z3-Glint" spots="{{ r.spots }}" hint-size="0px,0px"></dc-import></span></span>
+    <span style="position: absolute; left: 124px; top: {{ r.t1 }}px; line-height: 40px; font-size: {{ r.f1 }}px"><span class="z3num" style="font-size: {{ r.f0 }}px; margin-right: 3px">{{ r.rank }}</span>ランク<sc-if value="{{ r.now }}" hint-placeholder-val="{{ false }}"><span style="display: inline-block; margin-left: 6px; padding: 0 9px; height: 26px; border-radius: 13px; background: #14c4ff; color: #000000; font-size: 14px; letter-spacing: -.02em; line-height: 26px; vertical-align: 3px">今のランク</span></sc-if></span>
+    <span style="position: absolute; left: 124px; top: {{ r.t2 }}px; font-size: 15px; line-height: 30px">レート<span class="z3num" style="margin: 0 1px 0 5px; font-size: {{ r.f2 }}px">{{ r.from }}</span>〜</span>
+    <span style="position: absolute; left: 124px; top: {{ r.t3 }}px; font-size: {{ r.f3 }}px; line-height: 24px">{{ r.name }}</span>
+    <span style="position: absolute; right: {{ r.cr }}px; top: {{ r.cy }}px"><dc-import name="Z3-Mini" who="{{ r.who }}" width="{{ r.cw }}" hint-size="60px,83px"></dc-import></span>
+  </div></sc-for>
+  <div style="position: absolute; left: 12px; top: 742px"><dc-import name="Z3-Exit" back="{{ true }}" hint-size="366px,58px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+// ランク、下の端、人、名前、上の端、字の幅と高さ、カードの幅、字の大きさ（ランクの字、「ランク」、レート、名前）
+const ROWS = [['S', '10,000', 'take', 'ミノーのタケ', 98, 96, 146, 78, 44, 29, 31, 20], ['A', '6,000', 'yui', 'トラウト女子ゆい', 257, 92, 120, 66, 38, 25, 27, 18], ['B', '3,000', 'hiro', 'スプーンのヒロシ', 397, 66, 90, 54, 33, 22, 24, 17], ['C', '1,000', 'sunday', '日曜アングラー', 566, 62, 80, 50, 30, 20, 22, 17], ['D', '0', 'ren', 'はじめてのレン', 659, 58, 72, 46, 28, 19, 21, 17]];
+const SPOTS = { S: [[80, 10, 28], [8, 48, 18], [86, 96, 20]], A: [[66, 22, 20]] };
+class Component extends DCLogic {
+  renderVals() {
+    return { rows: ROWS.map(([rank, from, who, name, y, w, h, cw, f0, f1, f2, f3], i) => {
+      const now = rank === 'B', mid = h / 2 + (now ? 3 : 0), gap = [30, 27, 25, 23, 22][i];
+      return { rank, from, who, name, y, w, h, now, at: .4 - i * .08, mx: 60 - w / 2 + (now ? 4 : 0), t1: mid - gap - 27, t2: mid - 14, t3: mid + gap - 11, f0, f1, f2, f3, cw, cy: mid - cw * 61 / 88 - 2, cr: now ? 28 : 16, spots: SPOTS[rank] ?? [] };
+    }) };
+  }
+}
+</script>
+</body>
+</html>

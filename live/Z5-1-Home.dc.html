@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ホーム（Z5）</title>
+<script src="./parts-Z5.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0 }
+</style>
+</helmet>
+<div class="z5" data-rank="{{ rank }}" style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #ffffff">
+  <dc-import name="Z5-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+  <div style="position: absolute; left: 0; top: 0"><dc-import name="Z5-Light" rank="{{ rank }}" hint-size="390px,844px"></dc-import></div>
+
+  <a href="Z5-3-Ranking.dc.html" draggable="false" class="z5hit" aria-label="{{ d.placeSay }}" style="position: absolute; left: 12px; top: 62px"><dc-import name="Z5-Plate" kind="place" rank="{{ rank }}" hint-size="122px,68px"><span style="position: absolute; left: 15px; top: 9px; font-size: 16px; line-height: 20px">順位</span><span style="position: absolute; left: 14px; top: 27px; font-size: 19px; line-height: 36px; white-space: nowrap"><span class="z5num" style="font-size: 34px; margin-right: 3px">{{ d.place }}</span>位</span><svg viewBox="0 0 12 20" aria-hidden="true" class="z5line" style="position: absolute; right: 15px; top: 25px; width: 11px; height: 18px; stroke-width: 3.600"><path d="M2 2 10 10 2 18"></path></svg></dc-import></a>
+  <button type="button" class="z5hit" aria-label="{{ d.cardsSay }}" style="position: absolute; left: 12px; top: 156px; width: 122px; height: 114px"><span style="position: absolute; left: 0; top: 2px"><dc-import name="Z5-Took" rank="{{ rank }}" hint-size="122px,64px"></dc-import></span><span style="position: absolute; left: 0; top: 58px"><dc-import name="Z5-Plate" kind="cards" rank="{{ rank }}" hint-size="122px,56px"><span style="position: absolute; inset: 0; display: flex; align-items: baseline; justify-content: center; gap: 6px; font-size: 16px; line-height: 54px; white-space: nowrap">カード<span><span class="z5num" style="font-size: 28px; margin-right: 1px">{{ d.cards }}</span>枚</span></span></dc-import></span></button>
+
+  <!-- 自分のカード -->
+  <div style="position: absolute; left: 148px; top: 60px"><dc-import name="V-Flip" width="{{ 230 }}" height="{{ 338 }}" flipped="{{ flipped }}" hint-size="230px,338px"><div style="position: relative"><dc-import name="Z5-Card" rank="{{ rank }}" hint-size="230px,338px"></dc-import><button type="button" data-flip="" class="z5hit" style="position: absolute; right: 18px; top: 240px"><dc-import name="Z5-Plate" kind="flip" rank="{{ rank }}" hint-size="102px,42px"><span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 5px; font-size: 17px"><svg viewBox="0 0 24 24" aria-hidden="true" class="z5line" style="width: 19px; height: 19px"><path d="M4 11A8 8 0 0 1 18.500 7M20 13A8 8 0 0 1 5.500 17M19 2.800V7.200H14.600M5 21.200V16.800H9.400"></path></svg>裏返す</span></dc-import></button></div><dc-import name="Z5-Back" rank="{{ rank }}" hint-size="230px,338px"></dc-import></dc-import></div>
+
+  <!-- レート。「順位」と同じく、ランキングへ -->
+  <a href="Z5-3-Ranking.dc.html" draggable="false" class="z5hit" aria-label="{{ d.rateSay }}" style="position: absolute; left: 192px; top: 412px; width: 194px; height: 92px; white-space: nowrap"><span style="position: absolute; left: 6px; top: 6px; font-size: 18px; line-height: 22px">レート</span><span class="z5num" style="position: absolute; left: 3px; top: 26px; font-size: {{ d.fit }}px; line-height: 64px">{{ d.rate }}</span></a>
+
+  <div style="position: absolute; left: 0; top: 292px; pointer-events: none"><dc-import name="Z5-Letter" rank="{{ rank }}" hint-size="176px,208px"></dc-import><span style="position: absolute; left: 0; top: 197px; width: 176px; display: flex; justify-content: center"><span style="height: 28px; padding: 0 13px; display: flex; align-items: center; border-radius: 14px; background: #ffffff; box-shadow: 0 2px 5px rgba(6,12,40,.42), 0 6px 12px rgba(6,12,40,.22); font-size: 16px">ランク</span></span></div>
+
+  <button type="button" class="z5hit" aria-label="{{ d.pointsSay }}" style="position: absolute; left: 264px; top: 526px; width: 114px; height: 128px"><span style="position: absolute; left: 20px; top: -14px"><dc-import name="Z5-Wheel" hint-size="74px,80px"></dc-import></span><span style="position: absolute; left: 0; top: 70px"><dc-import name="Z5-Plate" kind="odai" rank="{{ rank }}" hint-size="114px,58px"><span style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 16px; line-height: 18px; white-space: nowrap">お題<span style="font-size: 14px; line-height: 24px"><span class="z5num" style="font-size: 23px; margin-right: 1px">{{ d.points }}</span>ポイント</span></span></dc-import></span></button>
+
+  <button type="button" class="z5hit" style="position: absolute; left: 12px; top: 698px"><dc-import name="Z5-Plate" kind="go" rank="{{ rank }}" hint-size="366px,100px"><span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 56px; letter-spacing: .02em; color: var(--on)">対戦する</span></dc-import></button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"rank":{"editor":"enum","options":["S","A","B","C","D"],"default":"B"},"flipped":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+// 見本の人の、レート、順位、奪ったカードの枚数、お題のポイント（戦績は Z5-Back、写真と名前は Z5-Card、奪った人は Z5-Took）
+const DATA = { S: ['12,840', 1, 48, 350], A: ['6,630', 5, 21, 120], B: ['4,280', 12, 3, 86], C: ['1,640', 31, 2, 40], D: ['120', 58, 1, 10] };
+class Component extends DCLogic {
+  renderVals() {
+    const rank = this.props.rank ?? 'B', [rate, place, cards, points] = DATA[rank];
+    return { rank, flipped: !!this.props.flipped, d: { rate, place, cards, points, fit: rate.length > 5 ? 58 : 66, rateSay: `レート ${rate}。ランキングへ`, placeSay: `順位 ${place}位。ランキングへ`, cardsSay: `カード ${cards}枚`, pointsSay: `お題 ${points}ポイント` } };
+  }
+}
+</script>
+</body>
+</html>
