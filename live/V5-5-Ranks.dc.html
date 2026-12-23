@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ランク（V5 パワプロ風）</title>
+<script src="./parts-V5.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0 }
+/* 下の段から順に、字が立つ。1回だけ */
+@keyframes v5ranks-stand { 0% { opacity: 0; transform: translateY(-60px) } 55% { opacity: 1; transform: translateY(0) scale(1.05, .93) } 78% { transform: scale(.985, 1.025) } 100% { transform: none } }
+.v5ranks-stand { transform-origin: 50% 100%; animation: v5ranks-stand .5s cubic-bezier(.4, 0, .5, 1) both }
+@keyframes v5ranks-in { from { opacity: 0; transform: translateX(-30px) } to { opacity: 1; transform: none } }
+.v5ranks-in { animation: v5ranks-in .36s cubic-bezier(.2, .9, .3, 1) both }
+@media (prefers-reduced-motion: reduce) { .v5ranks-stand, .v5ranks-in { animation: none } }
+</style>
+</helmet>
+<!-- 上ほど高い段。段ごとに、そのランクの字が立つ（上ほど大きい）。自分の段だけ、白い板になって、次のランクまでの棒がつく -->
+<div class="v5" data-rank="S" style="position: relative; width: 390px; height: 844px; overflow: hidden">
+  <dc-import name="V5-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+  <div style="position: absolute; left: 0; top: 0"><dc-import name="V5-Stage" rank="S" floor="{{ 900 }}" x="{{ 312 }}" y="{{ 156 }}" hint-size="390px,844px"></dc-import></div>
+  <div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 300px; height: 260px; background: linear-gradient(90deg, rgba(10,62,204,.92), rgba(10,62,204,.78) 58%, rgba(10,62,204,0))"></div>
+  <h1 style="position: absolute; left: 18px; top: 54px; margin: 0; font-weight: 900; font-size: 29px; line-height: 46px; color: #ffffff">ランク</h1>
+  <div class="v5" aria-hidden="true" style="position: absolute; left: 0; top: 219px"><dc-import name="V5-Floor" tone="sun" height="{{ 150 }}" hint-size="390px,150px"></dc-import></div>
+  <div class="v5" aria-hidden="true" style="position: absolute; left: 0; top: 219px; width: 390px; height: 150px; clip-path: path('M0 30Q195 2 390 24V150H0Z')"><div style="position: absolute; left: -204px; top: -430px"><dc-import name="V5-Rays" strong="{{ .5 }}" still="{{ true }}" hint-size="1040px,1040px"></dc-import></div></div>
+  <div class="v5ranks-stand" aria-hidden="true" style="position: absolute; left: 246px; top: 62px; animation-delay: 0.44s"><dc-import name="V5-Letter" rank="S" size="{{ 196 }}" hint-size="147px,196px"></dc-import></div>
+  <div class="v5ranks-in" style="position: absolute; left: 16px; top: 111px; animation-delay: 0.44s"><dc-import name="V5-Card" mini="{{ true }}" rank="S" photo="../blob/18fce3ee.webp" width="{{ 86 }}" hint-size="86px,109px"></dc-import></div>
+  <div class="v5ranks-in" style="position: absolute; left: 113px; top: 118px; display: flex; flex-direction: column; gap: 5px; white-space: nowrap; animation-delay: 0.44s; color: #ffffff"><h2 style="margin: 0; font-weight: 900; font-size: 26px; line-height: 1.1">Sランク</h2><span style="display: flex; align-items: baseline; gap: 6px; font-size: 14px; line-height: 1">レート<span class="v5num" style="font-size: 28px; line-height: 1">10,000〜</span></span><span style="font-size: 18px; line-height: 1.2">ミノーのタケ</span></div>
+  <div class="v5" aria-hidden="true" style="position: absolute; left: 0; top: 337px"><dc-import name="V5-Floor" tone="sun-2" height="{{ 210 }}" hint-size="390px,210px"></dc-import></div>
+  <div class="v5ranks-stand" aria-hidden="true" style="position: absolute; left: 263px; top: 232px; animation-delay: 0.33s"><dc-import name="V5-Letter" rank="A" size="{{ 136 }}" hint-size="102px,136px"></dc-import></div>
+  <div class="v5ranks-in" style="position: absolute; left: 16px; top: 257px; animation-delay: 0.33s"><dc-import name="V5-Card" mini="{{ true }}" rank="A" photo="../blob/7827121a.webp" width="{{ 66 }}" hint-size="66px,84px"></dc-import></div>
+  <div class="v5ranks-in" style="position: absolute; left: 94px; top: 254px; display: flex; flex-direction: column; gap: 3px; white-space: nowrap; animation-delay: 0.33s"><h2 style="margin: 0; font-weight: 900; font-size: 24px; line-height: 1.1">Aランク</h2><span style="display: flex; align-items: baseline; gap: 6px; font-size: 14px; line-height: 1">レート<span class="v5num" style="font-size: 26px; line-height: 1">6,000〜</span></span><span style="font-size: 18px; line-height: 1.2">トラウト女子ゆい</span></div>
+  <div class="v5" aria-hidden="true" style="position: absolute; left: 0; top: 525px"><dc-import name="V5-Floor" tone="sun-3" height="{{ 130 }}" hint-size="390px,130px"></dc-import></div>
+  <div class="v5" aria-hidden="true" style="position: absolute; left: 0; top: 623px"><dc-import name="V5-Floor" tone="sheet" height="{{ 222 }}" hint-size="390px,222px"></dc-import></div>
+  <div class="v5ranks-stand" aria-hidden="true" style="position: absolute; left: 278px; top: 548px; animation-delay: 0.13s"><dc-import name="V5-Letter" rank="C" size="{{ 112 }}" hint-size="84px,112px"></dc-import></div>
+  <div class="v5ranks-in" style="position: absolute; left: 21px; top: 561px; animation-delay: 0.13s"><dc-import name="V5-Card" mini="{{ true }}" rank="C" photo="../blob/daa31ed5.webp" width="{{ 56 }}" hint-size="56px,71px"></dc-import></div>
+  <div class="v5ranks-in" style="position: absolute; left: 94px; top: 551px; display: flex; flex-direction: column; gap: 3px; white-space: nowrap; animation-delay: 0.13s"><h2 style="margin: 0; font-weight: 900; font-size: 23px; line-height: 1.1">Cランク</h2><span style="display: flex; align-items: baseline; gap: 6px; font-size: 14px; line-height: 1">レート<span class="v5num" style="font-size: 25px; line-height: 1">1,000〜</span></span><span style="font-size: 18px; line-height: 1.2">日曜アングラー</span></div>
+  <div class="v5ranks-stand" aria-hidden="true" style="position: absolute; left: 281px; top: 648px; animation-delay: 0.05s"><dc-import name="V5-Letter" rank="D" size="{{ 100 }}" hint-size="75px,100px"></dc-import></div>
+  <div class="v5ranks-in" style="position: absolute; left: 21px; top: 666px; animation-delay: 0.05s"><dc-import name="V5-Card" mini="{{ true }}" rank="D" photo="../blob/1ac70184.webp" width="{{ 56 }}" hint-size="56px,71px"></dc-import></div>
+  <div class="v5ranks-in" style="position: absolute; left: 94px; top: 656px; display: flex; flex-direction: column; gap: 3px; white-space: nowrap; animation-delay: 0.05s"><h2 style="margin: 0; font-weight: 900; font-size: 23px; line-height: 1.1">Dランク</h2><span style="display: flex; align-items: baseline; gap: 6px; font-size: 14px; line-height: 1">レート<span class="v5num" style="font-size: 25px; line-height: 1">0〜</span></span><span style="font-size: 18px; line-height: 1.2">はじめてのレン</span></div>
+
+  <!-- 自分の段 -->
+  <div style="position: absolute; left: 12px; top: 376px; width: 366px; height: 164px"><div class="v5ranks-in" style="position: absolute; inset: 0; animation-delay: .23s; white-space: nowrap"><dc-import name="V5-Plate" kind="mine" hint-size="366px,164px"></dc-import>
+    <span style="position: absolute; left: 82px; top: -13px; height: 30px; padding: 0 13px; border-radius: 15px; background: linear-gradient(#1f66ee, #0c45c8); box-shadow: 0 0 0 1.500px #0b2a86, inset 0 1.500px 0 #8cc0ff; font-size: 15px; line-height: 29px; color: #ffffff">今のランク</span>
+    <span style="position: absolute; left: 12px; top: 12px"><dc-import name="V5-Card" mini="{{ true }}" rank="B" width="{{ 62 }}" hint-size="62px,78px"></dc-import></span>
+    <span style="position: absolute; left: 84px; top: 22px; display: flex; flex-direction: column; gap: 2px"><h2 style="margin: 0; font-weight: 900; font-size: 24px; line-height: 1.1">Bランク</h2><span style="display: flex; align-items: baseline; gap: 6px; font-size: 14px; line-height: 1">レート<span class="v5num" style="font-size: 25px; line-height: 1">3,000〜</span></span><span style="font-size: 18px; line-height: 1.15">スプーンのヒロシ</span></span>
+    <span style="position: absolute; left: 13px; right: 13px; top: 104px; height: 44px; display: flex; align-items: center; justify-content: space-between"><span style="display: flex; flex-direction: column; gap: 4px; font-size: 14px; line-height: 14px">レート<span class="v5num" style="font-size: 31px; line-height: 24px">4,280</span></span><span style="position: relative; top: 1px"><dc-import name="V5-Gauge" rank="B" width="{{ 140 }}" size="{{ 40 }}" hint-size="140px,40px"></dc-import></span><span style="display: flex; flex-direction: column; align-items: flex-end; gap: 4px; font-size: 14px; line-height: 14px">Aランクまで<span style="display: flex; align-items: baseline; gap: 4px; font-size: 15px">あと<span class="v5num" style="font-size: 31px; line-height: 24px">1,720</span></span></span></span></div></div>
+  <div class="v5ranks-stand" aria-hidden="true" style="position: absolute; left: 279px; top: 350px; animation-delay: 0.23s"><dc-import name="V5-Letter" rank="B" size="{{ 126 }}" hint-size="94px,126px"></dc-import></div>
+
+  <div style="position: absolute; left: 12px; top: 752px"><dc-import name="V5-Exit" back="{{ true }}" hint-size="366px,66px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {}
+</script>
+</body>
+</html>

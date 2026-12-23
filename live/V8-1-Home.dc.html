@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ホーム（V8）</title>
+<script src="./parts-V8.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0 }
+/* カードの四隅の空きは、押しても裏返らない（「レート」「順位」が押せる）。押せる形は V8-Style の .v8card-shape */
+.v8home-card { pointer-events: none }
+.v8home-left { clip-path: polygon(0 0, 40% 0, 74% 13%, 100% 48%, 100% 100%, 0 100%) }
+.v8home-right { clip-path: polygon(100% 0, 60% 0, 26% 13%, 0 48%, 0 100%, 100% 100%) }
+@keyframes v8home-sweep { 0%, 58% { transform: translateX(-150px) skewX(-18deg) } 82%, 100% { transform: translateX(400px) skewX(-18deg) } }
+.v8home-sweep { animation: v8home-sweep 5.500s cubic-bezier(.4, 0, .3, 1) infinite }
+@keyframes v8home-ember { 0%, 100% { opacity: .25 } 50% { opacity: 1 } }
+.v8home-ember { animation: v8home-ember 3.200s ease-in-out infinite }
+.v8home-face { clip-path: polygon(39px 9px, 319px 9px, 329px 20px, 347px 46px, 329px 72px, 319px 83px, 39px 83px, 29px 72px, 11px 46px, 29px 20px) }
+@media (prefers-reduced-motion: reduce) { .v8home-sweep { animation: none; transform: translateX(-150px) } .v8home-ember { animation: none } }
+</style>
+</helmet>
+<!-- 真ん中のカードに、まわりの部品が沿う。上の空きにレートと順位、下の山の両わきに「カード」と「お題」 -->
+<div class="v8" style="position: relative; width: 390px; height: 844px; overflow: hidden">
+  <dc-import name="V8-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+  <dc-import name="V8-Sky" rank="{{ rank }}" hint-size="390px,844px"></dc-import>
+
+  <a href="V8-3-Ranking.dc.html" draggable="false" class="v8hit" aria-label="{{ d.say }}" style="position: absolute; left: 8px; top: 58px; width: 374px; height: 78px">
+    <span style="position: absolute; left: 10px; top: 5px; display: flex; flex-direction: column; font-size: 16px; line-height: 20px; color: var(--gold)">レート<span class="v8num" style="font-size: 35px; line-height: 42px; color: var(--ivory)">{{ d.rate }}</span></span>
+    <span style="position: absolute; right: 42px; top: 5px; display: flex; flex-direction: column; align-items: flex-end; font-size: 16px; line-height: 20px; color: var(--gold)">順位<span class="v8num" style="font-size: 35px; line-height: 42px; color: var(--ivory)">{{ d.place }}<span style="font-size: 19px; margin-left: 1px">位</span></span></span>
+    <img src="{{ chip }}" alt="" draggable="false" style="position: absolute; right: -1px; top: 24px; width: 44px; height: 44px">
+  </a>
+
+  <div class="v8home-card" style="position: absolute; left: 51px; top: 60px"><dc-import name="V-Flip" width="{{ 288 }}" height="{{ 566 }}" flipped="{{ flipped }}" hint-size="288px,566px"><div><dc-import name="V8-Card" rank="{{ rank }}" hint-size="288px,566px"></dc-import></div><div><dc-import name="V8-Back" rank="{{ rank }}" hint-size="288px,566px"></dc-import></div></dc-import></div>
+
+  <button type="button" class="v8hit v8odd" style="position: absolute; left: 12px; top: 579px; width: 177px; height: 109px"><span class="v8shape v8home-left" style="position: absolute; inset: 0"></span><img src="{{ trayL }}" alt="" draggable="false" style="position: absolute; left: -14px; top: -14px; width: 205px; height: 137px">
+    <sc-for list="{{ taken }}" as="t" hint-placeholder-count="3"><span style="position: absolute; left: {{ t.x }}px; top: {{ t.y }}px; transform: rotate({{ t.lean }}deg)"><dc-import name="V8-Mini" rank="{{ t.rank }}" photo="{{ t.photo }}" width="{{ 56 }}" hint-size="56px,85px"></dc-import></span></sc-for>
+    <span style="position: absolute; right: 14px; top: 38px; display: flex; flex-direction: column; align-items: flex-end; font-size: 20px; line-height: 24px">カード<span style="line-height: 34px"><span class="v8num" style="font-size: 30px">{{ d.cards }}</span> 枚</span></span></button>
+  <button type="button" class="v8hit v8odd" style="position: absolute; left: 201px; top: 579px; width: 177px; height: 109px"><span class="v8shape v8home-right" style="position: absolute; inset: 0"></span><img src="{{ trayR }}" alt="" draggable="false" style="position: absolute; left: -14px; top: -14px; width: 205px; height: 137px"><img src="{{ wheel }}" alt="" draggable="false" style="position: absolute; right: -2px; top: -18px; width: 96px; height: 96px">
+    <span style="position: absolute; left: 14px; top: 38px; display: flex; flex-direction: column; font-size: 20px; line-height: 24px">お題<span style="font-size: 16px; line-height: 34px"><span class="v8num" style="font-size: 30px">{{ d.points }}</span> ポイント</span></span></button>
+
+  <button type="button" class="v8hit" aria-label="対戦する" style="position: absolute; left: 16px; top: 699px; width: 358px; height: 101px"><img src="{{ ember }}" alt="" draggable="false" class="v8home-ember" style="position: absolute; left: -24px; top: -24px; width: 406px; height: 149px"><img src="{{ bar }}" alt="対戦する" draggable="false" style="position: absolute; left: -24px; top: -24px; width: 406px; height: 149px"><span aria-hidden="true" class="v8home-face" style="position: absolute; left: 0; top: 0; width: 358px; height: 92px; overflow: hidden"><span class="v8home-sweep" style="position: absolute; left: 0; top: 0; width: 90px; height: 92px; background: linear-gradient(90deg, rgba(255,240,205,0), rgba(255,240,205,.50) 50%, rgba(255,240,205,0)); transform: translateX(-150px)"></span></span></button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"rank":{"editor":"enum","options":["S","A","B","C","D"],"default":"B"},"flipped":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+const PIC = { 'v8-tray-l': '../blob/0b4d5e73.webp', 'v8-tray-r': '../blob/1b8374e3.webp', 'v8-wheel': '../blob/538e765a.webp', 'v8-bar': '../blob/5013e24d.webp', 'v8-ember': '../blob/c49170c8.webp', 'v8-chip': '../blob/2c9900f6.webp' };
+// 見本の人の、レート、順位、奪ったカードの枚数、お題のポイント（戦績は V8-Back、写真と名前は V8-Card）
+const DATA = { S: ['12,840', 1, 48, 350], A: ['6,630', 5, 21, 120], B: ['4,280', 12, 3, 86], C: ['1,640', 31, 2, 40], D: ['120', 58, 1, 10] };
+// 奪ったカード（新しい順）：ランクと写真
+const P = { hunter: ['A', '../blob/005040f5.webp'], cat: ['S', '../blob/e913056a.webp'], brown: ['A', '../blob/22ba9908.webp'], sunday: ['C', '../blob/daa31ed5.webp'], ren: ['D', '../blob/1ac70184.webp'], nushi: ['B', '../blob/bb0d810c.webp'] };
+const TAKEN = { S: ['cat', 'brown', 'hunter'], A: ['brown', 'nushi', 'sunday'], B: ['hunter', 'sunday', 'ren'], C: ['ren', 'nushi'], D: ['nushi'] };
+const SPOT = { 1: [[24, -9, -4]], 2: [[34, -7, 6], [11, -8, -7]], 3: [[42, -5, 8], [23, -12, -1], [4, -6, -10]] };      // 扇に開く場所（左、上、傾き）
+class Component extends DCLogic {
+  renderVals() {
+    const rank = this.props.rank ?? 'B', [rate, place, cards, points] = DATA[rank], taken = TAKEN[rank];
+    return { rank, flipped: !!this.props.flipped, d: { rate, place, cards, points, say: `レート ${rate}、順位 ${place}位。ランキングへ` }, trayL: PIC['v8-tray-l'], trayR: PIC['v8-tray-r'], wheel: PIC['v8-wheel'], bar: PIC['v8-bar'], ember: PIC['v8-ember'], chip: PIC['v8-chip'],
+      taken: taken.map((k, i) => { const [x, y, lean] = SPOT[taken.length][i]; return { rank: P[k][0], photo: P[k][1], x, y, lean }; }).reverse() };
+  }
+}
+</script>
+</body>
+</html>

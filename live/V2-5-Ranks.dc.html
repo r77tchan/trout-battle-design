@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ランク（V2 デュオリンゴ風）</title>
+<script src="./parts-V2.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0 }
+/* 下から順に積み上がって、S で終わる。1回だけ */
+@keyframes v2ranks-in { from { opacity: 0; transform: translateY(26px) } to { opacity: 1; transform: none } }
+@keyframes v2ranks-pop { 0% { opacity: 0; transform: scale(.4) rotate(-14deg) } 60% { opacity: 1; transform: scale(1.1) rotate(3deg) } 100% { opacity: 1; transform: none } }
+.v2ranks-in { animation: v2ranks-in .36s cubic-bezier(.2, .9, .3, 1) both }
+.v2ranks-pop { animation: v2ranks-pop .46s ease-out both }
+@media (prefers-reduced-motion: reduce) { .v2ranks-in, .v2ranks-pop { animation: none } }
+</style>
+</helmet>
+<!-- 5つのランクの色の帯を、そのまま積む。上ほど高く、色が満ちて、章もカードも大きい。自分のいる帯だけ開いて、次のランクまでの棒が出る -->
+<div class="v2" style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #ffffff">
+  <dc-import name="V2-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+  <ol style="position: absolute; left: 0; top: 0; margin: 0; padding: 0; list-style: none">
+    <sc-for list="{{ rows }}" as="r" hint-placeholder-count="5">
+      <li class="v2r" data-rank="{{ r.rank }}" style="position: relative; width: 390px; height: {{ r.h }}px; overflow: hidden; color: var(--on)">
+        <div style="position: absolute; left: 0; top: 0"><dc-import name="V2-Stage" rank="{{ r.rank }}" band="{{ true }}" height="{{ r.h }}" x="{{ r.x }}" y="{{ r.y }}" size="{{ r.size }}" left="{{ 68 }}" right="{{ 326 }}" hint-size="390px,120px"></dc-import></div>
+        <span class="v2ranks-pop" style="position: absolute; left: {{ r.gx }}px; top: {{ r.gy }}px; animation-delay: {{ r.wait }}s"><dc-import name="V2-Gem" rank="{{ r.rank }}" size="{{ r.gem }}" hint-size="80px,80px"></dc-import></span>
+        <span class="v2ranks-in" style="position: absolute; left: 134px; top: {{ r.ty }}px; display: flex; flex-direction: column; white-space: nowrap; animation-delay: {{ r.wait }}s"><span style="font-weight: 900; font-size: {{ r.big }}px; line-height: 1.25">{{ r.rank }}ランク</span><span style="display: flex; align-items: baseline; gap: 5px; font-size: 14px; line-height: {{ r.lead }}px">レート<span class="v2-num" style="font-size: {{ r.num }}px">{{ r.from }}</span><span style="font-size: 16px; margin-left: -3px">〜</span></span><span style="font-size: 18px; line-height: 25px">{{ r.name }}</span></span>
+        <span class="v2ranks-in" style="position: absolute; right: {{ r.cr }}px; top: {{ r.cy }}px; animation-delay: {{ r.wait }}s"><dc-import name="V2-Card" mini="{{ true }}" rank="{{ r.rank }}" width="{{ r.card }}" hint-size="70px,94px"></dc-import></span>
+        <sc-if value="{{ r.own }}" hint-placeholder-val="{{ false }}"><div class="v2ranks-in" style="position: absolute; left: 18px; top: 108px; width: 354px; height: 76px; box-sizing: border-box; padding: 8px 16px 0; border-radius: 18px; background: #ffffff; white-space: nowrap; animation-delay: .5s"><div style="display: flex; align-items: baseline; justify-content: space-between; font-size: 15px; line-height: 34px"><span>レート<span class="v2-num" style="margin-left: 6px; font-size: 27px">4,280</span></span><span>Aランクまで あと<span class="v2-num" style="margin-left: 5px; font-size: 22px">1,720</span></span></div><div style="position: relative; height: 18px; margin-top: 4px; border-radius: 9px; overflow: hidden; background: #e6e3f2"><div style="position: absolute; left: 0; top: 0; width: 43%; height: 18px; border-radius: 9px; background: var(--c2)"><div style="position: absolute; left: 8px; right: 8px; top: 4px; height: 5px; border-radius: 3px; background: var(--c5)"></div></div></div></div>
+        <span style="position: absolute; left: 0; top: 0; padding: 0 14px 0 16px; border-radius: 0 0 14px 0; background: var(--go); color: #ffffff; font-size: 15px; line-height: 27px; white-space: nowrap">今のランク</span></sc-if>
+      </li>
+    </sc-for>
+  </ol>
+  <h1 class="v2-title" style="position: absolute; left: 20px; top: 48px; color: #ffffff">ランク</h1>
+  <div style="position: absolute; left: 18px; top: 740px"><dc-import name="V2-Exit" kind="back" hint-size="354px,68px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+// 帯の高さ h、章の大きさ gem、カードの幅 card、字の大きさ big・num。上のランクほど大きい
+const ROWS = [
+  { rank: 'S', name: 'ミノーのタケ', from: '10,000', h: 212, gem: 84, card: 76, big: 31, num: 24, lead: 32, pad: 92, size: .5 },
+  { rank: 'A', name: 'トラウト女子ゆい', from: '6,000', h: 122, gem: 76, card: 68, big: 27, num: 23, lead: 29, pad: 0, size: .4 },
+  { rank: 'B', name: 'スプーンのヒロシ', from: '3,000', h: 194, gem: 66, card: 62, big: 24, num: 21, lead: 27, pad: 14, low: 84, size: .25, own: true },
+  { rank: 'C', name: '日曜アングラー', from: '1,000', h: 100, gem: 60, card: 60, big: 21, num: 20, lead: 25, pad: 0, size: .23 },
+  { rank: 'D', name: 'はじめてのレン', from: '0', h: 96, gem: 54, card: 57, big: 20, num: 20, lead: 24, pad: 0, size: .21 },
+].map((r, i) => {
+  const mid = r.pad + (r.h - r.pad - (r.low ?? 0)) / 2, ch = r.card * 373 / 280, th = r.big * 1.25 + r.lead + 25;
+  return { ...r, x: 68, y: mid, gx: 68 - r.gem / 2, gy: mid - r.gem / 2 - 2, cy: mid - ch / 2, cr: 64 - r.card / 2, ty: mid - th / 2, wait: .05 + (4 - i) * .09 };
+});
+class Component extends DCLogic { renderVals() { return { rows: ROWS }; } }
+</script>
+</body>
+</html>

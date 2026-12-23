@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ホーム（V7 マーベルスナップ）</title>
+<script src="./parts-V7.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0 }
+@keyframes v7home-glow { from { opacity: 1 } to { opacity: .45 } }
+.v7home-glow { animation: v7home-glow 1.6s ease-in-out infinite alternate }
+@media (prefers-reduced-motion: reduce) { .v7home-glow { animation: none } }
+</style>
+</helmet>
+<!-- 上は赤い地に自分のカード、下は黒い操作盤。いちばん明るいのは、カードの写真と「対戦する」の白い板。V7-Card と V7-Back を V-Flip で裏返す -->
+<div class="v7" style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #c20c26">
+  <dc-import name="V7-Style" hint-size="0px,0px"></dc-import>
+  <dc-import name="V7-Ground" rank="{{ rank }}" cut="{{ 554 }}" hint-size="390px,844px"></dc-import>
+
+  <!-- 「対戦する」の板が光って、黒い操作盤を照らす -->
+  <div aria-hidden="true" style="position: absolute; left: 86px; top: 566px; width: 376px; height: 310px; background: radial-gradient(closest-side, rgba(255,60,88,.62), rgba(255,40,70,.26) 55%, rgba(255,40,70,0)); pointer-events: none"></div>
+
+  <!-- 自分のカード -->
+  <div style="position: absolute; left: 34px; top: 70px"><div aria-hidden="true" style="position: absolute; left: 6px; top: 12px; width: 314px; height: 408px; border-radius: 14px; box-shadow: 0 18px 24px 2px rgba(60,0,12,.75)"></div>
+    <sc-if value="{{ top }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; left: 0; top: 0"><dc-import name="V7-Burst" hint-size="326px,428px"></dc-import></div></sc-if>
+    <dc-import name="V-Flip" width="{{ 326 }}" height="{{ 428 }}" flipped="{{ flipped }}" hint-size="326px,428px">
+      <div><dc-import name="V7-Card" who="{{ d.who }}" hint-size="326px,428px"></dc-import>
+        <button type="button" data-flip class="v7-hit" style="position: absolute; right: 12px; top: 344px; width: 112px; height: 40px"><dc-import name="V7-Plate" width="{{ 112 }}" height="{{ 38 }}" lip="{{ 3 }}" hint-size="112px,41px"></dc-import><span style="position: absolute; left: 0; top: 0; width: 112px; height: 38px; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 16px; white-space: nowrap"><svg viewBox="0 0 24 24" aria-hidden="true" class="v7-line" style="width: 19px; height: 19px"><path d="M4 11A8 8 0 0 1 18.500 7M20 13A8 8 0 0 1 5.500 17M19 2.800V7.200H14.600M5 21.200V16.800H9.400"></path></svg><span class="v7-i">裏返す</span></span></button></div>
+      <div><dc-import name="V7-Back" rank="{{ rank }}" hint-size="326px,428px"></dc-import></div>
+    </dc-import></div>
+
+  <!-- レートと順位 -->
+  <a href="V7-3-Ranking.dc.html" draggable="false" class="v7-hit" aria-label="{{ d.say }}" style="position: absolute; left: 13px; top: 558px; width: 364px; height: 62px"><dc-import name="V7-Plate" width="{{ 364 }}" height="{{ 56 }}" hint-size="364px,62px"></dc-import>
+    <span style="position: absolute; left: 26px; right: 24px; top: 0; height: 56px; display: flex; align-items: center; gap: 10px; white-space: nowrap"><span class="v7-i" style="font-size: 16px">レート</span><span class="v7-n" style="font-size: 40px; line-height: 44px">{{ d.rate }}</span><span class="v7-n" style="margin-left: auto; font-size: 40px; line-height: 44px">{{ d.place }}</span><span class="v7-i" style="margin-left: -6px; font-size: 20px">位</span><svg viewBox="0 0 14 24" aria-hidden="true" class="v7-line" style="width: 12px; height: 21px; margin-left: 4px"><path d="M4 3 11 12 1.500 21"></path></svg></span></a>
+
+  <!-- 行き先 -->
+  <button type="button" class="v7-hit" aria-label="{{ d.cardsSay }}" style="position: absolute; left: 25px; top: 632px; width: 150px; height: 84px"><dc-import name="V7-Plate" width="{{ 150 }}" height="{{ 78 }}" hint-size="150px,84px"></dc-import>
+    <sc-for list="{{ taken }}" as="t" hint-placeholder-count="3"><span style="position: absolute; left: {{ t.x }}px; top: {{ t.y }}px; transform: rotate({{ t.lean }}deg)"><dc-import name="V7-Card" who="{{ t.who }}" mini="{{ true }}" width="{{ 45 }}" hint-size="45px,59px"></dc-import></span></sc-for>
+    <span style="position: absolute; right: 14px; top: 11px; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; white-space: nowrap"><span class="v7-i" style="font-size: 18px; line-height: 24px">カード</span><span><span class="v7-n" style="font-size: 31px; line-height: 32px">{{ d.cards }}</span><span class="v7-i" style="font-size: 16px">枚</span></span></span></button>
+  <button type="button" class="v7-hit" aria-label="{{ d.pointsSay }}" style="position: absolute; left: 12px; top: 724px; width: 150px; height: 84px"><dc-import name="V7-Plate" width="{{ 150 }}" height="{{ 78 }}" hint-size="150px,84px"></dc-import><span style="position: absolute; left: -3px; top: 8px"><dc-import name="V7-Wheel" size="{{ 48 }}" hint-size="48px,48px"></dc-import></span>
+    <span style="position: absolute; right: 16px; top: 11px; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; white-space: nowrap"><span class="v7-i" style="font-size: 18px; line-height: 24px">お題</span><span class="v7-n" style="font-size: 30px; line-height: 32px">{{ d.points }}<span class="v7-i" style="font-size: 14px; font-style: normal; letter-spacing: -.04em; transform: skewX(-8deg)">ポイント</span></span></span></button>
+
+  <!-- 対戦する -->
+  <div aria-hidden="true" class="v7home-glow" style="position: absolute; left: 184px; top: 636px; width: 180px; height: 166px; transform: skewX(-8deg); border-radius: 12px; box-shadow: 0 0 22px 8px rgba(255,84,108,.80); pointer-events: none"></div>
+  <button type="button" class="v7-hit" aria-label="対戦する" style="position: absolute; left: 170px; top: 632px; width: 208px; height: 176px"><dc-import name="V7-Plate" kind="go" width="{{ 208 }}" height="{{ 166 }}" lip="{{ 10 }}" hint-size="208px,176px"></dc-import>
+    <svg viewBox="0 0 208 166" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 208px; height: 166px; overflow: visible"><g transform="translate(104 83) skewX(-8) rotate(-3)" fill="#0b090e" stroke="#0b090e" stroke-width="2.400" stroke-linejoin="round" style="font-family: 'Reggae One', 'Noto Sans JP', sans-serif; font-weight: 400; font-feature-settings: 'palt'; letter-spacing: -.03em"><text x="-86" y="13" font-size="88">対戦</text><text x="-1" y="61" font-size="45">する</text></g></svg></button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"rank":{"editor":"enum","options":["S","A","B","C","D"],"default":"B"},"flipped":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+// 見本の人の、だれか、レート、順位、奪ったカードの枚数、お題のポイント（戦績は V7-Back、写真と名前は V7-Card）
+const DATA = { S: ['take', '12,840', 1, 48, 350], A: ['yui', '6,630', 5, 21, 120], B: ['hiroshi', '4,280', 12, 3, 86], C: ['sunday', '1,640', 31, 2, 40], D: ['ren', '120', 58, 1, 10] };
+// 奪ったカード（新しい順）と、板から飛び出す場所（左、上、傾き）。新しいカードほど手前
+const TAKEN = { S: ['cat', 'oomono', 'hunter'], A: ['oomono', 'nushi', 'sunday'], B: ['hunter', 'sunday', 'ren'], C: ['ren', 'nushi'], D: ['nushi'] };
+const SPOT = { 1: [[14, 2, -5]], 2: [[24, 2, 8], [4, 4, -7]], 3: [[29, 2, 9], [13, 0, 0], [-3, 4, -10]] };
+class Component extends DCLogic {
+  renderVals() {
+    const rank = this.props.rank ?? 'B', [who, rate, place, cards, points] = DATA[rank], own = TAKEN[rank];
+    return { rank, top: rank === 'S', flipped: !!this.props.flipped, taken: own.map((k, i) => ({ who: k, x: SPOT[own.length][i][0], y: SPOT[own.length][i][1], lean: SPOT[own.length][i][2] })).reverse(),
+      d: { who, rate, place, cards, points, say: `レート ${rate}、順位 ${place}位。ランキングへ`, cardsSay: `カード ${cards}枚`, pointsSay: `お題 ${points}ポイント` } };
+  }
+}
+</script>
+</body>
+</html>

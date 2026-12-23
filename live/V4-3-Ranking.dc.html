@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ランキング（V4）</title>
+<script src="./parts-V4.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0 }
+/* 開いたとき1回だけ：段が 3 → 2 → 1 とせり上がって、カードが立ち、4位からは右からすべり込む */
+@keyframes v4rank-rise { 0% { opacity: 0; transform: translateY(190px) } 35% { opacity: 1 } }
+@keyframes v4rank-stand { 0% { opacity: 0; transform: translateY(-46px) } 60% { opacity: 1; transform: translateY(0) } 78% { transform: translateY(-5px) } 100% { transform: none } }
+.v4rank-rise { animation: v4rank-rise .5s cubic-bezier(.16, 1, .3, 1) backwards }
+.v4rank-stand { animation: v4rank-stand .42s ease-out backwards }
+.v4rank-list { scrollbar-width: none } .v4rank-list::-webkit-scrollbar { display: none }
+button.v4rank-tab { height: 52px; text-align: center; font-size: 17px; line-height: 50px; font-weight: 900; color: #ffffff }
+button.v4rank-tab[aria-pressed="true"] { color: var(--ink); background: linear-gradient(180deg, #ffffff, #e6e9fb); box-shadow: inset 0 -4px 0 #aab4ec }
+@media (prefers-reduced-motion: reduce) { .v4rank-rise, .v4rank-stand { animation: none } }
+</style>
+</helmet>
+<!-- S ランクの会場の表彰台。1〜3位は台の上、4位からはランクの色の板。白い札が自分（下に、いつも見えている） -->
+<div class="v4look" style="position: relative; width: 390px; height: 844px; overflow: hidden">
+  <dc-import name="V4-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+  <dc-import name="V4-Arena" scene="podium" hint-size="390px,844px"></dc-import>
+
+  <!-- 一覧（縦に流せる） -->
+  <div class="v4rank-list" style="position: absolute; left: 0; top: 108px; width: 390px; height: 592px; overflow-x: hidden; overflow-y: auto"><ol style="position: relative; margin: 0; padding: 0; height: 592px; list-style: none">
+    <sc-for list="{{ podium }}" as="p" hint-placeholder-count="3"><li class="v4rank-rise" style="position: absolute; left: {{ p.x }}px; top: {{ p.y }}px; width: {{ p.w }}px; height: {{ p.h }}px; animation-delay: {{ p.wait }}s; white-space: nowrap; color: #ffffff">
+      <span class="v4rank-stand" style="position: absolute; left: {{ p.cardX }}px; top: {{ p.cardY }}px; border-radius: {{ p.round }}px; box-shadow: 0 0 26px rgba(255,190,240,.55), 0 8px 14px rgba(12,14,90,.5); animation-delay: {{ p.stand }}s"><dc-import name="V4-Card" mini="{{ true }}" rank="{{ p.rank }}" photo="{{ p.photo }}" width="{{ p.card }}" hint-size="112px,146px"></dc-import></span>
+      <span style="position: absolute; left: 0; top: 0"><dc-import name="V4-Bar" kind="{{ p.step }}" hint-size="162px,144px"></dc-import></span>
+      <span class="v4num" style="position: absolute; left: {{ p.numX }}px; top: 3px; font-size: {{ p.num }}px; line-height: 56px">{{ p.place }}</span><span style="position: absolute; left: {{ p.markX }}px; top: {{ p.markY }}px"><dc-import name="V4-Mark" rank="{{ p.rank }}" width="{{ p.mark }}" hint-size="70px,49px"></dc-import></span>
+      <span style="position: absolute; left: {{ p.nameX }}px; right: {{ p.nameR }}px; top: {{ p.nameY }}px; text-align: center; font-size: 18px; line-height: 24px; font-weight: 900">{{ p.name }}</span>
+      <span style="position: absolute; left: {{ p.rateX }}px; right: {{ p.rateR }}px; top: {{ p.rateY }}px; text-align: center; font-size: 14px; line-height: 17px">レート<span class="v4num" style="display: block; margin-left: -5px; font-size: {{ p.rateSize }}px; line-height: 1">{{ p.rate }}</span></span>
+    </li></sc-for>
+    <sc-for list="{{ rows }}" as="r" hint-placeholder-count="3"><li class="v4in-right" style="position: absolute; left: 6px; top: {{ r.y }}px; width: 384px; height: 64px; animation-delay: {{ r.wait }}s; animation-fill-mode: backwards; white-space: nowrap; color: #ffffff">
+      <dc-import name="V4-Bar" kind="{{ r.bar }}" hint-size="384px,64px"></dc-import>
+      <span class="v4num" style="position: absolute; left: 50px; top: 0; width: 40px; text-align: center; font-size: 33px; line-height: 58px">{{ r.place }}</span>
+      <span style="position: absolute; left: 97px; top: -3px; border-radius: 5px; box-shadow: 0 3px 5px rgba(10,8,60,.5)"><dc-import name="V4-Card" mini="{{ true }}" rank="{{ r.rank }}" photo="{{ r.photo }}" width="{{ 46 }}" hint-size="46px,60px"></dc-import></span>
+      <span style="position: absolute; left: 156px; top: 6px; font-size: 18px; line-height: 23px; font-weight: 900">{{ r.name }}</span><span style="position: absolute; left: 156px; top: 29px; display: flex; align-items: baseline; gap: 5px; font-size: 14px; line-height: 27px">レート<span class="v4num" style="font-size: 25px">{{ r.rate }}</span></span>
+      <span style="position: absolute; left: 303px; top: 2px"><dc-import name="V4-Mark" rank="{{ r.rank }}" width="{{ 80 }}" hint-size="80px,56px"></dc-import></span>
+    </li></sc-for>
+  </ol></div>
+
+  <h1 style="position: absolute; left: 20px; top: 54px; margin: 0; font-size: 29px; line-height: 52px; font-weight: 900; color: #ffffff; text-shadow: 0 2px 0 rgba(14,16,90,.55); white-space: nowrap"><span class="v4lean">ランキング</span></h1>
+  <div role="group" aria-label="順位の種類" style="position: absolute; right: 16px; top: 54px; width: 184px; height: 52px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-radius: 13px; background: rgba(18,20,104,.72); transform: skewX(-14deg)"><button type="button" class="v4hit v4rank-tab" aria-pressed="true" style="border-radius: 13px"><span style="display: inline-block; transform: skewX(14deg)">レート</span></button><button type="button" class="v4hit v4rank-tab" aria-pressed="false" style="border-radius: 13px"><span style="display: inline-block; transform: skewX(14deg)">ポイント</span></button></div>
+
+  <!-- 自分 -->
+  <div class="v4in-left" style="position: absolute; left: 0; top: 704px; width: 270px; height: 106px; animation-delay: .35s; animation-fill-mode: backwards; white-space: nowrap"><dc-import name="V4-Plate" kind="base" hint-size="270px,106px"></dc-import>
+    <span style="position: absolute; left: 12px; top: 9px; border-radius: 7px; box-shadow: 0 3px 5px rgba(12,14,90,.4)"><dc-import name="V4-Card" mini="{{ true }}" rank="B" width="{{ 62 }}" hint-size="62px,81px"></dc-import></span>
+    <span class="v4num" style="position: absolute; left: 86px; top: 5px; font-size: 35px; line-height: 42px">12<span style="font-size: 18px; margin-left: 1px; font-style: normal; font-weight: 900">位</span></span><span style="position: absolute; left: 160px; top: 0"><dc-import name="V4-Mark" rank="B" width="{{ 80 }}" hint-size="80px,56px"></dc-import></span>
+    <span style="position: absolute; left: 87px; top: 47px; font-size: 18px; line-height: 23px; font-weight: 900">スプーンのヒロシ</span><span style="position: absolute; left: 87px; top: 69px; display: flex; align-items: baseline; gap: 5px; font-size: 14px; line-height: 27px; color: var(--sub)">レート<span class="v4num" style="font-size: 25px; color: var(--ink)">4,280</span></span></div>
+  <div class="v4in-right" style="position: absolute; left: 250px; top: 704px; animation-delay: .35s; animation-fill-mode: backwards"><dc-import name="V4-Exit" kind="home" hint-size="140px,106px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+// 表彰台：左から 2・1・3 位。x・y は一覧の中の場所、card はカードの幅
+const PODIUM = [
+  { place: 1, name: 'ミノーのタケ', rate: '12,840', rank: 'S', photo: '../blob/18fce3ee.webp', step: 'step-1', x: 110, y: 196, w: 170, h: 180, card: 136, num: 58, mark: 88, rateSize: 33, lean: 22, wait: .24 },
+  { place: 2, name: 'クランク名人', rate: '10,950', rank: 'S', photo: '../blob/e913056a.webp', step: 'step-2', x: -14, y: 226, w: 162, h: 150, card: 106, num: 46, mark: 74, rateSize: 30, lean: 18, wait: .12 },
+  { place: 3, name: '大物ねらい', rate: '8,720', rank: 'A', photo: '../blob/22ba9908.webp', step: 'step-3', x: 242, y: 240, w: 162, h: 136, card: 100, num: 42, mark: 72, rateSize: 27, lean: 11, wait: 0 },
+].map((p) => {
+  const tall = p.card * 1.3067, first = p.place === 1, nameY = first ? 72 : p.place === 2 ? 58 : 50, rateY = nameY + (first ? 31 : 25), slide = (y) => Math.round((p.h / 2 - y) * .25);   // 字の行は、板の斜めに合わせてずらす
+  return { ...p, cardX: (p.w - p.card) / 2 + p.lean, cardY: 5 - tall, round: p.card * .1, numX: p.w / 2 - 50 + slide(30), markX: p.w / 2 - (first ? 22 : 20) + slide(30), markY: first ? 5 : 4, nameY, nameX: slide(nameY + 12) * 2, nameR: 0, rateY, rateX: slide(rateY + 28) * 2, rateR: 0, stand: p.wait + .3 };
+}).map((p) => ({ ...p, nameR: p.nameX < 0 ? -p.nameX : 0, nameX: Math.max(p.nameX, 0), rateR: p.rateX < 0 ? -p.rateX : 0, rateX: Math.max(p.rateX, 0) }));
+const ROWS = [['朝イチ一番', '7,410', 'A', '../blob/fd7748e5.webp'], ['トラウト女子ゆい', '6,630', 'A', '../blob/7827121a.webp'], ['池のヌシ', '5,160', 'B', '../blob/bb0d810c.webp']]
+  .map(([name, rate, rank, photo], i) => ({ name, rate, rank, photo, place: i + 4, bar: 'row-' + rank.toLowerCase(), y: 384 + i * 70, wait: .45 + i * .08 }));
+class Component extends DCLogic { renderVals() { return { podium: PODIUM, rows: ROWS }; } }
+</script>
+</body>
+</html>

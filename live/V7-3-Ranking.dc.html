@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ランキング（V7 マーベルスナップ）</title>
+<script src="./parts-V7.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0 }
+.v7rank-list { scrollbar-width: none }
+.v7rank-list::-webkit-scrollbar { display: none }
+</style>
+</helmet>
+<!-- 1位へ集中線が集まる。行が、横長のカード。自分の行は、黒い操作盤の上で白く光る -->
+<div class="v7" style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #c20c26">
+  <dc-import name="V7-Style" hint-size="0px,0px"></dc-import>
+  <dc-import name="V7-Ground" hint-size="390px,844px"></dc-import>
+  <div aria-hidden="true" style="position: absolute; left: 0; top: 0"><dc-import name="V7-Rays" x="{{ 195 }}" y="{{ 176 }}" r="{{ 130 }}" tone="prism" hint-size="390px,844px"></dc-import></div>
+  <!-- 見出しと一覧は、縦に流れる -->
+  <div class="v7rank-list" style="position: absolute; left: 0; top: 0; width: 390px; height: 674px; overflow-x: hidden; overflow-y: auto"><div style="position: relative; width: 390px; height: 728px">
+  <h1 style="position: absolute; left: 12px; top: 44px; margin: 0; font-size: 0"><dc-import name="V7-Title" text="ランキング" tone="white" size="{{ 41 }}" width="{{ 196 }}" hint-size="196px,59px"></dc-import>ランキング</h1>
+  <div style="position: absolute; left: 212px; top: 50px; width: 166px; height: 54px"><dc-import name="V7-Plate" width="{{ 166 }}" height="{{ 50 }}" lip="{{ 4 }}" hint-size="166px,54px"></dc-import><span style="position: absolute; left: 4px; top: 4px"><dc-import name="V7-Plate" kind="go" dot="none" width="{{ 78 }}" height="{{ 42 }}" lip="{{ 0 }}" hint-size="78px,42px"></dc-import></span>
+    <button type="button" aria-pressed="true" class="v7-hit" style="position: absolute; left: 2px; top: 0; width: 80px; height: 50px; text-align: center; font-size: 17px; line-height: 50px; color: #0b090e"><span class="v7-i">レート</span></button><button type="button" aria-pressed="false" class="v7-hit" style="position: absolute; left: 84px; top: 0; width: 80px; height: 50px; text-align: center; font-size: 17px; line-height: 50px; letter-spacing: -.03em"><span class="v7-i">ポイント</span></button></div>
+
+  <sc-for list="{{ rows }}" as="r" hint-placeholder-count="6"><div style="position: absolute; left: 14px; top: {{ r.y }}px"><dc-import name="V7-Row" who="{{ r.who }}" place="{{ r.place }}" rate="{{ r.rate }}" hint-size="362px,70px"></dc-import></div></sc-for>
+  </div></div>
+
+  <!-- 自分と、出口 -->
+  <div aria-hidden="true" style="position: absolute; left: 0; top: 640px; width: 390px; height: 204px; overflow: hidden"><div style="position: absolute; left: 0; top: -640px"><dc-import name="V7-Deck" cut="{{ 674 }}" hint-size="390px,844px"></dc-import></div></div>
+  <div aria-hidden="true" style="position: absolute; left: 28px; top: 672px; width: 334px; height: 64px; transform: skewX(-8deg); border-radius: 10px; box-shadow: 0 0 22px 8px rgba(255,84,108,.80)"></div>
+  <div style="position: absolute; left: 14px; top: 668px"><dc-import name="V7-Row" who="hiroshi" place="12" rate="4,280" own="{{ true }}" hint-size="362px,72px"></dc-import></div>
+  <div style="position: absolute; left: 14px; top: 750px"><dc-import name="V7-Exit" hint-size="362px,58px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const ROWS = [['take', '12,840', 118], ['cat', '10,950', 252], ['oomono', '8,720', 352], ['asa', '7,410', 444], ['yui', '6,630', 526], ['nushi', '5,160', 606]];   // だれ、レート、上からの位置
+class Component extends DCLogic { renderVals() { return { rows: ROWS.map(([who, rate, y], i) => ({ who, rate, y, place: String(i + 1) })) }; } }
+</script>
+</body>
+</html>

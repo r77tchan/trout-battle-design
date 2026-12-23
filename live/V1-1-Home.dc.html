@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ホーム（V1）</title>
+<script src="./parts-V1.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0 }
+.v1home-ball:active { transform: translateY(4px) scale(.965) }
+</style>
+</helmet>
+<!-- 上から、カード → ランク → 対戦。全部が、下の朱橙の玉を中心にした円の上に乗っている：地の段、次のランクまでの弧、左右の板 -->
+<div class="v1" style="position: relative; width: 390px; height: 844px; overflow: hidden">
+  <dc-import name="V1-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+  <dc-import name="V1-Ground" rank="{{ rank }}" hint-size="390px,844px"></dc-import>
+
+  <!-- 自分のカード。丘の上に浮いている -->
+  <div aria-hidden="true" style="position: absolute; left: 74px; top: 441px; width: 242px; height: 30px; border-radius: 50%; background: radial-gradient(closest-side, rgba(12,86,52,.62), rgba(12,86,52,0))"></div>
+  <div style="position: absolute; left: 63px; top: 60px"><dc-import name="V-Flip" width="{{ 264 }}" height="{{ 387 }}" flipped="{{ flipped }}" hint-size="264px,387px"><div style="position: relative; width: 264px; height: 387px"><dc-import name="V1-Card" rank="{{ rank }}" photo="{{ d.photo }}" label="{{ d.label }}" hint-size="264px,387px"></dc-import><button type="button" data-flip class="v1hit" style="position: absolute; right: 10px; top: 282px; width: 116px; height: 56px; padding: 6px"><span style="display: flex; align-items: center; justify-content: center; gap: 6px; height: 40px; border-radius: 20px; background: rgba(8,38,42,.80); color: #ffffff; font-size: 17px; white-space: nowrap"><svg viewBox="0 0 24 24" aria-hidden="true" class="v1ico" style="width: 19px; height: 19px"><path d="M4 11A8 8 0 0 1 18.500 7M20 13A8 8 0 0 1 5.500 17M19 2.800V7.200H14.600M5 21.200V16.800H9.400"></path></svg>裏返す</span></button></div><div style="width: 264px; height: 387px"><dc-import name="V1-Back" rank="{{ rank }}" record="{{ d.record }}" hint-size="264px,387px"></dc-import></div></dc-import></div>
+
+  <!-- ランク、レート、順位。全体が、ランキングへの入口 -->
+  <a href="V1-3-Ranking.dc.html" draggable="false" class="v1hit" aria-label="{{ d.say }}" style="position: absolute; left: 0; top: 448px; width: 390px; height: 153px">
+    <span style="position: absolute; left: 0; top: -15px; width: 390px; height: 130px"><dc-import name="V1-Arch" rank="{{ rank }}" next="{{ d.next }}" done="{{ d.done }}" left="{{ d.left }}" hint-size="390px,130px"></dc-import></span>
+    <span style="position: absolute; left: 108px; width: 174px; top: 32px; display: flex; flex-direction: column; align-items: center; font-size: 15px; line-height: 17px; color: var(--sub); white-space: nowrap">レート<span class="v1num" style="font-size: {{ d.big }}px; line-height: 50px; color: var(--ink)">{{ d.rate }}</span></span>
+    <span class="v1pill" style="position: absolute; left: 50%; top: 106px; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px 0 18px; border-radius: 22px; font-size: 17px; white-space: nowrap">ランキング<span class="v1num" style="font-size: 23px">{{ d.place }}<span style="font-family: 'Murecho'; font-size: 16px; font-weight: 700; margin-left: 1px">位</span></span><svg viewBox="0 0 12 20" aria-hidden="true" class="v1ico" style="width: 9px; height: 15px; stroke-width: 3.2"><path d="M2 2 10 10 2 18"></path></svg></span>
+  </a>
+
+  <!-- 玉を囲む、輪の形の板：奪ったカード、お題 -->
+  <button type="button" class="v1hit" aria-label="{{ d.sayCards }}" style="position: absolute; left: 14px; top: 606px; width: 120px; height: 200px"><img src="{{ keyL }}" alt="" draggable="false" style="position: absolute; left: 4px; top: 3px; width: 116px; height: 196px; filter: drop-shadow(0 5px 5px rgba(12,84,66,.32))">
+    <sc-for list="{{ taken }}" as="t" hint-placeholder-count="3"><span style="position: absolute; left: {{ t.x }}px; top: {{ t.y }}px; transform: rotate({{ t.lean }}deg); border-radius: 5px; box-shadow: 0 2px 4px rgba(8,50,46,.45)"><dc-import name="V1-Card" mini="{{ true }}" rank="{{ t.rank }}" photo="{{ t.photo }}" width="{{ 47 }}" hint-size="47px,62px"></dc-import></span></sc-for>
+    <span style="position: absolute; left: 14px; width: 72px; top: 99px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 17px; line-height: 20px; white-space: nowrap">カード<span style="font-size: 15px; line-height: 24px"><span class="v1num" style="font-size: 25px; margin-right: 1px">{{ d.cards }}</span>枚</span></span></button>
+  <button type="button" class="v1hit" aria-label="{{ d.sayPoints }}" style="position: absolute; left: 256px; top: 606px; width: 120px; height: 200px"><img src="{{ keyR }}" alt="" draggable="false" style="position: absolute; left: 0; top: 3px; width: 116px; height: 196px; filter: drop-shadow(0 5px 5px rgba(12,84,66,.32))"><img src="{{ wheel }}" alt="" draggable="false" style="position: absolute; left: 25px; top: 13px; width: 80px; height: 80px; filter: drop-shadow(0 2px 3px rgba(8,50,46,.45))">
+    <span style="position: absolute; left: 34px; width: 72px; top: 97px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 17px; line-height: 20px; white-space: nowrap">お題<span class="v1num" style="font-size: 25px; line-height: 24px">{{ d.points }}</span></span><span style="position: absolute; left: 29px; width: 72px; top: 145px; text-align: center; font-size: 14px; line-height: 16px; white-space: nowrap">ポイント</span></button>
+
+  <!-- 対戦する -->
+  <button type="button" class="v1hit v1home-ball" aria-label="対戦する" style="position: absolute; left: 100px; top: 613px; width: 190px; height: 197px; border-radius: 50%"><img src="{{ ball }}" alt="" draggable="false" style="position: absolute; left: 0; top: 0; width: 190px; height: 197px; filter: drop-shadow(0 8px 9px rgba(12,84,66,.40))"><span style="position: absolute; left: 0; right: 0; top: 0; height: 188px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 32px; letter-spacing: .01em; color: #ffffff; text-shadow: 0 2px 0 rgba(146,40,4,.62), 0 0 10px rgba(146,40,4,.45); white-space: nowrap">対戦する</span></button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"rank":{"editor":"enum","options":["S","A","B","C","D"],"default":"B"},"flipped":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+const PIC = { 'v1-ball': '../blob/d2ad9c8c.webp', 'v1-key-l': '../blob/4115ccfc.webp', 'v1-key-r': '../blob/77ca656f.webp', 'v1-wheel': '../blob/b3c051bb.webp', 'v1-thumb-hunter': '../blob/f2523f41.webp', 'v1-thumb-cat': '../blob/1b107273.webp', 'v1-thumb-brown': '../blob/d2757a14.webp', 'v1-thumb-nushi': '../blob/14e7abe3.webp', 'v1-thumb-ren': '../blob/495279d4.webp', 'v1-thumb-sunday': '../blob/38cf0883.webp' };
+// 見本の人：名前、写真、レート、順位、奪ったカードの枚数、お題のポイント、次のランクまでの進み（%）、次のランク、あといくつ、戦績（戦・勝・敗・分・勝率）
+const DATA = {
+  S: ['ミノーのタケ', '../blob/18fce3ee.webp', '12,840', 1, 48, 350, 100, '', '', [212, 158, 49, 5, 75]],
+  A: ['トラウト女子ゆい', '../blob/7827121a.webp', '6,630', 5, 21, 120, 16, 'S', '3,370', [88, 52, 33, 3, 59]],
+  B: ['スプーンのヒロシ', '../blob/21c628da.webp', '4,280', 12, 3, 86, 43, 'A', '1,720', [39, 21, 16, 2, 54]],
+  C: ['日曜アングラー', '../blob/daa31ed5.webp', '1,640', 31, 2, 40, 32, 'B', '1,360', [26, 11, 14, 1, 42]],
+  D: ['はじめてのレン', '../blob/1ac70184.webp', '120', 58, 1, 10, 12, 'C', '880', [5, 1, 4, 0, 20]],
+};
+// 奪ったカード（新しい順）：だれのか、とランク（写真は PIC の v1-thumb-）
+const P = { hunter: 'A', cat: 'S', brown: 'A', sunday: 'C', ren: 'D', nushi: 'B' };
+const TAKEN = { S: ['cat', 'brown', 'hunter'], A: ['brown', 'nushi', 'sunday'], B: ['hunter', 'sunday', 'ren'], C: ['ren', 'nushi'], D: ['nushi'] };
+const FAN = { 1: [[31, 24, -5]], 2: [[18, 27, -10], [47, 22, 7]], 3: [[6, 32, -20], [62, 22, 12], [33, 17, -5]] };   // 板の上の扇（左、上、傾き）。いちばん新しい1枚が、手前
+class Component extends DCLogic {
+  renderVals() {
+    const rank = this.props.rank ?? 'B', [label, photo, rate, place, cards, points, done, next, left, record] = DATA[rank], own = TAKEN[rank], fan = FAN[own.length];
+    return { rank, flipped: !!this.props.flipped, ball: PIC['v1-ball'], keyL: PIC['v1-key-l'], keyR: PIC['v1-key-r'], wheel: PIC['v1-wheel'], taken: [...own].reverse().map((k, i) => ({ rank: P[k], photo: PIC['v1-thumb-' + k], x: fan[i][0], y: fan[i][1], lean: fan[i][2] })),
+      d: { label, photo, rate, place, cards, points, done, next, left, record, big: rate.length > 5 ? 45 : 50, say: `${rank}ランク、レート ${rate}、ランキング ${place}位。ランキングへ`, sayCards: `カード ${cards}枚`, sayPoints: `お題 ${points}ポイント` } };
+  }
+}
+</script>
+</body>
+</html>

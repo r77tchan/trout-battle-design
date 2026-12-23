@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ランク（V4）</title>
+<script src="./parts-V4.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0 }
+/* 開いたとき1回だけ：D から S へ、下から順に、窓が左からすべり込む。そのあと、自分の棒が伸びる */
+@keyframes v4ranks-bar { from { transform: scaleX(0) } }
+.v4ranks-bar { transform-origin: 0 50%; animation: v4ranks-bar .6s cubic-bezier(.2, .8, .3, 1) .75s backwards }
+@media (prefers-reduced-motion: reduce) { .v4ranks-bar { animation: none } }
+</style>
+</helmet>
+<!-- 5つのランクの、5つの会場。上ほど大きい会場で、板も長い（右の端は、1本の斜めの線にそろう）。白いふちが、今の自分 -->
+<div class="v4look" style="position: relative; width: 390px; height: 844px; overflow: hidden; color: #ffffff">
+  <dc-import name="V4-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+  <dc-import name="V4-Arena" rank="B" hint-size="390px,844px"></dc-import>
+  <h1 style="position: absolute; left: 20px; top: 52px; margin: 0; font-size: 29px; line-height: 52px; font-weight: 900; text-shadow: 0 2px 0 rgba(14,16,90,.55); white-space: nowrap"><span class="v4lean">ランク</span></h1>
+
+  <ol style="margin: 0; padding: 0; list-style: none"><sc-for list="{{ bands }}" as="b" hint-placeholder-count="5"><li class="v4in-left" style="position: absolute; left: 0; top: {{ b.y }}px; width: 390px; height: {{ b.h }}px; animation-delay: {{ b.wait }}s; animation-fill-mode: backwards; white-space: nowrap; text-shadow: 0 1px 3px rgba(8,8,60,.8)">
+    <dc-import name="V4-Bar" kind="{{ b.bar }}" hint-size="390px,118px"></dc-import>
+    <span style="position: absolute; left: {{ b.markX }}px; top: {{ b.markY }}px"><dc-import name="V4-Mark" rank="{{ b.rank }}" width="{{ b.mark }}" hint-size="112px,79px"></dc-import></span>
+    <span style="position: absolute; left: {{ b.textX }}px; top: {{ b.textY }}px; display: flex; flex-direction: column"><span style="font-size: {{ b.big }}px; line-height: 1.24; font-weight: 900"><span class="v4num" style="font-size: 1.24em; line-height: 1; margin-right: 2px">{{ b.rank }}</span>ランク</span><span style="display: flex; align-items: baseline; gap: 5px; font-size: 14px; line-height: {{ b.line }}px">レート<span class="v4num" style="font-size: {{ b.rate }}px">{{ b.from }}<span style="font-style: normal; font-size: .8em">〜</span></span></span><span style="font-size: 18px; line-height: 24px; font-weight: 900">{{ b.name }}</span></span>
+    <span style="position: absolute; left: {{ b.cardX }}px; top: {{ b.cardY }}px; border-radius: {{ b.round }}px; box-shadow: 0 4px 9px rgba(8,8,60,.6)"><dc-import name="V4-Card" mini="{{ true }}" rank="{{ b.rank }}" width="{{ b.card }}" hint-size="76px,99px"></dc-import></span>
+    <sc-if value="{{ b.own }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; left: 15px; top: 98px; right: 46px"><span style="display: flex; align-items: baseline; justify-content: space-between; font-size: 15px; line-height: 22px"><span>レート <span class="v4num" style="font-size: 22px">4,280</span></span><span>Aランクまで あと <span class="v4num" style="font-size: 22px">1,720</span></span></span><span aria-hidden="true" style="display: block; height: 12px; margin: 3px 4px 0; border-radius: 4px; background: rgba(8,10,70,.75); transform: skewX(-14deg); overflow: hidden"><span class="v4ranks-bar" style="display: block; width: 43%; height: 12px; background: linear-gradient(180deg, #7cc4ff, #2f86ff); border-right: 3px solid #ffffff; box-sizing: border-box"></span></span></span><span style="position: absolute; left: 12px; top: -13px; height: 28px; padding: 0 14px; border-radius: 8px; background: #ffffff; box-shadow: 0 3px 5px rgba(8,8,60,.45); color: var(--ink); font-size: 15px; line-height: 28px; font-weight: 900; text-shadow: none; transform: skewX(-14deg)"><span style="display: inline-block; transform: skewX(14deg)">今のランク</span></span></sc-if>
+  </li></sc-for></ol>
+  <div class="v4in-right" style="position: absolute; left: 194px; top: 748px; animation-delay: .3s; animation-fill-mode: backwards; color: var(--ink)"><dc-import name="V4-Exit" kind="back" hint-size="196px,62px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+// 窓ごとの場所と大きさ（mark・card は幅）。右の端は、canvas/gen/v/v4/make.py の BAR と合わせてある
+const BANDS = [
+  { rank: 'S', from: '10,000', name: 'ミノーのタケ', y: 104, h: 142, mark: 128, markX: 0, markY: 22, textX: 131, textY: 20, big: 29, line: 30, rate: 25, card: 93, cardX: 290, cardY: 7 },
+  { rank: 'A', from: '6,000', name: 'トラウト女子ゆい', y: 252, h: 118, mark: 114, markX: 5, markY: 15, textX: 122, textY: 14, big: 26, line: 27, rate: 24, card: 74, cardX: 299, cardY: 7 },
+  { rank: 'B', from: '3,000', name: 'スプーンのヒロシ', y: 380, h: 150, mark: 104, markX: 8, markY: 14, textX: 118, textY: 10, big: 26, line: 26, rate: 23, card: 62, cardX: 293, cardY: 11, own: true },
+  { rank: 'C', from: '1,000', name: '日曜アングラー', y: 536, h: 102, mark: 92, markX: 10, markY: 15, textX: 106, textY: 8, big: 22, line: 24, rate: 21, card: 60, cardX: 256, cardY: 9 },
+  { rank: 'D', from: '0', name: 'はじめてのレン', y: 644, h: 98, mark: 84, markX: 8, markY: 15, textX: 91, textY: 7, big: 21, line: 23, rate: 20, card: 55, cardX: 235, cardY: 10 },
+].map((b, i) => ({ own: false, ...b, bar: 'band-' + b.rank.toLowerCase(), round: b.card * .1, wait: .05 + (4 - i) * .09 }));
+class Component extends DCLogic { renderVals() { return { bands: BANDS }; } }
+</script>
+</body>
+</html>

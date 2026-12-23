@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ランキング（V8）</title>
+<script src="./parts-V8.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0 }
+/* 3位 → 2位 → 1位 の順に立ち上がって、下の人が続く。1回だけ */
+@keyframes v8rank-rise { from { opacity: 0; transform: translateY(70px) } to { opacity: 1; transform: none } }
+.v8rank-rise { animation: v8rank-rise .6s cubic-bezier(.2, .9, .3, 1.08) both }
+@keyframes v8rank-in { from { opacity: 0; transform: translateX(46px) } to { opacity: 1; transform: none } }
+.v8rank-in { animation: v8rank-in .42s cubic-bezier(.2, .9, .3, 1) both }
+/* 1位の札だけ、ときどき光が走る */
+@keyframes v8rank-sweep { 0%, 50% { transform: translateX(-90px) skewX(-16deg) } 74%, 100% { transform: translateX(170px) skewX(-16deg) } }
+.v8rank-sweep { animation: v8rank-sweep 6s cubic-bezier(.4, 0, .3, 1) infinite }
+.v8rank-list { scrollbar-width: none; -webkit-mask-image: linear-gradient(180deg, #000 0, #000 512px, transparent 545px); mask-image: linear-gradient(180deg, #000 0, #000 512px, transparent 545px) }
+.v8rank-list::-webkit-scrollbar { display: none }
+button.v8rank-tab { height: 44px; border-radius: 9px; font-size: 18px; line-height: 44px; text-align: center; color: var(--ivory) }
+button.v8rank-tab[aria-pressed="true"] { background: linear-gradient(180deg, #ffffff, #efe4cb); color: var(--navy); box-shadow: 0 0 0 1.500px #d9a84a, 0 3px 5px rgba(5,10,28,.5) }
+@media (prefers-reduced-motion: reduce) { .v8rank-rise, .v8rank-in, .v8rank-sweep { animation: none } }
+</style>
+</helmet>
+<!-- 上の3人は、縦長の札で立つ。4位からは、ランクの色の七宝の板。自分だけが生成り -->
+<div class="v8" style="position: relative; width: 390px; height: 844px; overflow: hidden">
+  <dc-import name="V8-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+  <dc-import name="V8-Sky" rank="S" cy="{{ 149 }}" hint-size="390px,844px"></dc-import>
+  <div class="v8rank-list" style="position: absolute; left: 0; top: 92px; width: 390px; height: 545px; overflow-x: hidden; overflow-y: auto">
+    <ol style="position: relative; height: 596px; margin: 0; padding: 0; list-style: none">
+      <sc-for list="{{ top }}" as="p" hint-placeholder-count="3">
+        <li class="v8rank-rise" style="position: absolute; left: {{ p.x }}px; top: {{ p.y }}px; width: {{ p.w }}px; height: {{ p.h }}px; animation-delay: {{ p.wait }}s">
+          <div style="position: absolute; left: 0; top: 0; width: 120px; height: 284px; transform: scale({{ p.s }}); transform-origin: 0 0">
+            <img src="{{ p.photo }}" alt="{{ p.name }}のカードの写真" draggable="false" style="position: absolute; left: 7.500px; top: 47.500px; width: 105px; height: 140px; object-fit: cover; border-radius: 3px">
+            <img src="{{ p.rim }}" alt="" draggable="false" style="position: absolute; left: -14px; top: -14px; width: 148px; height: 312px">
+            <sc-if value="{{ p.first }}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="position: absolute; left: 0; top: 40px; width: 120px; height: 210px; overflow: hidden"><div class="v8rank-sweep" style="position: absolute; left: 0; top: 0; width: 60px; height: 210px; background: linear-gradient(90deg, rgba(255,250,228,0), rgba(255,250,228,.55) 50%, rgba(255,250,228,0)); transform: translateX(-90px) skewX(-16deg)"></div></div></sc-if>
+            <span style="position: absolute; left: 23px; top: -15px"><dc-import name="V8-Medal" rank="{{ p.rank }}" size="{{ 74 }}" hint-size="74px,74px"></dc-import></span>
+          </div>
+          <div style="position: absolute; left: 0; top: {{ p.bandY }}px; width: {{ p.w }}px; height: {{ p.bandH }}px; display: flex; flex-direction: column; align-items: center; justify-content: center; white-space: nowrap"><span style="font-size: {{ p.nameSize }}px; line-height: 1.25">{{ p.name }}</span><span style="display: flex; align-items: baseline; gap: 2px; font-size: 14px; line-height: 1.1">レート<span class="v8num" style="font-size: {{ p.rateSize }}px">{{ p.rate }}</span></span></div>
+          <div style="position: absolute; left: 0; top: {{ p.footY }}px; width: {{ p.w }}px; text-align: center; font-size: 15px; line-height: 1; color: {{ p.ink }}; white-space: nowrap"><span class="v8num" style="font-size: {{ p.placeSize }}px">{{ p.place }}</span>位</div>
+        </li>
+      </sc-for>
+      <sc-for list="{{ rows }}" as="r" hint-placeholder-count="3">
+        <li class="v8rank-in" style="position: absolute; left: 12px; top: {{ r.y }}px; width: 366px; height: 72px; animation-delay: {{ r.wait }}s; color: var(--ivory); white-space: nowrap">
+          <img src="{{ r.plate }}" alt="" draggable="false" style="position: absolute; left: -12px; top: -12px; width: 390px; height: 96px">
+          <span class="v8num" style="position: absolute; left: 10px; top: 0; width: 40px; text-align: center; font-size: 32px; line-height: 72px">{{ r.place }}</span>
+          <span style="position: absolute; left: 54px; top: 4px"><dc-import name="V8-Mini" rank="{{ r.rank }}" photo="{{ r.photo }}" width="{{ 40 }}" hint-size="40px,61px"></dc-import></span>
+          <span style="position: absolute; left: 108px; top: 8px; font-size: 19px; line-height: 25px">{{ r.name }}<span style="display: flex; align-items: baseline; gap: 5px; font-size: 14px; line-height: 27px; color: var(--gold)">レート<span class="v8num" style="font-size: 25px; color: var(--ivory)">{{ r.rate }}</span></span></span>
+          <span style="position: absolute; left: 288px; top: -8px"><dc-import name="V8-Medal" rank="{{ r.rank }}" size="{{ 84 }}" hint-size="84px,84px"></dc-import></span>
+        </li>
+      </sc-for>
+    </ol>
+  </div>
+
+  <h1 style="position: absolute; left: 20px; top: 50px; margin: 0; font-size: 28px; line-height: 52px; font-weight: 800; color: var(--ivory); white-space: nowrap; text-shadow: 0 2px 8px rgba(8,10,40,.6)">ランキング</h1>
+  <div role="group" aria-label="順位の種類" style="position: absolute; right: 14px; top: 50px; width: 186px; height: 52px; box-sizing: border-box; padding: 4px; border-radius: 13px; background: rgba(12,16,54,.82); box-shadow: inset 0 0 0 1px rgba(243,215,151,.75), 0 3px 8px rgba(5,10,28,.4); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr))"><button type="button" class="v8hit v8rank-tab" aria-pressed="true">レート</button><button type="button" class="v8hit v8rank-tab" aria-pressed="false">ポイント</button></div>
+
+  <!-- 自分。いつも、ここに見えている -->
+  <div class="v8rank-in" style="position: absolute; left: 12px; top: 643px; width: 366px; height: 87px; animation-delay: .95s; white-space: nowrap">
+    <img src="{{ own }}" alt="" draggable="false" style="position: absolute; left: -12px; top: -12px; width: 390px; height: 111px">
+    <span style="position: absolute; left: 8px; top: 0; width: 58px; text-align: center; font-size: 17px; line-height: 84px"><span class="v8num" style="font-size: 34px">12</span>位</span>
+    <span style="position: absolute; left: 70px; top: 6px"><dc-import name="V8-Mini" rank="B" width="{{ 46 }}" hint-size="46px,70px"></dc-import></span>
+    <span style="position: absolute; left: 128px; top: 11px; font-size: 19px; line-height: 26px">スプーンのヒロシ<span style="display: flex; align-items: baseline; gap: 5px; font-size: 14px; line-height: 34px; color: var(--soft)">レート<span class="v8num" style="font-size: 30px; color: var(--navy)">4,280</span></span></span>
+    <span style="position: absolute; left: 275px; top: -6px"><dc-import name="V8-Medal" rank="B" size="{{ 94 }}" hint-size="94px,94px"></dc-import></span>
+  </div>
+  <div style="position: absolute; left: 20px; top: 741px"><dc-import name="V8-Exit" hint-size="350px,61px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const PIC = { 'v8-pod-s': '../blob/74d891f4.webp', 'v8-pod-a': '../blob/3c3769d1.webp', 'v8-pod-b': '../blob/b1a7b1fc.webp', 'v8-pod-c': '../blob/60bd6f58.webp', 'v8-pod-d': '../blob/c8fb1a27.webp', 'v8-row-s': '../blob/bb55808f.webp', 'v8-row-a': '../blob/16ddbfe1.webp', 'v8-row-b': '../blob/6937a8a0.webp', 'v8-row-c': '../blob/9b110909.webp', 'v8-row-d': '../blob/6983a993.webp', 'v8-row-own': '../blob/addeca30.webp' };
+const LIST = [
+  ['ミノーのタケ', '12,840', 'S', '../blob/18fce3ee.webp'], ['クランク名人', '10,950', 'S', '../blob/e913056a.webp'], ['大物ねらい', '8,720', 'A', '../blob/22ba9908.webp'],
+  ['朝イチ一番', '7,410', 'A', '../blob/fd7748e5.webp'], ['トラウト女子ゆい', '6,630', 'A', '../blob/7827121a.webp'], ['池のヌシ', '5,160', 'B', '../blob/bb0d810c.webp'],
+];
+// 札の場所（左、上、大きさ）と、字の大きさ
+const SPOT = [{ x: 129, y: 31, s: 1.1, nameSize: 18, rateSize: 22, placeSize: 29, wait: .42 }, { x: 6, y: 59, s: 1, nameSize: 16, rateSize: 19, placeSize: 25, wait: .22 }, { x: 264, y: 59, s: 1, nameSize: 16, rateSize: 19, placeSize: 25, wait: .08 }];
+const ROWS = LIST.map(([name, rate, rank, photo], i) => ({ name, rate, rank, photo, place: i + 1 }));
+class Component extends DCLogic {
+  renderVals() {
+    return { own: PIC['v8-row-own'], top: ROWS.slice(0, 3).map((r, i) => { const p = SPOT[i], s = p.s; return { ...r, ...p, first: !i, w: 120 * s, h: 284 * s, rim: PIC['v8-pod-' + r.rank.toLowerCase()], bandY: 189.5 * s, bandH: 54 * s, footY: 247 * s, ink: r.rank === 'S' ? '#1b2550' : '#fff8e8', nameSize: Math.min(p.nameSize, 104 * s / (r.name.length * .92)) }; }),
+      rows: ROWS.slice(3).map((r, i) => ({ ...r, plate: PIC['v8-row-' + r.rank.toLowerCase()], y: 352 + i * 79, wait: .62 + i * .09 })) };
+  }
+}
+</script>
+</body>
+</html>

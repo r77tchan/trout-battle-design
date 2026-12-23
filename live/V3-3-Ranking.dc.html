@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ランキング（V3 ブロスタ風）</title>
+<script src="./parts-V3.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0 }
+.v3rank-list { scrollbar-width: none } .v3rank-list::-webkit-scrollbar { display: none }
+/* 左の端から、板が滑りこむ。止まると、先のランクの印が跳ねる。1回だけ */
+@keyframes v3rank-dash { 0% { transform: translateX(-430px) } 72% { transform: translateX(9px) } 100% { transform: none } }
+.v3rank-row { animation: v3rank-dash .5s cubic-bezier(.3, .7, .4, 1) both }
+@keyframes v3rank-pop { 0% { opacity: 0; transform: scale(.4) rotate(-24deg) } 30% { opacity: 1 } 65% { opacity: 1; transform: scale(1.18) rotate(4deg) } 100% { opacity: 1; transform: none } }
+.v3rank-mark { animation: v3rank-pop .34s ease-out both }
+@media (prefers-reduced-motion: reduce) { .v3rank-row, .v3rank-mark { animation: none } }
+</style>
+</helmet>
+<!-- 板の長さが、レートの高さ。上の人ほど、右へ抜け出している -->
+<div class="v3" style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #5a1fd8">
+  <dc-import name="V3-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+  <dc-import name="V3-Ground" hint-size="390px,844px"></dc-import>
+
+  <!-- 上の人ほど大きい。流せる -->
+  <div class="v3rank-list" style="position: absolute; left: 0; right: 0; top: 0; height: 620px; overflow-y: auto; overflow-x: hidden">
+    <ol style="margin: 0; padding: 122px 0 40px; list-style: none; display: flex; flex-direction: column; gap: 10px">
+      <sc-for list="{{ rows }}" as="r" hint-placeholder-count="6">
+        <li class="v3rank-row" style="position: relative; flex: none; height: {{ r.h }}px; animation-delay: {{ r.wait }}s">
+          <span style="position: absolute; left: -30px; top: 0"><dc-import name="V3-Slab" kind="{{ r.rank }}" w="{{ r.w }}" h="{{ r.h }}" lean="{{ 14 }}" lip="{{ 7 }}" shine="{{ 150 }}" hint-size="380px,84px"></dc-import></span>
+          <span class="v3rank-mark" style="position: absolute; left: {{ r.mx }}px; top: {{ r.my }}px; width: {{ r.mark }}px; height: {{ r.mark }}px; animation-delay: {{ r.pop }}s"><dc-import name="V3-Mark" rank="{{ r.rank }}" size="{{ r.mark }}" hint-size="120px,120px"></dc-import></span>
+          <span style="position: absolute; left: 0; bottom: {{ r.base }}px; width: 54px; display: flex; justify-content: center"><dc-import name="V3-Digits" text="{{ r.place }}" size="{{ r.big }}" line="{{ 4.5 }}" drop="{{ 3 }}" hint-size="30px,34px"></dc-import></span>
+          <span style="position: absolute; left: 53px; bottom: 13px; transform: rotate(-3.5deg)"><dc-import name="V3-Card" mini="{{ true }}" rank="{{ r.rank }}" photo="{{ r.photo }}" name-text="{{ r.name }}" width="{{ r.card }}" hint-size="54px,72px"></dc-import></span>
+          <svg viewBox="0 0 200 60" aria-hidden="true" style="position: absolute; left: {{ r.x }}px; bottom: 12px; width: 200px; height: 60px; overflow: visible"><g style="font-family: 'M PLUS 1', 'Hiragino Sans', sans-serif; font-weight: 900; font-feature-settings: 'palt'"><text x="0" y="{{ r.nameY }}" class="v3out" stroke-width="6" style="font-size: {{ r.nameSize }}px; letter-spacing: .02em">{{ r.name }}</text><text x="0" y="52" class="v3out" stroke-width="5" style="font-size: 14px">レート</text></g></svg>
+          <span style="position: absolute; left: {{ r.rx }}px; bottom: 20px"><dc-import name="V3-Digits" text="{{ r.rate }}" size="{{ r.rateSize }}" line="{{ 4 }}" drop="{{ 2 }}" hint-size="90px,20px"></dc-import></span>
+          <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)">{{ r.say }}</span>
+        </li>
+      </sc-for>
+    </ol>
+  </div>
+
+  <!-- 見出しと切り替え -->
+  <svg viewBox="0 0 390 118" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 390px; height: 118px; overflow: visible"><path d="M-8 -8H398V96L-8 121Z" fill="#3a10a4" stroke="#160a2e" stroke-width="7"></path><path d="M0 114.500 390 90.500" stroke="#8f5cff" stroke-width="3"></path></svg>
+  <h1 style="position: absolute; left: 0; top: 0; margin: 0"><svg viewBox="0 0 190 60" role="img" aria-label="ランキング" style="position: absolute; left: 14px; top: 50px; width: 190px; height: 60px; overflow: visible"><g transform="rotate(-3.500 0 50)" style="font-family: 'M PLUS 1', 'Hiragino Sans', sans-serif; font-weight: 900; font-feature-settings: 'palt'; font-size: 32px; letter-spacing: .02em"><text x="4" y="47" class="v3under" stroke-width="9">ランキング</text><text x="4" y="44" class="v3out" stroke-width="9">ランキング</text></g></svg></h1>
+  <div role="group" aria-label="順位の種類" style="position: absolute; left: 192px; top: 44px; width: 198px; height: 58px; transform: rotate(-3.5deg)">
+    <button type="button" class="v3hit" aria-pressed="true" style="position: absolute; left: 0; top: 0; width: 98px; height: 58px"><dc-import name="V3-Slab" kind="paper" w="{{ 98 }}" h="{{ 58 }}" lean="{{ 8 }}" lip="{{ 5 }}" hint-size="98px,58px"></dc-import><span style="position: absolute; left: 0; top: 0; width: 98px; height: 53px; display: flex; align-items: center; justify-content: center; font-size: 19px; color: #2a1270">レート</span></button>
+    <button type="button" class="v3hit" aria-pressed="false" style="position: absolute; left: 90px; top: 0; width: 104px; height: 58px"><dc-import name="V3-Slab" kind="chip" w="{{ 104 }}" h="{{ 58 }}" lean="{{ 8 }}" lip="{{ 5 }}" hint-size="104px,58px"></dc-import><span style="position: absolute; left: 0; top: 0; width: 104px; height: 53px; display: flex; align-items: center; justify-content: center; font-size: 19px">ポイント</span></button>
+  </div>
+
+  <!-- 自分。いつも、ここに見えている -->
+  <svg viewBox="0 0 390 260" aria-hidden="true" style="position: absolute; left: 0; top: 584px; width: 390px; height: 260px; overflow: visible"><defs><linearGradient id="v3rank-floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a10a4"></stop><stop offset="1" stop-color="#250a72"></stop></linearGradient></defs><path d="M-8 28L398 4V270H-8Z" fill="url(#v3rank-floor)" stroke="#160a2e" stroke-width="7"></path><path d="M0 33 390 10" stroke="#8f5cff" stroke-width="3"></path></svg>
+  <div class="v3rank-row" style="position: absolute; left: 0; top: 622px; width: 390px; height: 88px; animation-delay: .55s">
+    <span style="position: absolute; left: -30px; top: 0"><dc-import name="V3-Slab" kind="paper" w="{{ 361 }}" h="{{ 88 }}" lean="{{ 14 }}" lip="{{ 7 }}" hint-size="361px,88px"></dc-import></span>
+    <span style="position: absolute; left: 6px; bottom: 28px; display: flex; align-items: baseline; font-size: 17px; line-height: 20px; color: #2a1270"><span class="v3num" style="font-size: 31px">12</span>位</span>
+    <span style="position: absolute; left: 66px; bottom: 15px; transform: rotate(-3.5deg)"><dc-import name="V3-Card" mini="{{ true }}" rank="B" width="{{ 54 }}" hint-size="54px,72px"></dc-import></span>
+    <span style="position: absolute; left: 128px; top: 16px; display: flex; flex-direction: column; gap: 3px; white-space: nowrap; color: #2a1270"><span style="font-size: 18px; line-height: 24px">スプーンのヒロシ</span><span style="display: flex; align-items: baseline; gap: 5px; font-size: 14px; line-height: 28px">レート<span class="v3num" style="font-size: 28px">4,280</span></span></span>
+    <span class="v3rank-mark" style="position: absolute; left: 254px; top: -22px; width: 122px; height: 122px; animation-delay: .95s"><dc-import name="V3-Mark" rank="B" size="{{ 122 }}" hint-size="122px,122px"></dc-import></span>
+  </div>
+  <div style="position: absolute; left: 0; top: 733px"><dc-import name="V3-Exit" kind="home" hint-size="262px,68px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const LIST = [
+  ['ミノーのタケ', '12,840', 'S', '../blob/18fce3ee.webp'], ['クランク名人', '10,950', 'S', '../blob/e913056a.webp'], ['大物ねらい', '8,720', 'A', '../blob/22ba9908.webp'],
+  ['朝イチ一番', '7,410', 'A', '../blob/fd7748e5.webp'], ['トラウト女子ゆい', '6,630', 'A', '../blob/7827121a.webp'], ['池のヌシ', '5,160', 'B', '../blob/bb0d810c.webp'],
+];
+// 大きさ：1位、2位、3位から下。END＝板の右の端（画面の左から）。レートが高いほど長い
+const SIZE = [{ h: 106, big: 62, card: 68, nameSize: 23, rateSize: 34, mark: 152 }, { h: 86, big: 48, card: 56, nameSize: 20, rateSize: 30, mark: 126 }, { h: 71, big: 39, card: 45, nameSize: 18, rateSize: 26, mark: 106 }];
+const END = [384, 372, 357, 347, 340, 333];
+const ROWS = LIST.map(([name, rate, rank, photo], i) => {
+  const s = SIZE[Math.min(i, 2)], x = 53 + s.card + 12, m = s.mark;
+  return { ...s, name, rate, rank, photo, place: String(i + 1), say: `${i + 1}位 ${name} ${rank}ランク レート ${rate}`, w: END[i] + 30, base: (s.h - 7 - s.big * .64) / 2 + 5, x, nameY: 48 - s.rateSize * .64 - 5, rx: x + 46, mx: END[i] - 24 - m * .11 - m / 2, my: (s.h - 7 - m) / 2 - 5, wait: .05 + i * .07, pop: .42 + i * .07 };
+});
+class Component extends DCLogic { renderVals() { return { rows: ROWS }; } }
+</script>
+</body>
+</html>

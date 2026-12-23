@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>勝ち（V2 デュオリンゴ風）</title>
+<script src="./parts-V2.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0 }
+/* 3.4秒ほどで、1回だけ。要素には終わりの形を書いて、動きの側に始まりの形を書く。
+   はじめは「対戦する」のボタンと同じ、2匹のにらみ合い
+   .1 自分のニジマスが体当たり → .45 相手が飛ばされる、勝ち！ → .9 匹数 → 1 カードをくわえて、ぐいっ、ぐいっと引っぱる
+   → 1.7 自分の前に来る（画面が金になる、かけら） → 1.95 奪った！ → 2.4 レート */
+@keyframes v2win-dash { 0% { transform: translateX(-188px); animation-timing-function: ease-out } 40% { transform: translateX(-206px) rotate(-3deg); animation-timing-function: cubic-bezier(.6, 0, .9, .5) } 84% { transform: translateX(10px) rotate(2deg) } 100% { transform: none } }
+.v2win-dash { animation: v2win-dash .5s linear .1s both }
+@keyframes v2win-fly { 0% { opacity: 1; transform: none } 82% { opacity: 1 } 100% { opacity: 0; transform: translate(150px, -330px) rotate(520deg) scale(.7) } }
+.v2win-fly { opacity: 0; animation: v2win-fly .62s cubic-bezier(.2, .5, .6, 1) .46s both }
+@keyframes v2win-hit { 0% { opacity: 0; transform: scale(.2) rotate(-20deg) } 12% { opacity: 1 } 55% { opacity: 1; transform: scale(1.1) } 100% { opacity: 0; transform: scale(1.35) rotate(12deg) } }
+.v2win-hit { opacity: 0; animation: v2win-hit .36s ease-out .42s }
+@keyframes v2win-haul { 0% { transform: translateX(178px) rotate(5deg); animation-timing-function: cubic-bezier(.3, 0, .3, 1) } 30% { transform: translateX(104px) rotate(-3deg); animation-timing-function: ease-in-out } 45% { transform: translateX(120px) rotate(2deg); animation-timing-function: cubic-bezier(.5, 0, .3, 1) } 84% { transform: translateX(-12px) rotate(-3deg) } 100% { transform: none } }
+.v2win-haul { animation: v2win-haul .82s linear .98s both }
+@keyframes v2win-slam { 0% { opacity: 0; transform: scale(2.2) rotate(-8deg) } 55% { opacity: 1; transform: scale(.92) rotate(-2deg) } 78% { transform: scale(1.05) rotate(-4deg) } 100% { opacity: 1; transform: rotate(-3deg) } }
+.v2win-kachi { transform: rotate(-3deg); animation: v2win-slam .44s cubic-bezier(.4, 0, .6, 1) .48s both }
+.v2win-label { transform: rotate(-3deg); animation: v2win-slam .42s cubic-bezier(.4, 0, .6, 1) 1.95s both }
+@keyframes v2win-pop { 0% { opacity: 0; transform: scale(.4) } 60% { opacity: 1; transform: scale(1.08) } 100% { opacity: 1; transform: none } }
+.v2win-score { animation: v2win-pop .32s ease-out .9s both }
+.v2win-beat { animation: v2win-pop .32s ease-out 2.25s both }
+.v2win-plus { animation: v2win-pop .34s ease-out 3.1s both }
+@keyframes v2win-lift { from { opacity: 0; transform: translateY(50px) } to { opacity: 1; transform: none } }
+.v2win-panel { animation: v2win-lift .4s cubic-bezier(.2, .9, .3, 1.1) 2.4s both }
+/* 画面が、相手のランクの色（金）に変わる */
+@keyframes v2win-flood { from { transform: scale(0) } to { transform: none } }
+.v2win-flood { animation: v2win-flood .42s cubic-bezier(.3, 0, .5, 1) 1.66s both }
+@keyframes v2win-show { from { opacity: 0 } }
+.v2win-show { animation: v2win-show .22s ease-out 1.96s backwards }
+@keyframes v2win-bit { 0% { opacity: 1; transform: scale(.3); animation-timing-function: cubic-bezier(.1, .7, .4, 1) } 55% { opacity: 1; transform: translate(var(--dx), var(--dy)) rotate(var(--r)); animation-timing-function: ease-in } 100% { opacity: 0; transform: translate(calc(var(--dx) * 1.15), calc(var(--dy) + 190px)) rotate(calc(var(--r) * 2)) } }
+.v2win-bit { opacity: 0; animation: v2win-bit 1.25s linear 1.7s }
+@keyframes v2win-bar { from { transform: translateX(-38%) } }
+.v2win-bar { animation: v2win-bar .85s cubic-bezier(.3, .1, .2, 1) var(--reel) backwards }
+/* 終わったあと、くわえたまま、得意げに揺れる */
+@keyframes v2win-wag { 0%, 100% { transform: rotate(0deg) } 50% { transform: rotate(-4deg) } }
+.v2win-wag { transform-origin: 96% 55%; animation: v2win-wag 1.5s ease-in-out 3.4s infinite }
+@media (prefers-reduced-motion: reduce) { .v2win-dash, .v2win-fly, .v2win-hit, .v2win-haul, .v2win-kachi, .v2win-label, .v2win-score, .v2win-beat, .v2win-plus, .v2win-panel, .v2win-flood, .v2win-show, .v2win-bit, .v2win-bar, .v2win-wag { animation: none } }
+</style>
+</helmet>
+<div class="v2" style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #ffffff; --reel: 2.55s">
+  <dc-import name="V2-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+  <!-- はじめは、自分の赤と相手の金が、斜めに向き合う。カードが来ると、全部が金になる -->
+  <div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 390px; height: 584px; overflow: hidden">
+    <svg viewBox="0 0 390 584" style="position: absolute; left: 0; top: 0; width: 390px; height: 584px"><g class="v2r" data-rank="B"><path d="M0 0H300L89 584H0Z" style="fill: var(--c2)"></path><path d="M0 0H190L0 330Z" style="fill: var(--c3)"></path><path d="M0 410L121 584H0Z" style="fill: var(--c1)"></path></g><g class="v2r" data-rank="A"><path d="M300 0H390V584H89Z" style="fill: var(--c4)"></path><path d="M390 0V210L318 0Z" style="fill: var(--c5)"></path><path d="M390 330V584H186Z" style="fill: var(--c3)"></path></g><path d="M300 -10L86 590" stroke="#ffffff" stroke-width="12"></path></svg>
+    <div class="v2r v2win-flood" data-rank="A" style="position: absolute; left: -268px; top: -170px; width: 1000px; height: 1000px; border-radius: 50%; background: var(--s4)"></div>
+    <div class="v2win-show" style="position: absolute; left: 0; top: 0"><dc-import name="V2-Stage" rank="A" height="{{ 584 }}" x="{{ 232 }}" y="{{ 334 }}" hint-size="390px,584px"></dc-import></div>
+  </div>
+
+  <!-- 相手のブラウントラウト。体当たりで、飛んでいく -->
+  <div class="v2win-fly" aria-hidden="true" style="position: absolute; left: 196px; top: 298px; width: 140px"><dc-import name="V2-Trout" kind="brown" mirror="{{ true }}" width="{{ 140 }}" hint-size="140px,68px"></dc-import></div>
+  <!-- 奪ったカードと、くわえているニジマス -->
+  <div class="v2win-haul" style="position: absolute; left: 140px; top: 198px; width: 184px; height: 271px">
+    <dc-import name="V2-Card" rank="A" photo="../blob/005040f5.webp" name-text="ニジマスハンター" width="{{ 184 }}" hint-size="184px,271px"></dc-import>
+    <div class="v2win-dash" aria-hidden="true" style="position: absolute; left: -125px; top: 98px; width: 154px"><div class="v2win-wag"><dc-import name="V2-Trout" bite="{{ true }}" width="{{ 154 }}" hint-size="154px,74px"></dc-import></div></div>
+  </div>
+  <svg viewBox="-60 -60 120 120" aria-hidden="true" class="v2win-hit" style="position: absolute; left: 122px; top: 258px; width: 150px; height: 150px"><path d="{{ star }}" fill="#ffd93b" stroke="#ffffff" stroke-width="7" stroke-linejoin="round"></path></svg>
+  <sc-for list="{{ bits }}" as="b" hint-placeholder-count="0"><svg viewBox="-12 -12 24 24" aria-hidden="true" class="v2win-bit" style="position: absolute; left: 214px; top: 312px; width: 36px; height: 36px; {{ b.css }}"><path d="{{ b.d }}" fill="{{ b.lit }}"></path><path d="{{ b.half }}" fill="{{ b.low }}"></path></svg></sc-for>
+
+  <div class="v2win-kachi" style="position: absolute; left: 30px; top: 24px"><dc-import name="V2-Word" text="勝ち！" size="{{ 88 }}" hint-size="330px,124px"></dc-import></div>
+  <div class="v2win-score" style="position: absolute; left: 0; right: 0; top: 147px; display: flex; justify-content: center; gap: 8px; font-size: 16px; white-space: nowrap"><span style="display: flex; align-items: center; gap: 6px; height: 42px; padding: 0 14px 0 9px; border-radius: 15px; background: #ffffff"><dc-import name="V2-Trout" width="{{ 42 }}" hint-size="42px,20px"></dc-import><span>自分<span class="v2-num" style="margin: 0 2px 0 6px; font-size: 27px; font-weight: 900; color: var(--go)">7</span>匹</span></span><span style="display: flex; align-items: center; gap: 6px; height: 42px; padding: 0 9px 0 14px; border-radius: 15px; background: #ffffff"><span>相手<span class="v2-num" style="margin: 0 2px 0 6px; font-size: 27px; font-weight: 900">5</span>匹</span><dc-import name="V2-Trout" kind="brown" mirror="{{ true }}" width="{{ 42 }}" hint-size="42px,20px"></dc-import></span></div>
+  <div class="v2win-label" style="position: absolute; left: 92px; top: 457px"><dc-import name="V2-Word" text="奪った！" size="{{ 56 }}" width="{{ 280 }}" height="{{ 84 }}" hint-size="280px,84px"></dc-import></div>
+  <div class="v2win-beat" style="position: absolute; left: 0; right: 0; top: 543px; display: flex; align-items: center; justify-content: center; font-size: 18px; line-height: 34px; white-space: nowrap">格上の<span style="margin: 0 9px 0 11px"><dc-import name="V2-Gem" rank="A" size="{{ 28 }}" hint-size="28px,28px"></dc-import></span>ランクに勝った！</div>
+
+  <!-- レート -->
+  <div class="v2win-panel v2r" data-rank="B" style="position: absolute; left: 18px; top: 598px; width: 354px; height: 116px; box-sizing: border-box; padding: 10px 16px 0; border: 2.5px solid var(--line); border-radius: 20px; background: #ffffff; white-space: nowrap">
+    <div style="display: flex; align-items: center; gap: 9px; height: 48px"><span style="display: flex; flex-direction: column; font-size: 14px; line-height: 18px; color: var(--sub)">レート<span class="v2-num" style="font-size: 21px; line-height: 24px">3,795</span></span><svg viewBox="0 0 12 16" aria-hidden="true" style="width: 13px; height: 18px; color: var(--sub)"><path d="M2 2 10 8 2 14Z" fill="currentColor" stroke="currentColor" stroke-width="2.500" stroke-linejoin="round"></path></svg><dc-import name="V2-Reel" size="{{ 44 }}" hint-size="118px,44px"></dc-import></div>
+    <div style="display: flex; align-items: center; gap: 12px; margin-top: 10px; font-size: 15px; line-height: 26px"><span aria-hidden="true" style="position: relative; flex: 1; height: 18px; border-radius: 9px; overflow: hidden; background: #e6e3f2"><span class="v2win-bar" style="position: absolute; left: 0; top: 0; width: 43%; height: 18px; border-radius: 9px; background: var(--c2)"><span style="position: absolute; left: 8px; right: 8px; top: 4px; height: 5px; border-radius: 3px; background: var(--c5)"></span></span></span><span>Aランクまで あと<span class="v2-num" style="margin-left: 5px; font-size: 21px">1,720</span></span></div>
+    <span class="v2win-plus v2-num" style="position: absolute; right: 12px; top: 13px; height: 42px; padding: 0 10px; border-radius: 14px; background: var(--go); color: #ffffff; font-size: 24px; font-weight: 900; line-height: 42px">+485</span>
+  </div>
+  <div style="position: absolute; left: 18px; top: 740px"><dc-import name="V2-Exit" hint-size="354px,68px"></dc-import></div>
+  <h1 style="position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%)">勝ち！ Aランクのニジマスハンターのカードを奪った！</h1>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const noise = (i) => { const v = Math.sin(i * 73.1 + 11.9) * 43758.5453; return v - Math.floor(v); };   // いつも同じ、でたらめな数
+const pt = (r, a) => `${(r * Math.sin(a)).toFixed(1)} ${(-r * Math.cos(a)).toFixed(1)}`, TAU = Math.PI * 2;
+const STAR = 'M' + Array.from({ length: 20 }, (_, i) => pt(i % 2 ? 30 : i % 4 ? 46 : 54, i * TAU / 20)).join('L') + 'Z';
+// 飛び散る宝石のかけら。1つが、明るい面と暗い面の2枚
+const COLORS = [['#ffffff', '#ffd6da'], ['#ff98a4', '#da1f46'], ['#fffbe2', '#ffad0f'], ['#ff9a70', '#e23b12'], ['#ffffff', '#ffd55f']];
+const BITS = Array.from({ length: 20 }, (_, i) => {
+  const a = i * TAU / 20 + (noise(i) - .5) * .25, far = 130 + noise(i + 30) * 90, r = 6 + noise(i + 60) * 5, t = noise(i + 90) * TAU, p = [0, 1, 2, 3].map((j) => pt(j % 2 ? r * .62 : r, t + j * TAU / 4)), [lit, low] = COLORS[i % 5];
+  return { lit, low, d: 'M' + p.join('L') + 'Z', half: `M${p[0]}L${p[1]}L${p[2]}Z`, css: `--dx: ${Math.round(far * Math.sin(a))}px; --dy: ${Math.round(-far * Math.cos(a) * .95)}px; --r: ${Math.round(160 + noise(i + 5) * 260)}deg; animation-delay: ${(1.68 + noise(i + 7) * .07).toFixed(2)}s` };
+});
+class Component extends DCLogic { renderVals() { return { star: STAR, bits: BITS }; } }
+</script>
+</body>
+</html>

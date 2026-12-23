@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ランク（V6 サッカーゲーム）</title>
+<script src="./parts-V6.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0 }
+@keyframes v6step { from { opacity: 0; transform: translateY(40px) } }
+.v6step { animation: v6step .36s cubic-bezier(.2, 1.1, .4, 1) backwards }
+@media (prefers-reduced-motion: reduce) { .v6step { animation: none } }
+</style>
+</helmet>
+<!-- 5つのランクの板。カードと同じ金属で、上ほど板が増えて、大きい。下から順に、のぼってくる -->
+<div class="v6" style="position: relative; width: 390px; height: 844px; overflow: hidden">
+  <dc-import name="V6-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+  <dc-import name="V6-Ground" dim="{{ true }}" hint-size="390px,844px"></dc-import>
+  <h1 style="position: absolute; left: 22px; top: 52px; margin: 0; font-weight: 900; font-size: 29px; line-height: 44px">ランク</h1>
+  <div class="v6step" style="position: absolute; left: 20px; top: 112px; width: 350px; height: 118px; color: #ffffff; animation-delay: 0.36s"><dc-import name="V6-Bar" kind="s" hint-size="350px,118px"></dc-import><span style="position: absolute; left: 11px; top: 10px"><dc-import name="V6-Letter" rank="S" size="{{ 98 }}" hint-size="98px,98px"></dc-import></span><span style="position: absolute; left: 107px; top: 21px; font-weight: 900; font-size: 26px; line-height: 29px; white-space: nowrap">ランク<span style="display: flex; align-items: baseline; gap: 6px; font-weight: 800; font-size: 14px; line-height: 23px">レート<span class="v6num" style="font-size: 19px">10,000〜</span></span><span style="display: block; font-size: 18px; line-height: 24px">ミノーのタケ</span></span><span style="position: absolute; left: 262px; top: -1px; filter: drop-shadow(0 2px 4px rgba(0,0,0,.55))"><dc-import name="V6-Card" mini="{{ true }}" plain="{{ true }}" rank="S" photo="../blob/18fce3ee.webp" width="{{ 71 }}" hint-size="71px,121px"></dc-import></span></div>
+  <div class="v6step" style="position: absolute; left: 20px; top: 255px; width: 350px; height: 104px; color: #2e1a00; animation-delay: 0.27s"><dc-import name="V6-Bar" kind="a" hint-size="350px,104px"></dc-import><span style="position: absolute; left: 15px; top: 7px"><dc-import name="V6-Letter" rank="A" size="{{ 90 }}" hint-size="90px,90px"></dc-import></span><span style="position: absolute; left: 110px; top: 14px; font-weight: 900; font-size: 25px; line-height: 29px; white-space: nowrap">ランク<span style="display: flex; align-items: baseline; gap: 6px; font-weight: 800; font-size: 14px; line-height: 23px">レート<span class="v6num" style="font-size: 20px">6,000〜</span></span><span style="display: block; font-size: 18px; line-height: 24px">トラウト女子ゆい</span></span><span style="position: absolute; left: 258px; top: -2px; filter: drop-shadow(0 2px 4px rgba(0,0,0,.55))"><dc-import name="V6-Card" mini="{{ true }}" plain="{{ true }}" rank="A" photo="../blob/7827121a.webp" width="{{ 66 }}" hint-size="66px,108px"></dc-import></span></div>
+  <div class="v6step" style="position: absolute; left: 20px; top: 383px; width: 350px; height: 149px; color: #17212b; animation-delay: 0.18s"><dc-import name="V6-Bar" kind="b" hint-size="350px,149px"></dc-import><span style="position: absolute; left: 19px; top: 12px"><dc-import name="V6-Letter" rank="B" size="{{ 82 }}" hint-size="82px,82px"></dc-import></span><span style="position: absolute; left: 110px; top: 15px; font-weight: 900; font-size: 23px; line-height: 29px; white-space: nowrap">ランク<span style="display: flex; align-items: baseline; gap: 6px; font-weight: 800; font-size: 14px; line-height: 23px">レート<span class="v6num" style="font-size: 20px">3,000〜</span></span><span style="display: block; font-size: 18px; line-height: 24px">スプーンのヒロシ</span></span><span style="position: absolute; left: 262px; top: -2px; filter: drop-shadow(0 2px 4px rgba(0,0,0,.55))"><dc-import name="V6-Card" mini="{{ true }}" plain="{{ true }}" rank="B" photo="../blob/21c628da.webp" width="{{ 58 }}" hint-size="58px,95px"></dc-import></span><span style="position: absolute; left: 22px; right: 22px; top: 96px"><span style="display: flex; align-items: baseline; justify-content: space-between; font-size: 14px; line-height: 24px; white-space: nowrap"><span>レート <span class="v6num" style="font-size: 20px">4,280</span></span><span>Aランクまで あと <span class="v6num" style="font-size: 20px">1,720</span></span></span><span style="display: block; height: 10px; margin-top: 3px; background: rgba(23,33,43,.26); clip-path: polygon(4px 0, calc(100% - 4px) 0, 100% 4px, 100% 6px, calc(100% - 4px) 100%, 4px 100%, 0 6px, 0 4px)"><span style="display: block; width: 43%; height: 10px; background: #17212b"></span></span></span><span style="position: absolute; left: 22px; top: -14px; height: 28px; padding: 0 13px; background: #ffd62e; color: #1d1500; clip-path: polygon(7px 0, calc(100% - 7px) 0, 100% 7px, 100% calc(100% - 7px), calc(100% - 7px) 100%, 7px 100%, 0 calc(100% - 7px), 0 7px); font-weight: 900; font-size: 15px; line-height: 28px; white-space: nowrap">今のランク</span></div>
+  <div class="v6step" style="position: absolute; left: 20px; top: 543px; width: 350px; height: 88px; color: #ffffff; animation-delay: 0.09s"><dc-import name="V6-Bar" kind="c" hint-size="350px,88px"></dc-import><span style="position: absolute; left: 22px; top: 6px"><dc-import name="V6-Letter" rank="C" size="{{ 76 }}" hint-size="76px,76px"></dc-import></span><span style="position: absolute; left: 110px; top: 6px; font-weight: 900; font-size: 23px; line-height: 29px; white-space: nowrap">ランク<span style="display: flex; align-items: baseline; gap: 6px; font-weight: 800; font-size: 14px; line-height: 23px">レート<span class="v6num" style="font-size: 20px">1,000〜</span></span><span style="display: block; font-size: 18px; line-height: 24px">日曜アングラー</span></span><span style="position: absolute; left: 264px; top: -0px; filter: drop-shadow(0 2px 4px rgba(0,0,0,.55))"><dc-import name="V6-Card" mini="{{ true }}" plain="{{ true }}" rank="C" photo="../blob/daa31ed5.webp" width="{{ 54 }}" hint-size="54px,88px"></dc-import></span></div>
+  <div class="v6step" style="position: absolute; left: 20px; top: 641px; width: 350px; height: 84px; color: #ffffff; animation-delay: 0.00s"><dc-import name="V6-Bar" kind="d" hint-size="350px,84px"></dc-import><span style="position: absolute; left: 24px; top: 6px"><dc-import name="V6-Letter" rank="D" size="{{ 72 }}" hint-size="72px,72px"></dc-import></span><span style="position: absolute; left: 110px; top: 4px; font-weight: 900; font-size: 23px; line-height: 29px; white-space: nowrap">ランク<span style="display: flex; align-items: baseline; gap: 6px; font-weight: 800; font-size: 14px; line-height: 23px">レート<span class="v6num" style="font-size: 20px">0〜</span></span><span style="display: block; font-size: 18px; line-height: 24px">はじめてのレン</span></span><span style="position: absolute; left: 265px; top: -0px; filter: drop-shadow(0 2px 4px rgba(0,0,0,.55))"><dc-import name="V6-Card" mini="{{ true }}" plain="{{ true }}" rank="D" photo="../blob/1ac70184.webp" width="{{ 52 }}" hint-size="52px,85px"></dc-import></span></div>
+  <div style="position: absolute; left: 20px; top: 738px"><dc-import name="V6-Exit" to="V6-2-CardBack.dc.html" back="{{ true }}" hint-size="350px,72px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

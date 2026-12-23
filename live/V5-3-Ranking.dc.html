@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ランキング（V5 パワプロ風）</title>
+<script src="./parts-V5.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0 }
+/* 字が立ってから、上の人の順に出てくる。1回だけ */
+@keyframes v5ranking-stand { 0% { opacity: 0; transform: translateY(-70px) } 55% { opacity: 1; transform: translateY(0) scale(1.05, .93) } 78% { transform: scale(.985, 1.025) } 100% { transform: none } }
+.v5ranking-stand { transform-origin: 50% 100%; animation: v5ranking-stand .5s cubic-bezier(.4, 0, .5, 1) both }
+@keyframes v5ranking-in { from { opacity: 0; transform: translateX(-46px) } to { opacity: 1; transform: none } }
+.v5ranking-in { animation: v5ranking-in .36s cubic-bezier(.2, .9, .3, 1) both }
+@media (prefers-reduced-motion: reduce) { .v5ranking-stand, .v5ranking-in { animation: none } }
+.v5ranking-list { scrollbar-width: none } .v5ranking-list::-webkit-scrollbar { display: none }
+button.v5ranking-tab { height: 42px; border-radius: 14px; font-size: 17px; text-align: center; color: #ffffff }
+button.v5ranking-tab[aria-pressed="true"] { background: #ffffff; color: #0b2a86; box-shadow: inset 0 -3px 0 #c5d6f7 }
+</style>
+</helmet>
+<!-- ランクごとの段。段の右に、そのランクの字が立つ。S の段だけ、空が青い。段も字も、一覧と一緒に流れる -->
+<div class="v5" data-rank="S" style="position: relative; width: 390px; height: 844px; overflow: hidden">
+  <dc-import name="V5-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+  <div style="position: absolute; left: 0; top: 0"><dc-import name="V5-Stage" rank="S" floor="{{ 900 }}" x="{{ 322 }}" y="{{ 236 }}" hint-size="390px,844px"></dc-import></div>
+  <div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 300px; height: 330px; background: linear-gradient(90deg, rgba(10,62,204,.92), rgba(10,62,204,.78) 58%, rgba(10,62,204,0))"></div>
+
+  <div class="v5ranking-list" tabindex="0" role="region" aria-label="ランキングの一覧" style="position: absolute; left: 0; top: 112px; width: 390px; height: 528px; overflow-y: auto; overflow-x: hidden; -webkit-mask-image: linear-gradient(180deg, transparent, #000 9px); mask-image: linear-gradient(180deg, transparent, #000 9px)">
+    <div class="v5" style="position: relative; height: 622px; overflow: hidden">
+      <div aria-hidden="true" style="position: absolute; left: 0; top: 183px"><dc-import name="V5-Floor" tone="sun" height="{{ 320 }}" hint-size="390px,320px"></dc-import><div style="position: absolute; left: 0; top: 0; width: 390px; height: 320px; clip-path: path('M0 30Q195 2 390 24V320H0Z')"><div style="position: absolute; left: -199px; top: -333px"><dc-import name="V5-Rays" strong="{{ .5 }}" still="{{ true }}" hint-size="1040px,1040px"></dc-import></div><div style="position: absolute; left: 121px; top: -13px; width: 400px; height: 400px; background: radial-gradient(closest-side, var(--ray), transparent)"></div></div></div>
+      <div aria-hidden="true" style="position: absolute; left: 0; top: 437px"><dc-import name="V5-Floor" tone="sun-2" height="{{ 185 }}" hint-size="390px,185px"></dc-import></div>
+      <sc-for list="{{ letters }}" as="l" hint-placeholder-count="3"><div class="v5ranking-stand" style="position: absolute; left: {{ l.x }}px; top: {{ l.y }}px; animation-delay: {{ l.wait }}s"><dc-import name="V5-Letter" rank="{{ l.rank }}" size="{{ l.h }}" hint-size="135px,180px"></dc-import></div></sc-for>
+      <ol style="margin: 0; padding: 0; list-style: none">
+        <sc-for list="{{ rows }}" as="r" hint-placeholder-count="6">
+          <li class="v5ranking-in" style="position: absolute; left: 12px; top: {{ r.y }}px; width: 268px; height: {{ r.h }}px; animation-delay: {{ r.wait }}s; white-space: nowrap"><dc-import name="V5-Plate" kind="{{ r.plate }}" hint-size="268px,72px"></dc-import>
+            <span class="v5num" style="position: absolute; left: 0; top: 0; width: {{ r.col }}px; height: {{ r.face }}px; display: flex; align-items: center; justify-content: center; font-size: {{ r.big }}px">{{ r.place }}</span>
+            <span style="position: absolute; left: {{ r.col }}px; top: {{ r.cardY }}px"><dc-import name="V5-Card" mini="{{ true }}" rank="{{ r.rank }}" photo="{{ r.photo }}" width="{{ r.card }}" hint-size="48px,61px"></dc-import></span>
+            <span style="position: absolute; left: {{ r.textX }}px; top: 0; height: {{ r.face }}px; display: flex; flex-direction: column; justify-content: center; gap: {{ r.gap }}px"><span style="font-size: {{ r.nameSize }}px; line-height: 1.2">{{ r.name }}</span><span style="display: flex; align-items: baseline; gap: 6px; font-size: 14px; line-height: 1">レート<span class="v5num" style="font-size: {{ r.rateSize }}px; line-height: .86">{{ r.rate }}</span></span></span>
+          </li>
+        </sc-for>
+      </ol>
+    </div>
+  </div>
+
+  <h1 style="position: absolute; left: 18px; top: 58px; margin: 0; font-weight: 900; font-size: 29px; line-height: 48px; color: #ffffff; white-space: nowrap">ランキング</h1>
+  <div role="group" aria-label="順位の種類" style="position: absolute; right: 14px; top: 57px; width: 178px; height: 50px; box-sizing: border-box; padding: 4px; border-radius: 18px; background: #0b2a86; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr))"><button type="button" class="v5hit v5ranking-tab" aria-pressed="true">レート</button><button type="button" class="v5hit v5ranking-tab" aria-pressed="false">ポイント</button></div>
+
+  <!-- 自分。いつも、床の手前に見えている -->
+  <div class="v5" style="position: absolute; left: 0; top: 601px; width: 390px; height: 243px"><dc-import name="V5-Floor" height="{{ 243 }}" hint-size="390px,243px"></dc-import>
+    <div class="v5ranking-in" style="position: absolute; left: 12px; top: 45px; width: 366px; height: 92px; animation-delay: .62s; color: #ffffff; white-space: nowrap"><dc-import name="V5-Plate" kind="own" hint-size="366px,92px"></dc-import>
+      <span class="v5num" style="position: absolute; left: 6px; top: 0; width: 65px; height: 83px; display: flex; align-items: baseline; justify-content: center; font-size: 44px; line-height: 82px">12<span style="font-family: 'M PLUS Rounded 1c', sans-serif; font-weight: 800; font-size: 18px; margin-left: 2px">位</span></span>
+      <span style="position: absolute; left: 73px; top: 7px"><dc-import name="V5-Card" mini="{{ true }}" rank="B" width="{{ 54 }}" hint-size="54px,68px"></dc-import></span>
+      <span style="position: absolute; left: 133px; top: 0; height: 83px; display: flex; flex-direction: column; justify-content: center; gap: 7px"><span style="font-size: 18px; line-height: 1.2; letter-spacing: -.01em">スプーンのヒロシ</span><span style="display: flex; align-items: baseline; gap: 6px; font-size: 14px; line-height: 1">レート<span class="v5num" style="font-size: 33px; line-height: .86">4,280</span></span></span></div>
+    <div class="v5ranking-stand" role="img" aria-label="Bランク" style="position: absolute; left: 292px; top: 6px; animation-delay: .8s"><dc-import name="V5-Letter" rank="B" size="{{ 124 }}" hint-size="88px,124px"></dc-import></div>
+    <div style="position: absolute; left: 12px; top: 145px"><dc-import name="V5-Exit" hint-size="366px,66px"></dc-import></div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const LIST = [
+  ['ミノーのタケ', '12,840', 'S', '../blob/18fce3ee.webp'], ['クランク名人', '10,950', 'S', '../blob/e913056a.webp'], ['大物ねらい', '8,720', 'A', '../blob/22ba9908.webp'],
+  ['朝イチ一番', '7,410', 'A', '../blob/fd7748e5.webp'], ['トラウト女子ゆい', '6,630', 'A', '../blob/7827121a.webp'], ['池のヌシ', '5,160', 'B', '../blob/bb0d810c.webp'],
+];
+// 行の大きさ（1位、S の2人目から、A から下）。cardY がマイナスだと、カードが板から飛び出す
+const FIRST = { plate: 'row-1', h: 104, face: 97, col: 49, big: 74, card: 72, cardY: -2, textX: 129, nameSize: 20, rateSize: 35, gap: 11 }, NEXT = { plate: 'row-2', h: 84, face: 77, col: 48, big: 54, card: 57, cardY: 2, textX: 115, nameSize: 20, rateSize: 33, gap: 8 }, REST = { plate: 'row', h: 72, face: 66, col: 42, big: 43, card: 48, cardY: 3, textX: 99, nameSize: 18, rateSize: 29, gap: 7 };
+const TOP = [6, 118, 224, 302, 380, 478];
+const ROWS = LIST.map(([name, rate, rank, photo], i) => ({ ...(i ? (rank === 'S' ? NEXT : REST) : FIRST), name, rate, rank, photo, place: i + 1, y: TOP[i], wait: (.3 + i * .06).toFixed(2) }));
+// B の段の字は、下にいつも見えている自分の B が兼ねる
+const LETTERS = [{ rank: 'S', x: 255, y: 34, h: 186, wait: .05 }, { rank: 'A', x: 255, y: 298, h: 172, wait: .16 }];       // 段の手前に立つ
+class Component extends DCLogic { renderVals() { return { rows: ROWS, letters: LETTERS }; } }
+</script>
+</body>
+</html>

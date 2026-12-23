@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ランキング（V6 サッカーゲーム）</title>
+<script src="./parts-V6.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0 }
+@keyframes v6rank-rise { from { opacity: 0; transform: translateY(26px) scale(.9) } }
+.v6rank-rise { transform-origin: 50% 100%; animation: v6rank-rise .42s cubic-bezier(.2, 1.3, .4, 1) backwards }
+@keyframes v6rank-in { from { opacity: 0; transform: translateY(16px) } }
+.v6rank-in { animation: v6rank-in .3s ease-out backwards }
+@media (prefers-reduced-motion: reduce) { .v6rank-rise, .v6rank-in { animation: none } }
+</style>
+</helmet>
+<!-- 上の3人は、床に立つカード（1位がいちばん手前で大きい）。4位からは、ふちがランクの金属の板。自分の行だけ、板の全部が金属 -->
+<div class="v6" style="position: relative; width: 390px; height: 844px; overflow: hidden">
+  <dc-import name="V6-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+  <dc-import name="V6-Ground" aura="S" hint-size="390px,844px"></dc-import>
+  <div aria-hidden="true" style="position: absolute; left: 0; top: 380px; width: 390px; height: 464px; background: linear-gradient(180deg, transparent, rgba(3,18,18,.72) 90px, rgba(3,18,18,.86))"></div>
+  <h1 style="position: absolute; left: 22px; top: 58px; margin: 0; font-weight: 900; font-size: 29px; line-height: 50px">ランキング</h1>
+  <div style="position: absolute; right: 18px; top: 58px; width: 194px; height: 52px; background: rgba(1,12,13,.82); clip-path: polygon(11px 0, 183px 0, 194px 11px, 194px 41px, 183px 52px, 11px 52px, 0 41px, 0 11px)"><button type="button" aria-pressed="true" class="v6hit" style="position: absolute; left: 3px; top: 3px; width: 92px; height: 46px; color: #1d1500"><dc-import name="V6-Plate" kind="seg" hint-size="92px,46px"></dc-import><span style="position: absolute; left: 0; top: 0; width: 92px; text-align: center; font-weight: 900; font-size: 17px; line-height: 43px">レート</span></button><button type="button" aria-pressed="false" class="v6hit" style="position: absolute; left: 97px; top: 3px; width: 94px; height: 46px; text-align: center; font-size: 17px; line-height: 45px">ポイント</button></div>
+
+  <div class="v6rank-rise" style="position: absolute; left: 15px; top: 159px; width: 102px; height: 167px; animation-delay: 0.12s"><div aria-hidden="true" style="position: absolute; left: -12%; bottom: -9%; width: 124%; height: 13%; background: radial-gradient(closest-side, rgba(0,18,9,.85), transparent)"></div><dc-import name="V6-Card" mini="{{ true }}" rank="S" photo="../blob/e913056a.webp" tag="2" width="{{ 102 }}" hint-size="102px,167px"></dc-import></div>
+  <div class="v6rank-in" style="position: absolute; left: 4px; top: 336px; width: 124px; text-align: center; white-space: nowrap; font-weight: 900; font-size: 18px; line-height: 24px; text-shadow: 0 1px 3px rgba(0,20,12,.9); animation-delay: 0.22s">クランク名人<div style="font-weight: 800; font-size: 14px; line-height: 17px">レート</div><div class="v6num" style="font-size: 22px; line-height: 22px">10,950</div></div>
+  <div class="v6rank-rise" style="position: absolute; left: 276px; top: 162px; width: 98px; height: 160px; animation-delay: 0s"><div aria-hidden="true" style="position: absolute; left: -12%; bottom: -9%; width: 124%; height: 13%; background: radial-gradient(closest-side, rgba(0,18,9,.85), transparent)"></div><dc-import name="V6-Card" mini="{{ true }}" rank="A" photo="../blob/22ba9908.webp" tag="3" width="{{ 98 }}" hint-size="98px,160px"></dc-import></div>
+  <div class="v6rank-in" style="position: absolute; left: 263px; top: 332px; width: 124px; text-align: center; white-space: nowrap; font-weight: 900; font-size: 18px; line-height: 24px; text-shadow: 0 1px 3px rgba(0,20,12,.9); animation-delay: 0.10s">大物ねらい<div style="font-weight: 800; font-size: 14px; line-height: 17px">レート</div><div class="v6num" style="font-size: 22px; line-height: 22px">8,720</div></div>
+  <div class="v6rank-rise" style="position: absolute; left: 130px; top: 126px; width: 130px; height: 212px; animation-delay: 0.26s"><div aria-hidden="true" style="position: absolute; left: -12%; bottom: -9%; width: 124%; height: 13%; background: radial-gradient(closest-side, rgba(0,18,9,.85), transparent)"></div><dc-import name="V6-Card" mini="{{ true }}" rank="S" photo="../blob/18fce3ee.webp" tag="1" width="{{ 130 }}" hint-size="130px,212px"></dc-import></div>
+  <div class="v6rank-in" style="position: absolute; left: 133px; top: 351px; width: 124px; text-align: center; white-space: nowrap; font-weight: 900; font-size: 20px; line-height: 24px; text-shadow: 0 1px 3px rgba(0,20,12,.9); animation-delay: 0.36s">ミノーのタケ<div style="font-weight: 800; font-size: 14px; line-height: 17px">レート</div><div class="v6num" style="font-size: 26px; line-height: 26px">12,840</div></div>
+
+  <div style="position: absolute; left: 20px; top: 430px; display: flex; flex-direction: column; gap: 6px">
+    <div class="v6rank-in" style="position: relative; width: 350px; height: 68px; color: #ffffff; animation-delay: 0.4s"><dc-import name="V6-Bar" kind="row-a" hint-size="350px,68px"></dc-import><span style="position: absolute; left: 10px; top: 0; width: 50px; height: 68px; display: flex; align-items: baseline; justify-content: center; line-height: 68px; font-size: 16px; white-space: nowrap"><span class="v6num" style="font-size: 27px">4</span></span><span style="position: absolute; left: 65px; top: 1px"><dc-import name="V6-Card" mini="{{ true }}" plain="{{ true }}" rank="A" photo="../blob/fd7748e5.webp" width="{{ 40 }}" hint-size="40px,65px"></dc-import></span><span style="position: absolute; left: 122px; top: 7px; display: flex; flex-direction: column; font-weight: 900; font-size: 18px; line-height: 26px; white-space: nowrap">朝イチ一番<span style="display: flex; align-items: baseline; gap: 5px; font-weight: 800; font-size: 14px; line-height: 28px; color: #b9d6d2">レート<span class="v6num" style="font-size: 23px; color: #ffffff">7,410</span></span></span><span style="position: absolute; right: 12px; top: 5px"><dc-import name="V6-Letter" rank="A" size="{{ 58 }}" hint-size="58px,58px"></dc-import></span></div>
+    <div class="v6rank-in" style="position: relative; width: 350px; height: 68px; color: #ffffff; animation-delay: 0.47s"><dc-import name="V6-Bar" kind="row-a" hint-size="350px,68px"></dc-import><span style="position: absolute; left: 10px; top: 0; width: 50px; height: 68px; display: flex; align-items: baseline; justify-content: center; line-height: 68px; font-size: 16px; white-space: nowrap"><span class="v6num" style="font-size: 27px">5</span></span><span style="position: absolute; left: 65px; top: 1px"><dc-import name="V6-Card" mini="{{ true }}" plain="{{ true }}" rank="A" photo="../blob/7827121a.webp" width="{{ 40 }}" hint-size="40px,65px"></dc-import></span><span style="position: absolute; left: 122px; top: 7px; display: flex; flex-direction: column; font-weight: 900; font-size: 18px; line-height: 26px; white-space: nowrap">トラウト女子ゆい<span style="display: flex; align-items: baseline; gap: 5px; font-weight: 800; font-size: 14px; line-height: 28px; color: #b9d6d2">レート<span class="v6num" style="font-size: 23px; color: #ffffff">6,630</span></span></span><span style="position: absolute; right: 12px; top: 5px"><dc-import name="V6-Letter" rank="A" size="{{ 58 }}" hint-size="58px,58px"></dc-import></span></div>
+    <div class="v6rank-in" style="position: relative; width: 350px; height: 68px; color: #ffffff; animation-delay: 0.54s"><dc-import name="V6-Bar" kind="row-b" hint-size="350px,68px"></dc-import><span style="position: absolute; left: 10px; top: 0; width: 50px; height: 68px; display: flex; align-items: baseline; justify-content: center; line-height: 68px; font-size: 16px; white-space: nowrap"><span class="v6num" style="font-size: 27px">6</span></span><span style="position: absolute; left: 65px; top: 1px"><dc-import name="V6-Card" mini="{{ true }}" plain="{{ true }}" rank="B" photo="../blob/bb0d810c.webp" width="{{ 40 }}" hint-size="40px,65px"></dc-import></span><span style="position: absolute; left: 122px; top: 7px; display: flex; flex-direction: column; font-weight: 900; font-size: 18px; line-height: 26px; white-space: nowrap">池のヌシ<span style="display: flex; align-items: baseline; gap: 5px; font-weight: 800; font-size: 14px; line-height: 28px; color: #b9d6d2">レート<span class="v6num" style="font-size: 23px; color: #ffffff">5,160</span></span></span><span style="position: absolute; right: 12px; top: 5px"><dc-import name="V6-Letter" rank="B" size="{{ 58 }}" hint-size="58px,58px"></dc-import></span></div>
+  </div>
+  <div style="position: absolute; left: 20px; top: 652px"><div class="v6rank-in" style="position: relative; width: 350px; height: 76px; color: #17212b; animation-delay: 0.66s"><dc-import name="V6-Bar" kind="own" hint-size="350px,76px"></dc-import><span style="position: absolute; left: 10px; top: 0; width: 50px; height: 76px; display: flex; align-items: baseline; justify-content: center; line-height: 76px; font-size: 16px; white-space: nowrap"><span class="v6num" style="font-size: 27px">12</span>位</span><span style="position: absolute; left: 66px; top: 1px"><dc-import name="V6-Card" mini="{{ true }}" plain="{{ true }}" rank="B" photo="../blob/21c628da.webp" width="{{ 44 }}" hint-size="44px,72px"></dc-import></span><span style="position: absolute; left: 122px; top: 11px; display: flex; flex-direction: column; font-weight: 900; font-size: 18px; line-height: 26px; white-space: nowrap">スプーンのヒロシ<span style="display: flex; align-items: baseline; gap: 5px; font-weight: 800; font-size: 14px; line-height: 28px; color: #17212b">レート<span class="v6num" style="font-size: 23px; color: #17212b">4,280</span></span></span><span style="position: absolute; right: 12px; top: 9px"><dc-import name="V6-Letter" rank="B" size="{{ 58 }}" hint-size="58px,58px"></dc-import></span></div></div>
+  <div style="position: absolute; left: 20px; top: 738px"><dc-import name="V6-Exit" hint-size="350px,72px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

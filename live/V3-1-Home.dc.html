@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ホーム（V3 ブロスタ風）</title>
+<script src="./parts-V3.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0 }
+/* 「対戦する」の面を、ときどき光が走る */
+@keyframes v3home-glint { 0%, 70% { transform: translateX(-130px) } 88%, 100% { transform: translateX(430px) } }
+.v3home-glint { animation: v3home-glint 4.8s ease-in infinite; transform: translateX(-130px) }
+@media (prefers-reduced-motion: reduce) { .v3home-glint { animation: none } }
+</style>
+</helmet>
+<!-- 紫の地に、墨の太いふち。左に大きいカード、右の端に行き先、下は対戦だけ。ランクが上がるほど、しぶき（V3-Splash と、印の後ろ）が大きくなる -->
+<div class="v3" style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #5a1fd8">
+  <dc-import name="V3-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+  <dc-import name="V3-Ground" hint-size="390px,844px"></dc-import>
+  <div style="position: absolute; left: -71px; top: 66px; transform: rotate(-3.5deg)"><dc-import name="V3-Splash" rank="{{ rank }}" w="{{ 290 }}" h="{{ 432 }}" hint-size="470px,612px"></dc-import></div>
+
+  <!-- 自分のカード -->
+  <div style="position: absolute; left: 19px; top: 156px; transform: rotate(-3.5deg)">
+    <dc-import name="V-Flip" width="{{ 290 }}" height="{{ 432 }}" flipped="{{ flipped }}" hint-size="290px,432px">
+      <div><div aria-hidden="true" style="position: absolute; left: 4px; top: 16px; width: 288px; height: 429px; border-radius: 22px; background: rgba(28, 6, 92, .5)"></div><dc-import name="V3-Card" rank="{{ rank }}" width="{{ 290 }}" hint-size="290px,432px"></dc-import>
+        <svg viewBox="0 0 90 34" aria-hidden="true" style="position: absolute; left: 102px; top: 11px; width: 90px; height: 34px; overflow: visible"><text x="4" y="25" class="v3out" stroke-width="7" style="font-family: 'M PLUS 1', 'Hiragino Sans', sans-serif; font-weight: 900; font-size: 22px; font-feature-settings: 'palt'">ランク</text></svg>
+        <button type="button" data-flip="1" class="v3hit" style="position: absolute; left: 13px; top: 317px; width: 126px; height: 56px"><dc-import name="V3-Slab" kind="chip" w="{{ 126 }}" h="{{ 56 }}" lean="{{ 7 }}" lip="{{ 5 }}" hint-size="126px,56px"></dc-import><span style="position: absolute; left: 0; top: 0; width: 126px; height: 51px; display: flex; align-items: center; justify-content: center; gap: 5px; font-size: 18px; white-space: nowrap"><svg viewBox="0 0 24 24" aria-hidden="true" style="width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round"><path d="M4 10.500A8.300 8.300 0 0 1 18.500 7M19.500 3V7.500H15M20 13.500A8.300 8.300 0 0 1 5.500 17M4.500 21V16.500H9"></path></svg>裏返す</span></button></div>
+      <div><div aria-hidden="true" style="position: absolute; left: 4px; top: 16px; width: 288px; height: 429px; border-radius: 22px; background: rgba(28, 6, 92, .5)"></div><dc-import name="V3-Back" rank="{{ rank }}" width="{{ 290 }}" hint-size="290px,432px"></dc-import>
+        <button type="button" data-flip="1" class="v3hit" aria-label="表に戻す" style="position: absolute; left: 8px; top: 368px; width: 272px; height: 58px"><svg viewBox="0 0 272 58" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 272px; height: 58px"><g text-anchor="middle" style="font-family: 'M PLUS 1', 'Hiragino Sans', sans-serif; font-weight: 900; font-size: 24px; font-feature-settings: 'palt'"><text x="146" y="40" class="v3under" stroke-width="7">表に戻す</text><text x="146" y="37" class="v3out" stroke-width="7">表に戻す</text></g><g transform="translate(58 15) scale(1.15)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.500A8.300 8.300 0 0 1 18.500 7M19.500 3V7.500H15M20 13.500A8.300 8.300 0 0 1 5.500 17M4.500 21V16.500H9" stroke="#160a2e" stroke-width="9"></path><path d="M4 10.500A8.300 8.300 0 0 1 18.500 7M19.500 3V7.500H15M20 13.500A8.300 8.300 0 0 1 5.500 17M4.500 21V16.500H9" stroke="#ffffff" stroke-width="3.400"></path></g></svg></button></div>
+    </dc-import>
+  </div>
+
+  <!-- ランクの印 -->
+  <div style="position: absolute; left: -17px; top: 32px; pointer-events: none; transform: rotate(-3.5deg)"><dc-import name="V3-Mark" rank="{{ rank }}" size="{{ 187 }}" hint-size="187px,187px"></dc-import></div>
+
+  <!-- レート -->
+  <div role="img" aria-label="{{ d.rateSay }}" style="position: absolute; left: 140px; top: 48px; width: 250px; height: 82px; transform: rotate(-3.5deg); transform-origin: 0 100%"><svg viewBox="0 0 90 34" aria-hidden="true" style="position: absolute; left: 6px; top: 6px; width: 90px; height: 34px; overflow: visible"><text x="4" y="24" class="v3out" stroke-width="6" style="font-family: 'M PLUS 1', 'Hiragino Sans', sans-serif; font-weight: 900; font-size: 18px; letter-spacing: .04em">レート</text></svg><div style="position: absolute; left: 8px; bottom: 0"><dc-import name="V3-Digits" text="{{ d.rate }}" size="{{ d.rateSize }}" hint-size="181px,44px"></dc-import></div></div>
+
+  <!-- 行き先 -->
+  <a href="V3-3-Ranking.dc.html" draggable="false" class="v3hit" aria-label="{{ d.placeSay }}" style="position: absolute; left: 301px; top: 284px; width: 116px; height: 86px"><dc-import name="V3-Slab" kind="chip" w="{{ 116 }}" h="{{ 86 }}" lean="{{ 9 }}" lip="{{ 7 }}" hint-size="116px,86px"></dc-import>
+    <svg viewBox="0 0 60 44" aria-hidden="true" style="position: absolute; left: 17px; top: -23px; width: 60px; height: 44px; overflow: visible"><g stroke="#160a2e" stroke-width="7" stroke-linejoin="round" fill="#160a2e"><path d="M3 24H20V12H40V29H57V42H3Z"></path></g><path d="M3 24H20V42H3Z" fill="#c9d3ff"></path><path d="M20 12H40V42H20Z" fill="#ffd21a"></path><path d="M40 29H57V42H40Z" fill="#ff9a3d"></path><path d="M27 22.500 31.500 19.500V35.500" fill="none" stroke="#160a2e" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"></path><path d="M20 24V42M40 29V42" stroke="#160a2e" stroke-width="3.500"></path><path d="M3 24H18.500V28H3ZM20 12H40V16H20ZM41.500 29H57V33H41.500Z" fill="#ffffff" fill-opacity=".65"></path></svg>
+    <span style="position: absolute; left: 9px; top: 25px; width: 78px; display: flex; flex-direction: column; align-items: center; white-space: nowrap; font-size: 18px; line-height: 20px">順位<span style="font-size: 18px; line-height: 26px"><span class="v3num" style="font-size: 27px">{{ d.place }}</span>位</span></span></a>
+  <button type="button" class="v3hit" aria-label="{{ d.cardsSay }}" style="position: absolute; left: 301px; top: 410px; width: 116px; height: 86px"><dc-import name="V3-Slab" kind="chip" w="{{ 116 }}" h="{{ 86 }}" lean="{{ 9 }}" lip="{{ 7 }}" hint-size="116px,86px"></dc-import>
+    <sc-for list="{{ taken }}" as="t" hint-placeholder-count="3"><span style="position: absolute; left: {{ t.x }}px; top: {{ t.y }}px; transform: rotate({{ t.lean }}deg)"><dc-import name="V3-Card" mini="{{ true }}" rank="{{ t.rank }}" photo="{{ t.photo }}" width="{{ 37 }}" hint-size="37px,49px"></dc-import></span></sc-for>
+    <span style="position: absolute; left: 9px; top: 25px; width: 78px; display: flex; flex-direction: column; align-items: center; white-space: nowrap; font-size: 18px; line-height: 20px">カード<span style="font-size: 18px; line-height: 26px"><span class="v3num" style="font-size: 27px">{{ d.cards }}</span>枚</span></span></button>
+  <button type="button" class="v3hit" aria-label="{{ d.pointsSay }}" style="position: absolute; left: 301px; top: 536px; width: 116px; height: 86px"><dc-import name="V3-Slab" kind="chip" w="{{ 116 }}" h="{{ 86 }}" lean="{{ 9 }}" lip="{{ 7 }}" hint-size="116px,86px"></dc-import>
+    <svg viewBox="0 0 60 60" aria-hidden="true" style="position: absolute; left: 19px; top: -32px; width: 55px; height: 55px; overflow: visible"><circle cx="30" cy="33" r="27" fill="#160a2e"></circle><circle cx="30" cy="30" r="27" fill="#160a2e"></circle><path d="M30 30L26.06 8.36A22 22 0 0 1 46.78 15.77Z" fill="#ffd21a"></path><path d="M30 30L46.78 15.77A22 22 0 0 1 50.71 37.41Z" fill="#ff4d78"></path><path d="M30 30L50.71 37.41A22 22 0 0 1 33.94 51.64Z" fill="#3cc0ff"></path><path d="M30 30L33.94 51.64A22 22 0 0 1 13.22 44.23Z" fill="#ffffff"></path><path d="M30 30L13.22 44.23A22 22 0 0 1 9.29 22.59Z" fill="#ff9a3d"></path><path d="M30 30L9.29 22.59A22 22 0 0 1 26.06 8.36Z" fill="#35d46a"></path><path d="M9.500 26A21 21 0 0 1 30 9.500 27 27 0 0 0 9.500 26Z" fill="#ffffff" fill-opacity=".6"></path><circle cx="30" cy="30" r="6.500" fill="#ffffff" stroke="#160a2e" stroke-width="4"></circle><path d="M21.500 -3H38.500L30 13Z" fill="#ff4d78" stroke="#160a2e" stroke-width="4" stroke-linejoin="round"></path></svg>
+    <span style="position: absolute; left: 9px; top: 25px; width: 78px; display: flex; flex-direction: column; align-items: center; white-space: nowrap; font-size: 18px; line-height: 20px">お題<span style="display: flex; align-items: baseline; font-size: 14px; line-height: 26px"><span class="v3num" style="font-size: {{ d.pointsSize }}px">{{ d.points }}</span><span style="width: {{ d.unitW }}px; transform: scaleX({{ d.unitK }}); transform-origin: 0 100%">ポイント</span></span></span></button>
+
+  <button type="button" class="v3hit" aria-label="対戦する" style="position: absolute; left: 8px; top: 660px; width: 424px; height: 136px"><dc-import name="V3-Slab" kind="go" w="{{ 424 }}" h="{{ 136 }}" lean="{{ 14 }}" rise="{{ 22 }}" fall="{{ 6 }}" lip="{{ 11 }}" ink="{{ 5 }}" edge="{{ 5 }}" shine="{{ 14 }}" hint-size="424px,136px"></dc-import><span aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 424px; height: 136px; clip-path: polygon(25px 32px, 414px 10px, 414px 114px, 12px 108px)"><span class="v3home-glint" style="position: absolute; left: 0; top: 0; width: 120px; height: 136px"><svg viewBox="0 0 120 136" style="display: block; width: 120px; height: 136px" fill="#ffffff"><path d="M84 0H112L28 136H0Z" fill-opacity=".75"></path><path d="M119 0H120L43 136H34Z" fill-opacity=".6"></path></svg></span></span><svg viewBox="0 0 424 136" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 424px; height: 136px"><g transform="rotate(-2.600 200 70)" text-anchor="middle" style="font-family: 'M PLUS 1', 'Hiragino Sans', sans-serif; font-weight: 900; font-size: 62px; letter-spacing: .02em; font-feature-settings: 'palt'"><text x="193" y="95" class="v3under" stroke-width="14">対戦する</text><text x="193" y="89" class="v3out" stroke-width="14">対戦する</text></g></svg></button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"rank":{"editor":"enum","options":["S","A","B","C","D"],"default":"B"},"flipped":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+// 見本の人の、レート、順位、奪ったカードの枚数、お題のポイント（戦績は V3-Back、写真と名前は V3-Card）
+const DATA = { S: ['12,840', 1, 48, 350], A: ['6,630', 5, 21, 120], B: ['4,280', 12, 3, 86], C: ['1,640', 31, 2, 40], D: ['120', 58, 1, 10] };
+// 奪ったカード（新しい順）：ランクと写真
+const P = { hunter: ['A', '../blob/005040f5.webp'], cat: ['S', '../blob/e913056a.webp'], brown: ['A', '../blob/22ba9908.webp'], sunday: ['C', '../blob/daa31ed5.webp'], ren: ['D', '../blob/1ac70184.webp'], nushi: ['B', '../blob/bb0d810c.webp'] };
+const TAKEN = { S: ['cat', 'brown', 'hunter'], A: ['brown', 'nushi', 'sunday'], B: ['hunter', 'sunday', 'ren'], C: ['ren', 'nushi'], D: ['nushi'] };
+const SPOT = { 1: [[28, -29, -4]], 2: [[38, -28, 8], [18, -28, -7]], 3: [[47, -27, 10], [28, -31, 0], [9, -27, -10]] };   // 枚数ごとの、板から飛び出す場所（左、上、傾き）。新しいカードほど手前
+class Component extends DCLogic {
+  renderVals() {
+    const rank = this.props.rank ?? 'B', [rate, place, cards, points] = DATA[rank], own = TAKEN[rank];
+    return { rank, flipped: !!this.props.flipped, taken: own.map((k, i) => ({ rank: P[k][0], photo: P[k][1], x: SPOT[own.length][i][0], y: SPOT[own.length][i][1], lean: SPOT[own.length][i][2] })).reverse(),
+      d: { rate, rateSize: rate.length > 5 ? 60 : 68, place, cards, points, pointsSize: points > 99 ? 20 : 25, unitW: points > 99 ? 42 : 45, unitK: points > 99 ? .75 : .8, rateSay: `${rank}ランク、レート ${rate}`, placeSay: `順位 ${place}位。ランキングへ`, cardsSay: `カード ${cards}枚`, pointsSay: `お題 ${points}ポイント` } };
+  }
+}
+</script>
+</body>
+</html>

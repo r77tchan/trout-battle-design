@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ランク（V3 ブロスタ風）</title>
+<script src="./parts-V3.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0 }
+/* 下の帯から順に、左右から滑りこむ。最後に S。1回だけ */
+@keyframes v3ranks-l { 0% { transform: translateX(-400px) } 75% { transform: translateX(8px) } 100% { transform: none } }
+@keyframes v3ranks-r { 0% { transform: translateX(400px) } 75% { transform: translateX(-8px) } 100% { transform: none } }
+.v3ranks-l { animation: v3ranks-l .46s cubic-bezier(.3, .7, .4, 1) both } .v3ranks-r { animation: v3ranks-r .46s cubic-bezier(.3, .7, .4, 1) both }
+@keyframes v3ranks-pop { 0% { opacity: 0; transform: scale(.4) rotate(-24deg) } 30% { opacity: 1 } 65% { opacity: 1; transform: scale(1.18) rotate(4deg) } 100% { opacity: 1; transform: none } }
+.v3ranks-mark { animation: v3ranks-pop .36s ease-out both }
+@media (prefers-reduced-motion: reduce) { .v3ranks-l, .v3ranks-r, .v3ranks-mark { animation: none } }
+</style>
+</helmet>
+<!-- 画面を、5つの斜めの帯が埋める。上のランクほど、帯が太く、しぶきが大きい -->
+<div class="v3" style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #3a10a4">
+  <dc-import name="V3-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+  <svg viewBox="0 0 390 844" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px"><defs><linearGradient id="v3ranks-base" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a10a4"></stop><stop offset="1" stop-color="#250a72"></stop></linearGradient></defs><rect width="390" height="844" fill="url(#v3ranks-base)"></rect></svg>
+  <h1 style="position: absolute; left: 0; top: 0; margin: 0"><svg viewBox="0 0 190 60" role="img" aria-label="ランク" style="position: absolute; left: 14px; top: 50px; width: 190px; height: 60px; overflow: visible"><g transform="rotate(-3.500 0 50)" style="font-family: 'M PLUS 1', 'Hiragino Sans', sans-serif; font-weight: 900; font-feature-settings: 'palt'; font-size: 32px; letter-spacing: .02em"><text x="4" y="47" class="v3under" stroke-width="9">ランク</text><text x="4" y="44" class="v3out" stroke-width="9">ランク</text></g></svg></h1>
+
+  <ol style="margin: 0; padding: 0; list-style: none">
+    <sc-for list="{{ bands }}" as="b" hint-placeholder-count="5">
+      <li class="{{ b.from }}" style="position: absolute; left: 0; top: {{ b.top }}px; width: 390px; height: {{ b.h }}px; animation-delay: {{ b.wait }}s">
+        <svg viewBox="{{ b.box }}" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 390px; height: {{ b.h }}px; overflow: visible">
+          <defs><linearGradient id="{{ b.gid }}" x1="0" y1="0" x2="1" y2="{{ b.gy }}"><stop offset="0" stop-color="{{ b.c1 }}"></stop><stop offset=".5" stop-color="{{ b.c2 }}"></stop><stop offset="1" stop-color="{{ b.c3 }}"></stop></linearGradient><linearGradient id="{{ b.hid }}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4df0d0"></stop><stop offset=".25" stop-color="#4fb4ff"></stop><stop offset=".5" stop-color="#ff4fb0"></stop><stop offset=".72" stop-color="#ff9a3d"></stop><stop offset="1" stop-color="#ffe94a"></stop></linearGradient><clipPath id="{{ b.cid }}"><path d="{{ b.shape }}"></path></clipPath></defs>
+          <path d="{{ b.shape }}" fill="{{ b.fill }}"></path>
+          <g clip-path="{{ b.clip }}"><path d="{{ b.far }}" fill="{{ b.farFill }}"></path><path d="{{ b.near }}" fill="{{ b.nearFill }}"></path><path d="{{ b.shine }}" fill="#ffffff" fill-opacity="{{ b.gloss }}"></path><path d="{{ b.lit }}" stroke="#ffffff" stroke-opacity=".75" stroke-width="4"></path><path d="{{ b.dim }}" stroke="{{ b.edge }}" stroke-width="5"></path></g><path d="{{ b.shape }}" fill="none" stroke="#160a2e" stroke-width="8"></path>
+        </svg>
+        <span class="v3ranks-mark" style="position: absolute; left: {{ b.mx }}px; top: {{ b.my }}px; width: {{ b.mark }}px; height: {{ b.mark }}px; animation-delay: {{ b.pop }}s"><dc-import name="V3-Mark" rank="{{ b.rank }}" size="{{ b.mark }}" hint-size="150px,150px"></dc-import></span>
+        <svg viewBox="0 0 200 90" aria-hidden="true" style="position: absolute; left: 128px; top: {{ b.ty }}px; width: 200px; height: 90px; overflow: visible"><g transform="rotate(-3.500)" class="v3out" stroke-width="6" style="font-family: 'M PLUS 1', 'Hiragino Sans', sans-serif; font-weight: 900; font-feature-settings: 'palt'; letter-spacing: .02em"><text x="0" y="{{ b.y1 }}" stroke-width="7" style="font-size: {{ b.big }}px"><tspan class="v3num" style="font-size: {{ b.big2 }}px">{{ b.rank }}</tspan>ランク</text><text x="1" y="{{ b.y2 }}" style="font-size: 18px">レート <tspan class="v3num" style="font-size: 23px">{{ b.floor }}</tspan><tspan dx="4">〜</tspan></text><text x="1" y="{{ b.y3 }}" style="font-size: 18px">{{ b.name }}</text></g></svg>
+        <span style="position: absolute; left: {{ b.cx }}px; top: {{ b.cy }}px; transform: rotate(4deg)"><dc-import name="V3-Card" mini="{{ true }}" rank="{{ b.rank }}" photo="{{ b.photo }}" name-text="{{ b.name }}" width="{{ b.card }}" hint-size="70px,93px"></dc-import></span>
+        <sc-if value="{{ b.now }}" hint-placeholder-val="{{ false }}">
+          <div style="position: absolute; left: 0; top: 124px; width: 390px; height: 66px; transform: rotate(-3.5deg)">
+            <div style="position: absolute; left: 18px; right: 18px; top: 0; display: flex; align-items: baseline; justify-content: space-between; white-space: nowrap"><svg viewBox="0 0 130 30" aria-hidden="true" style="width: 130px; height: 30px; overflow: visible"><text x="0" y="23" class="v3out" stroke-width="6" style="font-family: 'M PLUS 1', 'Hiragino Sans', sans-serif; font-weight: 900; font-feature-settings: 'palt'; font-size: 18px">レート <tspan class="v3num" style="font-size: 25px">4,280</tspan></text></svg><svg viewBox="0 0 190 30" aria-hidden="true" style="width: 190px; height: 30px; overflow: visible"><text x="190" y="23" text-anchor="end" class="v3out" stroke-width="6" style="font-family: 'M PLUS 1', 'Hiragino Sans', sans-serif; font-weight: 900; font-feature-settings: 'palt'; font-size: 18px">Aランクまで あと<tspan dx="5" style="font-size: 23px">1,720</tspan></text></svg></div>
+            <svg viewBox="0 0 354 24" aria-hidden="true" style="position: absolute; left: 18px; top: 36px; width: 354px; height: 24px; overflow: visible"><path d="M7 2H352L346 22H2Z" fill="#160a2e" stroke="#160a2e" stroke-width="5" stroke-linejoin="round"></path><path d="M7.500 3.500H156L151 20.500H3Z" fill="#ffffff"></path><path d="M3.900 17H152L151 20.500H3Z" fill="#a9dcff"></path></svg>
+          </div>
+          <div style="position: absolute; left: 124px; top: -5px; width: 126px; height: 40px; transform: rotate(-3.5deg)"><dc-import name="V3-Slab" kind="paper" w="{{ 126 }}" h="{{ 40 }}" lean="{{ 6 }}" lip="{{ 4 }}" hint-size="126px,40px"></dc-import><span style="position: absolute; left: 0; top: 0; width: 126px; height: 36px; display: flex; align-items: center; justify-content: center; font-size: 18px; color: #2a1270; white-space: nowrap">今のランク</span></div>
+        </sc-if>
+      </li>
+    </sc-for>
+  </ol>
+  <div style="position: absolute; left: 0; top: 733px"><dc-import name="V3-Exit" kind="back" hint-size="262px,68px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+// y＝上の辺の真ん中の高さ、t＝太さ、mark＝印の大きさ、card＝カードの幅、up＝字を上へずらす分（A は、下に「今のランク」の札が来るため）
+const BANDS = [
+  { rank: 'S', floor: '10,000', name: 'ミノーのタケ', photo: '../blob/18fce3ee.webp', y: 112, t: 134, mark: 178, card: 80, big: 30, c: ['#ffd9f4', '#ff9ed6', '#c9a6ff'], far: 'holo', near: '#fff4fc', edge: '#c02bd8', ray: [26, 46, 118, 92], gloss: .5 },
+  { rank: 'A', floor: '6,000', name: 'トラウト女子ゆい', photo: '../blob/7827121a.webp', y: 246, t: 112, mark: 156, card: 71, big: 27, up: 8, c: ['#ffb300', '#ff9200', '#ff7a00'], far: '#ffcf2e', near: '#fff07a', edge: '#b85600', ray: [22, 34, 84, 74], gloss: .3 },
+  { rank: 'B', floor: '3,000', name: 'スプーンのヒロシ', photo: '../blob/21c628da.webp', y: 358, t: 182, mark: 146, card: 64, big: 25, c: ['#0f62e6', '#1478f5', '#0a4fc4'], far: '#25a4ff', near: '#7fe0ff', edge: '#0a3494', ray: [18, 22, 56, 62], gloss: .18, now: true },
+  { rank: 'C', floor: '1,000', name: '日曜アングラー', photo: '../blob/daa31ed5.webp', y: 540, t: 92, mark: 118, card: 52, big: 21, c: ['#0b9a50', '#10a85a', '#0a7f45'], far: '#25cf6b', near: '#8ff0a0', edge: '#07573c', ray: [14, 12, 30, 48], gloss: .12 },
+  { rank: 'D', floor: '0', name: 'はじめてのレン', photo: '../blob/1ac70184.webp', y: 632, t: 88, mark: 112, card: 50, big: 21, c: ['#938eb0', '#8580a4', '#6f6a90'], far: '', near: '', edge: '#544d74', ray: null, gloss: 0 },
+];
+const UP = 12, TAU = Math.PI * 2, f = (v) => v.toFixed(1), dice = (s) => () => { s = (s * 16807) % 2147483647; return s / 2147483647; };   // UP＝帯の傾き（真ん中から端までの高さ）
+// 印の後ろの、とがった形（V3-Splash と同じ形の決まり。こちらは丸）
+const burst = (cx, cy, [n, lo, hi, r], seed, k) => {
+  const d = dice(seed), t = Array.from({ length: n }, (_, i) => [(i + (d() - .5) * .44) * TAU / n, (i % 2 ? lo : hi) * (.8 + d() * .35) * k]), P = (a, q) => f(cx + Math.sin(a) * q * 1.1) + ' ' + f(cy - Math.cos(a) * q * .9); let out = '';
+  t.forEach(([a, L], i) => { const va = (t[(i + n - 1) % n][0] - (i ? 0 : TAU) + a) / 2, vb = (a + t[(i + 1) % n][0] + (i === n - 1 ? TAU : 0)) / 2, q = r * (k < 1 ? .86 : 1); out += (i ? '' : 'M' + P(va, q)) + 'Q' + P(a - (a - va) * .4, q + L * .24) + ' ' + P(a, q + L) + 'Q' + P(a + (vb - a) * .4, q + L * .24) + ' ' + P(vb, q); });
+  return out + 'Z';
+};
+const ROWS = BANDS.map((b, i) => {
+  const h = b.t + UP * 2, mid = (b.now ? 114 : b.t) / 2 + UP, id = 'v3ranks-' + b.rank, x = 66, lean = (at) => (195 - at) / 195 * UP, tight = b.big < 24, ly = [0, tight ? 22 : 25, tight ? 43 : 48].map((n) => b.big * .92 + n), tall = ly[2] + 3;
+  return { ...b, h, top: b.y - UP, box: `0 0 390 ${h}`, gid: id + 'g', hid: id + 'h', cid: id + 'c', fill: `url(#${id}g)`, clip: `url(#${id}c)`, gy: f(h / 390), c1: b.c[0], c2: b.c[1], c3: b.c[2],
+    shape: `M-6 ${UP * 2 + .4}L396 -.4V${b.t - .4}L-6 ${b.t + UP * 2 + .4}Z`, lit: `M0 ${UP * 2 + 6}L390 6`, dim: `M0 ${b.t + UP * 2 - 6}L390 ${b.t - 6}`, far: b.ray ? burst(x, mid + 4, b.ray, 77 + i * 13, 1) : 'M0 0', near: b.ray ? burst(x, mid + 4, b.ray, 77 + i * 13, .62) : 'M0 0', farFill: b.far === 'holo' ? `url(#${id}h)` : b.far || 'none', nearFill: b.near || 'none',
+    shine: `M250 -10H300L${f(300 - h * .66)} ${h + 10}H${f(250 - h * .66)}ZM312 -10H326L${f(326 - h * .66)} ${h + 10}H${f(312 - h * .66)}Z`,
+    mx: x - b.mark / 2, my: mid + lean(x) - b.mark / 2 - 3, ty: mid + lean(128) - tall / 2 + (b.now ? 7 : 0) - (b.up ?? 0), y1: ly[0], y2: ly[1], y3: ly[2], big2: b.big * 1.22, cx: 338 - b.card / 2, cy: mid + lean(334) - b.card * 1.333 / 2 - 1,
+    from: i % 2 ? 'v3ranks-r' : 'v3ranks-l', wait: .05 + (4 - i) * .11, pop: .4 + (4 - i) * .11 };
+});
+class Component extends DCLogic { renderVals() { return { bands: ROWS }; } }
+</script>
+</body>
+</html>

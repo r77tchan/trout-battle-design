@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>勝ち（V7 マーベルスナップ）</title>
+<script src="./parts-V7.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0 }
+/* 3.4秒で、1回だけ。要素には終わりの形、動きの側に始まりの形を書く。
+   .1 「勝ち！」が、黒いガラスを叩く → .36 ひびが入る（ガラスの向こうに、相手のカードが見えている） → .5 匹数 → .95 もう一度押されて、ふくらむ
+   → 1.25 割れる：破片が手前へ飛び、赤い地と金の集中線が現れ、カードが飛び出す → 1.45 主役が枠を破る → 1.85 奪った！ → 2.2 操作盤がせり上がって、レート → 3.15 +485 */
+@keyframes v7win-slam { 0% { opacity: 0; transform: scale(2.6) rotate(-10deg); animation-timing-function: cubic-bezier(.6, 0, .9, .6) } 60% { opacity: 1; transform: scale(.90) rotate(1deg) } 80% { transform: scale(1.05) } 100% { opacity: 1; transform: none } }
+.v7win-kachi { animation: v7win-slam .42s linear .1s backwards }
+.v7win-ubatta { animation: v7win-slam .42s linear 1.85s backwards }
+.v7win-plus { animation: v7win-slam .36s linear 3.15s backwards }
+@keyframes v7win-pop { 0% { opacity: 0; transform: scale(.3) } 65% { opacity: 1; transform: scale(1.12) } 100% { opacity: 1; transform: none } }
+.v7win-me { animation: v7win-pop .30s ease-out .50s backwards }
+.v7win-foe { animation: v7win-pop .30s ease-out .62s backwards }
+@keyframes v7win-deck { from { transform: translateY(272px) } }
+.v7win-deck { animation: v7win-deck .34s cubic-bezier(.2, .8, .3, 1) 2.22s backwards }
+@keyframes v7win-lift { from { opacity: 0; transform: translateY(70px) } }
+.v7win-panel { animation: v7win-lift .38s cubic-bezier(.2, .9, .3, 1.15) 2.40s backwards }
+.v7win-exit { animation: v7win-lift .38s cubic-bezier(.2, .9, .3, 1.15) 2.52s backwards }
+@keyframes v7win-shake { 0%, 100% { transform: none } 12% { transform: translate(5px, 7px) scale(1.045) } 32% { transform: translate(-6px, -6px) scale(1.04) } 52% { transform: translate(4px, 4px) scale(1.03) } 74% { transform: translate(-2px, -2px) scale(1.015) } }
+.v7win-hit { animation: v7win-shake .30s linear .36s }
+.v7win-room { animation: v7win-shake .38s linear 1.25s }
+/* 相手のカード：ガラスの向こう → 飛び出す。主役は、枠の中 → 枠を破る */
+@keyframes v7win-card { 0%, 27% { transform: scale(.70) rotate(3deg) } 31% { transform: scale(.76) rotate(3deg) } 36% { transform: scale(.73) rotate(3deg); animation-timing-function: cubic-bezier(.5, 0, .9, .5) } 37.500% { transform: scale(.74) rotate(3deg); animation-timing-function: cubic-bezier(.1, .7, .3, 1) } 46% { transform: scale(1.20) rotate(-7deg); animation-timing-function: ease-in-out } 53% { transform: scale(.96) rotate(-2deg); animation-timing-function: ease-in-out } 60%, 100% { transform: rotate(-3deg) } }
+.v7win-card { transform: rotate(-3deg); animation: v7win-card 3.4s linear backwards }
+@keyframes v7win-break { 0% { transform: scale(.84) } 45% { transform: scale(1.10) } 72% { transform: scale(.98) } 100% { transform: none } }
+.v7win-card .v7card-pop { transform-origin: 50% 88%; animation: v7win-break .55s cubic-bezier(.3, .6, .4, 1) 1.40s backwards }
+@keyframes v7win-float { from { transform: translateY(-3px) } to { transform: translateY(3px) } }
+.v7win-float { animation: v7win-float 1.8s ease-in-out 3.4s infinite alternate }
+/* ガラス：whole＝割れる前、bit＝ひびの入った破片、rest＝ふちに残る所 */
+@keyframes v7win-show { from, to { opacity: 1 } }
+@keyframes v7win-hide { from, to { opacity: 0 } }
+.v7win-whole { opacity: 0; animation: v7win-show .36s linear }
+.v7win-rest { animation: v7win-hide .36s linear }
+@keyframes v7win-bit { 0%, 17.900% { opacity: 0 } 18%, 47% { opacity: 1; transform: none } 52% { transform: translate(calc(var(--dx) * .025), calc(var(--dy) * .025)) } 62.400% { opacity: 1; transform: translate(calc(var(--dx) * .02), calc(var(--dy) * .02)); animation-timing-function: cubic-bezier(.1, .6, .5, 1) } 82% { opacity: 1 } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--r)) scale(var(--s)) } }
+.v7win-bit { opacity: 0; animation: v7win-bit 2s linear }
+@keyframes v7win-flash { 0% { opacity: .95 } 100% { opacity: 0 } }
+.v7win-flash { opacity: 0; animation: v7win-flash .34s ease-out 1.25s }
+@keyframes v7win-rays { from { opacity: 0; transform: scale(1.5) } 40% { opacity: 1 } to { opacity: 1; transform: none } }
+.v7win-rays { transform-origin: 195px 352px; animation: v7win-rays .45s cubic-bezier(.1, .7, .3, 1) 1.25s backwards }
+@keyframes v7win-burst { from { opacity: 0; transform: scale(.4) } 60% { opacity: 1; transform: scale(1.12) } to { opacity: 1; transform: none } }
+.v7win-burst { animation: v7win-burst .42s ease-out 1.27s backwards }
+@keyframes v7win-bar { from { transform: scaleX(.616) } }
+.v7win-bar { transform-origin: 0 50%; animation: v7win-bar .85s cubic-bezier(.3, .1, .2, 1) 2.60s backwards }
+@media (prefers-reduced-motion: reduce) { .v7win-kachi, .v7win-ubatta, .v7win-plus, .v7win-me, .v7win-foe, .v7win-deck, .v7win-panel, .v7win-exit, .v7win-hit, .v7win-room, .v7win-card, .v7win-card .v7card-pop, .v7win-float, .v7win-whole, .v7win-rest, .v7win-bit, .v7win-flash, .v7win-rays, .v7win-burst, .v7win-bar { animation: none } }
+</style>
+</helmet>
+<!-- 黒いガラスを割って、向こうにあった相手のカードを奪う -->
+<div class="v7" style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #c20c26; --reel: 2.6s">
+  <dc-import name="V7-Style" hint-size="0px,0px"></dc-import>
+  <h1 style="position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%)">勝ち！ Aランクのニジマスハンターのカードを奪った！</h1>
+  <div class="v7win-room" style="position: absolute; inset: 0"><div class="v7win-hit" style="position: absolute; inset: 0">
+    <dc-import name="V7-Ground" hint-size="390px,844px"></dc-import>
+    <div aria-hidden="true" class="v7win-rays" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px"><dc-import name="V7-Rays" x="{{ 195 }}" y="{{ 352 }}" r="{{ 118 }}" tone="gold" hint-size="390px,844px"></dc-import></div>
+    <svg viewBox="0 0 390 844" aria-hidden="true" class="v7win-rest" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px"><path d="{{ rest }}" fill-rule="evenodd" fill="#110e16" fill-opacity=".90"></path><path d="{{ restShine }}" fill="#ffffff" fill-opacity=".10"></path><path d="{{ hole }}" fill="none" stroke="#ffffff" stroke-width="2.600" stroke-linejoin="round"></path><path d="{{ cracks }}" fill="none" stroke="#ffffff" stroke-opacity=".55" stroke-width="1.200"></path></svg>
+    <div class="v7win-float" style="position: absolute; left: 91px; top: 218px"><div class="v7win-card" style="position: relative; width: 208px; height: 273px"><div aria-hidden="true" class="v7win-burst" style="position: absolute; left: 0; top: 0"><dc-import name="V7-Burst" width="{{ 208 }}" height="{{ 273 }}" reach="{{ 38 }}" tone="gold" hint-size="208px,273px"></dc-import></div>
+      <div aria-hidden="true" style="position: absolute; left: 4px; top: 8px; width: 200px; height: 259px; border-radius: 10px; box-shadow: 0 14px 20px 2px rgba(60,0,12,.70)"></div><div style="position: relative"><dc-import name="V7-Card" who="hunter" width="{{ 208 }}" hint-size="208px,273px"></dc-import></div></div></div>
+    <svg viewBox="0 0 390 844" aria-hidden="true" class="v7win-whole" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px"><path d="M0 0H390V844H0Z" fill="#110e16" fill-opacity=".80"></path><path d="M0 0H250L-186 844H0ZM290 0H320L-116 844H-146Z" fill="#ffffff" fill-opacity=".09"></path></svg>
+    <sc-for list="{{ bits }}" as="b" hint-placeholder-count="0"><svg viewBox="{{ b.box }}" aria-hidden="true" class="v7win-bit" style="position: absolute; left: {{ b.x }}px; top: {{ b.y }}px; width: {{ b.w }}px; height: {{ b.h }}px; overflow: visible; --dx: {{ b.dx }}px; --dy: {{ b.dy }}px; --r: {{ b.r }}deg; --s: {{ b.s }}"><path d="{{ b.d }}" fill="{{ b.fill }}" fill-opacity=".80" stroke="#ffffff" stroke-opacity=".80" stroke-width="1.300" stroke-linejoin="round"></path></svg></sc-for>
+    <div aria-hidden="true" class="v7win-flash" style="position: absolute; inset: 0; background: #ffffff"></div>
+    </div></div>
+  <div aria-hidden="true" class="v7win-deck" style="position: absolute; left: 0; top: 0"><dc-import name="V7-Deck" cut="{{ 612 }}" hint-size="390px,844px"></dc-import></div>
+
+  <!-- 勝ち！ と、匹数 -->
+  <div class="v7win-kachi" style="position: absolute; left: 20px; top: 30px"><dc-import name="V7-Title" text="勝ち！" tone="white" size="{{ 106 }}" width="{{ 350 }}" hint-size="350px,154px"></dc-import></div>
+  <div class="v7win-me" style="position: absolute; left: 62px; top: 152px; width: 134px; height: 46px; color: #0b090e"><dc-import name="V7-Plate" kind="go" dot="none" width="{{ 134 }}" height="{{ 42 }}" lip="{{ 4 }}" hint-size="134px,46px"></dc-import><span style="position: absolute; left: 0; top: 0; width: 134px; height: 42px; display: flex; align-items: baseline; justify-content: center; gap: 6px; line-height: 42px; font-size: 16px; white-space: nowrap"><span class="v7-i">自分</span><span class="v7-n" style="font-size: 33px">7</span><span class="v7-i" style="margin-left: -3px">匹</span></span></div>
+  <div class="v7win-foe" style="position: absolute; left: 198px; top: 152px; width: 134px; height: 46px"><dc-import name="V7-Plate" width="{{ 134 }}" height="{{ 42 }}" lip="{{ 4 }}" hint-size="134px,46px"></dc-import><span style="position: absolute; left: 0; top: 0; width: 134px; height: 42px; display: flex; align-items: baseline; justify-content: center; gap: 6px; line-height: 42px; font-size: 16px; white-space: nowrap"><span class="v7-i">相手</span><span class="v7-n" style="font-size: 33px">5</span><span class="v7-i" style="margin-left: -3px">匹</span></span></div>
+  <div class="v7win-ubatta" style="position: absolute; left: 30px; top: 499px"><dc-import name="V7-Title" text="奪った！" tone="A" size="{{ 74 }}" width="{{ 330 }}" hint-size="330px,107px"></dc-import></div>
+
+  <!-- レート -->
+  <div class="v7win-panel" style="position: absolute; left: 14px; top: 616px; width: 362px; height: 126px; white-space: nowrap"><dc-import name="V7-Plate" dot="#8f5a00" width="{{ 362 }}" height="{{ 120 }}" hint-size="362px,126px"></dc-import>
+    <span style="position: absolute; left: 30px; top: 9px; height: 30px; display: flex; align-items: center; font-size: 17px"><span class="v7-i">格上の</span><span style="margin: 0 1px 0 4px"><dc-import name="V7-Letter" rank="A" width="{{ 29 }}" hint-size="29px,33px"></dc-import></span><span class="v7-i">ランクに勝った！</span></span>
+    <span style="position: absolute; left: 25px; top: 41px; height: 46px; display: flex; align-items: baseline; gap: 6px; font-size: 14px; line-height: 46px"><span class="v7-i">レート</span><span class="v7-n" style="font-size: 22px">3,795</span><svg viewBox="0 0 12 16" aria-hidden="true" style="width: 11px; height: 15px"><path d="M1 1 11 8 1 15Z" fill="#ffffff"></path></svg><dc-import name="V7-Reel" size="{{ 46 }}" hint-size="100px,46px"></dc-import></span>
+    <span class="v7win-plus" style="position: absolute; right: 12px; top: 37px; width: 96px; height: 46px; color: #0b090e"><dc-import name="V7-Plate" kind="go" dot="none" width="{{ 96 }}" height="{{ 42 }}" lip="{{ 5 }}" hint-size="96px,47px"></dc-import><span class="v7-n" style="position: absolute; left: 0; top: 0; width: 95px; text-align: center; font-size: 31px; line-height: 42px">+485</span></span>
+    <span style="position: absolute; left: 20px; right: 28px; top: 91px; height: 22px; display: flex; align-items: center; gap: 12px"><span aria-hidden="true" style="flex: 1; height: 12px; transform: skewX(-8deg); border-radius: 3px; background: #060508; box-shadow: 0 0 0 1.500px #5b5668; overflow: hidden"><span class="v7win-bar" style="display: block; width: 43%; height: 12px; background: linear-gradient(180deg, #a9ccff 48%, #3d80ff 52%)"></span></span><span class="v7-i" style="font-size: 15px">Aランクまで あと <span class="v7-n" style="font-size: 20px; font-style: normal">1,720</span></span></span></div>
+  <div class="v7win-exit" style="position: absolute; left: 14px; top: 750px"><dc-import name="V7-Exit" hint-size="362px,58px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+// 割れるガラス。真ん中 (195, 352) から出るひびで切り分けた破片が、割れた穴をぴったり埋めている。穴の外は、画面のふちに残る
+const X = 195, Y = 352, HOLE = [[196, 2], [232, 54], [264, 4], [302, 66], [378, 8], [336, 122], [390, 152], [350, 212], [390, 258], [338, 300], [390, 352], [346, 398], [390, 446], [334, 494], [390, 552], [326, 610], [390, 690], [336, 742], [384, 836], [286, 790], [232, 840], [190, 780], [140, 842], [96, 784], [8, 838], [58, 738], [0, 680], [62, 606], [0, 552], [54, 484], [0, 432], [46, 382], [0, 336], [58, 284], [0, 238], [42, 194], [0, 132], [60, 114], [14, 6], [92, 62], [130, 2], [162, 50]];
+const f = (n) => +n.toFixed(1), path = (p) => 'M' + p.map(([x, y]) => `${f(x)} ${f(y)}`).join('L') + 'Z';
+const rnd = (() => { let s = 41; return () => (s = s * 16807 % 2147483647) / 2147483647; })();
+// 穴の角を3つずつまとめた扇を、内と外に分ける
+const RING = HOLE.filter((_, i) => i % 3 === 0).map(([x, y]) => { const k = .38 + rnd() * .16; return [X + (x - X) * k, Y + (y - Y) * k]; }), SHADE = ['#110e16', '#1b1822', '#0c0a10', '#262230', '#15121b'];
+const BITS = RING.flatMap((a, i) => { const b = RING[(i + 1) % RING.length], o = [0, 1, 2, 3].map((q) => HOLE[(i * 3 + q) % HOLE.length]); return [[[X, Y], a, b], [a, o[0], o[1], o[2]], [a, o[2], o[3], b]]; }).map((p, i) => {
+  const xs = p.map((q) => q[0]), ys = p.map((q) => q[1]), x = Math.min(...xs), y = Math.min(...ys), w = Math.max(...xs) - x, h = Math.max(...ys) - y, cx = x + w / 2 - X, cy = y + h / 2 - Y, l = Math.hypot(cx, cy) || 1, far = 260 + rnd() * 240;
+  return { x: f(x), y: f(y), w: f(w), h: f(h), box: `0 0 ${f(w)} ${f(h)}`, d: path(p.map((q) => [q[0] - x, q[1] - y])), fill: SHADE[i % SHADE.length], dx: Math.round(cx / l * far), dy: Math.round(cy / l * far + 120), r: Math.round((rnd() - .5) * 260), s: f(1.1 + rnd() * .9) };
+});
+// ふちに残ったガラスの、ひび
+const CRACKS = HOLE.filter((_, i) => i % 3 === 0).map(([x, y]) => { const c = (x - X) / 340, s = (y - Y) / 340; return `M${f(x)} ${f(y)}l${f(c * 30 + 6)} ${f(s * 30 - 5)}l${f(c * 44 - 4)} ${f(s * 44 + 9)}`; }).join('');
+class Component extends DCLogic { renderVals() { const hole = path(HOLE); return { hole, rest: 'M0 0H390V844H0Z' + hole, restShine: 'M0 132L60 114 14 6 0 0ZM390 152L336 122 372 26 390 20ZM0 336L46 382 0 410ZM390 446L346 398 390 370Z', cracks: CRACKS, bits: BITS }; } }
+</script>
+</body>
+</html>

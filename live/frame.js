@@ -15,6 +15,7 @@ addEventListener('click', (e) => {
     if (to) return parent.postMessage({ trout: 'go', to: to[1] }, '*');
   }
   // 動きの付いているボタン（裏返す、など）は、そのまま。画面は React で動いているので、付いているかは、その控えで分かる
+  if (el.hasAttribute('data-flip')) return;   // V の「裏返す」「表に戻す」。動きは、外側のカードに付いている
   const props = el[Object.keys(el).find((k) => k.startsWith('__reactProps'))];
   if (props && props.onClick) return;
   const label = (el.getAttribute('aria-label') || el.textContent || '').trim();

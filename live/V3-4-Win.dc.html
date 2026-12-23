@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>勝ち（V3 ブロスタ風）</title>
+<script src="./parts-V3.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0 }
+/* 3.4秒ほどで、1回だけ。要素には終わりの形を書いて、動きの側に始まりの形を書く。
+   はじめは、紫（自分）と赤（相手）の陣地。.1 勝ち！ → .7 自分のカードが体当たり → .95 当たる（閃光、画面が揺れる）
+   → 1.0 陣地の境目が右へ押しこまれ、全部が自分の色になる。相手のカードは、はじかれて回り、こちらの陣地へ落ちる → 1.72 着地（しぶき、かけら） → 1.95 奪った！ → 2.4 レート */
+@keyframes v3win-slam { 0% { opacity: 0; transform: scale(2.4) rotate(-12deg) } 55% { opacity: 1; transform: scale(.9) rotate(-3deg) } 78% { transform: scale(1.05) rotate(-4deg) } 100% { opacity: 1; transform: rotate(-3.5deg) } }
+.v3win-kachi { transform: rotate(-3.5deg); animation: v3win-slam .44s cubic-bezier(.4, 0, .6, 1) .1s both }
+.v3win-took { transform: rotate(-3.5deg); animation: v3win-slam .42s cubic-bezier(.4, 0, .6, 1) 1.95s both }
+@keyframes v3win-shake { 0%, 100% { transform: none } 14% { transform: translate(10px, -7px) } 32% { transform: translate(-8px, 5px) } 52% { transform: translate(5px, 4px) } 74% { transform: translate(-3px, -2px) } }
+.v3win-room { animation: v3win-shake .34s linear .95s }
+@keyframes v3win-thud { 0%, 100% { transform: none } 25% { transform: translateY(9px) } 60% { transform: translateY(-4px) } }
+.v3win-hall { animation: v3win-thud .3s linear 1.72s }
+/* 相手の陣地：右へ押し出される */
+@keyframes v3win-push { 0% { transform: none; animation-timing-function: cubic-bezier(.2, .8, .4, 1) } 34% { transform: translateX(70px); animation-timing-function: cubic-bezier(.7, 0, .7, .6) } 100% { transform: translateX(400px) } }
+.v3win-red { transform: translateX(400px); animation: v3win-push .62s linear .97s both }
+/* 自分のカード：引いて、突っこんで、左へ戻る */
+@keyframes v3win-ram { 0% { opacity: 1; transform: rotate(-6deg) } 45% { opacity: 1; transform: translate(-30px, 8px) rotate(-14deg); animation-timing-function: cubic-bezier(.7, 0, 1, .7) } 100% { opacity: 1; transform: translate(98px, -10px) rotate(9deg) } }
+@keyframes v3win-leave { 0% { opacity: 1; transform: translate(98px, -10px) rotate(9deg) } 100% { opacity: 1; transform: translate(-190px, 40px) rotate(-16deg) } }
+.v3win-mine { opacity: 0; animation: v3win-ram .3s linear .65s backwards, v3win-leave .5s cubic-bezier(.3, .6, .5, 1) .95s }
+/* 相手のカード：はじかれて、回りながら、こちらへ落ちる */
+@keyframes v3win-grab { 0% { transform: translate(92px, 26px) rotate(6deg) scale(.72); animation-timing-function: cubic-bezier(.1, .7, .4, 1) } 10% { transform: translate(124px, 6px) rotate(24deg) scale(.76); animation-timing-function: cubic-bezier(.3, .4, .5, 1) } 52% { transform: translate(24px, -78px) rotate(-12deg) scale(1.36); animation-timing-function: cubic-bezier(.6, 0, .9, .6) } 84% { transform: rotate(-3.5deg); animation-timing-function: ease-out } 90% { transform: translateY(8px) rotate(-3.5deg) scale(1.09, .92) } 96% { transform: translateY(-5px) rotate(-3.5deg) scale(.98, 1.03) } 100% { transform: rotate(-3.5deg) } }
+@keyframes v3win-spin { 0%, 8% { transform: none; animation-timing-function: cubic-bezier(.35, .2, .55, 1) } 80%, 100% { transform: rotateY(-360deg) } }
+.v3win-card { transform: rotate(-3.5deg); transform-origin: 50% 90%; animation: v3win-grab .92s linear .95s both }
+.v3win-spin { transform-style: preserve-3d; animation: v3win-spin .92s linear .95s both }
+.v3win-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden }
+/* 当たった瞬間の閃光、着地のしぶき、かけら */
+@keyframes v3win-flash { 0% { opacity: 1; transform: scale(.2) rotate(-20deg) } 45% { opacity: 1; transform: scale(1.1) } 100% { opacity: 0; transform: scale(1.35) rotate(8deg) } }
+.v3win-flash { opacity: 0; animation: v3win-flash .36s ease-out .94s }
+@keyframes v3win-burst { 0% { opacity: 0; transform: scale(.55) } 1% { opacity: 1 } 60% { transform: scale(1.12) } 100% { opacity: 1; transform: none } }
+.v3win-burst { animation: v3win-burst .34s ease-out 1.69s both }
+@keyframes v3win-bit { 0% { opacity: 1; transform: rotate(var(--r)) scale(.4); animation-timing-function: cubic-bezier(.1, .7, .4, 1) } 50% { opacity: 1; transform: translate(var(--dx), var(--dy)) rotate(calc(var(--r) + 160deg)); animation-timing-function: ease-in } 100% { opacity: 0; transform: translate(calc(var(--dx) * 1.2), calc(var(--dy) + 190px)) rotate(calc(var(--r) + 340deg)) scale(.7) } }
+.v3win-bit { opacity: 0; animation: v3win-bit 1.2s linear 1.7s }
+@keyframes v3win-inl { 0% { transform: translateX(-300px) } 75% { transform: translateX(7px) } 100% { transform: none } }
+@keyframes v3win-inr { 0% { transform: translateX(400px) } 75% { transform: translateX(-9px) } 100% { transform: none } }
+.v3win-me { animation: v3win-inl .36s cubic-bezier(.3, .7, .4, 1) .3s both } .v3win-you { animation: v3win-inr .36s cubic-bezier(.3, .7, .4, 1) .3s both }
+.v3win-panel { animation: v3win-inr .42s cubic-bezier(.3, .7, .4, 1) 2.35s both }
+@keyframes v3win-pop { 0% { opacity: 0; transform: scale(.3) rotate(-14deg) } 62% { opacity: 1; transform: scale(1.2) rotate(3deg) } 100% { opacity: 1; transform: none } }
+.v3win-why { animation: v3win-pop .32s ease-out 2.7s both } .v3win-plus { animation: v3win-pop .34s ease-out 3.05s both }
+@keyframes v3win-bar { from { transform: translateX(-40px) } }
+.v3win-bar { animation: v3win-bar .85s cubic-bezier(.3, .1, .2, 1) 2.55s backwards }
+@media (prefers-reduced-motion: reduce) { .v3win-kachi, .v3win-took, .v3win-room, .v3win-hall, .v3win-red, .v3win-mine, .v3win-card, .v3win-spin, .v3win-flash, .v3win-burst, .v3win-bit, .v3win-me, .v3win-you, .v3win-panel, .v3win-why, .v3win-plus, .v3win-bar { animation: none } }
+</style>
+</helmet>
+<!-- 画面は、自分（紫）と相手（赤）の陣地。体当たりで境目を押しこんで、相手のカードを、自分の陣地へ落とす -->
+<div class="v3" style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #5a1fd8; --reel: 2.55s">
+  <dc-import name="V3-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+  <div class="v3win-room" style="position: absolute; inset: 0"><div class="v3win-hall" style="position: absolute; inset: 0">
+    <div style="position: absolute; left: 0; top: 0; transform: scale(1.07)"><dc-import name="V3-Ground" hint-size="390px,844px"></dc-import></div>
+    <div class="v3win-red" aria-hidden="true" style="position: absolute; left: 0; top: -20px; width: 480px; height: 884px"><svg viewBox="0 -20 480 884" style="display: block; width: 480px; height: 884px; overflow: visible"><defs><radialGradient id="v3win-glow" gradientUnits="userSpaceOnUse" cx="330" cy="400" r="480"><stop offset="0" stop-color="#ff6a86"></stop><stop offset=".45" stop-color="#f5305c"></stop><stop offset="1" stop-color="#b30a3c"></stop></radialGradient><pattern id="v3win-fish" width="132" height="96" patternUnits="userSpaceOnUse" patternTransform="rotate(-20)"><g fill="#ffffff" fill-opacity=".08"><path transform="translate(4 8) scale(1.05)" d="M64 12C58 6.500 50 4.500 42 4.200L37 .200 30 4.600C24 5.400 20 6.600 17 7.600L14 5.200 12.800 8.700C11 9.300 10 9.700 9 10L1 4.500C2.600 9 2.600 15 1 19.500L9 14C12 15 14 15.700 17 16.600L17 21 23 17.900C27 18.800 30 19.400 33 19.600L33 23.500 39 19.800C50 19.600 58 17.500 64 12Z"></path><path transform="translate(70 56) scale(1.05)" d="M64 12C58 6.500 50 4.500 42 4.200L37 .200 30 4.600C24 5.400 20 6.600 17 7.600L14 5.200 12.800 8.700C11 9.300 10 9.700 9 10L1 4.500C2.600 9 2.600 15 1 19.500L9 14C12 15 14 15.700 17 16.600L17 21 23 17.900C27 18.800 30 19.400 33 19.600L33 23.500 39 19.800C50 19.600 58 17.500 64 12Z"></path></g></pattern></defs><path d="M287 -20H480V864H108Z" fill="url(#v3win-glow)"></path><path d="M287 -20H480V864H108Z" fill="url(#v3win-fish)"></path><path d="M287 -20 108 864" stroke="#160a2e" stroke-width="20"></path><path d="M287 -20 108 864" stroke="#ffffff" stroke-width="7"></path></svg></div>
+
+    <!-- 着地のしぶき -->
+    <div class="v3win-burst" style="position: absolute; left: 2px; top: 109px; width: 386px; height: 484px"><div style="transform: rotate(-3.5deg)"><dc-import name="V3-Splash" rank="A" w="{{ 206 }}" h="{{ 304 }}" hint-size="386px,484px"></dc-import></div></div>
+  </div></div>
+
+  <!-- 2人の匹数 -->
+  <div style="position: absolute; left: 0; top: 142px; width: 390px; height: 56px; transform: rotate(-3.5deg)">
+    <div class="v3win-you" style="position: absolute; left: 192px; top: 0; width: 170px; height: 52px"><dc-import name="V3-Slab" kind="them" w="{{ 170 }}" h="{{ 52 }}" lean="{{ 10 }}" lip="{{ 5 }}" shine="{{ 104 }}" hint-size="170px,52px"></dc-import><span style="position: absolute; left: 0; top: 0; width: 170px; height: 47px; display: flex; align-items: baseline; justify-content: center; gap: 6px; font-size: 18px; line-height: 45px; white-space: nowrap">相手<span class="v3num" style="font-size: 32px">5</span>匹</span></div>
+    <div class="v3win-me" style="position: absolute; left: 28px; top: 0; width: 170px; height: 52px"><dc-import name="V3-Slab" kind="mine" w="{{ 170 }}" h="{{ 52 }}" lean="{{ 10 }}" lip="{{ 5 }}" shine="{{ 4 }}" hint-size="170px,52px"></dc-import><span style="position: absolute; left: 0; top: 0; width: 170px; height: 47px; display: flex; align-items: baseline; justify-content: center; gap: 6px; font-size: 18px; line-height: 45px; white-space: nowrap">自分<span class="v3num" style="font-size: 32px">7</span>匹</span></div>
+  </div>
+  <img src="{{ kachi }}" alt="" draggable="false" class="v3win-kachi" style="position: absolute; left: 32px; top: 22px; width: 320px; height: 140px">
+  <div class="v3win-room" style="position: absolute; left: 0; top: 0"><div class="v3win-hall" style="position: absolute; left: 0; top: 0">
+    <!-- 自分のカード -->
+    <div aria-hidden="true" class="v3win-mine" style="position: absolute; left: 22px; top: 292px"><dc-import name="V3-Card" rank="B" width="{{ 146 }}" hint-size="146px,218px"></dc-import></div>
+
+    <!-- 奪ったカード -->
+    <div style="position: absolute; left: 92px; top: 198px; width: 206px; height: 307px; perspective: 1300px"><div class="v3win-card" style="position: absolute; inset: 0; transform-style: preserve-3d"><div class="v3win-spin" style="position: absolute; inset: 0">
+      <div class="v3win-face" style="transform: translateZ(1px)"><dc-import name="V3-Card" rank="A" width="{{ 206 }}" photo="../blob/005040f5.webp" name-text="ニジマスハンター" hint-size="206px,307px"></dc-import></div>
+      <div class="v3win-face" aria-hidden="true" style="transform: rotateY(180deg) translateZ(1px)"><dc-import name="V3-Card" rank="A" back="{{ true }}" width="{{ 206 }}" hint-size="206px,307px"></dc-import></div>
+    </div></div></div>
+    <svg viewBox="-150 -150 300 300" aria-hidden="true" class="v3win-flash" style="position: absolute; left: 60px; top: 240px; width: 300px; height: 300px; overflow: visible"><path d="{{ star }}" fill="#ffffff" stroke="#160a2e" stroke-width="8" stroke-linejoin="round"></path><path d="{{ star }}" transform="scale(.58)" fill="#ffd21a"></path></svg>
+    <sc-for list="{{ bits }}" as="b" hint-placeholder-count="0"><svg aria-hidden="true" viewBox="0 0 10 10" preserveAspectRatio="none" class="v3win-bit" style="position: absolute; {{ b.css }}"><path d="M5 0 10 10H0Z" fill="{{ b.c }}"></path></svg></sc-for>
+  </div></div>
+  <img src="{{ took }}" alt="" draggable="false" class="v3win-took" style="position: absolute; left: 34px; top: 485px; width: 317px; height: 110px">
+
+  <!-- レート -->
+  <div class="v3win-panel" style="position: absolute; left: 14px; top: 612px; width: 420px; height: 108px"><dc-import name="V3-Slab" kind="chip" w="{{ 420 }}" h="{{ 108 }}" lean="{{ 14 }}" lip="{{ 7 }}" shine="{{ 40 }}" hint-size="420px,108px"></dc-import>
+    <div style="position: absolute; left: 24px; top: 17px; height: 38px; display: flex; align-items: center; gap: 6px; white-space: nowrap; font-size: 16px"><span>レート</span><span class="v3num" style="font-size: 21px; color: #d3c4ff">3,795</span><svg viewBox="0 0 12 16" aria-hidden="true" style="width: 11px; height: 15px"><path d="M2 2 10 8 2 14Z" fill="#d3c4ff" stroke="#d3c4ff" stroke-width="2" stroke-linejoin="round"></path></svg><dc-import name="V3-Reel" size="{{ 38 }}" hint-size="101px,25px"></dc-import></div>
+    <svg viewBox="0 0 150 22" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; left: 20px; top: 66px; width: 138px; height: 22px; overflow: visible"><defs><clipPath id="v3win-bar"><path d="M6.500 3.500H146L142 18.500H3Z"></path></clipPath></defs><path d="M6 2H148L143 20H2Z" fill="#160a2e" stroke="#160a2e" stroke-width="4" stroke-linejoin="round"></path><g clip-path="url(#v3win-bar)"><g class="v3win-bar"><path d="M-60 3H66L62 19H-60Z" fill="#2fb0ff"></path><path d="M-60 3H66L64.800 8H-60Z" fill="#ffffff" fill-opacity=".5"></path></g></g></svg>
+    <span style="position: absolute; left: 168px; top: 63px; font-size: 16px; line-height: 26px; white-space: nowrap">Aランクまで あと<span style="font-size: 21px; margin-left: 4px">1,720</span></span>
+    <div class="v3win-plus" style="position: absolute; left: 270px; top: -7px; width: 108px; height: 60px"><dc-import name="V3-Slab" kind="go" w="{{ 108 }}" h="{{ 60 }}" lean="{{ 8 }}" lip="{{ 6 }}" shine="{{ -6 }}" hint-size="108px,60px"></dc-import><span style="position: absolute; left: 13px; top: 16px"><dc-import name="V3-Digits" text="+485" size="{{ 35 }}" line="{{ 4 }}" drop="{{ 3 }}" hint-size="80px,22px"></dc-import></span></div>
+  </div>
+  <div class="v3win-why" style="position: absolute; left: 26px; top: 587px; width: 224px; height: 42px"><dc-import name="V3-Slab" kind="paper" w="{{ 224 }}" h="{{ 42 }}" lean="{{ 6 }}" lip="{{ 4 }}" hint-size="224px,42px"></dc-import><span style="position: absolute; left: 0; top: 0; width: 224px; height: 38px; display: flex; align-items: center; justify-content: center; font-size: 17px; color: #2a1270; white-space: nowrap">格上のAランクに勝った！</span></div>
+
+  <div style="position: absolute; left: 0; top: 733px"><dc-import name="V3-Exit" kind="home" hint-size="262px,68px"></dc-import></div>
+  <h1 style="position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%)">勝ち！ Aランクのニジマスハンターのカードを奪った！</h1>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const PIC = { 'v3-word-kachi': '../blob/f2aa9571.webp', 'v3-word-ubatta': '../blob/fbc4e0a1.webp' };
+// 飛び散るかけら [x, y, 幅, 高さ, 向き, 飛ぶ先 x, y, 遅れ, 色]
+const BITS = [[197, 238, 19, 24, 1, 3, -161, 0.05, '#ffd21a'], [217, 243, 13, 24, 17, 45, -164, 0.0, '#ffffff'], [232, 253, 13, 20, 29, 56, -110, 0.04, '#ffec5c'], [253, 278, 13, 20, 50, 64, -59, 0.02, '#ff4d78'], [266, 312, 13, 15, 70, 140, -57, 0.01, '#3cc0ff'], [270, 338, 13, 15, 83, 93, -13, 0.02, '#ffd21a'], [271, 363, 13, 20, 95, 168, 17, 0.03, '#ffd21a'], [266, 394, 19, 15, 112, 148, 64, 0.01, '#ffffff'], [248, 433, 16, 20, 136, 70, 78, 0.0, '#ffec5c'], [237, 447, 16, 15, 146, 91, 150, 0.03, '#ff4d78'], [212, 463, 19, 24, 167, 31, 142, 0.06, '#3cc0ff'], [201, 466, 16, 20, 176, 8, 124, 0.06, '#ffd21a'], [178, 463, 13, 15, 193, -28, 132, 0.02, '#ffd21a'], [149, 443, 16, 20, 217, -100, 145, 0.0, '#ffffff'], [135, 422, 19, 15, 232, -90, 77, 0.04, '#ffec5c'], [125, 396, 13, 15, 247, -127, 57, 0.06, '#ff4d78'], [119, 360, 16, 24, 266, -165, 12, 0.03, '#3cc0ff'], [120, 335, 13, 24, 278, -149, -24, 0.06, '#ffd21a'], [128, 299, 13, 20, 297, -140, -80, 0.08, '#ffd21a'], [134, 284, 19, 20, 307, -90, -74, 0.07, '#ffffff'], [152, 258, 19, 15, 326, -92, -148, 0.02, '#ffec5c'], [171, 244, 13, 24, 342, -31, -102, 0.01, '#ff4d78']];
+// 閃光のとがった星。長いとがりと短いとがりを、交互に
+const STAR = 'M' + Array.from({ length: 28 }, (_, i) => { const r = i % 2 ? 62 : i % 4 ? 96 : 140, a = i * Math.PI / 14; return (Math.sin(a) * r).toFixed(1) + ' ' + (-Math.cos(a) * r).toFixed(1); }).join('L') + 'Z';
+class Component extends DCLogic {
+  renderVals() { return { kachi: PIC['v3-word-kachi'], took: PIC['v3-word-ubatta'], star: STAR, bits: BITS.map(([x, y, w, h, r, dx, dy, t, c]) => ({ c, css: `left: ${x}px; top: ${y}px; width: ${w}px; height: ${h}px; --r: ${r}deg; --dx: ${dx}px; --dy: ${dy}px; animation-delay: ${1.7 + t}s` })) }; }
+}
+</script>
+</body>
+</html>

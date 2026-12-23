@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>カードの裏（V4）</title>
+<script src="./parts-V4.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0 }
+</style>
+</helmet>
+<dc-import name="V4-1-Home" rank="{{ rank }}" flipped="{{ true }}" hint-size="390px,844px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"rank":{"editor":"enum","options":["S","A","B","C","D"],"default":"B"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic { renderVals() { return { rank: this.props.rank ?? 'B' }; } }
+</script>
+</body>
+</html>

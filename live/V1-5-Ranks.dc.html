@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ランク（V1）</title>
+<script src="./parts-V1.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0 }
+/* 出てくるときに1回だけ：下の D から、丘を登るように、S まで */
+@keyframes v1step-in { from { opacity: 0; transform: translateY(26px) } }
+@keyframes v1step-pop { 0% { opacity: 0; transform: scale(.4) } 60% { opacity: 1; transform: scale(1.10) } 100% { transform: none } }
+@keyframes v1step-grow { from { stroke-dashoffset: 43 } }
+.v1step-in { animation: v1step-in .42s cubic-bezier(.2, .9, .3, 1) var(--at) backwards }
+.v1step-pop { animation: v1step-pop .46s ease-out calc(var(--at) + .06s) backwards }
+.v1step-grow { animation: v1step-grow 1s cubic-bezier(.3, .7, .2, 1) .9s backwards }
+@media (prefers-reduced-motion: reduce) { .v1step-in, .v1step-pop, .v1step-grow { animation: none } }
+</style>
+</helmet>
+<!-- 丘の段々。上の段ほど、メダルとカードが大きい。S だけは、丘の上の空に立つ。自分の段は、白く光る -->
+<div class="v1" style="position: relative; width: 390px; height: 844px; overflow: hidden">
+  <dc-import name="V1-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+  <dc-import name="V1-Ground" rank="S" land="stairs" sky="{{ 176 }}" hint-size="390px,844px"></dc-import>
+  <h1 style="position: absolute; left: 22px; top: 52px; margin: 0; font-weight: 800; font-size: 27px; line-height: 40px">ランク</h1>
+
+  <sc-for list="{{ steps }}" as="p" hint-placeholder-count="5">
+    <div style="--at: {{ p.at }}s; position: absolute; left: 0; top: {{ p.y }}px; width: 390px; height: 0">
+      <div class="v1step-pop" style="position: absolute; left: {{ p.mx }}px; top: {{ p.my }}px"><dc-import name="V1-Medal" rank="{{ p.rank }}" size="{{ p.m }}" hint-size="100px,100px"></dc-import></div>
+      <div class="v1step-in" style="position: absolute; left: 134px; top: 0; width: 170px; white-space: nowrap"><div style="display: flex; flex-direction: column; transform: translateY(-50%)"><span style="display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: {{ p.size }}px; line-height: 1.25"><span>{{ p.rank }}ランク</span></span><span style="font-size: 14px; line-height: 25px; color: var(--sub)">レート <span class="v1num" style="font-size: 20px; color: var(--ink)">{{ p.from }}</span><span style="font-size: 17px; color: var(--ink)">〜</span></span><span style="font-size: 18px; line-height: 25px">{{ p.label }}</span></div></div>
+      <div class="v1step-in" style="position: absolute; left: {{ p.cx }}px; top: {{ p.cy }}px; border-radius: 9px; box-shadow: 0 4px 8px rgba(8,60,50,.34)"><dc-import name="V1-Card" mini="{{ true }}" rank="{{ p.rank }}" photo="{{ p.photo }}" width="{{ p.w }}" hint-size="70px,93px"></dc-import></div>
+    </div>
+  </sc-for>
+
+  <!-- 今のランク：B の段に、ラベルと、レートと、次のランクまでの弧 -->
+  <span class="v1step-pop" style="--at: .40s; position: absolute; left: 20px; top: 432px; width: 90px; height: 28px; border-radius: 14px; background: linear-gradient(180deg, #1a5e63, #0e4247); box-shadow: 0 0 0 2.5px #ffffff, 0 4px 6px rgba(8,60,50,.45); color: #ffffff; text-align: center; font-size: 15px; line-height: 28px; white-space: nowrap">今のランク</span>
+  <div class="v1step-in" style="--at: .29s; position: absolute; left: 0; top: 460px; width: 390px; height: 90px">
+    <span style="position: absolute; left: 34px; top: 6px; font-size: 14px; line-height: 26px; color: var(--sub); white-space: nowrap">レート <span class="v1num" style="font-size: 25px; color: var(--ink)">4,280</span></span>
+    <span style="position: absolute; right: 34px; top: 6px; font-size: 15px; line-height: 26px; white-space: nowrap">Aランクまで あと <span class="v1num" style="font-size: 21px">1,720</span></span>
+    <svg viewBox="0 0 390 60" aria-hidden="true" style="position: absolute; left: 0; top: 25px; width: 390px; height: 60px"><defs><linearGradient id="v1step-bar" x1="30" y1="0" x2="360" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#a4e04e"></stop><stop offset=".43" stop-color="#12a57c"></stop></linearGradient></defs><path d="M36 34A640 640 0 0 1 354 34" fill="none" stroke="#c4e3c4" stroke-width="13" stroke-linecap="round"></path><path d="M36 34A640 640 0 0 1 354 34" pathLength="100" class="v1step-grow" fill="none" stroke="url(#v1step-bar)" stroke-width="13" stroke-linecap="round" stroke-dasharray="43 200"></path></svg>
+  </div>
+
+  <div style="position: absolute; left: 20px; top: 748px"><dc-import name="V1-Exit" to="back" hint-size="350px,60px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const PIC = { 'v1-thumb-minnow': '../blob/b7530c1e.webp', 'v1-thumb-yui': '../blob/024121bb.webp', 'v1-thumb-spoon': '../blob/3ee99967.webp', 'v1-thumb-sunday': '../blob/38cf0883.webp', 'v1-thumb-ren': '../blob/495279d4.webp' };
+// 上の段から：真ん中の高さ、メダルの大きさ、字の大きさ、カードの幅（段の高さは canvas/gen/v/v1/make.py の STAIRS）
+const STEPS = [
+  ['S', '10,000', 'ミノーのタケ', 'minnow', 170, 132, 31, 92], ['A', '6,000', 'トラウト女子ゆい', 'yui', 302, 114, 26, 72], ['B', '3,000', 'スプーンのヒロシ', 'spoon', 403, 98, 24, 60], ['C', '1,000', '日曜アングラー', 'sunday', 583, 92, 22, 57], ['D', '0', 'はじめてのレン', 'ren', 675, 82, 21, 53],
+];
+class Component extends DCLogic {
+  renderVals() { return { steps: STEPS.map(([rank, from, label, k, y, m, size, w], i) => ({ rank, from, label, photo: PIC['v1-thumb-' + k], y, m, size, w, mx: 65 - m / 2, my: -m / 2 + 4, cx: 337 - w / 2, cy: -w * 351 / 528 + 3, at: (.05 + (4 - i) * .12 + (i ? 0 : .10)).toFixed(2) })) }; }
+}
+</script>
+</body>
+</html>

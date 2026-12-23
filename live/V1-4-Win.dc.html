@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>勝ち（V1）</title>
+<script src="./parts-V1.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0 }
+/* 3.5秒ほどで、1回だけ。要素には終わりの形を、動きの側に始まりの形を書く。
+   .10 勝ち！ → .40 匹数 → .85 丘が、リールのように、グッ、グッ、グイッと回る。右にいた相手のカードが、丘のてっぺんまで巻き上がってくる
+   → 1.95 着いた（空が金に変わる、光の輪、金のかけら）→ 2.02 奪った！ → 2.40 弧が伸びて、レートが回る（3,795 → 4,280）→ 2.80 +485 */
+@keyframes v1win-slam { 0% { opacity: 0; transform: scale(2.1) } 55% { opacity: 1; transform: scale(.93) } 78% { transform: scale(1.04) } 100% { transform: none } }
+@keyframes v1win-pop { 0% { opacity: 0; transform: scale(.4) } 60% { opacity: 1; transform: scale(1.09) } 100% { transform: none } }
+@keyframes v1win-in { from { opacity: 0; transform: translateY(24px) } }
+.v1win-kachi { animation: v1win-slam .46s cubic-bezier(.4, 0, .6, 1) .10s backwards }
+.v1win-take { animation: v1win-slam .42s cubic-bezier(.4, 0, .6, 1) 2.02s backwards }
+.v1win-score { animation: v1win-pop .34s ease-out .40s backwards }
+.v1win-was { animation: v1win-in .3s ease-out 2.40s backwards }
+/* 「レート」は、前の数が出るまで、真ん中にいる */
+@keyframes v1win-aside { from { transform: translateX(37px) } }
+.v1win-aside { animation: v1win-aside .3s ease-out 2.40s backwards }
+.v1win-plus { animation: v1win-pop .40s ease-out 2.80s backwards }
+/* 丘と、その上のカードが、同じ軸で、一緒に回る。引くたびに、少し戻る */
+@keyframes v1win-reel {
+  0% { transform: rotate(33deg); animation-timing-function: cubic-bezier(.3, 0, .2, 1) }
+  20% { transform: rotate(23deg); animation-timing-function: ease-in-out } 29% { transform: rotate(25.5deg); animation-timing-function: cubic-bezier(.3, 0, .2, 1) }
+  48% { transform: rotate(13.5deg); animation-timing-function: ease-in-out } 57% { transform: rotate(16deg); animation-timing-function: cubic-bezier(.45, 0, .25, 1) }
+  84% { transform: rotate(-3.2deg); animation-timing-function: ease-in-out } 93% { transform: rotate(.9deg); animation-timing-function: ease-in-out } 100% { transform: none } }
+.v1win-reel { animation: v1win-reel 1.38s linear .85s backwards }
+/* 着いたとき、カードがぐっと前に出る */
+@keyframes v1win-land { 0% { transform: scale(.80) } 45% { transform: scale(1.10) } 72% { transform: scale(.975) } 100% { transform: none } }
+.v1win-land { transform-origin: 50% 70%; animation: v1win-land .52s ease-out 1.88s backwards }
+@keyframes v1win-ring { from { opacity: 1; transform: scale(.30) } to { opacity: 0; transform: scale(1.35) } }
+.v1win-ring { opacity: 0; animation: v1win-ring .85s cubic-bezier(.15, .6, .4, 1) 1.95s }
+@keyframes v1win-gleam { from { transform: translateX(-200px) skewX(-14deg) } }
+.v1win-gleam { transform: translateX(260px) skewX(-14deg); animation: v1win-gleam .75s ease-out 2.10s backwards }
+@keyframes v1win-bit { 0% { opacity: 1; transform: rotate(var(--r)) scale(.3); animation-timing-function: cubic-bezier(.1, .7, .4, 1) } 55% { opacity: 1; transform: translate(var(--dx), var(--dy)) rotate(calc(var(--r) + 190deg)); animation-timing-function: ease-in } 100% { opacity: 0; transform: translate(calc(var(--dx) * 1.18), calc(var(--dy) + 150px)) rotate(calc(var(--r) + 400deg)) scale(.7) } }
+.v1win-bit { opacity: 0; animation: v1win-bit 1.2s linear 1.94s }
+@media (prefers-reduced-motion: reduce) { .v1win-kachi, .v1win-take, .v1win-score, .v1win-was, .v1win-aside, .v1win-plus, .v1win-reel, .v1win-land, .v1win-ring, .v1win-gleam, .v1win-bit { animation: none } }
+</style>
+</helmet>
+<!-- 丘の軸は (195, 775)。丘のうろこも、2枚のカードも、この軸で回る。自分のカードは、相手のカードに場所をゆずって、左へ -->
+<div class="v1" style="--v1-dawn: 1.90s; --v1-arch: 2.40s; position: relative; width: 390px; height: 844px; overflow: hidden">
+  <dc-import name="V1-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+  <dc-import name="V1-Ground" rank="B" next="A" sky="{{ 325 }}" down="{{ 69 }}" hint-size="390px,844px"></dc-import>
+  <img src="{{ spin }}" alt="" draggable="false" class="v1win-reel" style="position: absolute; left: -67px; top: 513px; width: 524px; height: 524px; max-width: none">
+  <div aria-hidden="true" class="v1win-ring" style="position: absolute; left: -45px; top: 85px; width: 480px; height: 480px; box-sizing: border-box; border-radius: 50%; border: 10px solid #ffffff; box-shadow: 0 0 0 5px rgba(255,190,40,.75), inset 0 0 0 5px rgba(255,190,40,.75)"></div>
+
+  <div class="v1win-reel" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; transform-origin: 195px 775px">
+    <div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; transform: rotate(-33deg); transform-origin: 195px 775px"><div style="position: absolute; left: 105px; top: 193px"><dc-import name="V1-Card" rank="B" width="{{ 180 }}" hint-size="180px,264px"></dc-import></div></div>
+    <div class="v1win-land" style="position: absolute; left: 105px; top: 193px; width: 180px; height: 264px"><dc-import name="V1-Card" rank="A" width="{{ 180 }}" photo="../blob/005040f5.webp" label="ニジマスハンター" hint-size="180px,264px"></dc-import><div aria-hidden="true" style="position: absolute; left: 7px; top: 7px; width: 166px; height: 222px; border-radius: 11px; overflow: hidden"><div class="v1win-gleam" style="position: absolute; left: 0; top: 0; width: 90px; height: 222px; background: linear-gradient(90deg, transparent, rgba(255,255,255,.75), transparent)"></div></div></div>
+  </div>
+  <sc-for list="{{ bits }}" as="b" hint-placeholder-count="0"><span aria-hidden="true" class="v1win-bit" style="position: absolute; {{ b.css }}"></span></sc-for>
+
+  <img src="{{ kachi }}" alt="" draggable="false" class="v1win-kachi" style="position: absolute; left: 74px; top: 20px; width: 242px; height: 134px">
+  <div class="v1win-score" style="position: absolute; left: 73px; top: 145px; width: 244px; height: 42px; display: flex; border-radius: 21px; overflow: hidden; font-size: 15px; line-height: 42px; white-space: nowrap; background: linear-gradient(180deg, #ffffff, #eef7f1); box-shadow: 0 3px 0 #83c6a6, 0 7px 10px -3px rgba(16,92,74,.34)"><span style="flex: 1; display: flex; align-items: baseline; justify-content: center; gap: 6px; background: linear-gradient(180deg, #1c676b, #0d4046); color: #ffffff">自分<span class="v1num" style="font-size: 27px; line-height: 40px">7</span>匹</span><span style="flex: 1; display: flex; align-items: baseline; justify-content: center; gap: 6px">相手<span class="v1num" style="font-size: 27px; line-height: 40px">5</span>匹</span></div>
+  <img src="{{ take }}" alt="" draggable="false" class="v1win-take" style="position: absolute; left: 85px; top: 437px; width: 220px; height: 102px">
+
+  <!-- レート -->
+  <div style="position: absolute; left: 0; top: 502px; width: 390px; height: 130px"><dc-import name="V1-Arch" rank="B" next="A" done="{{ 43 }}" from="{{ 26.5 }}" left="1,720" hint-size="390px,130px"></dc-import></div>
+  <div style="position: absolute; left: 105px; width: 180px; top: 550px; display: flex; flex-direction: column; align-items: center; font-size: 15px; line-height: 22px; color: var(--sub); white-space: nowrap"><span style="display: flex; align-items: center; gap: 5px"><span class="v1win-aside">レート</span><span class="v1win-was" style="display: flex; align-items: center; gap: 5px"><span class="v1num" style="font-size: 19px">3,795</span><svg viewBox="0 0 12 16" aria-hidden="true" style="width: 10px; height: 13px"><path d="M2 2 10 8 2 14Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path></svg></span></span><span style="margin-top: 2px; color: var(--ink)"><dc-import name="V1-Reel" size="{{ 54 }}" hint-size="150px,54px"></dc-import></span></div>
+  <div class="v1win-plus" style="position: absolute; left: 0; right: 0; top: 648px; display: flex; justify-content: center"><div style="position: relative; display: flex; align-items: center; height: 56px; padding: 0 7px 0 66px; border-radius: 28px; background: linear-gradient(180deg, #ffffff, #f1f9f4); box-shadow: inset 0 1.5px 0 #ffffff, 0 3px 0 #63b98f, 0 8px 10px -3px rgba(16,92,74,.36); font-weight: 800; font-size: 17px; white-space: nowrap"><span style="position: absolute; left: -4px; top: -6px"><dc-import name="V1-Medal" rank="A" size="{{ 68 }}" hint-size="68px,68px"></dc-import></span>Aランクに勝った！<span class="v1num" style="display: block; height: 42px; margin-left: 12px; padding: 0 16px; border-radius: 21px; background: linear-gradient(180deg, #ff7a34, #ee440d); box-shadow: inset 0 1.5px 0 rgba(255,255,255,.55), inset 0 -3px 0 rgba(150,36,0,.42); color: #ffffff; font-size: 26px; line-height: 41px; text-shadow: 0 1px 1px rgba(140,40,4,.6)">+485</span></div></div>
+
+  <div style="position: absolute; left: 20px; top: 748px"><dc-import name="V1-Exit" to="home" hint-size="350px,60px"></dc-import></div>
+  <h1 style="position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%)">勝ち！ Aランクのニジマスハンターのカードを奪った！</h1>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const PIC = { 'v1-spin': '../blob/d4b35853.webp', 'v1-word-win': '../blob/68a23598.webp', 'v1-word-take': '../blob/8f9f022f.webp' };
+// 着いたときに飛ぶ、切り子のかけら（金と白）。カードのまわりから、外へ [向き（度）, 飛ぶ長さ, 大きさ]
+const BITS = [[-84, 118, 15], [-66, 150, 11], [-49, 128, 17], [-31, 165, 12], [-14, 140, 14], [6, 170, 11], [23, 136, 16], [40, 160, 12], [58, 130, 15], [76, 150, 11], [94, 126, 14], [112, 146, 12], [131, 112, 13], [-104, 140, 12], [-122, 116, 14], [-139, 134, 11]];
+const GOLD = ['linear-gradient(90deg, #fff3b8 50%, #f0a818 50%)', 'linear-gradient(90deg, #ffd45a 50%, #c97a08 50%)', 'linear-gradient(90deg, #ffffff 50%, #ffe08a 50%)'];
+class Component extends DCLogic {
+  renderVals() {
+    return { spin: PIC['v1-spin'], kachi: PIC['v1-word-win'], take: PIC['v1-word-take'], bits: BITS.map(([deg, far, n], i) => {
+      const a = deg * Math.PI / 180, sx = Math.sin(a), sy = -Math.cos(a), x = 195 + sx * 88 - n / 2, y = 320 + sy * 118 - n * .75;
+      return { css: `left: ${x.toFixed(0)}px; top: ${y.toFixed(0)}px; width: ${n}px; height: ${n * 1.5}px; clip-path: polygon(50% 0, 100% 42%, 50% 100%, 0 42%); background: ${GOLD[i % 3]}; --r: ${deg}deg; --dx: ${(sx * far).toFixed(0)}px; --dy: ${(sy * far).toFixed(0)}px` };
+    }) };
+  }
+}
+</script>
+</body>
+</html>

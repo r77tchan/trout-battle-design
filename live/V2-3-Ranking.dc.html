@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ランキング（V2 デュオリンゴ風）</title>
+<script src="./parts-V2.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0 }
+/* 上の人から順に出てくる。1回だけ */
+@keyframes v2list-pop { 0% { opacity: 0; transform: scale(.6) } 60% { opacity: 1; transform: scale(1.06) } 100% { opacity: 1; transform: none } }
+@keyframes v2list-in { from { opacity: 0; transform: translateY(18px) } to { opacity: 1; transform: none } }
+.v2list-pop { animation: v2list-pop .5s ease-out .1s both }
+.v2list-in { animation: v2list-in .4s cubic-bezier(.2, .9, .3, 1) both }
+.v2list { scrollbar-width: none } .v2list::-webkit-scrollbar { display: none }
+button.v2list-tab { height: 42px; border-radius: 13px; text-align: center; font-size: 17px; line-height: 40px; color: #ffffff }
+button.v2list-tab[aria-pressed="true"] { background: #ffffff; color: #2b2640 }
+@media (prefers-reduced-motion: reduce) { .v2list-pop, .v2list-in { animation: none } }
+</style>
+</helmet>
+<!-- 一覧の地が、そのままランクの色の帯：S（夜と虹）→ A（金）→ B（赤）。上ほど色が満ちる。一覧は流せる。自分の行は、いつも下に見えている -->
+<div class="v2" style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #ffffff">
+  <dc-import name="V2-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+  <div class="v2list" style="position: absolute; left: 0; top: 0; width: 390px; height: 638px; overflow-x: hidden; overflow-y: auto">
+    <!-- S -->
+    <section class="v2r" data-rank="S" aria-label="Sランク" style="position: relative; height: 412px; color: #ffffff">
+      <div style="position: absolute; left: 0; top: 0"><dc-import name="V2-Stage" rank="S" height="{{ 412 }}" y="{{ 200 }}" open="{{ 66 }}" hint-size="390px,412px"></dc-import></div>
+      <div class="v2list-pop" style="position: absolute; left: 141px; top: 122px; width: 108px; height: 144px"><dc-import name="V2-Card" mini="{{ true }}" rank="S" photo="{{ first.photo }}" name-text="{{ first.name }}" width="{{ 108 }}" hint-size="108px,144px"></dc-import>
+        <span style="position: absolute; right: -36px; top: 74px"><dc-import name="V2-Gem" rank="S" size="{{ 56 }}" hint-size="56px,56px"></dc-import></span>
+        <span style="position: absolute; left: -24px; top: -12px; height: 44px; padding: 0 12px; border-radius: 15px; background: #ffffff; color: var(--ink); font-size: 17px; line-height: 42px; white-space: nowrap"><span class="v2-num" style="font-size: 31px; font-weight: 900">1</span>位</span></div>
+      <div class="v2list-in" style="position: absolute; left: 0; right: 0; top: 272px; display: flex; flex-direction: column; align-items: center; white-space: nowrap; animation-delay: .25s"><span style="font-size: 20px; line-height: 26px; font-weight: 900">{{ first.name }}</span><span style="display: flex; align-items: baseline; gap: 7px; font-size: 14px; line-height: 38px">レート<span class="v2-num" style="font-size: 36px; font-weight: 900">{{ first.rate }}</span></span></div>
+      <div style="position: absolute; left: 18px; right: 18px; top: 342px; height: 2px; border-radius: 1px; background: rgba(255,255,255,.18)"></div>
+      <sc-for list="{{ silver }}" as="r" hint-placeholder-count="1"><div class="v2list-in" style="position: absolute; left: 0; top: 340px; animation-delay: {{ r.wait }}s"><dc-import name="V2-Row" row="{{ r }}" hint-size="390px,72px"></dc-import></div></sc-for>
+    </section>
+    <!-- A -->
+    <section class="v2r" data-rank="A" aria-label="Aランク" style="position: relative; height: 226px">
+      <div style="position: absolute; left: 0; top: 0"><dc-import name="V2-Stage" rank="A" height="{{ 226 }}" y="{{ -212 }}" band="{{ true }}" hint-size="390px,226px"></dc-import></div>
+      <div style="position: relative; display: flex; flex-direction: column; padding: 5px 0"><sc-for list="{{ gold }}" as="r" hint-placeholder-count="3"><div class="v2list-in" style="animation-delay: {{ r.wait }}s"><dc-import name="V2-Row" row="{{ r }}" hint-size="390px,72px"></dc-import></div></sc-for></div>
+    </section>
+    <!-- B（つづき） -->
+    <section class="v2r" data-rank="B" aria-label="Bランク" style="position: relative; height: 82px">
+      <div style="position: absolute; left: 0; top: 0"><dc-import name="V2-Stage" rank="B" height="{{ 82 }}" y="{{ 41 }}" band="{{ true }}" size="{{ .5 }}" hint-size="390px,82px"></dc-import></div>
+      <div style="position: relative; padding: 5px 0"><sc-for list="{{ ruby }}" as="r" hint-placeholder-count="1"><dc-import name="V2-Row" row="{{ r }}" hint-size="390px,72px"></dc-import></sc-for></div>
+    </section>
+  </div>
+
+  <h1 class="v2-title" style="position: absolute; left: 20px; top: 54px; color: #ffffff">ランキング</h1>
+  <div role="group" aria-label="順位の種類" style="position: absolute; right: 18px; top: 54px; width: 178px; height: 50px; box-sizing: border-box; padding: 4px; border-radius: 17px; background: #3a279a; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr))"><button type="button" class="v2-hit v2list-tab" aria-pressed="true">レート</button><button type="button" class="v2-hit v2list-tab" aria-pressed="false">ポイント</button></div>
+
+  <!-- 自分 -->
+  <div class="v2r v2list-in" data-rank="B" style="position: absolute; left: 0; top: 638px; width: 390px; height: 96px; background: #ffffff; animation-delay: .55s"><div style="position: absolute; left: 18px; top: 6px; width: 354px; height: 84px; border-radius: 20px; overflow: hidden; background: var(--c2); color: #ffffff"><svg viewBox="0 0 354 84" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 354px; height: 84px"><path d="M0 0H96L46 84H0Z" fill="var(--c1)"></path><path d="M270 0H354V84H226Z" fill="var(--c3)"></path></svg>
+    <div style="position: absolute; left: -11px; top: 6px"><dc-import name="V2-Row" row="{{ own }}" hint-size="390px,72px"></dc-import></div></div></div>
+  <div style="position: absolute; left: 18px; top: 740px"><dc-import name="V2-Exit" hint-size="354px,68px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const LIST = [
+  ['ミノーのタケ', '12,840', 'S', '../blob/18fce3ee.webp'], ['クランク名人', '10,950', 'S', '../blob/e913056a.webp'], ['大物ねらい', '8,720', 'A', '../blob/22ba9908.webp'],
+  ['朝イチ一番', '7,410', 'A', '../blob/fd7748e5.webp'], ['トラウト女子ゆい', '6,630', 'A', '../blob/7827121a.webp'], ['池のヌシ', '5,160', 'B', '../blob/bb0d810c.webp'],
+].map(([name, rate, rank, photo], i) => ({ name, rate, rank, photo, place: i + 1, wait: .2 + i * .07 }));
+const OWN = { name: 'スプーンのヒロシ', rate: '4,280', rank: 'B', photo: '../blob/21c628da.webp', place: 12, own: true };
+class Component extends DCLogic { renderVals() { return { first: LIST[0], silver: [LIST[1]], gold: LIST.slice(2, 5), ruby: [LIST[5]], own: OWN }; } }
+</script>
+</body>
+</html>
