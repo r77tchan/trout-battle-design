@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TROUT BATTLE 新しい見た目の3案</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/* 色と文字の決まり。並べる画面の絵が主役なので、ページは静かな水色がかった灰色にして、文は置かない。
+   並び：見出し → 案ごとの段を A から順に。段の中は、画面を上から順に（広い画面では横に5枚）。
+   上に小さい絵の一覧や、押して下へ飛ぶ入口は、置かない */
+:root {
+  --bg: #EDF1F3;
+  --ink: #13222D;
+  --line: #C6D0D6;
+  --accent: #0B5C7D;
+  --font: 'Zen Kaku Gothic New', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Noto Sans JP', sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #101A21;
+    --ink: #ECF2F5;
+    --line: #33444F;
+    --accent: #7CCBEA;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #101A21;
+  --ink: #ECF2F5;
+  --line: #33444F;
+  --accent: #7CCBEA;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.4;
+  -webkit-text-size-adjust: 100%;
+}
+img { display: block; max-width: 100%; height: auto }
+
+.wrap { max-width: 1320px; margin: 0 auto; padding: 0 20px 72px }
+
+header.top { padding: 40px 0 0 }
+.eyebrow { margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.12em; color: var(--accent) }
+h1 { margin: 6px 0 0; font-size: clamp(30px, 6vw, 46px); font-weight: 900; line-height: 1.25 }
+
+.lead { margin: 10px 0 0; font-size: 18px; font-weight: 700 }
+
+/* 方向ごとの段 */
+section.dir { margin: 64px 0 0; padding: 36px 0 0; border-top: 2px solid var(--line) }
+h2 { margin: 0; display: flex; align-items: baseline; gap: 14px; font-size: clamp(20px, 4.6vw, 32px); font-weight: 900; line-height: 1.2; text-wrap: balance; word-break: auto-phrase }
+h2 b { font-size: 2.2em; line-height: 1; color: var(--accent) }
+
+.screens { margin: 24px 0 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px 18px }
+figure { margin: 0; display: flex; flex-direction: column; gap: 8px; min-width: 0 }
+figcaption { display: flex; align-items: center; justify-content: space-between; min-height: 34px; font-weight: 900; font-size: 18px }
+/* 動きをもう一度見る、押して移った先から戻る、の両方を兼ねる */
+.again { position: relative; display: flex; align-items: center; gap: 5px; height: 32px; padding: 0 11px 0 9px; border: 1px solid var(--line); border-radius: 16px; background: none; color: var(--accent); font: 700 14px/1 var(--font); cursor: pointer }
+.again::after { content: ''; position: absolute; inset: -7px -6px } /* 指で押しやすいように、押せる範囲だけ広く */
+.again:hover { border-color: currentColor }
+.again:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px }
+.again svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round }
+/* 1つの画面。写真（下絵）の上に、見えている間だけ、動く画面（iframe。390×844）を重ねる */
+.phone { position: relative; overflow: hidden; aspect-ratio: 390 / 844; border-radius: 26px; box-shadow: 0 0 0 1px var(--line), 0 10px 24px rgba(10, 30, 45, 0.16) }
+.phone img { width: 100%; height: 100% }
+.phone iframe { position: absolute; left: 0; top: 0; width: 390px; height: 844px; border: 0; transform-origin: 0 0; transform: scale(var(--fit, 1)); opacity: 0; transition: opacity 0.25s }
+.phone.live iframe { opacity: 1 }
+/* まだ作っていない画面のボタンを押したときの知らせ。アプリの見た目と間違えないように、ページの側の形で出す */
+.phone .note { position: absolute; left: 14px; right: 14px; top: 50%; margin: 0; padding: 14px 12px; border-radius: 14px; background: rgba(12, 22, 30, 0.93); color: #fff; font-size: 16px; font-weight: 700; line-height: 1.45; text-align: center; text-wrap: balance; word-break: auto-phrase; pointer-events: none; transform: translateY(-50%); opacity: 0; transition: opacity 0.2s }
+.phone .note.on { opacity: 1 }
+
+@media (max-width: 1100px) {
+  .screens { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+}
+@media (max-width: 760px) {
+  .screens { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+}
+@media (max-width: 560px) {
+  .wrap { padding: 0 16px 56px }
+  .screens { grid-template-columns: minmax(0, 1fr); gap: 32px; max-width: 420px }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+<p class="eyebrow">TROUT BATTLE</p>
+<h1>新しい見た目の3案</h1>
+<p class="lead">画面は動きます。ボタンも押せます。</p>
+</header>
+
+
+<section class="dir" id="dir-h">
+<h2><b>H</b>ランクが主役</h2>
+<div class="screens">
+<figure>
+<figcaption>ホーム</figcaption>
+<div class="phone" data-screen="H-1-Home"><img loading="lazy" src="img/h-1-home.webp" width="780" height="1688" alt="H のホームの画面"></div>
+</figure>
+<figure>
+<figcaption>カードの裏</figcaption>
+<div class="phone" data-screen="H-2-CardBack"><img loading="lazy" src="img/h-2-cardback.webp" width="780" height="1688" alt="H のカードの裏の画面"></div>
+</figure>
+<figure>
+<figcaption>ランキング</figcaption>
+<div class="phone" data-screen="H-3-Ranking"><img loading="lazy" src="img/h-3-ranking.webp" width="780" height="1688" alt="H のランキングの画面"></div>
+</figure>
+<figure>
+<figcaption>勝ちの結果</figcaption>
+<div class="phone" data-screen="H-4-Win"><img loading="lazy" src="img/h-4-win.webp" width="780" height="1688" alt="H の勝ちの結果の画面"></div>
+</figure>
+<figure>
+<figcaption>ランク</figcaption>
+<div class="phone" data-screen="H-5-Ranks"><img loading="lazy" src="img/h-5-ranks.webp" width="780" height="1688" alt="H のランクの画面"></div>
+</figure>
+</div>
+</section>
+
+<section class="dir" id="dir-u1">
+<h2><b>U1</b>ポケポケ風</h2>
+<div class="screens">
+<figure>
+<figcaption>ホーム</figcaption>
+<div class="phone" data-screen="U1-1-Home"><img loading="lazy" src="img/u1-1-home.webp" width="780" height="1688" alt="U1 のホームの画面"></div>
+</figure>
+<figure>
+<figcaption>カードの裏</figcaption>
+<div class="phone" data-screen="U1-2-CardBack"><img loading="lazy" src="img/u1-2-cardback.webp" width="780" height="1688" alt="U1 のカードの裏の画面"></div>
+</figure>
+<figure>
+<figcaption>ランキング</figcaption>
+<div class="phone" data-screen="U1-3-Ranking"><img loading="lazy" src="img/u1-3-ranking.webp" width="780" height="1688" alt="U1 のランキングの画面"></div>
+</figure>
+<figure>
+<figcaption>勝ちの結果</figcaption>
+<div class="phone" data-screen="U1-4-Win"><img loading="lazy" src="img/u1-4-win.webp" width="780" height="1688" alt="U1 の勝ちの結果の画面"></div>
+</figure>
+<figure>
+<figcaption>ランク</figcaption>
+<div class="phone" data-screen="U1-5-Ranks"><img loading="lazy" src="img/u1-5-ranks.webp" width="780" height="1688" alt="U1 のランクの画面"></div>
+</figure>
+</div>
+</section>
+
+<section class="dir" id="dir-u4">
+<h2><b>U4</b>ポケポケ風（ベージュ）</h2>
+<div class="screens">
+<figure>
+<figcaption>ホーム</figcaption>
+<div class="phone" data-screen="U4-1-Home"><img loading="lazy" src="img/u4-1-home.webp" width="780" height="1688" alt="U4 のホームの画面"></div>
+</figure>
+<figure>
+<figcaption>カードの裏</figcaption>
+<div class="phone" data-screen="U4-2-CardBack"><img loading="lazy" src="img/u4-2-cardback.webp" width="780" height="1688" alt="U4 のカードの裏の画面"></div>
+</figure>
+<figure>
+<figcaption>ランキング</figcaption>
+<div class="phone" data-screen="U4-3-Ranking"><img loading="lazy" src="img/u4-3-ranking.webp" width="780" height="1688" alt="U4 のランキングの画面"></div>
+</figure>
+<figure>
+<figcaption>勝ちの結果</figcaption>
+<div class="phone" data-screen="U4-4-Win"><img loading="lazy" src="img/u4-4-win.webp" width="780" height="1688" alt="U4 の勝ちの結果の画面"></div>
+</figure>
+<figure>
+<figcaption>ランク</figcaption>
+<div class="phone" data-screen="U4-5-Ranks"><img loading="lazy" src="img/u4-5-ranks.webp" width="780" height="1688" alt="U4 のランクの画面"></div>
+</figure>
+</div>
+</section>
+
+</div>
+<script>
+// 画面は、写真を下絵にして、見えている間だけ、本物の動く画面（live/ の中。キャンバスと同じもの）を重ねる。
+// 離れたら外すので、たくさん並んでも重くならない。中のリンクを押すと、その枠の中で次の画面へ移る。
+// 行き先をまだ作っていないボタンは、押すと、そのことを知らせる。「最初から」で、もとの画面を始めから。
+{
+  const LABEL = { Home: 'ホーム', CardBack: 'カードの裏', Ranking: 'ランキング', Win: '勝ちの結果', Ranks: 'ランク' };
+  const phones = [...document.querySelectorAll('.phone')];
+  const known = new Set(phones.map((p) => p.dataset.screen));
+
+  // 枠を、ある画面の写真（下絵）に戻す
+  const still = (phone, screen) => {
+    phone.classList.remove('live');
+    phone.querySelector('iframe')?.remove();
+    phone.querySelector('.note').classList.remove('on');
+    phone.querySelector('img').src = 'img/' + screen.toLowerCase() + '.webp';
+    phone.previousElementSibling.firstChild.data = LABEL[screen.split('-')[2]];
+  };
+  // その上に、動く画面を重ねる
+  const show = (phone, screen) => {
+    still(phone, screen);
+    const frame = document.createElement('iframe');
+    frame.title = phone.querySelector('img').alt;
+    frame.scrolling = 'no';
+    frame.src = 'live/' + screen + '.dc.html';
+    phone.querySelector('img').after(frame);
+  };
+
+  phones.forEach((phone) => {
+    phone.insertAdjacentHTML('beforeend', '<p class="note" role="status"></p>');
+    phone.previousElementSibling.insertAdjacentHTML('beforeend', '<button type="button" class="again"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8a5.2 5.2 0 1 0 1.7-3.9M4.6 1.2v3.1h3.1"/></svg>最初から</button>');
+    phone.previousElementSibling.lastChild.addEventListener('click', () => show(phone, phone.dataset.screen));
+  });
+  let timer;
+  const tell = (phone, name) => {
+    const note = phone.querySelector('.note');
+    phones.forEach((p) => p.querySelector('.note').classList.remove('on'));
+    note.textContent = (name ? '「' + name + '」' : 'この先') + 'の画面は、まだ作っていません';
+    note.classList.add('on');
+    clearTimeout(timer);
+    timer = setTimeout(() => note.classList.remove('on'), 2400);
+  };
+
+  addEventListener('message', (e) => {
+    if (!e.data?.trout) return;
+    const phone = phones.find((p) => p.querySelector('iframe')?.contentWindow === e.source);
+    if (!phone) return;
+    if (e.data.trout === 'ready') phone.classList.add('live');
+    if (e.data.trout === 'go' && known.has(e.data.to)) show(phone, e.data.to);
+    if (e.data.trout === 'todo') tell(phone, String(e.data.name));
+  });
+
+  // 3割ほど見えたら動かし、画面の外へ出きったら外す
+  const enter = new IntersectionObserver((list) => list.forEach((x) => {
+    if (x.isIntersecting && !x.target.querySelector('iframe')) show(x.target, x.target.dataset.screen);
+  }), { threshold: 0.3 });
+  const leave = new IntersectionObserver((list) => list.forEach((x) => {
+    if (!x.isIntersecting) still(x.target, x.target.dataset.screen);
+  }), { rootMargin: '10% 0px' });
+  // 枠の幅に合わせて、390px の画面を縮める
+  const fit = new ResizeObserver((list) => list.forEach((x) => x.target.style.setProperty('--fit', x.contentRect.width / 390)));
+  phones.forEach((p) => { fit.observe(p); enter.observe(p); leave.observe(p); });
+
+  // 下絵は、見えている所を先に読む（loading="lazy"）。残りも、そのあと上から4枚ずつ読んでおく。
+  // lazy だけだと、速く流したときに、空の枠が見える
+  addEventListener('load', () => {
+    const rest = [...document.querySelectorAll('img[loading="lazy"]')];
+    const next = () => {
+      const i = rest.shift();
+      if (!i) return;
+      if (i.complete && i.naturalWidth) return next();
+      i.addEventListener('load', next, { once: true });
+      i.addEventListener('error', next, { once: true });
+      i.loading = 'eager';
+    };
+    for (let n = 0; n < 4; n++) next();
+  });
+}
+</script>
+</body>
+</html>
