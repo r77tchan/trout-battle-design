@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
-/* 色と字は index.html とそろえる。棒の色は担当（3つ）だけに使う。
+/* 色と字は index.html とそろえる。棒の色は、だれがやるか（4つ）だけに使う。色だけでは見分けにくい人がいるので、棒の横に字でも書く。
    スマホでは名前を棒の上に置き、1か月が横に流さず1画面に入るようにする */
 :root {
   --bg: #EDF1F3;
@@ -20,8 +20,9 @@
   --grid: #E1E7EA;
   --week: #A9B7BF;
   --accent: #0B5C7D;
-  --decide: #257DE0;
-  --build: #E0621F;
+  --boss: #257DE0;
+  --dev: #E0621F;
+  --staff: #7A3FC9;
   --google: #00917A;
   --font: 'Zen Kaku Gothic New', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Noto Sans JP', sans-serif;
   color-scheme: light;
@@ -37,8 +38,9 @@
     --grid: #263742;
     --week: #4C616E;
     --accent: #7CCBEA;
-    --decide: #338CED;
-    --build: #E76624;
+    --boss: #338CED;
+    --dev: #E76624;
+    --staff: #B45FE0;
     --google: #00A888;
     color-scheme: dark;
   }
@@ -65,10 +67,12 @@ b { font-weight: 900 }
 .who li { display: flex; align-items: center; gap: 8px; margin: 0 }
 .who i { width: 22px; height: 12px; border-radius: 4px; background: var(--c) }
 .who .day { background: var(--off); border: 1px solid var(--line) }
-.decide { --c: var(--decide) } .build { --c: var(--build) } .google { --c: var(--google) }
+.boss { --c: var(--boss) } .dev { --c: var(--dev) } .staff { --c: var(--staff) } .google { --c: var(--google) }
 
 /* チャート。日付の列は、見出しと全部の行で同じ幅。
    何日から何日かを、上の日付までたどらずに読めるように、日付は棒のすぐ横に書き、日ごとに線を引く */
+.side { grid-row: 1; z-index: 1; justify-self: start; display: flex; gap: 8px; margin: 0 6px; padding: 1px 6px; border-radius: 4px; background: var(--panel); font-size: 14px; font-weight: 700; line-height: 1.5; white-space: nowrap }
+.side.left { justify-self: end }
 .gantt { --label: 232px; margin: 18px 0 0; padding: 0 20px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px }
 .row { display: grid; grid-template-columns: var(--label) minmax(0, 1fr); align-items: center; border-top: 1px solid var(--line) }
 .row:first-child { border-top: 0 }
@@ -80,8 +84,7 @@ b { font-weight: 900 }
 .cell.off { background: var(--off) }
 .bar { grid-row: 1; z-index: 1; height: 22px; margin: 0 1px 0 2px; border-radius: 5px; background: var(--c) }
 .bar.spare { background: repeating-linear-gradient(135deg, var(--c) 0 5px, var(--panel) 5px 9px); border: 2px solid var(--c) }
-.when { grid-row: 1; z-index: 1; justify-self: start; margin: 0 6px; padding: 1px 5px; border-radius: 4px; background: var(--panel); font-size: 14px; font-weight: 700; line-height: 1.5; white-space: nowrap; font-variant-numeric: tabular-nums }
-.when.left { justify-self: end }
+.when { font-variant-numeric: tabular-nums }
 .goal .name { font-size: 19px; font-weight: 900 }
 .goal .when { font-size: 17px; font-weight: 900 }
 .flag { grid-row: 1; z-index: 1; justify-self: center; width: 20px; height: 20px; border-radius: 4px; background: var(--ink); transform: rotate(45deg) }
@@ -102,8 +105,9 @@ b { font-weight: 900 }
   .one .name { padding-right: 76px }   /* 1日だけの行は、日付が短い */
   .track { position: static; min-height: 34px }
   .head .name { display: none }
-  .when, .when.left { position: absolute; right: 0; top: 10px; margin: 0; padding: 0; color: var(--sub); line-height: 1.6 }
+  .when { position: absolute; right: 0; top: 10px; color: var(--sub); line-height: 1.6 }
   .goal .when { color: var(--ink) }
+  .goal .side { background: none }
 }
 @media (max-width: 560px) {
   .wrap { padding: 28px 16px 56px }
@@ -147,9 +151,10 @@ b { font-weight: 900 }
 <section>
 <h2>日程</h2>
 <ul class="who">
-<li class="decide"><i></i>決める・確認する</li>
-<li class="build"><i></i>作る</li>
-<li class="google"><i></i>Google の審査</li>
+<li class="boss"><i></i>渡邉さん</li>
+<li class="dev"><i></i>浅川</li>
+<li class="staff"><i></i>内勤</li>
+<li class="google"><i></i>Google</li>
 <li><i class="day"></i>土日・祝日</li>
 </ul>
 <div class="gantt" id="gantt"></div>
@@ -159,7 +164,7 @@ b { font-weight: 900 }
 <h2>1月に間に合わせる条件</h2>
 <ul>
 <li><b>1月4日（月）に、デザインを H か U4 に決める</b></li>
-<li><b>1月5日（火）までに、Google の販売アカウントを作る。</b>サブスクの登録に必要で、これがないと先へ進めない。作れるのは、Google Play のアカウントの所有者だけ</li>
+<li><b>1月5日（火）までに、Google の販売アカウントを作る。</b>サブスクの登録に必要で、これがないと先へ進めない。作れるのは、Google Play のアカウントの所有者（渡邉さん）だけ</li>
 <li><b>1月7日（木）までに、UI・仕様・サブスクの値段を了承する。</b>1月に入れる機能も、ここで決める。入りきらない機能は、公開後に足す</li>
 <li>了承のあとに変更が出ると、その分、公開が遅れる</li>
 </ul>
@@ -182,22 +187,23 @@ b { font-weight: 900 }
 const FIRST = 4, LAST = 31, HOLIDAY = [11]
 const PLAN = [
   ['公開までの流れ'],
-  ['デザインを決める（H か U4）', 'decide', 4, 4],
-  ['UI と仕様を作る', 'build', 4, 5],
-  ['UI・仕様・値段の了承', 'decide', 6, 7],
-  ['実装', 'build', 8, 12],
-  ['内勤で実機確認', 'decide', 13, 14],
-  ['不具合を直す', 'build', 13, 14],
+  ['デザインを決める（H か U4）', 'boss', 4, 4],
+  ['UI と仕様を作る', 'dev', 4, 5],
+  ['UI・仕様・値段の了承', 'boss', 6, 7],
+  ['実装', 'dev', 8, 12],
+  ['実機で確認', 'staff', 13, 14],
+  ['不具合を直す', 'dev', 13, 14],
   ['審査', 'google', 15, 21],
   ['やり直しの予備', 'google spare', 22, 28],
   ['公開', 'goal', 29, 29],
   ['同時に進めること'],
-  ['販売アカウントを作る', 'decide', 4, 5],
-  ['サブスクの商品を登録', 'build', 6, 8],
-  ['先に出す審査の準備', 'build', 4, 5],
+  ['販売アカウントを作る', 'boss', 4, 5],
+  ['サブスクの商品を登録', 'dev', 6, 8],
+  ['先に出す審査の準備', 'dev', 4, 5],
   ['今のテスト版で先に審査', 'google', 6, 12],
-  ['サーバー・規約の準備', 'build', 6, 14],
+  ['サーバー・規約の準備', 'dev', 6, 14],
 ]
+const WHO = { boss: '渡邉さん', dev: '浅川', staff: '内勤', google: 'Google' }
 const week = d => '日月火水木金土'[new Date(2027, 0, d).getDay()]
 const isOff = d => '土日'.includes(week(d)) || HOLIDAY.includes(d)
 const say = d => `1/${d}（${week(d)}）`
@@ -214,10 +220,11 @@ gantt.innerHTML = row('head', '2027年1月', days.map(d =>
   PLAN.map(([name, who, from, to]) => {
     if (!who) return `<div class="group">${name}</div>`
     const left = LAST - to < 8   // 右に日付を書く幅がなければ、棒の左に書く
-    const when = `<span class="when${left ? ' left' : ''}" style="grid-column:${left ? `1 / ${col(from)}` : `${col(to) + 1} / -1`}">${from === to ? say(from) : say(from) + '〜' + say(to)}</span>`
+    const by = WHO[who.split(' ')[0]]
+    const side = `<span class="side${left ? ' left' : ''}" style="grid-column:${left ? `1 / ${col(from)}` : `${col(to) + 1} / -1`}">${by ? `<b>${by}</b>` : ''}<span class="when">${from === to ? say(from) : say(from) + '〜' + say(to)}</span></span>`
     return who === 'goal'
-      ? row('goal', name, `<span class="flag" style="grid-column:${col(from)}"></span>${when}`)
-      : row(from === to ? 'one' : '', name, `<span class="bar ${who}" style="grid-column:${col(from)} / ${col(to) + 1}"></span>${when}`)
+      ? row('goal', name, `<span class="flag" style="grid-column:${col(from)}"></span>${side}`)
+      : row(from === to ? 'one' : '', name, `<span class="bar ${who}" style="grid-column:${col(from)} / ${col(to) + 1}"></span>${side}`)
   }).join('')
 </script>
 </body>
