@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TROUT BATTLE 1月公開のスケジュール</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* 色と字は index.html とそろえる。棒の色は担当（3つ）だけに使う。
+   スマホでは名前を棒の上に置き、1か月が横に流さず1画面に入るようにする */
+:root {
+  --bg: #EDF1F3;
+  --panel: #FFFFFF;
+  --ink: #13222D;
+  --sub: #4A5D69;
+  --line: #C6D0D6;
+  --off: #DDE4E8;
+  --accent: #0B5C7D;
+  --decide: #257DE0;
+  --build: #E0621F;
+  --google: #00917A;
+  --font: 'Zen Kaku Gothic New', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Noto Sans JP', sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #101A21;
+    --panel: #18252E;
+    --ink: #ECF2F5;
+    --sub: #A9BAC4;
+    --line: #33444F;
+    --off: #22323C;
+    --accent: #7CCBEA;
+    --decide: #338CED;
+    --build: #E76624;
+    --google: #00A888;
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 17px; font-weight: 500; line-height: 1.65; -webkit-text-size-adjust: 100% }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 40px 20px 72px }
+.eyebrow { margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.12em; color: var(--accent) }
+h1 { margin: 6px 0 0; font-size: clamp(28px, 5.4vw, 42px); font-weight: 900; line-height: 1.3; text-wrap: balance; word-break: auto-phrase }
+.lead { margin: 10px 0 0; font-size: 19px; font-weight: 700 }
+h2 { margin: 0; font-size: 22px; font-weight: 900; line-height: 1.4; text-wrap: balance; word-break: auto-phrase }
+section { margin: 44px 0 0 }
+ul { margin: 12px 0 0; padding: 0 0 0 1.2em }
+li { margin: 6px 0 0 }
+li::marker { color: var(--accent) }
+b { font-weight: 900 }
+
+/* いちばん先に読んでほしい前提 */
+.policy { margin-top: 28px; padding: 22px 24px 24px; background: var(--panel); border: 2px solid var(--ink); border-radius: 14px }
+.policy p { margin: 8px 0 0; font-weight: 700 }
+
+.who { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 14px 0 0; padding: 0; list-style: none; font-size: 15px; font-weight: 700 }
+.who li { display: flex; align-items: center; gap: 8px; margin: 0 }
+.who i { width: 22px; height: 12px; border-radius: 4px; background: var(--c) }
+.who .day { background: var(--off); border: 1px solid var(--line) }
+.decide { --c: var(--decide) } .build { --c: var(--build) } .google { --c: var(--google) }
+
+/* チャート。日付の列は、見出しと全部の行で同じ幅 */
+.gantt { --label: 380px; margin: 18px 0 0; padding: 0 20px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px }
+.row { display: grid; grid-template-columns: var(--label) minmax(0, 1fr); align-items: center; border-top: 1px solid var(--line) }
+.row:first-child { border-top: 0 }
+.name { display: flex; flex-wrap: wrap; justify-content: space-between; word-break: auto-phrase; gap: 0 12px; padding: 0 16px 0 0; font-size: 16px; font-weight: 700; line-height: 1.4 }
+.name time { flex: none; color: var(--sub); font-size: 14px; line-height: 1.6; font-variant-numeric: tabular-nums }
+.track { position: relative; display: grid; grid-template-columns: repeat(var(--days), minmax(0, 1fr)); align-items: center; align-self: stretch; min-height: 46px }
+.off { grid-row: 1; align-self: stretch; background: var(--off) }
+.bar { grid-row: 1; z-index: 1; height: 20px; margin: 0 1px; border-radius: 5px; background: var(--c) }
+.bar.spare { background: repeating-linear-gradient(135deg, var(--c) 0 5px, transparent 5px 9px); border: 2px solid var(--c) }
+.goal .name { font-size: 19px; font-weight: 900 }
+.goal .name time { color: var(--ink); font-size: 16px; line-height: 1.7 }
+.flag { grid-row: 1; z-index: 1; justify-self: center; width: 22px; height: 22px; border-radius: 4px; background: var(--ink); transform: rotate(45deg) }
+.head .track { min-height: 54px }
+.head .d { grid-row: 1; z-index: 1; text-align: center; font-size: 13px; font-weight: 700; line-height: 1.35; font-variant-numeric: tabular-nums }
+.head .d small { display: block; font-size: 12px; font-weight: 500; color: var(--sub) }
+.head .name { font-size: 15px; color: var(--sub) }
+.group { padding: 20px 0 6px; border-top: 1px solid var(--line); font-size: 15px; font-weight: 900; color: var(--accent) }
+
+@media (max-width: 860px) {
+  .row { grid-template-columns: minmax(0, 1fr) }
+  .name { padding: 10px 0 0 }
+  .track { min-height: 34px }
+  .head { position: sticky; top: 0; z-index: 3; background: var(--panel); border-bottom: 1px solid var(--line) }
+  .head .name { display: none }
+  .head + .group { border-top: 0 }
+}
+@media (max-width: 560px) {
+  .wrap { padding: 28px 16px 56px }
+  .policy { padding: 18px 18px 20px }
+  .gantt { padding: 0 12px 10px }
+  .head .track { min-height: 44px }
+  .head .d { font-size: 14px; white-space: nowrap; overflow: visible; justify-self: center }
+  .head .d:not(.mon) { display: none }
+  .bar { height: 18px; margin: 0 }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<p class="eyebrow">TROUT BATTLE</p>
+<h1>1月公開のスケジュール</h1>
+<p class="lead">Android 版を、1月29日（金）までに公開する</p>
+
+<section class="policy">
+<h2>スピード最優先。品質は優先しない</h2>
+<p>3月1日の予定を1月に縮めるための、かなり無理のある日程。</p>
+<ul>
+<li><b>やらないこと</b>：iPhone 版、テストコード、コードのレビュー、使いやすさの作り込み。パソコン上での動作確認も、やらないか、最後に少しだけ</li>
+<li><b>不具合が残ったまま公開する可能性がある。</b>見つかったものは、公開後に直す</li>
+<li><b>裏側は、あとで作り直しになる可能性がある。</b>その分の工数は、公開後にかかる</li>
+<li>UI と仕様だけは先に見せて、了承をもらってから実装する</li>
+<li>公開前の実機確認は2日だけ。そこで直すのは、遊べない・加入できないなどの大きな不具合だけ</li>
+</ul>
+</section>
+
+<section>
+<h2>日程</h2>
+<ul class="who">
+<li class="decide"><i></i>決める・確認する</li>
+<li class="build"><i></i>作る</li>
+<li class="google"><i></i>Google の審査</li>
+<li><i class="day"></i>土日・祝日</li>
+</ul>
+<div class="gantt" id="gantt"></div>
+</section>
+
+<section>
+<h2>1月に間に合わせる条件</h2>
+<ul>
+<li><b>1月4日（月）に、デザインを H か U4 に決める</b></li>
+<li><b>1月5日（火）までに、Google の販売アカウントを作る。</b>サブスクの登録に必要で、これがないと先へ進めない。作れるのは、Google Play のアカウントの所有者だけ</li>
+<li><b>1月7日（木）までに、UI・仕様・サブスクの値段を了承する。</b>1月に入れる機能も、ここで決める。入りきらない機能は、公開後に足す</li>
+<li>了承のあとに変更が出ると、その分、公開が遅れる</li>
+</ul>
+</section>
+
+<section>
+<h2>遅れるとしたら</h2>
+<ul>
+<li>審査の日数は Google しだい。1回7日と見ている</li>
+<li>審査に落ちたときのやり直しは、1回分だけ見込んだ。1回で通れば、1月22日（金）から公開できる</li>
+<li>やり直しが2回以上になるか、審査が長引くと、<b>2月前半にずれる</b></li>
+<li>やり直しを減らすため、今のテスト版で先に審査を受けて、引っかかる所を早めに見つける</li>
+</ul>
+</section>
+
+<section>
+<h2>前に共有した流れから変えたこと</h2>
+<ul>
+<li>公開を、3月1日から1月29日に早めた</li>
+<li>iPhone 版を外して、Android だけにした</li>
+<li>サブスク（加入必須、無料体験1か月）を足した</li>
+<li>「2週間以上のテスト」を外した。個人のアカウントだけの決まりで、会社のアカウントには要らないと分かった</li>
+</ul>
+</section>
+
+</div>
+<script>
+// 日程は、ここだけを直す。棒の位置も、日付の字も、この表から作る。[名前, 担当, 始まり, 終わり]（1月の日）
+const FIRST = 4, LAST = 31, HOLIDAY = [11]
+const PLAN = [
+  ['公開までの流れ'],
+  ['デザインを決める（H か U4）', 'decide', 4, 4],
+  ['UI と仕様を作る', 'build', 4, 5],
+  ['UI・仕様・値段の了承', 'decide', 6, 7],
+  ['実装', 'build', 8, 12],
+  ['内勤で実機確認', 'decide', 13, 14],
+  ['不具合を直す', 'build', 13, 14],
+  ['審査', 'google', 15, 21],
+  ['やり直しの予備', 'google spare', 22, 28],
+  ['公開', 'goal', 29, 29],
+  ['同時に進めること'],
+  ['販売アカウントを作る', 'decide', 4, 5],
+  ['サブスクの商品を登録', 'build', 6, 8],
+  ['先に出す審査の準備', 'build', 4, 5],
+  ['今のテスト版で先に審査', 'google', 6, 12],
+  ['サーバー・規約の準備', 'build', 6, 14],
+]
+const week = d => '日月火水木金土'[new Date(2027, 0, d).getDay()]
+const isOff = d => '土日'.includes(week(d)) || HOLIDAY.includes(d)
+const say = d => `1/${d}（${week(d)}）`
+const col = d => d - FIRST + 1
+const days = Array.from({ length: LAST - FIRST + 1 }, (_, i) => FIRST + i)
+const off = days.filter(isOff).map(d => `<span class="off" style="grid-column:${col(d)}"></span>`).join('')
+const row = (cls, name, track) => `<div class="row ${cls}"><div class="name">${name}</div><div class="track">${off}${track}</div></div>`
+
+const gantt = document.getElementById('gantt')
+gantt.style.setProperty('--days', days.length)
+gantt.innerHTML = row('head', '2027年1月', days.map(d =>
+  `<span class="d${week(d) === '月' ? ' mon' : ''}" style="grid-column:${col(d)}">${d}<small>${week(d)}</small></span>`).join('')) +
+  PLAN.map(([name, who, from, to]) => {
+    if (!who) return `<div class="group">${name}</div>`
+    const when = `<span>${name}</span><time>${from === to ? say(from) : say(from) + '〜' + say(to)}</time>`
+    return who === 'goal'
+      ? row('goal', when, `<span class="flag" style="grid-column:${col(from)}"></span>`)
+      : row('', when, `<span class="bar ${who}" style="grid-column:${col(from)} / ${col(to) + 1}"></span>`)
+  }).join('')
+</script>
+</body>
+</html>
