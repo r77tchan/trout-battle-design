@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>対戦履歴（H2）</title>
+<script src="./parts-H2.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+.h2hist-list { scrollbar-width: none; overscroll-behavior: contain }
+.h2hist-list::-webkit-scrollbar { display: none }
+@keyframes h2hist-draw { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }
+@keyframes h2hist-dot { from { opacity: 0 } to { opacity: 1 } }
+.h2hist-line { stroke-dasharray: 1; animation: h2hist-draw 1s ease-in-out .1s both }
+.h2hist-dot { animation: h2hist-dot .2s ease-out 1s both }
+</style>
+</helmet>
+<dc-import name="H2-Style" sew="{{ sew }}" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+<div class="h2">
+  <dc-import name="H2-Ground" motif="{{ motif }}" hint-size="0px,0px"></dc-import>
+  <a href="{{ back }}" class="h2-push" style="position: absolute; left: 16px; top: 60px; width: 104px; height: 56px; gap: 3px; font-size: 19px; font-weight: 900; z-index: 2"><dc-import name="H2-Icon" kind="back" size="{{ 20 }}" hint-size="20px,20px"></dc-import>戻る</a>
+  <div style="position: absolute; left: 136px; top: 60px; height: 56px; display: flex; align-items: center; font-weight: 900; font-size: 27px; white-space: nowrap">対戦履歴</div>
+
+  <!-- レートの動き。左が前、右が今。横の点線は、ランクの境目 -->
+  <sc-if value="{{ some }}" hint-placeholder-val="{{ true }}"><div class="h2-tag" style="position: absolute; left: 16px; top: 134px; width: 358px; height: 146px">
+    <div class="h2-row" style="position: absolute; left: 18px; top: 14px; gap: 7px"><span style="font-size: 16px; color: var(--sub)">レート</span><span class="h2-num" style="font-size: 30px">{{ rate }}</span></div>
+    <svg width="358" height="146" viewBox="0 0 358 146" aria-hidden="true" style="position: absolute; left: 0; top: 0"><sc-for list="{{ marks }}" as="k" hint-placeholder-count="1"><path d="M46 {{ k.y }} L340 {{ k.y }}" stroke="#B4AC9E" stroke-width="2.5" stroke-dasharray="7 5" fill="none"></path></sc-for><path class="h2hist-line" d="{{ line }}" pathLength="1" fill="none" stroke="#C8202E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path><circle class="h2hist-dot" cx="{{ dot.x }}" cy="{{ dot.y }}" r="8" fill="#C8202E" stroke="#1F2B57" stroke-width="3.5"></circle></svg>
+    <sc-for list="{{ marks }}" as="k" hint-placeholder-count="1"><span style="position: absolute; left: 15px; top: {{ k.badgeY }}px"><dc-import name="H2-Badge" rank="{{ k.rank }}" size="{{ 28 }}" hint-size="28px,28px"></dc-import></span></sc-for>
+  </div>
+
+  <!-- 1戦ずつ。押すと、その人のカードが開く。左の丸い写真が相手、右のカードが、動いたカード。
+       相手が持っていた、ほかの人のカードを奪うこともあるので、人とカードを形で分ける -->
+  <div class="h2hist-list" style="position: absolute; left: 0; right: 0; top: 280px; bottom: 0; overflow-y: auto; box-sizing: border-box; padding: 6px 16px 44px">
+    <sc-for list="{{ rows }}" as="r" hint-placeholder-count="5">
+      <sc-if value="{{ r.day }}" hint-placeholder-val="{{ true }}"><div style="padding: 10px 4px 6px; font-size: 15px; line-height: 20px; color: var(--sub)">{{ r.day }}</div></sc-if>
+      <sc-if value="{{ r.same }}" hint-placeholder-val="{{ false }}"><div style="height: 10px"></div></sc-if>
+      <a href="{{ r.to }}" aria-label="{{ r.say }}" class="h2-push" style="height: 80px; justify-content: flex-start; gap: 9px; padding: 0 14px 0 10px">
+        <span style="position: relative; width: 54px; height: 56px; flex: none"><span style="position: absolute; left: 0; top: 0"><dc-import name="H2-Face" who="{{ r.foe.who }}" tone="{{ r.foe.tone }}" size="{{ 48 }}" hint-size="48px,48px"></dc-import></span><span style="position: absolute; right: 0; bottom: 0; width: 30px; height: 30px; box-sizing: border-box; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 16px; line-height: 1; background: {{ r.face }}; border: 2px solid {{ r.edge }}; color: {{ r.ink }}">{{ r.result }}</span></span>
+        <span style="flex: 1; min-width: 0; margin-left: 1px"><span style="display: block; font-weight: 900; font-size: 17px; line-height: 1.35; letter-spacing: -.01em; white-space: nowrap">{{ r.name }}</span><span class="h2-row" style="gap: {{ r.gap }}px; font-size: {{ r.small }}px; line-height: 22px; color: var(--sub)">{{ r.rule }}<span class="h2-num" style="font-size: {{ r.count }}px; color: var(--ink)">{{ r.mine }}−{{ r.theirs }}</span>{{ r.quick }}</span></span>
+        <span style="flex: none; display: flex; flex-direction: column; align-items: flex-end; white-space: nowrap"><span class="h2-num" style="font-size: 23px; line-height: 26px; color: {{ r.hue }}">{{ r.move }}</span><sc-if value="{{ r.card }}" hint-placeholder-val="{{ true }}"><span style="font-weight: 900; font-size: 14px; line-height: 20px; color: {{ r.cardHue }}">{{ r.card }}</span></sc-if></span>
+        <sc-if value="{{ r.moved }}" hint-placeholder-val="{{ true }}"><span style="flex: none"><dc-import name="H2-Card" who="{{ r.moved.who }}" tone="{{ r.moved.tone }}" rank="{{ r.moved.rank }}" plain="{{ true }}" width="{{ 42 }}" hint-size="42px,59px"></dc-import></span></sc-if>
+      </a>
+    </sc-for>
+  </div>
+  <div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 280px; height: 10px; background: linear-gradient(180deg, #FAF6ED, rgba(250,246,237,0)); pointer-events: none"></div></sc-if>
+
+  <!-- 0戦：これから増えていく行と、次にすること -->
+  <sc-if value="{{ none }}" hint-placeholder-val="{{ false }}">
+    <svg width="390" height="440" viewBox="0 0 390 440" aria-hidden="true" style="position: absolute; left: 0; top: 140px"><g fill="rgba(29,27,24,.025)" stroke="#A39B8C" stroke-width="2.4" stroke-dasharray="8 7" stroke-linecap="round"><g><rect x="18" y="4" width="354" height="86" rx="18"></rect><circle cx="52" cy="47" r="20"></circle><path d="M88 37 L184 37 M88 60 L148 60 M262 37 L300 37 M254 60 L300 60"></path><rect x="315" y="17" width="42" height="59" rx="5"></rect></g><g transform="translate(0 104)" opacity=".7"><rect x="18" y="4" width="354" height="86" rx="18"></rect><circle cx="52" cy="47" r="20"></circle><path d="M88 37 L184 37 M88 60 L148 60 M262 37 L300 37 M254 60 L300 60"></path><rect x="315" y="17" width="42" height="59" rx="5"></rect></g><g transform="translate(0 208)" opacity=".4"><rect x="18" y="4" width="354" height="86" rx="18"></rect><circle cx="52" cy="47" r="20"></circle><path d="M88 37 L184 37 M88 60 L148 60 M262 37 L300 37 M254 60 L300 60"></path><rect x="315" y="17" width="42" height="59" rx="5"></rect></g></g></svg>
+    <div class="h2-row" style="position: absolute; left: 0; right: 0; top: 500px; justify-content: center; font-weight: 900; font-size: 25px">まだ <span class="h2-num" style="margin: 0 2px 0 8px; font-size: 44px; color: var(--deep)">0</span>戦</div>
+    <div style="position: absolute; left: 16px; right: 16px; top: 638px; height: 90px"><dc-import name="H2-Go" to="{{ start }}" hint-size="358px,90px"></dc-import></div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"rank":{"editor":"enum","options":["S","A","B","C","D"],"default":"B"},"state":{"editor":"enum","options":["normal","first"],"default":"normal"},"me":{"editor":null},"sew":{"editor":"enum","options":["none","card","all"]},"motif":{"editor":"enum","options":["trout","lure","net","ripple","none"],"default":"trout"},"$preview":{"width":390,"height":844}}'>
+// 見本の人の対戦。新しい順に、月/日、相手、そのときの相手のレート、ルール、勝ち 1・負け -1・引き分け 0、自分の数、相手の数、カードがどうなったか、（相手が持っていた、ほかの人のカードを奪ったとき）だれのカードか。同じ数で勝ち負けがついたものは、同点のあとの早掛けで決まった対戦。
+// レートの増減は、決まった式（1単位は 70 ＋ 差 ÷ 100 で 1〜139、ルールの倍を掛ける）から計算し、いちばん上が今のレートになるように、さかのぼる。state="first" は 0戦。me＝今の自分（H2-1-Home）。押して通した対戦（games）が、上に入る
+const BLANK = { yamame: { label: 'ヤマメ一筋', tone: 0, rate: 4960 } };   // 写真のない人（H2-3-Ranking と同じ）
+const NAME = { take: 'ミノーのタケ', crank: 'クランク名人', big: '大物ねらい', asa: '朝イチ一番', yui: 'トラウト女子ゆい', hunter: 'ニジマスハンター', nushi: '池のヌシ', hiroshi: 'スプーン好き', sunday: '日曜アングラー', ren: 'はじめてのレン' };
+const RULE = { half10: ['10分ハーフ', 5], half20: ['20分ハーフ', 10], half30: ['30分ハーフ', 15], race1: ['早掛け 1本', 1], race3: ['早掛け 3本', 2], race5: ['早掛け 5本', 3], cast: ['飛距離', 2] };
+const GAMES = {
+  S: [12840, [['12/25', 'crank', 11220, 'half10', 1, 12, 8, '奪った'], ['12/25', 'big', 8900, 'half20', 1, 21, 17, '奪った'], ['12/24', 'hunter', 6400, 'race5', 1, 5, 4, '奪った'], ['12/24', 'yui', 6700, 'cast', 1, 3, 1, '奪った'], ['12/23', 'sunday', 1650, 'half10', 1, 9, 2, '奪った'], ['12/23', 'hiroshi', 4300, 'half30', 1, 34, 19, '奪った'], ['12/20', 'crank', 10800, 'half10', 1, 10, 9, '取り返した'], ['12/18', 'crank', 10200, 'half10', -1, 7, 9, '取られた'], ['12/14', 'asa', 7300, 'half10', 0, 11, 11, '']]],
+  A: [6630, [['12/25', 'big', 9010, 'half10', 1, 8, 7, '奪った'], ['12/24', 'nushi', 5300, 'half10', 1, 9, 6, '奪った'], ['12/24', 'sunday', 1700, 'race3', 1, 3, 1, '奪った'], ['12/20', 'take', 12500, 'half10', -1, 5, 12, '取られた'], ['12/18', 'asa', 7400, 'race3', 0, 2, 2, '']]],
+  B: [4280, [['12/25', 'yui', 6495, 'half10', 1, 7, 5, '奪った'], ['12/20', 'nushi', 5210, 'race5', 1, 5, 4, '取り返した'], ['12/18', 'hunter', 6500, 'race3', 1, 3, 1, '奪った', 'sunday'], ['12/18', 'yamame', 4960, 'half10', 0, 6, 6, ''], ['12/13', 'nushi', 4900, 'half10', -1, 5, 5, '取られた'], ['12/7', 'hunter', 6500, 'cast', 1, 3, 2, ''], ['11/28', 'ren', 150, 'half20', 1, 9, 2, '奪った'], ['11/9', 'take', 12600, 'half10', -1, 3, 11, '取られた'], ['11/2', 'sunday', 1690, 'half10', 0, 4, 4, ''], ['10/26', 'nushi', 4700, 'half10', 1, 6, 4, '奪った']]],
+  C: [1640, [['12/16', 'ren', 180, 'race1', 1, 1, 0, '奪った'], ['12/4', 'nushi', 5300, 'half10', 1, 6, 5, '奪った'], ['11/20', 'hiroshi', 3600, 'half10', -1, 3, 8, '取られた']]],
+  D: [120, [['12/20', 'nushi', 5000, 'race1', 1, 1, 0, '奪った'], ['11/29', 'asa', 7200, 'half10', -1, 1, 8, ''], ['11/22', 'hiroshi', 3200, 'race3', -1, 0, 3, ''], ['11/15', 'crank', 10300, 'half10', -1, 2, 10, ''], ['11/15', 'sunday', 1500, 'half10', -1, 2, 6, '取られた']]],
+};
+GAMES.taken = [4280, [GAMES.B[1][0], ['12/23', 'hunter', 6100, 'half10', -1, 4, 6, '取られた'], ...GAMES.B[1].slice(1).filter(([, who, , , , , , word, whose]) => word !== '奪った' || !['sunday', 'ren'].includes(whose ?? who))]];   // 取られているときの見本（me.loot）：2日前に取られていて、奪っているカードは1枚
+const ME = { S: 'take', A: 'yui', B: 'hiroshi', C: 'sunday', D: 'ren' };
+const LOOK = { 1: ['勝', '#C8202E', '#1F2B57', '#FFFFFF'], '-1': ['負', '#34477F', '#1F2B57', '#FFFFFF'], 0: ['分', '#F7F0E2', '#8F887C', '#1D1B18'] };
+const unit = (from, to) => Math.max(1, Math.min(139, 70 + Math.round((to - from) / 100)));   // from が to に勝ったときの1単位
+const past = (after, opp, times, won) => { if (!won) return after; for (let d = 0; d < 2100; d++) { const b = after - d * won; if (b < 0) return 0; if (Math.max(0, b + (won > 0 ? unit(b, opp) : -unit(opp, b)) * times) === after) return b; } return after; };
+const comma = (n) => n.toLocaleString('en-US');
+const rankOf = (n) => 'SABCD'.split('').find((r) => n >= { S: 10000, A: 6000, B: 3000, C: 1000, D: 0 }[r]), go = (name, props) => name + '.dc.html?props=' + encodeURIComponent(JSON.stringify(props));
+const person = (who) => BLANK[who] ? { who: 'blank', name: BLANK[who].label, ...BLANK[who] } : { who, name: NAME[who] };
+class Component extends DCLogic { renderVals() {
+  const p = this.props, me = p.me ?? { rank: p.rank, first: p.state === 'first' || undefined }, { first } = me, rank = first ? 'D' : me.rank ?? 'B', [usual, games] = first ? [0, []] : GAMES[me.loot ? 'taken' : rank], now = me.rate ?? usual, mine = { who: me.card?.who ?? (first ? 'blank' : ME[rank]), name: me.card?.label ?? '自分', rank: rankOf(now) };
+  // どの対戦も同じ形にする：foe（相手）、word（カードがどうなったか）、moved（動いたカード）、before（対戦の前のレート。なければ、式からさかのぼる）
+  const done = (me.games ?? []).map((g) => {   // 押して通した対戦（今日のもの）
+    const [word, moved] = g.got ? ['奪った', { ...g.got, name: g.got.label }] : g.back ? ['取り返した', mine] : g.lost ? ['取られた', mine] : g.gave ? [g.gave === g.who ? '取り返された' : '取られた', person(g.gave)] : ['', null];
+    return { date: '12/25', foe: { who: g.who, name: g.label, label: g.label, tone: g.tone }, rule: g.rule, won: g.won, own: g.mine, theirs: g.theirs, word, moved, before: g.rate - g.gain };
+  });
+  const all = [...done, ...games.map(([date, who, opp, rule, won, own, theirs, word, whose]) => ({ date, foe: person(who), opp, rule, won, own, theirs, word, moved: !word ? null : whose ? person(whose) : ['奪った', '取り返された'].includes(word) ? person(who) : mine }))];
+  let after = now, last = '';
+  const trail = [now];
+  const rows = all.map(({ date, foe, opp, rule, won, own, theirs, word, moved, before = past(after, opp, RULE[rule][1], won) }) => {
+    const diff = after - before, [m, d] = date.split('/'), [result, face, edge, ink] = LOOK[won], fresh = date !== last, quick = won && own === theirs;
+    after = before; last = date; trail.push(before);
+    return { day: fresh ? `${m}月${d}日` : '', same: !fresh, foe, name: foe.name, rule: RULE[rule][0], mine: own, theirs, quick: quick ? '早掛け' : '', ...(quick ? { small: 13, count: 15, gap: 4 } : { small: 15, count: 17, gap: 6 }), result, face, edge, ink, move: diff > 0 ? '+' + comma(diff) : diff < 0 ? '−' + comma(-diff) : '±0', hue: diff > 0 ? '#A8141F' : diff < 0 ? '#34477F' : '#665F54', card: word, moved, cardHue: won > 0 ? '#A8141F' : '#34477F',
+      say: `${m}月${d}日、${foe.name}に${{ 1: '勝ち', '-1': '負け', 0: '引き分け' }[won]}。${own}対${theirs}${word && `。${moved.name}のカードを${word}`}`, to: go('H2-11-Opponent', { who: foe.who, label: foe.label, tone: foe.tone, rate: foe.rate, by: 'look', me, back: go('H2-42-History', { me }) }) };
+  });
+  // グラフ：左が前。上下は、いちばん低い所と高い所に合わせる（動きが小さいときは、大げさに見せない）
+  const points = trail.slice().reverse(), top = Math.max(...points), low = Math.min(...points), span = Math.max(top - low, 600), base = (top + low) / 2 - span / 2, x = (i) => 62 + i * 270 / Math.max(1, points.length - 1), y = (v) => 124 - (v - base) / span * 66;
+  const spots = points.map((v, i) => [x(i), y(v)]);
+  return { rows, some: rows.length > 0, none: !rows.length, rate: comma(now), sew: p.sew, motif: p.motif ?? 'trout', start: go('H2-10-Start', { me }), back: go('H2-2-CardBack', { me }), line: 'M' + spots.map(([a, b]) => a.toFixed(1) + ' ' + b.toFixed(1)).join(' L'), dot: { x: spots.at(-1)[0], y: spots.at(-1)[1] },
+    marks: [['C', 1000], ['B', 3000], ['A', 6000], ['S', 10000]].filter(([, v]) => v >= base - 40 && v <= base + span).map(([r, v]) => ({ rank: r, y: y(v), badgeY: y(v) - 14 })) };
+} }
+</script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>名前を決める（H2）</title>
+<script src="./parts-H2.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@keyframes h2name-in { from { transform: translateY(14px) rotate(-3deg); opacity: 0 } to { transform: none; opacity: 1 } }
+.h2name-card { animation: h2name-in .4s cubic-bezier(.2,.9,.3,1.1) both }
+</style>
+</helmet>
+<dc-import name="H2-Style" sew="{{ sew }}" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+<div class="h2">
+  <dc-import name="H2-Ground" motif="{{ motif }}" hint-size="0px,0px"></dc-import>
+
+  <sc-if value="{{ first }}" hint-placeholder-val="{{ true }}"><div style="position: absolute; left: 0; right: 0; top: 56px; text-align: center; font-size: 30px; font-weight: 900; line-height: 44px">名前を決める</div>
+  <!-- 本名を入れたり、決めたら変えられないと思って迷ったりしないように -->
+  <div style="position: absolute; left: 0; right: 0; top: 101px; text-align: center; font-size: 16px; line-height: 24px; color: var(--sub)">ほかの人に見える。あとで変えられる。</div></sc-if>
+  <sc-if value="{{ change }}" hint-placeholder-val="{{ false }}"><a href="{{ back }}" class="h2-push" style="position: absolute; left: 16px; top: 54px; width: 104px; height: 56px; gap: 3px; font-size: 19px; font-weight: 900"><dc-import name="H2-Icon" kind="back" size="{{ 20 }}" hint-size="20px,20px"></dc-import>戻る</a>
+  <div style="position: absolute; left: 136px; top: 54px; height: 56px; display: flex; align-items: center; font-size: 27px; font-weight: 900">名前を変える</div></sc-if>
+
+  <!-- 自分のカード。名前は、カードの名札に、じかに打つ -->
+  <div class="h2name-card" style="position: absolute; left: 0; right: 0; top: 140px; height: 266px">
+    <div style="position: absolute; left: 100px; top: 0"><dc-import name="H2-Card" who="{{ who }}" rank="{{ rank }}" plain="{{ true }}" width="{{ 190 }}" hint-size="190px,266px"></dc-import></div>
+    <input class="h2-field" type="text" aria-label="名前" placeholder="名前" value="{{ name }}" onInput="{{ type }}" autocomplete="off" style="position: absolute; left: 41px; top: 184px; width: 308px; height: 64px; font-size: 28px; text-align: center; box-shadow: inset 0 4px 0 rgba(29,27,24,.10), 0 8px 16px rgba(60,30,20,.28)">
+  </div>
+  <div class="h2-row" style="position: absolute; left: 0; right: 0; top: 418px; justify-content: center; gap: 5px; font-size: 16px; color: {{ tone }}"><span class="h2-num" style="font-size: 24px">{{ count }}</span><span>/</span><span>8文字</span></div>
+
+  <a href="{{ done }}" class="{{ look }}" style="position: absolute; left: 16px; top: 458px; width: 358px; height: 72px; gap: 10px; font-weight: 900; font-size: 27px"><dc-import name="H2-Icon" kind="check" size="{{ 30 }}" weight="{{ 3.2 }}" hint-size="30px,30px"></dc-import>これで決定</a>
+
+  <dc-import name="H2-Keys" hint-size="390px,292px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mode":{"editor":"enum","options":["first","change"],"default":"first"},"value":{"editor":"string","default":""},"me":{"editor":null},"front":{"editor":null},"sew":{"editor":"enum","options":["none","card","all"]},"motif":{"editor":"enum","options":["trout","lure","net","ripple","none"],"default":"trout"},"$preview":{"width":390,"height":844}}'>
+// mode：first＝加入のあと、はじめて決める（戻れない）、change＝カードの「名前を変える」から。me＝今の自分（H2-1-Home）。決めた名前は、me.card に入れて渡す。front は、写真と名前の画面へ返すだけ
+const go = (name, props) => name + '.dc.html?props=' + encodeURIComponent(JSON.stringify(props));
+class Component extends DCLogic {
+  state = { name: null };
+  type = (e) => this.setState({ name: e.target.value });
+  renderVals() {
+    const p = this.props, change = p.mode === 'change', own = { who: 'hiroshi', label: '自分', rank: 'B', ...p.me?.card }, name = this.state.name ?? (p.value || (change ? own.label : '')), count = [...name.trim()].length, ok = count > 0 && count <= 8;
+    return { first: !change, change, who: change ? own.who : 'blank', rank: change ? own.rank : 'D', name, type: this.type, count, tone: count > 8 ? 'var(--red)' : 'var(--sub)', look: ok ? 'h2-main' : 'h2-main h2-off', back: go('H2-43-MyCard', { me: p.me, front: p.front }), done: change ? go('H2-43-MyCard', { me: { ...p.me, card: { ...own, label: name.trim() } }, front: p.front }) : go('H2-1-Home', { me: { first: true, card: { label: name.trim() } } }),
+      sew: p.sew, motif: p.motif ?? 'trout' };
+  }
+}
+</script>
+</body>
+</html>

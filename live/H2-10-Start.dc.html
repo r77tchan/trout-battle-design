@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>対戦する（H2）</title>
+<script src="./parts-H2.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+/* スマホが、カードに近づいて、つながって、離れる。はじめの形が、つながった所 */
+@keyframes h2start-tap { 0%, 52% { transform: rotate(5deg) } 70%, 82% { transform: translate(58px, 46px) rotate(13deg) } 100% { transform: rotate(5deg) } }
+@keyframes h2start-ring { 0% { transform: scale(.45); opacity: 0 } 20% { opacity: 1 } 100% { transform: scale(1.5); opacity: 0 } }
+@keyframes h2start-found { 0%, 54% { transform: scale(1); opacity: 1 } 60%, 98% { transform: scale(.6); opacity: 0 } 100% { transform: scale(1); opacity: 1 } }
+@keyframes h2start-swim { from { transform: translateX(-46px) } to { transform: translateX(46px) } }
+.h2start-phone { animation: h2start-tap 5s cubic-bezier(.45,0,.3,1) infinite }
+.h2start-ring { transform-origin: 50% 50%; animation: h2start-ring 1.6s ease-out infinite }
+.h2start-found { animation: h2start-found 5s ease-out infinite }
+.h2start-swim { animation: h2start-swim 1.6s ease-in-out infinite alternate }
+.h2start-list { position: absolute; left: 0; right: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding: 2px 16px 8px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px }
+.h2start-list::-webkit-scrollbar { display: none }
+.h2 .h2start-row { height: 74px; flex: none; justify-content: flex-start; gap: 12px; padding: 0 14px 0 10px }
+</style>
+</helmet>
+<dc-import name="H2-Style" sew="{{ sew }}" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+<div class="h2">
+  <dc-import name="H2-Ground" motif="{{ motif }}" hint-size="0px,0px"></dc-import>
+  <div style="position: absolute; left: 20px; top: 58px; font-weight: 900; font-size: 30px; line-height: 1.3">対戦する</div>
+
+  <!-- 1. 相手のカードにかざす。Android は、どの画面でも読めるので、押す物ではない（読む物＝名札）。
+       本番でも全員に出る絵なので、架空の人の名前と写真は使わない（加入の画面の「相手」と同じ、写真を入れていない人） -->
+  <sc-if value="{{ tap }}" hint-placeholder-val="{{ true }}"><div class="h2-tag" style="position: absolute; left: 16px; right: 16px; top: 112px; height: 252px"><div style="position: absolute; left: 0; right: 0; top: 0; height: 194px; overflow: hidden">
+    <div style="position: absolute; left: 62px; top: 22px; transform: rotate(-7deg)"><dc-import name="H2-NfcCard" owner="相手" width="{{ 176 }}" hint-size="176px,111px"></dc-import></div>
+    <div class="h2start-phone" style="position: absolute; left: 172px; top: 46px; width: 92px; height: 178px; box-sizing: border-box; border: 6px solid #1D1B18; border-radius: 19px; background: #FAF6ED; transform: rotate(5deg); box-shadow: 0 10px 18px rgba(60,30,20,.28)">
+      <span class="h2start-found" style="position: absolute; left: 10px; top: 58px"><dc-import name="H2-Face" who="blank" tone="{{ 1 }}" size="{{ 60 }}" hint-size="60px,60px"></dc-import></span>
+      <span style="position: absolute; left: 50%; top: 8px; width: 22px; height: 5px; margin-left: -11px; border-radius: 3px; background: #1D1B18"></span>
+    </div>
+    <svg width="120" height="120" viewBox="0 0 120 120" aria-hidden="true" style="position: absolute; left: 160px; top: 20px; display: block; pointer-events: none"><circle class="h2start-ring" cx="60" cy="60" r="38" fill="none" stroke="#C8202E" stroke-width="4"></circle><circle class="h2start-ring" style="animation-delay: -.8s" cx="60" cy="60" r="38" fill="none" stroke="#C8202E" stroke-width="4"></circle></svg></div>
+    <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 58px; display: flex; align-items: center; justify-content: center"><span class="h2-hem" style="position: absolute; left: 4px; right: 4px; bottom: 4px; top: 0; border: 1.5px dashed rgba(31,43,87,.35); border-top: 0; border-radius: 0 0 3px 3px"></span><span style="font-weight: 900; font-size: 23px; color: var(--navy)">相手の NFC カードにかざす</span></div>
+  </div></sc-if>
+  <!-- NFC がオフ：同じ場所が、点線だけ（今はない） -->
+  <sc-if value="{{ off }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; left: 16px; top: 112px; width: 358px; height: 252px; box-sizing: border-box; border: 3px dashed #A39B8C; border-radius: 14px; background: rgba(29,27,24,.03); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px">
+    <div style="opacity: .5"><dc-import name="H2-NfcCard" width="{{ 112 }}" hint-size="112px,71px"></dc-import></div>
+    <div style="font-size: 18px; line-height: 1.4">NFC がオフ</div>
+    <button type="button" onClick="{{ onNfc }}" class="h2-push" style="width: 262px; height: 60px; gap: 9px; font-weight: 900; font-size: 20px"><dc-import name="H2-Icon" kind="gear" size="{{ 24 }}" hint-size="24px,24px"></dc-import>NFC をオンにする</button>
+  </div></sc-if>
+
+  <!-- 2. 近くの人 -->
+  <div style="position: absolute; left: 20px; top: {{ headTop }}px; height: 34px; display: flex; align-items: center; gap: 7px; font-weight: 900; font-size: 22px"><span style="color: var(--red)"><dc-import name="H2-Icon" kind="pin" size="{{ 26 }}" hint-size="26px,26px"></dc-import></span>近くの人</div>
+  <sc-if value="{{ found }}" hint-placeholder-val="{{ true }}"><div class="h2start-list" style="top: {{ listTop }}px; height: {{ listRoom }}px"><sc-for list="{{ people }}" as="m" hint-placeholder-count="4">
+    <a href="{{ m.to }}" class="h2-push h2start-row"><dc-import name="H2-Face" who="{{ m.who }}" tone="{{ m.tone }}" size="{{ 54 }}" hint-size="54px,54px"></dc-import>
+      <span style="min-width: 0; line-height: 1.25"><span style="display: block; font-weight: 900; font-size: 19px; white-space: nowrap">{{ m.name }}</span><sc-if value="{{ m.rate }}" hint-placeholder-val="{{ true }}"><span class="h2-row" style="gap: 5px; font-size: 14px; color: var(--sub)">レート<span class="h2-num" style="font-size: 17px; color: var(--ink)">{{ m.rate }}</span></span></sc-if><sc-if value="{{ m.holds }}" hint-placeholder-val="{{ false }}"><span style="display: block; font-size: 15px; color: var(--deep); white-space: nowrap">自分のカードを持っている</span></sc-if></span>
+      <span style="margin-left: auto; flex: none; display: flex; align-items: center; gap: 6px"><dc-import name="H2-Badge" rank="{{ m.rank }}" size="{{ 38 }}" hint-size="38px,38px"></dc-import><dc-import name="H2-Icon" kind="next" size="{{ 18 }}" hint-size="18px,18px"></dc-import></span>
+    </a></sc-for><div style="flex: none; padding-top: 2px; text-align: center; font-size: 17px; line-height: 1.4; white-space: nowrap">{{ hint }}</div></div></sc-if>
+  <!-- まだいない・探している・オフ：人の行が、点線だけ。中に今の様子、下に次にすること -->
+  <sc-if value="{{ nobody }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; left: 16px; top: {{ listTop }}px; width: 358px; height: 72px; box-sizing: border-box; border: 3px dashed #A39B8C; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 18px; line-height: 1.3">
+    <sc-if value="{{ seeking }}" hint-placeholder-val="{{ false }}"><span class="h2start-swim" style="color: #A39B8C"><dc-import name="H2-Trout" width="{{ 50 }}" eye="#FAF6ED" hint-size="50px,20px"></dc-import></span></sc-if>
+    <sc-if value="{{ zero }}" hint-placeholder-val="{{ false }}"><span class="h2-row" style="gap: 5px; font-size: 17px; color: var(--sub)">今は<span class="h2-num" style="font-size: 30px; color: var(--ink)">0</span>人</span></sc-if>
+    {{ now }}
+  </div></sc-if>
+  <sc-if value="{{ say }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; left: 16px; right: 16px; top: {{ sayTop }}px; text-align: center; font-size: 17px; line-height: 1.5; white-space: pre-line">{{ say }}</div></sc-if>
+  <sc-if value="{{ fix }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ onFix }}" class="h2-push" style="position: absolute; left: 50px; top: {{ fixTop }}px; width: 290px; height: 64px; gap: 9px; font-weight: 900; font-size: 21px"><dc-import name="H2-Icon" kind="{{ fixIcon }}" size="{{ 25 }}" hint-size="25px,25px"></dc-import>{{ fix }}</button></sc-if>
+
+  <a href="{{ home }}" class="h2-push" style="position: absolute; left: 16px; top: 746px; width: 358px; height: 60px; gap: 9px; font-weight: 900; font-size: 21px"><dc-import name="H2-Icon" kind="home" size="{{ 24 }}" hint-size="24px,24px"></dc-import>ホームへ</a>
+  <sc-if value="{{ note }}" hint-placeholder-val="{{ false }}"><dc-import name="H2-Toast" whose="{{ noteWho }}" text="{{ note }}" hint-size="358px,68px"></dc-import></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"near":{"editor":"enum","options":["list","many","loading","empty","ask","denied","approx"],"default":"list"},"nfc":{"editor":"enum","options":["on","off","none"],"default":"on"},"holds":{"editor":"boolean","default":false},"note":{"editor":"string","default":""},"sew":{"editor":"enum","options":["none","card","all"]},"me":{"editor":null},"motif":{"editor":"enum","options":["trout","lure","net","ripple","none"],"default":"trout"},"$preview":{"width":390,"height":844}}'>
+// near：list＝いる、many＝多い（流れる）、loading＝探している、empty＝0人、ask＝はじめて（位置情報の許可の前）、denied＝断っている、approx＝おおよその位置だけ。nfc：on／off（オフ）／none（ない端末）。holds＝自分のカードを持っている人が近くにいる。note＝軽い知らせ（「が断った」など）。me＝今の自分（H2-1-Home）
+const PEOPLE = [['hunter', 'ニジマスハンター', 'A', '6,010'], ['asa', '朝イチ一番', 'A', '7,410'], ['nushi', '池のヌシ', 'B', '5,160'], ['blank', 'トラウト太郎', 'D', '0', 1], ['take', 'ミノーのタケ', 'S', '12,840'], ['yui', 'トラウト女子ゆい', 'A', '6,630'], ['ren', 'はじめてのレン', 'D', '120']];
+const HINT = '相手も「対戦する」を押すと、ここに出る';   // はじめての人も、許可を済ませた人も、これで出る。だれもいないときと、一覧の終わりに出す（ほかの人がいても、隣の人がいないことがある）
+const EMPTY = { loading: { now: '探している' }, empty: { say: HINT }, ask: { say: '近くの人を見つけるために、正確な位置情報を\nアプリを開いている間、送る。\n近くの人に、自分の名前と写真が出る。', fix: '近くの人を探す', icon: 'pin' }, denied: { now: '位置情報がオフ', fix: '位置情報をオンにする', icon: 'gear' }, approx: { now: '正確な位置情報がオフ', fix: '設定を開く', icon: 'gear' } };
+class Component extends DCLogic {
+  state = { near: null, nfc: null };
+  onNfc = () => this.setState({ nfc: 'on' });   // 見本：設定でオンにして、戻って来たことにする
+  seek = () => { this.setState({ near: 'loading' }); this.wait = setTimeout(() => this.setState({ near: 'list' }), 1800); };   // 見本：許可したことにして、探して、見つかる
+  componentWillUnmount() { clearTimeout(this.wait); }
+  renderVals() {
+    const p = this.props, me = p.me ?? {}, near = this.state.near ?? p.near ?? 'list', nfc = this.state.nfc ?? p.nfc ?? 'on', found = near === 'list' || near === 'many', more = EMPTY[near] ?? {}, headTop = nfc === 'none' ? 120 : 384, listTop = headTop + 44, first = near === 'ask';
+    return { tap: nfc === 'on', off: nfc === 'off', headTop, listTop, listRoom: 734 - listTop, found, nobody: !found && !first, seeking: near === 'loading', zero: near === 'empty', now: more.now ?? '', hint: HINT, onNfc: this.onNfc, say: more.say ?? '', sayTop: first ? listTop + 14 : listTop + 92, fix: more.fix ?? '', fixIcon: more.icon ?? 'gear', fixTop: first ? listTop + 106 : listTop + 90, onFix: this.seek,
+      people: PEOPLE.slice(0, near === 'many' ? 7 : 3).map(([who, name, rank, rate, tone], i) => { const holds = me.holder ? me.holder.who === who : !!p.holds && i === 0; return { who, name, rank, tone: tone ?? 0, rate: holds ? '' : rate, holds, to: 'H2-11-Opponent.dc.html?props=' + encodeURIComponent(JSON.stringify({ me, by: 'near', who, holds, ...(who === 'blank' && { label: name, tone, rate: Number(rate.replace(',', '')) }) })) }; }).sort((a, b) => b.holds - a.holds),
+      note: p.note ?? '', noteWho: p.note ? 'ニジマスハンター' : '', sew: p.sew, motif: p.motif ?? 'trout', home: 'H2-1-Home.dc.html?props=' + encodeURIComponent(JSON.stringify({ me })) };
+  }
+}
+</script>
+</body>
+</html>

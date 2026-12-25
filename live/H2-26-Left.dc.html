@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>相手が対戦をやめた（H2）</title>
+<script src="./parts-H2.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+/* 相手が、跡を残して、画面の外へ去っていく */
+@keyframes h2left-go { 0%, 20% { transform: none } 100% { transform: translate(96px, 10px); opacity: .8 } }
+.h2left-go { animation: h2left-go .8s cubic-bezier(.5,0,.3,1) .3s both }
+</style>
+</helmet>
+<dc-import name="H2-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+<div class="h2">
+  <dc-import name="H2-Ground" motif="{{ motif }}" hint-size="0px,0px"></dc-import>
+  <div style="position: absolute; left: 0; right: 0; top: 132px; text-align: center; font-weight: 900; line-height: 1.35; white-space: nowrap"><div style="font-size: 30px">{{ foe.label }}</div><div style="font-size: 26px">が対戦をやめた</div></div>
+
+  <!-- 相手がいた所は、跡だけになる -->
+  <div style="position: absolute; left: 0; top: 288px; width: 195px; display: flex; flex-direction: column; align-items: center"><dc-import name="H2-Face" who="{{ self.who }}" tone="{{ self.tone }}" rank="{{ self.rank }}" badge="left" size="{{ 152 }}" hint-size="152px,152px"></dc-import><div style="margin-top: 10px; font-weight: 900; font-size: 20px; line-height: 1.35; white-space: nowrap">{{ self.label }}</div></div>
+  <div style="position: absolute; right: 0; top: 288px; width: 195px"><svg width="152" height="152" viewBox="0 0 152 152" aria-hidden="true" style="position: absolute; left: 21px; top: 0; display: block"><circle cx="76" cy="76" r="74" fill="rgba(29,27,24,.035)" stroke="#A39B8C" stroke-width="3" stroke-dasharray="9 7" stroke-linecap="round"></circle></svg><div class="h2left-go" style="display: flex; flex-direction: column; align-items: center"><dc-import name="H2-Face" who="{{ foe.who }}" tone="{{ foe.tone }}" rank="{{ foe.rank }}" size="{{ 152 }}" hint-size="152px,152px"></dc-import></div></div>
+
+  <div class="h2-tag" style="position: absolute; left: 16px; right: 16px; top: 548px; box-sizing: border-box; padding: 24px 20px; text-align: center; font-size: 20px; line-height: 1.6"><div style="font-weight: 900; font-size: 22px; color: var(--navy)">カードもレートも変わらない</div><div style="color: #4E483F">この対戦は、記録に残らない</div></div>
+
+  <a href="{{ home }}" class="h2-main h2-lock" style="position: absolute; left: 16px; right: 16px; top: 742px; height: 60px; gap: 10px; font-weight: 900; font-size: 22px"><dc-import name="H2-Icon" kind="home" size="{{ 24 }}" hint-size="24px,24px"></dc-import>ホームへ</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"match":{"editor":null},"motif":{"editor":"enum","options":["trout","lure","net","ripple","none"],"default":"trout"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic { renderVals() { return { foe: this.props.match ?? { who: 'hunter', label: 'ニジマスハンター', rank: 'A' }, self: { who: 'hiroshi', label: '自分', rank: 'B', ...this.props.match?.me?.card }, home: 'H2-1-Home.dc.html?props=' + encodeURIComponent(JSON.stringify({ me: this.props.match?.me ?? {} })), motif: this.props.motif ?? 'trout' }; } }
+</script>
+</body>
+</html>

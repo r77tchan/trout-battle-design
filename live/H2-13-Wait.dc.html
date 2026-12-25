@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>申し込んで、返事を待つ（H2）</title>
+<script src="./parts-H2.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+/* 自分から相手へ、マスが点線に沿って泳ぐ */
+@keyframes h2wait-swim { 0% { transform: translateX(0); opacity: 0 } 14% { opacity: 1 } 84% { opacity: 1 } 100% { transform: translateX(84px); opacity: 0 } }
+@keyframes h2wait-in { from { opacity: 0 } to { opacity: 1 } }
+@keyframes h2wait-go { from { opacity: 0 } to { opacity: 0 } }
+.h2wait-swim { animation: h2wait-swim 2.4s cubic-bezier(.45,0,.55,1) -1.2s infinite }
+</style>
+</helmet>
+<dc-import name="H2-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+<div class="h2">
+  <dc-import name="H2-Ground" motif="{{ motif }}" hint-size="0px,0px"></dc-import>
+
+  <div style="position: absolute; left: 0; right: 0; top: 118px; text-align: center; white-space: nowrap"><div style="font-size: 20px; line-height: 1.35">{{ name }}の</div><div style="font-weight: 900; font-size: 36px; line-height: 1.35">返事を待っている</div></div>
+
+  <!-- 自分から相手へ。人どうしなので、丸い写真（カードだと、いまほかの人に取られていても、手元にあるように見える）。相手の側は、返事が来るまで、点線で囲む -->
+  <div style="position: absolute; left: 0; right: 0; top: 280px; height: 172px">
+    <svg width="76" height="8" viewBox="0 0 76 8" aria-hidden="true" style="position: absolute; left: 148px; top: 82px; display: block"><path d="M4 4 L72 4" fill="none" stroke="#B4AC9E" stroke-width="4" stroke-linecap="round" stroke-dasharray="8 8"></path></svg>
+    <div style="position: absolute; left: 14px; top: 16px"><dc-import name="H2-Face" who="{{ self }}" size="{{ 140 }}" hint-size="140px,140px"></dc-import></div>
+    <svg width="172" height="172" viewBox="0 0 172 172" aria-hidden="true" style="position: absolute; left: 206px; top: 0; display: block"><circle cx="86" cy="86" r="84" fill="rgba(29,27,24,.03)" stroke="#A39B8C" stroke-width="3" stroke-dasharray="9 7" stroke-linecap="round"></circle></svg>
+    <div style="position: absolute; left: 222px; top: 16px"><dc-import name="H2-Face" who="{{ who }}" tone="{{ tone }}" size="{{ 140 }}" hint-size="140px,140px"></dc-import></div>
+    <div style="position: absolute; left: 118px; top: 73px"><div class="h2wait-swim" style="color: var(--red)"><dc-import name="H2-Trout" width="{{ 66 }}" rim="#FAF6ED" eye="#FAF6ED" hint-size="66px,26px"></dc-import></div></div>
+  </div>
+
+  <div class="h2-tag" style="position: absolute; left: 16px; right: 16px; top: 546px; height: 88px; display: flex; align-items: center; justify-content: space-between; padding: 0 26px; white-space: nowrap"><span style="font-weight: 900; font-size: 25px">{{ rule }}</span><span class="h2-row" style="gap: 9px; font-size: 17px; font-weight: 900">勝つと<span class="h2-num" style="font-size: 31px; color: var(--deep)">{{ win }}</span></span></div>
+
+  <div style="position: absolute; left: 0; right: 0; top: 652px; text-align: center; font-size: 18px; line-height: 1.5">相手がアプリを開いていれば、届いている</div>
+  <a href="{{ back }}" class="h2-push" style="position: absolute; left: 16px; right: 16px; top: 716px; height: 86px; gap: 10px; border-radius: 24px; font-weight: 900; font-size: 26px"><dc-import name="H2-Icon" kind="undo" size="{{ 28 }}" hint-size="28px,28px"></dc-import>取り消す</a>
+  <!-- 見本：申し込むから来たときは、5秒で相手が受ける -->
+  <sc-if value="{{ go }}" hint-placeholder-val="{{ false }}"><a ref="{{ out }}" href="{{ next }}" tabindex="-1" aria-hidden="true" onAnimationEnd="{{ accept }}" style="position: absolute; left: 0; top: 0; width: 1px; height: 1px; opacity: 0; animation: h2wait-go 5s linear"></a></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"who":{"editor":"enum","options":["hunter","sunday","ren","take","crank","big","asa","yui","nushi","blank"],"default":"hunter"},"label":{"editor":null},"tone":{"editor":null},"rate":{"editor":null},"rule":{"editor":"enum","options":["half10","half20","half30","race1","race3","race5","cast"],"default":"half10"},"holds":{"editor":null},"card":{"editor":null},"holder":{"editor":null},"back":{"editor":null},"trail":{"editor":null},"mine":{"editor":"int","default":4280},"me":{"editor":null},"go":{"editor":null},"match":{"editor":null},"motif":{"editor":"enum","options":["trout","lure","net","ripple","none"],"default":"trout"},"$preview":{"width":390,"height":844}}'>
+// match＝相手の画面から、結果まで持って回るもの（ここでは中を見ず、次へ渡すだけ）。go＝申し込んで来た印（見本では、5秒で相手が受けて、準備の画面へ進む）
+const PEOPLE = { hunter: ['ニジマスハンター', 6010], sunday: ['日曜アングラー', 1640], ren: ['はじめてのレン', 120], take: ['ミノーのタケ', 12840], crank: ['クランク名人', 10950], big: ['大物ねらい', 8720], asa: ['朝イチ一番', 7410], yui: ['トラウト女子ゆい', 6630], nushi: ['池のヌシ', 5160], blank: ['釣り人', 0] };
+const RULES = { half10: ['10分ハーフ', 5], half20: ['20分ハーフ', 10], half30: ['30分ハーフ', 15], race1: ['早掛け 1本', 1], race3: ['早掛け 3本', 2], race5: ['早掛け 5本', 3], cast: ['飛距離', 2] };
+const link = (name, props) => `${name}.dc.html?props=${encodeURIComponent(JSON.stringify(props))}`;
+class Component extends DCLogic {
+  out = { current: null };
+  accept = () => this.out.current?.click();
+  renderVals() {
+    const p = this.props, who = p.who ?? 'hunter', key = p.rule ?? 'half10', mine = p.mine ?? 4280, name = p.label ?? PEOPLE[who][0], rate = p.rate ?? PEOPLE[who][1], foe = { who, label: p.label, tone: p.tone, rate: p.rate }, [rule, times] = RULES[key], one = Math.max(1, Math.min(139, 70 + Math.round((rate - mine) / 100)));
+    return { self: p.me?.card?.who ?? 'hiroshi', who, tone: p.tone, name, rule, win: '+' + (one * times).toLocaleString('en-US'), go: !!p.go, out: this.out, accept: this.accept, back: link('H2-11-Opponent', { me: p.me, by: 'near', ...foe, holds: !!p.holds, card: p.card, holder: p.holder, back: p.back, trail: p.trail, rule: key, mine }), next: link('H2-15-Ready', { match: p.match }), motif: p.motif ?? 'trout' };
+  }
+}
+</script>
+</body>
+</html>

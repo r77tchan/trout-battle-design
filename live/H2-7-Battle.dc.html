@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>対戦中（H2）</title>
+<script src="./parts-H2.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+/* 地は水の色。遠目でも、対戦の途中だと分かる */
+.h2.h2battle { --ground: #CFE4E3; --lip: #93B3B2; --seam: #7F9F9F }
+.h2battle-face { transition: transform .07s }
+.h2battle-hit:active .h2battle-face { transform: translateY(11px) }
+</style>
+</helmet>
+<dc-import name="H2-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+<div class="h2 h2battle">
+  <dc-import name="H2-Ground" motif="{{ motif }}" on="water" hint-size="0px,0px"></dc-import>
+
+  <!-- やめる／相手 -->
+  <button type="button" onClick="{{ quit }}" class="h2-push" style="position: absolute; left: 16px; top: 60px; width: 104px; height: 56px; gap: 4px; font-size: 19px; font-weight: 900"><dc-import name="H2-Icon" kind="close" size="{{ 20 }}" hint-size="20px,20px"></dc-import>やめる</button>
+  <div style="position: absolute; right: 16px; top: 58px; height: 60px; display: flex; align-items: center; gap: 9px">
+    <div style="text-align: right; line-height: 1.3; white-space: nowrap"><div style="font-size: 15px; color: #47595A">相手</div><div style="font-size: 18px; font-weight: 900">{{ foe.label }}</div></div>
+    <dc-import name="H2-Face" who="{{ foe.who }}" tone="{{ foe.tone }}" size="{{ 54 }}" hint-size="54px,54px"></dc-import>
+  </div>
+
+  <!-- 残り時間 -->
+  <div role="timer" data-clock="{{ runs }}" aria-label="{{ half }} 残り {{ clock }}" style="position: absolute; left: 0; right: 0; top: 136px; display: flex; flex-direction: column; align-items: center">
+    <div class="h2-tag" style="padding: 5px 20px 6px; font-size: 24px; font-weight: 900; line-height: 1.2; color: var(--navy)">{{ half }}</div>
+    <div class="h2-num" style="margin-top: 6px; font-size: 118px; letter-spacing: -.03em">{{ clock }}</div>
+  </div>
+
+  <!-- 自分の数。魚の数で見せて、多くなったら小さく詰める -->
+  <div style="position: absolute; left: 16px; right: 16px; top: 316px; height: 84px; display: flex; align-items: center; gap: 10px">
+    <div style="flex: 1; min-width: 0; color: var(--deep)"><dc-import name="H2-School" count="{{ count }}" width="{{ room }}" height="{{ 84 }}" max="{{ 62 }}" eye="#CFE4E3" hint-size="170px,84px"></dc-import></div>
+    <div class="h2-row" aria-live="polite" style="flex: none; justify-content: flex-end; width: {{ wide }}px"><span ref="{{ tally }}" class="h2-num" style="display: inline-block; font-size: 82px; letter-spacing: -.03em">{{ count }}</span><span style="font-size: 26px; font-weight: 900; margin-left: 4px">匹</span></div>
+    <button type="button" class="{{ lessLook }}" onClick="{{ less }}" aria-label="1匹減らす" style="position: relative; width: 64px; height: 60px; flex: none; flex-direction: column; gap: 0; font-size: 16px; line-height: 1.1"><dc-import name="H2-Icon" kind="minus" size="{{ 26 }}" hint-size="26px,26px"></dc-import>減らす</button>
+  </div>
+
+  <!-- 釣れた！ まわりの太い線は残り時間。過ぎた分は、うすい線 -->
+  <button type="button" class="h2battle-hit" onClick="{{ more }}" aria-label="釣れた！ 1匹増やす" style="position: absolute; left: 11px; top: 424px; width: 368px; height: 368px; border-radius: 50%; display: block">
+    <svg width="368" height="368" viewBox="0 0 368 368" aria-hidden="true" style="position: absolute; inset: 0; display: block">
+      <circle cx="184" cy="184" r="177" fill="none" stroke="var(--past)" stroke-width="10"></circle>
+      <circle cx="184" cy="184" r="177" fill="none" stroke="{{ thread }}" stroke-width="10" stroke-linecap="round" pathLength="1000" stroke-dasharray="{{ left }} 1000" transform="rotate(-90 184 184)"></circle>
+      <circle cx="184" cy="193" r="156" fill="#5E0C14"></circle>
+    </svg>
+    <span class="h2battle-face" style="position: absolute; left: 28px; top: 21px; width: 312px; height: 312px; box-sizing: border-box; border-radius: 50%; background: var(--red); border: 10px solid var(--navy); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: #FFFFFF">
+      <dc-import name="H2-Trout" width="{{ 150 }}" eye="#C8202E" hint-size="150px,59px"></dc-import>
+      <span style="margin: 2px -14px 18px 0; font-weight: 900; font-size: 60px; line-height: 1.1; letter-spacing: .01em; white-space: nowrap">釣れた！</span>
+    </span>
+  </button>
+  <dc-import name="H2-Clock" total="{{ total }}" still="{{ still }}" sc-camel-on-pass="{{ pass }}" hint-size="0px,0px"></dc-import>
+  <a ref="{{ exit }}" href="{{ then }}" aria-hidden="true" tabindex="-1" style="display: none"></a>
+  <sc-if value="{{ quitting }}" hint-placeholder-val="{{ false }}"><dc-import name="H2-Ask" title="対戦をやめる？" note="カードもレートも変わらない" yes="対戦をやめる" no="続ける" sc-camel-yes-to="{{ home }}" sc-camel-on-no="{{ stay }}" hint-size="390px,844px"></dc-import></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"match":{"editor":null},"half":{"editor":"enum","options":["前半","後半"],"default":"前半"},"count":{"editor":"int","default":3},"rest":{"editor":null},"fresh":{"editor":"boolean","default":false},"still":{"editor":"boolean","default":false},"motif":{"editor":"enum","options":["trout","lure","net","ripple","none"],"default":"trout"},"$preview":{"width":390,"height":844}}'>
+// match＝相手とルール。相手の画面（H2-11）で見せた数を、そのまま結果まで持って回る：who・label（名前）・tone・rank、rule、win・lose（レートの増減）、holds（自分のカードを持っている相手か）、fish（見本の相手の匹数）。省くと、見本のニジマスハンター
+const MATCH = { who: 'hunter', label: 'ニジマスハンター', rank: 'A', rule: 'half10', win: 435, lose: 265, fish: 5 };
+// fresh＝始まったところ（時間は満ちている）。rest＝残りの秒。どちらも省くと、見本の 7:24 から
+const MINUTES = { half10: 10, half20: 20, half30: 30 };
+class Component extends DCLogic {
+  state = { count: null, rest: null, quitting: false };
+  tally = { current: null };
+  exit = { current: null };
+  spent = 0;
+  componentWillUnmount() { clearTimeout(this.wait); }
+  total = () => (MINUTES[this.props.match?.rule] ?? 10) * 60;
+  start = () => this.props.rest ?? (this.props.fresh ? this.total() : 444);
+  pass = (sec) => {   // 時計を進める（H2-Clock から呼ばれる）。0:00 になったら次へ。やめるかを聞いている間は、閉じるまで待つ
+    if (this.over) return;
+    this.spent += sec;
+    const rest = Math.max(0, Math.ceil(this.start() - this.spent));
+    if (rest !== this.state.rest) this.setState({ rest });
+    if (rest === 0 && !this.state.quitting) { this.over = true; this.wait = setTimeout(() => { if (this.state.quitting) this.over = false; else this.exit.current?.click(); }, 900); }
+  };
+  quit = () => this.setState({ quitting: true });
+  stay = () => this.setState({ quitting: false });
+  count = () => this.state.count ?? this.props.count ?? 3;
+  bump = (n) => { this.setState({ count: Math.max(0, Math.min(99, this.count() + n)) }); this.tally.current?.animate([{ transform: 'scale(1)' }, { transform: n > 0 ? 'scale(1.22)' : 'scale(.86)' }, { transform: 'scale(1)' }], { duration: 260, easing: 'ease-out' }); };
+  more = () => this.bump(1);
+  less = () => this.bump(-1);
+  renderVals() {
+    const count = this.count(), total = this.total(), rest = this.state.rest ?? this.start(), foe = { ...MATCH, ...this.props.match };
+    return { foe, total, runs: this.props.still ? undefined : 'on', still: !!this.props.still, pass: this.pass, quit: this.quit, stay: this.stay, quitting: this.state.quitting, home: 'H2-1-Home.dc.html?props=' + encodeURIComponent(JSON.stringify({ me: this.props.match?.me ?? {} })), lessLook: count ? 'h2-push' : 'h2-push h2-off', count, thread: rest === 0 ? 'none' : rest <= 60 ? '#C8202E' : '#1F2B57', less: this.less, more: this.more, tally: this.tally, exit: this.exit, then: ((this.props.half ?? '前半') === '前半' ? 'H2-20-Half' : 'H2-21-Count') + '.dc.html?props=' + encodeURIComponent(JSON.stringify({ count, match: this.props.match })), half: this.props.half ?? '前半', clock: Math.floor(rest / 60) + ':' + String(rest % 60).padStart(2, '0'), left: Math.round(rest / total * 1000), motif: this.props.motif ?? 'trout',
+      room: count < 10 ? 198 : 156, wide: count < 10 ? 76 : 118 };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>奪ったカード（H2）</title>
+<script src="./parts-H2.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+.h2loot-list { scrollbar-width: none; overscroll-behavior: contain }
+.h2loot-list::-webkit-scrollbar { display: none }
+@keyframes h2loot-in { from { transform: translateY(16px) scale(.94); opacity: 0 } to { transform: none; opacity: 1 } }
+.h2loot-cell { animation: h2loot-in .32s cubic-bezier(.2,.9,.3,1.1) both }
+.h2 .h2loot-none { box-shadow: none; background: none; border: 2px dashed #B9AF9E; color: var(--sub); cursor: default }
+.h2loot-me { position: absolute; left: 50%; top: -9px; transform: translateX(-50%); padding: 0 11px; border: 2px solid var(--ground); border-radius: 9px; background: var(--navy); color: #FFFFFF; font-weight: 900; font-size: 17px; line-height: 27px; white-space: nowrap }
+</style>
+</helmet>
+<dc-import name="H2-Style" sew="{{ sew }}" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+<div class="h2">
+  <dc-import name="H2-Ground" motif="{{ motif }}" hint-size="0px,0px"></dc-import>
+  <!-- 見出し。ほかの人のもの（whose）なら、だれが奪ったかと、「戻る」 -->
+  <sc-if value="{{ whose }}" hint-placeholder-val="{{ false }}"><a href="{{ back }}" class="h2-push" style="position: absolute; left: 16px; top: 60px; width: 104px; height: 56px; gap: 3px; font-size: 19px; font-weight: 900"><dc-import name="H2-Icon" kind="back" size="{{ 20 }}" hint-size="20px,20px"></dc-import>戻る</a>
+  <div style="position: absolute; left: 136px; right: 18px; top: 56px; font-weight: 900; line-height: 1.3; white-space: nowrap"><div style="font-size: 18px; color: var(--navy)">{{ whose }}が</div><div class="h2-row" style="justify-content: space-between; font-size: 24px">奪ったカード<span class="h2-row"><span class="h2-num" style="font-size: 32px; color: var(--deep)">{{ total }}</span><span style="font-size: 18px">枚</span></span></div></div></sc-if>
+  <sc-if value="{{ own }}" hint-placeholder-val="{{ true }}"><div style="position: absolute; left: 20px; right: 20px; top: 58px; display: flex; align-items: baseline; justify-content: space-between; font-weight: 900; font-size: 30px; line-height: 1.2; white-space: nowrap">奪ったカード<span class="h2-row"><span class="h2-num" style="font-size: 40px; color: var(--deep)">{{ total }}</span><span style="font-size: 20px">枚</span></span></div></sc-if>
+
+  <!-- 0枚：カードの跡と、次にすること -->
+  <sc-if value="{{ none }}" hint-placeholder-val="{{ false }}">
+    <svg width="390" height="470" viewBox="0 0 390 470" aria-hidden="true" style="position: absolute; left: 0; top: 150px"><g fill="#FAF6ED" stroke="#A39B8C" stroke-width="3" stroke-dasharray="9 8" stroke-linecap="round"><g transform="rotate(-11 104 220)"><rect x="24" y="96" width="172" height="240" rx="14"></rect></g><g transform="rotate(11 286 220)"><rect x="194" y="96" width="172" height="240" rx="14"></rect></g><rect x="93" y="62" width="204" height="286" rx="16" fill="#FFFDF8"></rect></g>
+      <g transform="translate(126 178) scale(.43)" fill="none" stroke="#A39B8C" stroke-width="6.5" stroke-linecap="round" stroke-dasharray="15 13"><path d="M8 68 C22 50 56 32 104 28 C112 20 124 10 138 8 C142 14 148 22 156 28 C190 32 222 42 246 52 C250 47 256 44 262 45 C262 50 262 54 264 57 C274 60 284 56 296 40 C302 36 308 34 314 34 C306 50 302 62 304 72 C304 84 308 96 316 108 C306 108 298 104 290 98 C280 88 270 82 260 82 C244 86 228 92 212 96 C208 106 200 114 190 118 C186 112 184 106 184 101 C168 104 150 106 134 106 C130 114 122 122 112 125 C108 119 106 112 106 106 C74 104 40 92 20 80 C14 76 9 72 8 68 Z"></path></g></svg>
+    <div style="position: absolute; left: 0; right: 0; top: 536px; text-align: center; font-weight: 900; font-size: 25px; line-height: 1.4">{{ nth }}の1枚を、奪いに行こう</div>
+    <div style="position: absolute; left: 16px; right: 16px; top: 638px; height: 90px"><dc-import name="H2-Go" to="{{ start }}" hint-size="358px,90px"></dc-import></div>
+  </sc-if>
+
+  <!-- 6枚まで：2列で大きく。4つに足りない所は、点線の空き -->
+  <sc-if value="{{ few }}" hint-placeholder-val="{{ true }}"><div class="h2loot-list" style="position: absolute; left: 0; right: 0; top: {{ fewTop }}px; bottom: 106px; overflow-y: auto; box-sizing: border-box; padding: 8px 20px 20px"><div style="display: flex; flex-wrap: wrap; gap: 14px 16px">
+    <sc-for list="{{ cards }}" as="c" hint-placeholder-count="3"><a href="{{ c.to }}" aria-label="{{ c.say }}" class="h2loot-cell" style="position: relative; display: block; width: 167px; animation-delay: {{ c.wait }}s"><dc-import name="H2-Card" who="{{ c.who }}" label="{{ c.label }}" rank="{{ c.rank }}" tone="{{ c.tone }}" width="{{ 167 }}" hint-size="167px,234px"></dc-import>
+      <sc-if value="{{ c.mine }}" hint-placeholder-val="{{ false }}"><span class="h2loot-me">自分</span></sc-if><sc-if value="{{ own }}" hint-placeholder-val="{{ true }}"><span style="display: block; position: relative; height: 8px; margin-top: 9px"><span class="h2-past" style="position: absolute; inset: 0"></span><span style="position: absolute; left: 0; top: 0; width: {{ c.share }}%; height: 8px; border-radius: 4px; background: {{ c.color }}"></span></span>
+      <span class="h2-row" style="height: 31px; justify-content: center; align-items: center; font-size: 15px">あと<span class="h2-num" style="margin: -3px 2px 0 4px; font-size: 24px; color: {{ c.color }}">{{ c.days }}</span>日で戻る</span></sc-if></a></sc-for>
+    <sc-for list="{{ slots }}" as="s" hint-placeholder-count="1"><span aria-hidden="true" style="display: block; width: 167px; height: {{ cell }}px"><svg width="167" height="234" viewBox="0 0 167 234" style="display: block"><rect x="2" y="2" width="163" height="230" rx="13" fill="rgba(29,27,24,.03)" stroke="#A39B8C" stroke-width="2.4" stroke-dasharray="8 7" stroke-linecap="round"></rect><g transform="translate(33 95) scale(.32)" fill="none" stroke="#A39B8C" stroke-width="7.500" stroke-linecap="round" stroke-dasharray="16 14"><path d="M8 68 C22 50 56 32 104 28 C112 20 124 10 138 8 C142 14 148 22 156 28 C190 32 222 42 246 52 C250 47 256 44 262 45 C262 50 262 54 264 57 C274 60 284 56 296 40 C302 36 308 34 314 34 C306 50 302 62 304 72 C304 84 308 96 316 108 C306 108 298 104 290 98 C280 88 270 82 260 82 C244 86 228 92 212 96 C208 106 200 114 190 118 C186 112 184 106 184 101 C168 104 150 106 134 106 C130 114 122 122 112 125 C108 119 106 112 106 106 C74 104 40 92 20 80 C14 76 9 72 8 68 Z"></path></g></svg></span></sc-for>
+  </div></div>
+  <div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 706px; bottom: 0; background: linear-gradient(180deg, rgba(250,246,237,0), #FAF6ED 34px); pointer-events: none"></div></sc-if>
+
+  <!-- 7枚から：3列。ランクでしぼれる -->
+  <sc-if value="{{ many }}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; left: 16px; right: 16px; top: {{ pickTop }}px; display: flex; gap: 8px">
+      <button type="button" class="h2-pick" aria-pressed="{{ all }}" onClick="{{ showAll }}" style="flex: 1; height: 64px; font-size: 17px; font-weight: 900; border-radius: 14px">全部</button>
+      <sc-for list="{{ picks }}" as="k" hint-placeholder-count="5"><sc-if value="{{ k.has }}" hint-placeholder-val="{{ true }}"><button type="button" class="h2-pick" aria-pressed="{{ k.on }}" aria-label="{{ k.say }}" onClick="{{ k.press }}" style="width: 53px; height: 64px; flex-direction: column; gap: 3px; border-radius: 14px"><dc-import name="H2-Badge" rank="{{ k.rank }}" size="{{ 34 }}" hint-size="34px,34px"></dc-import><span class="h2-num" style="font-size: 16px">{{ k.count }}</span></button></sc-if><sc-if value="{{ k.empty }}" hint-placeholder-val="{{ false }}"><span class="h2loot-none" role="img" aria-label="{{ k.say }}" style="width: 53px; height: 64px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; border-radius: 14px; position: relative; top: 2px"><dc-import name="H2-Badge" rank="{{ k.rank }}" next="{{ true }}" size="{{ 32 }}" hint-size="32px,32px"></dc-import><span class="h2-num" style="font-size: 16px">0</span></span></sc-if></sc-for>
+    </div>
+    <div ref="{{ list }}" class="h2loot-list" style="position: absolute; left: 0; right: 0; top: {{ manyTop }}px; bottom: 104px; overflow-y: auto; box-sizing: border-box; padding: 10px 16px 24px"><div style="display: flex; flex-wrap: wrap; gap: 12px 11px">
+      <sc-for list="{{ cards }}" as="c" hint-placeholder-count="9"><a href="{{ c.to }}" aria-label="{{ c.say }}" style="position: relative; display: block; width: 112px"><dc-import name="H2-Card" who="{{ c.who }}" label="{{ c.label }}" rank="{{ c.rank }}" tone="{{ c.tone }}" plain="{{ true }}" width="{{ 112 }}" hint-size="112px,157px"></dc-import>
+        <span style="display: block; margin-top: 6px; text-align: center; font-weight: 900; font-size: 14px; line-height: 1.25; letter-spacing: -.02em; white-space: nowrap">{{ c.name }}</span><sc-if value="{{ c.mine }}" hint-placeholder-val="{{ false }}"><span class="h2loot-me">自分</span></sc-if>
+        <sc-if value="{{ own }}" hint-placeholder-val="{{ true }}"><span style="display: flex; align-items: center; gap: 6px; height: 22px"><span style="position: relative; flex: 1; height: 6px"><span class="h2-past" style="position: absolute; left: 0; right: 0; top: 0; height: 5px"></span><span style="position: absolute; left: 0; top: 0; width: {{ c.share }}%; height: 5px; border-radius: 3px; background: {{ c.color }}"></span></span><span class="h2-row" style="font-size: 14px">あと<span class="h2-num" style="margin: 0 1px 0 2px; font-size: 18px; color: {{ c.color }}">{{ c.days }}</span>日</span></span></sc-if></a></sc-for>
+    </div></div>
+    <div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: {{ manyTop }}px; height: 10px; background: linear-gradient(180deg, #FAF6ED, rgba(250,246,237,0)); pointer-events: none"></div>
+    <div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 708px; bottom: 0; background: linear-gradient(180deg, rgba(250,246,237,0), #FAF6ED 34px); pointer-events: none"></div>
+  </sc-if>
+
+  <a href="{{ home }}" class="h2-push" style="position: absolute; left: 16px; right: 16px; top: 746px; height: 60px; gap: 9px; font-weight: 900; font-size: 22px"><dc-import name="H2-Icon" kind="home" size="{{ 25 }}" hint-size="25px,25px"></dc-import>ホームへ</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"rank":{"editor":"enum","options":["S","A","B","C","D"],"default":"B"},"state":{"editor":"enum","options":["normal","first"],"default":"normal"},"only":{"editor":"enum","options":["","S","A","B","C","D"],"default":""},"me":{"editor":null},"cards":{"editor":null},"whose":{"editor":null},"open":{"editor":null},"back":{"editor":null},"sew":{"editor":"enum","options":["none","card","all"]},"motif":{"editor":"enum","options":["trout","lure","net","ripple","none"],"default":"trout"},"$preview":{"width":390,"height":844}}'>
+// cards・whose・open・back＝ほかの人が奪ったカードを出すとき（H2-11-Opponent が渡す）：カード、その人の名前、押した先を返す関数（カードと、しぼっているランクを渡す。行き先がなければ押せない）、「戻る」の行き先。戻るまでの日は、本人にしか関係ないので出さない
+// 見本の人（rank）が奪ったカード。S＝48枚、A＝21枚、B＝3枚、C＝2枚、D＝1枚、state="first"＝0枚。新しく奪った順。only＝そのランクだけにしぼって開く
+const KNOWN = { take: ['ミノーのタケ', 'S'], crank: ['クランク名人', 'S'], big: ['大物ねらい', 'A'], asa: ['朝イチ一番', 'A'], yui: ['トラウト女子ゆい', 'A'], hunter: ['ニジマスハンター', 'A'], nushi: ['池のヌシ', 'B'], hiroshi: ['スプーン好き', 'B'], sunday: ['日曜アングラー', 'C'], ren: ['はじめてのレン', 'D'] };
+const HAS = { S: [['crank', 30], ['big', 30], ['hunter', 29], ['yui', 29], ['sunday', 28], ['hiroshi', 28], ['nushi', 27], ['asa', 27], ['ren', 27]], A: [['big', 30], ['nushi', 29], ['sunday', 29], ['hiroshi', 28], ['hunter', 26], ['ren', 26]], B: [['yui', 30], ['sunday', 20], ['ren', 3]], C: [['ren', 21], ['nushi', 9]], D: [['nushi', 25]] };
+const COUNT = { S: 48, A: 21 };
+const CROWD = 'ヤマメ一筋 湖畔のシゲ クランク三郎 ペレット侍 朝マヅメ ひとり釣り部 イワナ太郎 マスオ フェザー職人 池田 放流待ち 夕マヅメの鬼 タナ3メートル ノーフィッシュ タカシ 尾びれピン アルビノ探し ボトム番長 桟橋の主 イトウ狙い まき ロッド二刀流 週末トラウト ネット名人 トップ大好き 水車の横 ミユキ 冬将軍 スプーン職人 縦釣りケン カウントダウン 釣り仲間A 小林 レインボー サクラマス隊 のんびり屋 ラインの先 おにぎり 1匹でいい はらぺこ'.split(' ');
+const FACES = ['blank', 'yui', 'blank', 'nushi', 'big', 'blank', 'ren', 'hunter', 'blank', 'asa', 'blank', 'sunday', 'hiroshi', 'crank'], MIX = 'BCBDCBACBDCABCDBC';   // 見本の写真は10枚しかないので、くり返す
+const loot = (rank) => { const own = HAS[rank].map(([who, days]) => ({ who, days, name: KNOWN[who][0], rank: KNOWN[who][1] })), more = (COUNT[rank] ?? 0) - own.length, last = own.at(-1).days;
+  for (let i = 0; i < more; i++) own.push({ who: FACES[i % FACES.length], label: CROWD[i], name: CROWD[i], rank: MIX[i % MIX.length], tone: i % 4, days: Math.max(1, Math.round(last - 1 - i * (last - 2) / more)) }); return own; };
+// 今の自分（me。H2-1-Home）が奪っているカード。押して通した対戦で奪ったカードが前に入り、取られたカードは抜ける
+const taken = (me) => {
+  let list = me.first ? [] : loot(me.rank ?? 'B').map((c, no) => ({ ...c, no })).filter((c) => !me.loot || me.loot.includes(c.who));
+  for (const g of [...(me.games ?? [])].reverse()) { if (g.gave) list = list.filter((c) => c.who !== g.gave); if (g.got) list = [{ ...g.got, name: g.got.label, label: g.got.who === 'blank' ? g.got.label : undefined, days: 30, game: g }, ...list]; }
+  return list;
+};
+class Component extends DCLogic {
+  state = { only: null };
+  list = { current: null };
+  pick = (only) => () => { this.setState({ only }); if (this.list.current) this.list.current.scrollTop = 0; };
+  renderVals() {
+    const p = this.props, me = p.me ?? { rank: p.rank, first: p.state === 'first' || undefined }, only = this.state.only ?? p.only ?? '', go = (name, more) => name + '.dc.html?props=' + encodeURIComponent(JSON.stringify({ me, ...more }));
+    const whose = p.whose ?? '', mine = (p.cards?.map((c) => ({ ...c, name: c.label, days: 30 })) ?? taken(me)).map((c, i) => ({ ...c, wait: (i * .06).toFixed(2), share: c.days / 30 * 100, color: c.days <= 3 ? '#A8141F' : '#1F2B57', say: `${c.name}のカード${whose ? '' : `。あと${c.days}日で戻る`}` }));
+    const seen = (only ? mine.filter((c) => c.rank === only) : mine).map((c, i) => ({ ...c, to: p.open ? p.open(c, only) : go('H2-41-LootCard', { at: i, ...(only && { only }) }) })), many = mine.length > 6, count = (r) => mine.filter((c) => c.rank === r).length;
+    return { whose, own: !whose, back: p.back, fewTop: whose ? 126 : 108, pickTop: whose ? 130 : 112, manyTop: whose ? 202 : 184, cell: whose ? 234 : 280, total: mine.length, none: !mine.length, nth: me.first && !(me.games ?? []).some((g) => g.got) ? '最初' : '次', few: mine.length > 0 && !many, many, cards: seen, slots: Array.from({ length: Math.max(0, 4 - mine.length) }, (_, i) => i), all: !only, showAll: this.pick(''), list: this.list,
+      picks: ['S', 'A', 'B', 'C', 'D'].map((r) => ({ rank: r, count: count(r), has: count(r) > 0, empty: !count(r), on: only === r, press: this.pick(r), say: `${r}ランクのカード ${count(r)}枚` })), sew: p.sew, motif: p.motif ?? 'trout', start: go('H2-10-Start'), home: go('H2-1-Home') };
+  }
+}
+</script>
+</body>
+</html>

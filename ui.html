@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TROUT BATTLE 画面と仕様</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@800&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* tools/share_ui.py が、このひな形に中身を入れて ui.html を作る。直すのは、こちら（ui-page.html）。
+   主役は画面の絵。スマホで、画面 → その決まり、の順に、上から読む。広い画面では、横に並べる */
+:root { --bg: #EDF1F3; --card: #FFFFFF; --ink: #13222D; --sub: #4A5B66; --line: #C6D0D6; --accent: #0B5C7D; --best: #B3202B; --font: 'Zen Kaku Gothic New', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Noto Sans JP', sans-serif; color-scheme: light }
+@media (prefers-color-scheme: dark) { :root { --bg: #101A21; --card: #18252E; --ink: #ECF2F5; --sub: #A9BAC4; --line: #33444F; --accent: #7CCBEA; --best: #FF8A8F; color-scheme: dark } }
+* { box-sizing: border-box }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 500 17px/1.65 var(--font); -webkit-text-size-adjust: 100% }
+img { display: block; max-width: 100%; height: auto }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px 80px }
+header { padding: 40px 0 0 }
+.eyebrow { margin: 0; font-size: 14px; font-weight: 700; letter-spacing: .12em; color: var(--accent) }
+h1 { margin: 4px 0 0; font-size: clamp(30px, 6vw, 46px); font-weight: 900; line-height: 1.25 }
+.lead { margin: 8px 0 0; font-size: 18px; font-weight: 700 }
+h2 { margin: 72px 0 0; padding: 32px 0 0; border-top: 2px solid var(--line); font-size: clamp(25px, 5vw, 34px); font-weight: 900; line-height: 1.3 }
+h3 { margin: 0; font-size: 22px; font-weight: 900; line-height: 1.35 }
+ul { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 9px }
+li { position: relative; padding-left: 19px; text-wrap: pretty; word-break: auto-phrase }
+li::before { content: ''; position: absolute; left: 1px; top: .62em; width: 8px; height: 8px; border-radius: 50%; background: var(--accent) }
+
+/* デザイン案 */
+.choice { margin: 28px 0 0; padding: 24px 0 4px; background: var(--card); border-radius: 22px; border: 1px solid var(--line); overflow: hidden }
+.choice > h3, .choice > ul { margin-left: 22px; margin-right: 22px }
+.choice > h3 { display: flex; align-items: center; gap: 11px; font-size: 24px }
+.choice > h3 span { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--card); font-size: 19px }
+.opts { margin: 18px 0 0; padding: 0 22px 22px; display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: 22px }
+.opt { flex: 0 0 min(66%, 300px); scroll-snap-align: start }
+.tag { margin: 0 0 10px; min-height: 34px; display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; font-weight: 900; font-size: 18px; line-height: 1.3 }
+.tag b { font-size: 25px; line-height: 1; color: var(--accent) }
+.tag i { font-style: normal; font-size: 15px; color: var(--best) }
+.opt figcaption { display: none }
+.opt figure + figure { margin-top: 24px }
+/* 選ぶボタン。選んでいる案は、言葉と印と、枠の太いふちで分かる（色だけに頼らない）。i は、読み上げる人のための題と名前 */
+.take { position: relative; width: 100%; height: 50px; margin: 0 0 14px; display: flex; align-items: center; justify-content: center; gap: 7px; border: 2px solid var(--accent); border-radius: 14px; background: none; color: var(--accent); font: 900 17px/1 var(--font); cursor: pointer }
+.take[aria-pressed="true"] { background: var(--accent); color: var(--card); cursor: default }
+.take i { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+.take b { font-weight: 900 }
+.take:focus-visible, .again:focus-visible, .copy:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px }
+.take[aria-pressed="true"] b::before, .choice > h3 em::before { content: ''; display: inline-block; width: .42em; height: .78em; margin: 0 .5em .06em .1em; border: solid; border-width: 0 .17em .17em 0; transform: rotate(42deg) }
+.opt[data-on] .phone { box-shadow: 0 0 0 4px var(--accent), 0 10px 24px rgba(10, 30, 45, .16) }
+.how { margin: 22px 0 0; font-weight: 900; font-size: 18px }
+/* スマホでは、選んだ案が横に流れて見えないことがあるので、題の横にも出す */
+.choice > h3 { flex-wrap: wrap }
+.choice > h3 em { margin-left: auto; font-style: normal; font-size: 16px; color: var(--accent); white-space: nowrap }
+/* 選んだ案のまとめ。おすすめのままなら、出さない */
+.mix { margin: 28px 0 0; padding: 18px 22px 20px; border: 2px solid var(--accent); border-radius: 22px; background: var(--card) }
+.mix[hidden] { display: none }
+.mix h3 { font-size: 18px }
+.mix ul { display: flex; flex-wrap: wrap; gap: 4px 24px; font-weight: 700 }
+.mix li b { font-weight: 900; color: var(--accent) }
+.does { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 0 }
+.copy, .again { height: 48px; padding: 0 13px; border: 2px solid var(--line); border-radius: 14px; background: none; color: var(--ink); font: 900 16px/1 var(--font); white-space: nowrap; cursor: pointer }
+.copy { min-width: 144px; border-color: var(--accent); color: var(--accent) }
+/* コピーのあと、リンクそのものも出す。アプリの中のブラウザなど、コピーできたように見えて、できていない所でも、選んで写せるように */
+.link { display: block; width: 100%; height: 44px; margin: 12px 0 0; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); font: 500 16px/1 var(--font) }
+.link[hidden] { display: none }
+#tab-screens > .mix { margin: 24px 0 12px }
+/* 広い画面では、横に流さず、折り返して全部見せる（マウスでは横に流しにくく、続きがあることに気づかない）。背景の5つが、1列に入る幅 */
+@media (min-width: 761px) {
+  .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 28px 18px; overflow: visible }
+  .opt { max-width: 300px }
+  .others .opts { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)) }
+  .choice > h3 em { display: none }
+}
+
+/* タブ。上に固定しない（縦が狭くなって見にくい）。流し終わった所にも、同じものを置く */
+.tabs { display: flex; gap: 6px; margin: 24px 0 0; padding: 0 0 14px; border-bottom: 2px solid var(--line) }
+.tab ~ .tabs { margin-top: 72px; padding: 24px 0 0; border: 0; border-top: 2px solid var(--line) }
+.tabs a { flex: 1 1 auto; max-width: 200px; height: 50px; display: flex; align-items: center; justify-content: center; gap: 7px; border-radius: 14px; border: 2px solid var(--line); color: var(--ink); font-weight: 900; font-size: 18px; white-space: nowrap; text-decoration: none }
+.tabs a[aria-current="true"] { background: var(--accent); border-color: var(--accent); color: var(--card) }
+.tabs a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px }
+.tab[hidden] { display: none }
+.tab > section:first-of-type > h2 { margin-top: 0; border-top: 0 }
+.how + .choice { margin-top: 18px }
+
+/* 決まり */
+.rule { max-width: 720px }
+.rule > p { margin: 8px 0 0; font-weight: 700 }
+.rule ul i { font-style: normal; font-size: 13px; font-weight: 700; margin-left: 5px; padding: 1px 8px 2px; border-radius: 12px; border: 1.5px solid var(--best); color: var(--best); white-space: nowrap }
+table { width: 100%; border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums }
+caption { padding: 0 0 8px; text-align: left; font-weight: 900; font-size: 17px }
+.grid { margin: 20px 0 0; background: var(--card); border: 1px solid var(--line); border-radius: 16px; font-size: 16px; line-height: 1.4 }
+.grid th, .grid td { padding: 11px 9px; text-align: center; border-top: 1px solid var(--line); font-weight: 700 }
+.grid tr:first-of-type > * { border-top: 0 }
+.grid th { white-space: nowrap }
+.grid td { word-break: auto-phrase }
+.grid th:first-child { padding-left: 14px; text-align: left; font-weight: 900 }
+.grid tr:first-child th { font-size: 14px; font-weight: 900; color: var(--accent) }
+.rates td { font-size: 18px; font-weight: 900 }
+.grid .no { color: var(--best) }
+.lists { margin: 20px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 20px }
+.lists th { padding: 7px 0; text-align: left; border-top: 1px solid var(--line); font-weight: 500; font-size: 16px; line-height: 1.45 }
+/* レートをためす所 */
+.calc { margin: 20px 0 0; padding: 18px 18px 20px; background: var(--card); border: 1px solid var(--line); border-radius: 18px }
+.field { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 12px; font-weight: 900 }
+.field + .field { margin-top: 16px }
+.field select { height: 48px; padding: 0 12px; border: 2px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--ink); font: 900 17px/1 var(--font) }
+.field output { font-size: 18px; color: var(--accent) }
+.field input { grid-column: 1 / -1; width: 100%; height: 40px; margin: 0; accent-color: var(--accent) }
+.ends { display: flex; justify-content: space-between; color: var(--sub); font-size: 14px; font-weight: 700 }
+.result { margin: 16px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; text-align: center }
+.result div { padding: 10px 6px 12px; border-radius: 14px; background: var(--bg); font-weight: 900 }
+.result span { font-size: 15px }
+.result b { display: block; font-size: 34px; line-height: 1.15; font-variant-numeric: tabular-nums }
+.up b { color: var(--best) }
+.down b { color: var(--accent) }
+
+/* 画面と、その決まり */
+article { margin: 40px 0 0; display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 36px; align-items: start }
+h2 + article { margin-top: 24px }
+.spec { padding: 6px 0 0 }
+.others { margin: 44px 0 0; padding: 20px 0 0; background: var(--card); border: 1px solid var(--line); border-radius: 22px }
+.others > h3 { margin: 0 22px; font-size: 19px }
+.others .opt { flex-basis: min(58%, 230px) }
+.others h4 { margin: 0 0 10px; min-height: 2.7em; display: flex; align-items: end; font-size: 16px; font-weight: 900; line-height: 1.35; word-break: auto-phrase }
+.others ul { font-size: 15px; line-height: 1.5; gap: 5px }
+figure { margin: 0; min-width: 0 }
+figcaption { display: none }
+.phone { position: relative; overflow: hidden; aspect-ratio: 390 / 844; border-radius: 28px; box-shadow: 0 0 0 1px var(--line), 0 10px 24px rgba(10, 30, 45, .16) }
+.phone img { width: 100%; height: 100% }
+.phone iframe { position: absolute; left: 0; top: 0; width: 390px; height: 844px; border: 0; transform-origin: 0 0; transform: scale(var(--fit, 1)); opacity: 0; transition: opacity .25s }
+.phone.live iframe { opacity: 1 }
+/* 下絵は、おすすめの形しかない。違う形を選んだ枠では、下絵を見せず、動く画面がそろうまで待つ印を出す */
+.phone.other img { visibility: hidden }
+.phone.other { background: var(--card) }
+.phone.other:not(.live)::after { content: ''; position: absolute; left: 50%; top: 50%; width: 34px; height: 34px; margin: -17px; border: 4px solid var(--line); border-top-color: var(--accent); border-radius: 50%; animation: wait .9s linear infinite }
+@keyframes wait { to { transform: rotate(1turn) } }
+.tools { position: relative; display: flex; justify-content: center; gap: 8px; margin: 10px 0 0 }
+.tool { display: flex; align-items: center; justify-content: center; gap: 6px; height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 22px; background: none; color: var(--accent); font: 700 15px/1 var(--font); white-space: nowrap; cursor: pointer }
+.opt .tools { flex-wrap: wrap }
+.tool[hidden] { display: none }
+.tool[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--card) }
+.tool:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px }
+.tool svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round }
+/* アプリの外（Web や Google Play）が開くボタンを押したときの知らせ。画面の中には出さず、枠の下に、少しの間だけ */
+.out { position: absolute; left: 50%; top: 0; transform: translateX(-50%); display: flex; align-items: center; height: 44px; margin: 0; padding: 0 16px; border-radius: 22px; background: var(--ink); color: var(--bg); font: 700 15px/1 var(--font); white-space: nowrap; pointer-events: none }
+.out:empty { display: none }
+@media (max-width: 760px) {
+  .wrap { padding: 0 16px 64px }
+  article:not(h2 + article) { margin: 52px 0 0 }
+  article { display: flex; flex-direction: column; gap: 18px; align-items: stretch }
+  article figure { order: 2; width: 100%; max-width: 400px; margin: 0 auto }
+  .spec { display: contents }
+  .spec > h3 { order: 1; font-size: 24px }
+  .spec > ul { order: 3; margin: 0 }
+  .choice { margin-left: -4px; margin-right: -4px }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<p class="eyebrow">TROUT BATTLE</p>
+<h1>画面と仕様</h1>
+<p class="lead">画面は動く。ボタンも押せる。</p>
+</header>
+
+<nav class="tabs"><a href="#pick">デザイン案</a><a href="#screens">画面</a><a href="#rules">仕様</a></nav>
+
+<div class="tab" id="tab-pick"><p class="how">選ぶと、ほかの画面もその形になる。</p>
+<section class="choice" data-choice="home"><h3><span>1</span>ホームの配置<em></em></h3><ul><li>中身と、押した先は、どれも同じ</li><li>大きいバッジは、もとの画像の並び</li></ul><div class="opts"><div class="opt" data-option="rank"><p class="tag"><b>①</b>ランクの札<i>おすすめ</i></p><button type="button" class="take"><i>ホームの配置 ランクの札</i><b></b></button><figure><figcaption>ホームの配置 ランクの札</figcaption><div class="phone" data-screen="H2-1-Home" data-img="ui-h2-1-home"><img loading="lazy" src="img/ui-h2-1-home.webp" width="780" height="1688" alt="ホームの配置 ランクの札の画面"></div></figure></div><div class="opt" data-option="card"><p class="tag"><b>②</b>大きいカード</p><button type="button" class="take"><i>ホームの配置 大きいカード</i><b></b></button><figure><figcaption>ホームの配置 大きいカード</figcaption><div class="phone" data-screen="H2-1-Home" data-img="ui-h2-1-home-1395a1" data-props='{&quot;layout&quot;:&quot;card&quot;}'><img loading="lazy" src="img/ui-h2-1-home-1395a1.webp" width="780" height="1688" alt="ホームの配置 大きいカードの画面"></div></figure></div><div class="opt" data-option="badge"><p class="tag"><b>③</b>大きいバッジ</p><button type="button" class="take"><i>ホームの配置 大きいバッジ</i><b></b></button><figure><figcaption>ホームの配置 大きいバッジ</figcaption><div class="phone" data-screen="H2-1-Home" data-img="ui-h2-1-home-6f675d" data-props='{&quot;layout&quot;:&quot;badge&quot;}'><img loading="lazy" src="img/ui-h2-1-home-6f675d.webp" width="780" height="1688" alt="ホームの配置 大きいバッジの画面"></div></figure></div></div></section><section class="choice" data-choice="sew"><h3><span>2</span>刺繍<em></em></h3><ul><li>枠、名前の札、バッジ、勝ちの動き</li></ul><div class="opts"><div class="opt" data-option="none"><p class="tag"><b>①</b>なし<i>おすすめ</i></p><button type="button" class="take"><i>刺繍 なし</i><b></b></button><figure><figcaption>刺繍 なし</figcaption><div class="phone" data-screen="H2-1-Home" data-img="ui-h2-1-home"><img loading="lazy" src="img/ui-h2-1-home.webp" width="780" height="1688" alt="刺繍 なしの画面"></div></figure><figure><figcaption>刺繍 なし</figcaption><div class="phone" data-screen="H2-4-Win" data-img="ui-h2-4-win"><img loading="lazy" src="img/ui-h2-4-win.webp" width="780" height="1688" alt="刺繍 なしの画面"></div></figure></div><div class="opt" data-option="card"><p class="tag"><b>②</b>カードだけ</p><button type="button" class="take"><i>刺繍 カードだけ</i><b></b></button><figure><figcaption>刺繍 カードだけ</figcaption><div class="phone" data-screen="H2-1-Home" data-img="ui-h2-1-home-1f5a42" data-props='{&quot;sew&quot;:&quot;card&quot;}'><img loading="lazy" src="img/ui-h2-1-home-1f5a42.webp" width="780" height="1688" alt="刺繍 カードだけの画面"></div></figure><figure><figcaption>刺繍 カードだけ</figcaption><div class="phone" data-screen="H2-4-Win" data-img="ui-h2-4-win-1f5a42" data-props='{&quot;sew&quot;:&quot;card&quot;}'><img loading="lazy" src="img/ui-h2-4-win-1f5a42.webp" width="780" height="1688" alt="刺繍 カードだけの画面"></div></figure></div><div class="opt" data-option="all"><p class="tag"><b>③</b>カードとバッジ</p><button type="button" class="take"><i>刺繍 カードとバッジ</i><b></b></button><figure><figcaption>刺繍 カードとバッジ</figcaption><div class="phone" data-screen="H2-1-Home" data-img="ui-h2-1-home-83d6c4" data-props='{&quot;sew&quot;:&quot;all&quot;}'><img loading="lazy" src="img/ui-h2-1-home-83d6c4.webp" width="780" height="1688" alt="刺繍 カードとバッジの画面"></div></figure><figure><figcaption>刺繍 カードとバッジ</figcaption><div class="phone" data-screen="H2-4-Win" data-img="ui-h2-4-win-83d6c4" data-props='{&quot;sew&quot;:&quot;all&quot;}'><img loading="lazy" src="img/ui-h2-4-win-83d6c4.webp" width="780" height="1688" alt="刺繍 カードとバッジの画面"></div></figure></div></div></section><section class="choice" data-choice="motif"><h3><span>3</span>背景の釣り要素<em></em></h3><ul><li>全部の画面に、うすく入る</li></ul><div class="opts"><div class="opt" data-option="trout"><p class="tag"><b>①</b>マス<i>おすすめ</i></p><button type="button" class="take"><i>背景の釣り要素 マス</i><b></b></button><figure><figcaption>背景の釣り要素 マス</figcaption><div class="phone" data-screen="H2-1-Home" data-img="ui-h2-1-home"><img loading="lazy" src="img/ui-h2-1-home.webp" width="780" height="1688" alt="背景の釣り要素 マスの画面"></div></figure></div><div class="opt" data-option="lure"><p class="tag"><b>②</b>ルアー</p><button type="button" class="take"><i>背景の釣り要素 ルアー</i><b></b></button><figure><figcaption>背景の釣り要素 ルアー</figcaption><div class="phone" data-screen="H2-1-Home" data-img="ui-h2-1-home-c0ed28" data-props='{&quot;motif&quot;:&quot;lure&quot;}'><img loading="lazy" src="img/ui-h2-1-home-c0ed28.webp" width="780" height="1688" alt="背景の釣り要素 ルアーの画面"></div></figure></div><div class="opt" data-option="net"><p class="tag"><b>③</b>網目</p><button type="button" class="take"><i>背景の釣り要素 網目</i><b></b></button><figure><figcaption>背景の釣り要素 網目</figcaption><div class="phone" data-screen="H2-1-Home" data-img="ui-h2-1-home-daa67d" data-props='{&quot;motif&quot;:&quot;net&quot;}'><img loading="lazy" src="img/ui-h2-1-home-daa67d.webp" width="780" height="1688" alt="背景の釣り要素 網目の画面"></div></figure></div><div class="opt" data-option="ripple"><p class="tag"><b>④</b>波紋</p><button type="button" class="take"><i>背景の釣り要素 波紋</i><b></b></button><figure><figcaption>背景の釣り要素 波紋</figcaption><div class="phone" data-screen="H2-1-Home" data-img="ui-h2-1-home-6c8c40" data-props='{&quot;motif&quot;:&quot;ripple&quot;}'><img loading="lazy" src="img/ui-h2-1-home-6c8c40.webp" width="780" height="1688" alt="背景の釣り要素 波紋の画面"></div></figure></div><div class="opt" data-option="none"><p class="tag"><b>⑤</b>なし</p><button type="button" class="take"><i>背景の釣り要素 なし</i><b></b></button><figure><figcaption>背景の釣り要素 なし</figcaption><div class="phone" data-screen="H2-1-Home" data-img="ui-h2-1-home-c81ded" data-props='{&quot;motif&quot;:&quot;none&quot;}'><img loading="lazy" src="img/ui-h2-1-home-c81ded.webp" width="780" height="1688" alt="背景の釣り要素 なしの画面"></div></figure></div></div></section><section class="choice" data-choice="go"><h3><span>4</span>「対戦する」の色<em></em></h3><ul><li>対戦を始めるボタンは、どの画面でもこの色</li></ul><div class="opts"><div class="opt" data-option="black"><p class="tag"><b>①</b>黒<i>おすすめ</i></p><button type="button" class="take"><i>「対戦する」の色 黒</i><b></b></button><figure><figcaption>「対戦する」の色 黒</figcaption><div class="phone" data-screen="H2-1-Home" data-img="ui-h2-1-home"><img loading="lazy" src="img/ui-h2-1-home.webp" width="780" height="1688" alt="「対戦する」の色 黒の画面"></div></figure></div><div class="opt" data-option="red"><p class="tag"><b>②</b>赤</p><button type="button" class="take"><i>「対戦する」の色 赤</i><b></b></button><figure><figcaption>「対戦する」の色 赤</figcaption><div class="phone" data-screen="H2-1-Home" data-img="ui-h2-1-home-eb9ad9" data-props='{&quot;go&quot;:&quot;red&quot;}'><img loading="lazy" src="img/ui-h2-1-home-eb9ad9.webp" width="780" height="1688" alt="「対戦する」の色 赤の画面"></div></figure></div><div class="opt" data-option="navy"><p class="tag"><b>③</b>紺</p><button type="button" class="take"><i>「対戦する」の色 紺</i><b></b></button><figure><figcaption>「対戦する」の色 紺</figcaption><div class="phone" data-screen="H2-1-Home" data-img="ui-h2-1-home-4866d7" data-props='{&quot;go&quot;:&quot;navy&quot;}'><img loading="lazy" src="img/ui-h2-1-home-4866d7.webp" width="780" height="1688" alt="「対戦する」の色 紺の画面"></div></figure></div></div></section><section class="choice" data-choice="deco"><h3><span>5</span>ボタンの釣り要素<em></em></h3><ul><li>対戦を始めるボタンは、どの画面でもこの絵</li></ul><div class="opts"><div class="opt" data-option="fish"><p class="tag"><b>①</b>魚の絵<i>おすすめ</i></p><button type="button" class="take"><i>ボタンの釣り要素 魚の絵</i><b></b></button><figure><figcaption>ボタンの釣り要素 魚の絵</figcaption><div class="phone" data-screen="H2-1-Home" data-img="ui-h2-1-home"><img loading="lazy" src="img/ui-h2-1-home.webp" width="780" height="1688" alt="ボタンの釣り要素 魚の絵の画面"></div></figure></div><div class="opt" data-option="line"><p class="tag"><b>②</b>釣り糸とルアー</p><button type="button" class="take"><i>ボタンの釣り要素 釣り糸とルアー</i><b></b></button><figure><figcaption>ボタンの釣り要素 釣り糸とルアー</figcaption><div class="phone" data-screen="H2-1-Home" data-img="ui-h2-1-home-4ae32a" data-props='{&quot;deco&quot;:&quot;line&quot;}'><img loading="lazy" src="img/ui-h2-1-home-4ae32a.webp" width="780" height="1688" alt="ボタンの釣り要素 釣り糸とルアーの画面"></div></figure></div><div class="opt" data-option="none"><p class="tag"><b>③</b>なし</p><button type="button" class="take"><i>ボタンの釣り要素 なし</i><b></b></button><figure><figcaption>ボタンの釣り要素 なし</figcaption><div class="phone" data-screen="H2-1-Home" data-img="ui-h2-1-home-da7d91" data-props='{&quot;deco&quot;:&quot;none&quot;}'><img loading="lazy" src="img/ui-h2-1-home-da7d91.webp" width="780" height="1688" alt="ボタンの釣り要素 なしの画面"></div></figure></div></div></section><section class="choice" data-choice="battle"><h3><span>6</span>対戦中の画面<em></em></h3><ul><li>何を大きく見せるか</li></ul><div class="opts"><div class="opt" data-option="time"><p class="tag"><b>①</b>時間<i>おすすめ</i></p><button type="button" class="take"><i>対戦中の画面 時間</i><b></b></button><figure><figcaption>対戦中の画面 時間</figcaption><div class="phone" data-screen="H2-7-Battle" data-img="ui-h2-7-battle"><img loading="lazy" src="img/ui-h2-7-battle.webp" width="780" height="1688" alt="対戦中の画面 時間の画面"></div></figure></div><div class="opt" data-option="count"><p class="tag"><b>②</b>釣った数</p><button type="button" class="take"><i>対戦中の画面 釣った数</i><b></b></button><figure><figcaption>対戦中の画面 釣った数</figcaption><div class="phone" data-screen="H2-8-BattleCount" data-img="ui-h2-8-battlecount"><img loading="lazy" src="img/ui-h2-8-battlecount.webp" width="780" height="1688" alt="対戦中の画面 釣った数の画面"></div></figure></div><div class="opt" data-option="cards"><p class="tag"><b>③</b>2人</p><button type="button" class="take"><i>対戦中の画面 2人</i><b></b></button><figure><figcaption>対戦中の画面 2人</figcaption><div class="phone" data-screen="H2-9-BattleCards" data-img="ui-h2-9-battlecards"><img loading="lazy" src="img/ui-h2-9-battlecards.webp" width="780" height="1688" alt="対戦中の画面 2人の画面"></div></figure></div></div></section><section class="choice" data-choice="win"><h3><span>7</span>勝ちの画面<em></em></h3><ul><li>何を大きく見せるか</li></ul><div class="opts"><div class="opt" data-option="both"><p class="tag"><b>①</b>ぜんぶ<i>おすすめ</i></p><button type="button" class="take"><i>勝ちの画面 ぜんぶ</i><b></b></button><figure><figcaption>勝ちの画面 ぜんぶ</figcaption><div class="phone" data-screen="H2-4-Win" data-img="ui-h2-4-win"><img loading="lazy" src="img/ui-h2-4-win.webp" width="780" height="1688" alt="勝ちの画面 ぜんぶの画面"></div></figure></div><div class="opt" data-option="card"><p class="tag"><b>②</b>カード</p><button type="button" class="take"><i>勝ちの画面 カード</i><b></b></button><figure><figcaption>勝ちの画面 カード</figcaption><div class="phone" data-screen="H2-4-Win" data-img="ui-h2-4-win-3e8354" data-props='{&quot;shape&quot;:&quot;card&quot;}'><img loading="lazy" src="img/ui-h2-4-win-3e8354.webp" width="780" height="1688" alt="勝ちの画面 カードの画面"></div></figure></div><div class="opt" data-option="rate"><p class="tag"><b>③</b>レート</p><button type="button" class="take"><i>勝ちの画面 レート</i><b></b></button><figure><figcaption>勝ちの画面 レート</figcaption><div class="phone" data-screen="H2-4-Win" data-img="ui-h2-4-win-bf5ab9" data-props='{&quot;shape&quot;:&quot;rate&quot;}'><img loading="lazy" src="img/ui-h2-4-win-bf5ab9.webp" width="780" height="1688" alt="勝ちの画面 レートの画面"></div></figure></div></div></section><section class="choice" data-choice="lose"><h3><span>8</span>負けの色<em></em></h3><ul><li>お題の時間切れも、同じ色</li></ul><div class="opts"><div class="opt" data-option="indigo"><p class="tag"><b>①</b>紺<i>おすすめ</i></p><button type="button" class="take"><i>負けの色 紺</i><b></b></button><figure><figcaption>負けの色 紺</figcaption><div class="phone" data-screen="H2-6-Lose" data-img="ui-h2-6-lose"><img loading="lazy" src="img/ui-h2-6-lose.webp" width="780" height="1688" alt="負けの色 紺の画面"></div></figure></div><div class="opt" data-option="gray"><p class="tag"><b>②</b>灰色</p><button type="button" class="take"><i>負けの色 灰色</i><b></b></button><figure><figcaption>負けの色 灰色</figcaption><div class="phone" data-screen="H2-6-Lose" data-img="ui-h2-6-lose-165c0a" data-props='{&quot;tone&quot;:&quot;gray&quot;}'><img loading="lazy" src="img/ui-h2-6-lose-165c0a.webp" width="780" height="1688" alt="負けの色 灰色の画面"></div></figure></div><div class="opt" data-option="linen"><p class="tag"><b>③</b>ベージュ</p><button type="button" class="take"><i>負けの色 ベージュ</i><b></b></button><figure><figcaption>負けの色 ベージュ</figcaption><div class="phone" data-screen="H2-6-Lose" data-img="ui-h2-6-lose-e9f613" data-props='{&quot;tone&quot;:&quot;linen&quot;}'><img loading="lazy" src="img/ui-h2-6-lose-e9f613.webp" width="780" height="1688" alt="負けの色 ベージュの画面"></div></figure></div></div></section>
+<div class="mix" hidden><h3>選んだデザイン案</h3><ul></ul><div class="does"><button type="button" class="copy">リンクをコピー</button><button type="button" class="again">おすすめに戻す</button></div><input class="link" readonly hidden aria-label="この組み合わせのリンク"></div>
+</div>
+
+<div class="tab" id="tab-screens" hidden><div class="mix" hidden><h3>選んだデザイン案</h3><ul></ul><div class="does"><button type="button" class="copy">リンクをコピー</button><button type="button" class="again">おすすめに戻す</button></div><input class="link" readonly hidden aria-label="この組み合わせのリンク"></div>
+<section class="part"><h2>はじめて開いたとき</h2><article><figure><figcaption>加入</figcaption><div class="phone" data-screen="H2-0-Join" data-img="ui-h2-0-join"><img loading="lazy" src="img/ui-h2-0-join.webp" width="780" height="1688" alt="加入の画面"></div></figure><div class="spec"><h3>加入</h3><ul><li>値段は、決まったら入れる</li></ul></div></article><article><figure><figcaption>名前を決める</figcaption><div class="phone" data-screen="H2-60-Name" data-img="ui-h2-60-name-1cf2f3" data-props='{&quot;value&quot;:&quot;自分&quot;}'><img loading="lazy" src="img/ui-h2-60-name-1cf2f3.webp" width="780" height="1688" alt="名前を決めるの画面"></div></figure><div class="spec"><h3>名前を決める</h3><ul><li>8文字まで。同じ名前でもよい</li></ul></div></article><div class="others"><h3>ほかの場合</h3><div class="opts"><div class="opt"><h4>加入が切れたとき</h4><figure><figcaption>加入が切れたとき</figcaption><div class="phone" data-screen="H2-0-Join" data-img="ui-h2-0-join-eb3615" data-props='{&quot;state&quot;:&quot;back&quot;}'><img loading="lazy" src="img/ui-h2-0-join-eb3615.webp" width="780" height="1688" alt="加入が切れたときの画面"></div></figure><ul><li>対戦の途中なら、最後まで遊べる</li></ul></div><div class="opt"><h4>支払いができなかったとき</h4><figure><figcaption>支払いができなかったとき</figcaption><div class="phone" data-screen="H2-0-Join" data-img="ui-h2-0-join-ca899a" data-props='{&quot;state&quot;:&quot;hold&quot;}'><img loading="lazy" src="img/ui-h2-0-join-ca899a.webp" width="780" height="1688" alt="支払いができなかったときの画面"></div></figure></div><div class="opt"><h4>加入の確認</h4><figure><figcaption>加入の確認</figcaption><div class="phone" data-screen="H2-61-Restore" data-img="ui-h2-61-restore"><img loading="lazy" src="img/ui-h2-61-restore.webp" width="780" height="1688" alt="加入の確認の画面"></div></figure><ul><li>再インストールや、機種変更のときに使う</li><li>見つかれば、もう一度払わずに遊べる</li></ul></div><div class="opt"><h4>機種変更したとき</h4><figure><figcaption>機種変更したとき</figcaption><div class="phone" data-screen="H2-61-Restore" data-img="ui-h2-61-restore-e1c085" data-props='{&quot;state&quot;:&quot;moved&quot;}'><img loading="lazy" src="img/ui-h2-61-restore-e1c085.webp" width="780" height="1688" alt="機種変更したときの画面"></div></figure><ul><li>戻すと、新しいカードは消える</li></ul></div><div class="opt"><h4>その他（加入前）</h4><figure><figcaption>その他（加入前）</figcaption><div class="phone" data-screen="H2-62-Other" data-img="ui-h2-62-other"><img loading="lazy" src="img/ui-h2-62-other.webp" width="780" height="1688" alt="その他（加入前）の画面"></div></figure><ul><li>加入しなくても開ける</li></ul></div><div class="opt"><h4>ID でログイン</h4><figure><figcaption>ID でログイン</figcaption><div class="phone" data-screen="H2-63-Login" data-img="ui-h2-63-login-d3cebe" data-props='{&quot;filled&quot;:true}'><img loading="lazy" src="img/ui-h2-63-login-d3cebe.webp" width="780" height="1688" alt="ID でログインの画面"></div></figure><ul><li>ストアの審査で使う。公開後も残す</li><li>ID を渡した人だけが入れる</li></ul></div></div></div></section>
+<section class="part"><h2>ホーム</h2><article><figure><figcaption>ホーム</figcaption><div class="phone" data-screen="H2-1-Home" data-img="ui-h2-1-home"><img loading="lazy" src="img/ui-h2-1-home.webp" width="780" height="1688" alt="ホームの画面"></div></figure><div class="spec"><ul><li>バッジを押すと、ランクの一覧</li></ul></div></article><article><figure><figcaption>カードを取られているとき</figcaption><div class="phone" data-screen="H2-1-Home" data-img="ui-h2-1-home-f4f9aa" data-props='{&quot;state&quot;:&quot;taken&quot;}'><img loading="lazy" src="img/ui-h2-1-home-f4f9aa.webp" width="780" height="1688" alt="カードを取られているときの画面"></div></figure><div class="spec"><h3>カードを取られているとき</h3></div></article><div class="others"><h3>ほかの場合</h3><div class="opts"><div class="opt"><h4>ホーム（始めたばかり）</h4><figure><figcaption>ホーム（始めたばかり）</figcaption><div class="phone" data-screen="H2-1-Home" data-img="ui-h2-1-home-fcfa1e" data-props='{&quot;state&quot;:&quot;first&quot;}'><img loading="lazy" src="img/ui-h2-1-home-fcfa1e.webp" width="780" height="1688" alt="ホーム（始めたばかり）の画面"></div></figure><ul><li>写真は、なくても遊べる</li></ul></div><div class="opt"><h4>ホーム（カードが多いとき）</h4><figure><figcaption>ホーム（カードが多いとき）</figcaption><div class="phone" data-screen="H2-1-Home" data-img="ui-h2-1-home-f36191" data-props='{&quot;rank&quot;:&quot;S&quot;}'><img loading="lazy" src="img/ui-h2-1-home-f36191.webp" width="780" height="1688" alt="ホーム（カードが多いとき）の画面"></div></figure><ul><li>絵は、新しい3枚だけ</li><li>最高ランクなら「あと」は出ない</li></ul></div><div class="opt"><h4>ホーム（お題に挑戦中）</h4><figure><figcaption>ホーム（お題に挑戦中）</figcaption><div class="phone" data-screen="H2-1-Home" data-img="ui-h2-1-home-760d68" data-props='{&quot;state&quot;:&quot;odai&quot;}'><img loading="lazy" src="img/ui-h2-1-home-760d68.webp" width="780" height="1688" alt="ホーム（お題に挑戦中）の画面"></div></figure></div><div class="opt"><h4>自分のカードが戻って来た</h4><figure><figcaption>自分のカードが戻って来た</figcaption><div class="phone" data-screen="H2-45-Returned" data-img="ui-h2-45-returned"><img loading="lazy" src="img/ui-h2-45-returned.webp" width="780" height="1688" alt="自分のカードが戻って来たの画面"></div></figure><ul><li>30日で戻ったとき、1回だけ出る</li><li>勝って取り返したときは出ない</li></ul></div></div></div></section>
+<section class="part"><h2>対戦を始める</h2><article><figure><figcaption>対戦する</figcaption><div class="phone" data-screen="H2-10-Start" data-img="ui-h2-10-start"><img loading="lazy" src="img/ui-h2-10-start.webp" width="780" height="1688" alt="対戦するの画面"></div></figure><div class="spec"><h3>対戦する</h3><ul><li>NFC カードなら、相手の返事は不要</li><li>近くの人は、相手が受けたら始まる</li><li>500m以内の、アプリを開いている人</li></ul></div></article><article><figure><figcaption>対戦する相手</figcaption><div class="phone" data-screen="H2-11-Opponent" data-img="ui-h2-11-opponent"><img loading="lazy" src="img/ui-h2-11-opponent.webp" width="780" height="1688" alt="対戦する相手の画面"></div></figure><div class="spec"><h3>対戦する相手</h3><ul><li>前に選んだルールが、最初から出る。はじめは10分ハーフ</li></ul></div></article><article><figure><figcaption>ルールを選ぶ</figcaption><div class="phone" data-screen="H2-12-Rule" data-img="ui-h2-12-rule"><img loading="lazy" src="img/ui-h2-12-rule.webp" width="780" height="1688" alt="ルールを選ぶの画面"></div></figure><div class="spec"><h3>ルールを選ぶ</h3></div></article><article><figure><figcaption>申し込みが来た</figcaption><div class="phone" data-screen="H2-11-Opponent" data-img="ui-h2-11-opponent-16a104" data-props='{&quot;by&quot;:&quot;asked&quot;}'><img loading="lazy" src="img/ui-h2-11-opponent-16a104.webp" width="780" height="1688" alt="申し込みが来たの画面"></div></figure><div class="spec"><h3>申し込みが来た</h3><ul><li>アプリを開いている人にだけ届く</li><li>ルールは、申し込んだ人が決める</li><li>断ると、相手に伝わる</li></ul></div></article><article><figure><figcaption>準備</figcaption><div class="phone" data-screen="H2-15-Ready" data-img="ui-h2-15-ready"><img loading="lazy" src="img/ui-h2-15-ready.webp" width="780" height="1688" alt="準備の画面"></div></figure><div class="spec"><h3>準備</h3><ul><li>2人とも押すと始まる</li><li>かざされた人も、この画面に替わる</li></ul></div></article><article><figure><figcaption>カウントダウン</figcaption><div class="phone" data-screen="H2-15-Ready" data-img="ui-h2-15-ready-28dff5" data-props='{&quot;state&quot;:&quot;count&quot;}'><img loading="lazy" src="img/ui-h2-15-ready-28dff5.webp" width="780" height="1688" alt="カウントダウンの画面"></div></figure><div class="spec"><h3>カウントダウン</h3><ul><li>始まると、音と振動で知らせる</li></ul></div></article><article><figure><figcaption>NFC カードを登録する</figcaption><div class="phone" data-screen="H2-16-Claim" data-img="ui-h2-16-claim"><img loading="lazy" src="img/ui-h2-16-claim.webp" width="780" height="1688" alt="NFC カードを登録するの画面"></div></figure><div class="spec"><h3>NFC カードを登録する</h3><ul><li>なくしたら、問い合わせで登録を解除</li><li>絵柄は仮</li></ul></div></article><div class="others"><h3>ほかの場合</h3><div class="opts"><div class="opt"><h4>位置情報を許可する前</h4><figure><figcaption>位置情報を許可する前</figcaption><div class="phone" data-screen="H2-10-Start" data-img="ui-h2-10-start-5c99d8" data-props='{&quot;near&quot;:&quot;ask&quot;}'><img loading="lazy" src="img/ui-h2-10-start-5c99d8.webp" width="780" height="1688" alt="位置情報を許可する前の画面"></div></figure><ul><li>押すまで、位置情報は使わない</li><li>断っても、NFC カードで対戦できる</li></ul></div><div class="opt"><h4>近くにだれもいないとき</h4><figure><figcaption>近くにだれもいないとき</figcaption><div class="phone" data-screen="H2-10-Start" data-img="ui-h2-10-start-95fa2b" data-props='{&quot;near&quot;:&quot;empty&quot;}'><img loading="lazy" src="img/ui-h2-10-start-95fa2b.webp" width="780" height="1688" alt="近くにだれもいないときの画面"></div></figure><ul><li>一度許可すれば、アプリを開くだけで出る</li></ul></div><div class="opt"><h4>NFC や位置情報がオフのとき</h4><figure><figcaption>NFC や位置情報がオフのとき</figcaption><div class="phone" data-screen="H2-10-Start" data-img="ui-h2-10-start-1f9f95" data-props='{&quot;nfc&quot;:&quot;off&quot;,&quot;near&quot;:&quot;denied&quot;}'><img loading="lazy" src="img/ui-h2-10-start-1f9f95.webp" width="780" height="1688" alt="NFC や位置情報がオフのときの画面"></div></figure><ul><li>どちらか片方だけでも対戦できる</li></ul></div><div class="opt"><h4>NFC のないスマホ</h4><figure><figcaption>NFC のないスマホ</figcaption><div class="phone" data-screen="H2-10-Start" data-img="ui-h2-10-start-5ac150" data-props='{&quot;nfc&quot;:&quot;none&quot;}'><img loading="lazy" src="img/ui-h2-10-start-5ac150.webp" width="780" height="1688" alt="NFC のないスマホの画面"></div></figure><ul><li>近くの人とだけ対戦できる</li></ul></div><div class="opt"><h4>自分のカードを持っている相手</h4><figure><figcaption>自分のカードを持っている相手</figcaption><div class="phone" data-screen="H2-11-Opponent" data-img="ui-h2-11-opponent-40f806" data-props='{&quot;holds&quot;:true,&quot;by&quot;:&quot;tap&quot;}'><img loading="lazy" src="img/ui-h2-11-opponent-40f806.webp" width="780" height="1688" alt="自分のカードを持っている相手の画面"></div></figure></div><div class="opt"><h4>もうカードを奪った相手</h4><figure><figcaption>もうカードを奪った相手</figcaption><div class="phone" data-screen="H2-11-Opponent" data-img="ui-h2-11-opponent-9aa07f" data-props='{&quot;who&quot;:&quot;yui&quot;,&quot;card&quot;:&quot;have&quot;}'><img loading="lazy" src="img/ui-h2-11-opponent-9aa07f.webp" width="780" height="1688" alt="もうカードを奪った相手の画面"></div></figure></div><div class="opt"><h4>返事を待つ</h4><figure><figcaption>返事を待つ</figcaption><div class="phone" data-screen="H2-13-Wait" data-img="ui-h2-13-wait"><img loading="lazy" src="img/ui-h2-13-wait.webp" width="780" height="1688" alt="返事を待つの画面"></div></figure><ul><li>待ち時間に制限なし</li><li>画面を閉じると、申し込みも消える</li></ul></div><div class="opt"><h4>相手が先に押したとき</h4><figure><figcaption>相手が先に押したとき</figcaption><div class="phone" data-screen="H2-15-Ready" data-img="ui-h2-15-ready-073736" data-props='{&quot;state&quot;:&quot;opp&quot;}'><img loading="lazy" src="img/ui-h2-15-ready-073736.webp" width="780" height="1688" alt="相手が先に押したときの画面"></div></figure></div><div class="opt"><h4>自分が先に押したとき</h4><figure><figcaption>自分が先に押したとき</figcaption><div class="phone" data-screen="H2-15-Ready" data-img="ui-h2-15-ready-175174" data-props='{&quot;state&quot;:&quot;me&quot;}'><img loading="lazy" src="img/ui-h2-15-ready-175174.webp" width="780" height="1688" alt="自分が先に押したときの画面"></div></figure><ul><li>アプリを閉じると、「準備OK」が外れる</li></ul></div><div class="opt"><h4>NFC カードを登録したとき</h4><figure><figcaption>NFC カードを登録したとき</figcaption><div class="phone" data-screen="H2-16-Claim" data-img="ui-h2-16-claim-cb5881" data-props='{&quot;done&quot;:true}'><img loading="lazy" src="img/ui-h2-16-claim-cb5881.webp" width="780" height="1688" alt="NFC カードを登録したときの画面"></div></figure><ul><li>自分でかざしても、対戦は始まらない</li></ul></div></div></div></section>
+<section class="part"><h2>対戦中</h2><article><figure><figcaption>対戦中</figcaption><div class="phone" data-screen="H2-7-Battle" data-img="ui-h2-7-battle"><img loading="lazy" src="img/ui-h2-7-battle.webp" width="780" height="1688" alt="対戦中の画面"></div></figure><div class="spec"><ul><li>相手の数は、終わるまで見えない</li><li>終わりは、音と振動と通知で知らせる</li><li>画面は、自動で消えない</li><li>アプリを閉じても、時間は進む。開くと続きから</li></ul></div></article><article><figure><figcaption>前半が終わった</figcaption><div class="phone" data-screen="H2-20-Half" data-img="ui-h2-20-half"><img loading="lazy" src="img/ui-h2-20-half.webp" width="780" height="1688" alt="前半が終わったの画面"></div></figure><div class="spec"><h3>前半が終わった</h3><ul><li>2人とも押すまで、時間は進まない</li></ul></div></article><article><figure><figcaption>自分の数を決める</figcaption><div class="phone" data-screen="H2-21-Count" data-img="ui-h2-21-count"><img loading="lazy" src="img/ui-h2-21-count.webp" width="780" height="1688" alt="自分の数を決めるの画面"></div></figure><div class="spec"><h3>自分の数を決める</h3><ul><li>前半と後半の合計が出る</li><li>数えまちがいは、ここで直せる</li><li>相手の数は、2人が決めたら見える</li></ul></div></article><article><figure><figcaption>2人の数を確認する</figcaption><div class="phone" data-screen="H2-22-Agree" data-img="ui-h2-22-agree"><img loading="lazy" src="img/ui-h2-22-agree.webp" width="780" height="1688" alt="2人の数を確認するの画面"></div></figure><div class="spec"><h3>2人の数を確認する</h3><ul><li>直せるのは、自分の数だけ</li><li>話がつかなければ「やめる」</li></ul></div></article><article><figure><figcaption>やめるを押したとき</figcaption><div class="phone" data-screen="H2-23-Quit" data-img="ui-h2-23-quit"><img loading="lazy" src="img/ui-h2-23-quit.webp" width="780" height="1688" alt="やめるを押したときの画面"></div></figure><div class="spec"><h3>やめるを押したとき</h3><ul><li>1人が押せば、対戦は終わる</li></ul></div></article><div class="others"><h3>ほかの場合</h3><div class="opts"><div class="opt"><h4>相手が数えるのを待つ</h4><figure><figcaption>相手が数えるのを待つ</figcaption><div class="phone" data-screen="H2-22-Agree" data-img="ui-h2-22-agree-8930fa" data-props='{&quot;state&quot;:&quot;wait&quot;,&quot;still&quot;:true}'><img loading="lazy" src="img/ui-h2-22-agree-8930fa.webp" width="780" height="1688" alt="相手が数えるのを待つの画面"></div></figure><ul><li>待ち時間に制限なし</li></ul></div><div class="opt"><h4>相手が数を直した</h4><figure><figcaption>相手が数を直した</figcaption><div class="phone" data-screen="H2-22-Agree" data-img="ui-h2-22-agree-fdcd72" data-props='{&quot;state&quot;:&quot;fixed&quot;}'><img loading="lazy" src="img/ui-h2-22-agree-fdcd72.webp" width="780" height="1688" alt="相手が数を直したの画面"></div></figure><ul><li>「OK」は取り消され、もう一度確認する</li></ul></div><div class="opt"><h4>相手の「OK」を待つ</h4><figure><figcaption>相手の「OK」を待つ</figcaption><div class="phone" data-screen="H2-22-Agree" data-img="ui-h2-22-agree-4c0a6b" data-props='{&quot;state&quot;:&quot;me&quot;,&quot;still&quot;:true}'><img loading="lazy" src="img/ui-h2-22-agree-4c0a6b.webp" width="780" height="1688" alt="相手の「OK」を待つの画面"></div></figure><ul><li>相手が押すまで、数を直せる</li></ul></div><div class="opt"><h4>数が決まったとき</h4><figure><figcaption>数が決まったとき</figcaption><div class="phone" data-screen="H2-22-Agree" data-img="ui-h2-22-agree-818b38" data-props='{&quot;state&quot;:&quot;both&quot;,&quot;still&quot;:true}'><img loading="lazy" src="img/ui-h2-22-agree-818b38.webp" width="780" height="1688" alt="数が決まったときの画面"></div></figure><ul><li>もう、数は直せない</li></ul></div><div class="opt"><h4>同点だったとき</h4><figure><figcaption>同点だったとき</figcaption><div class="phone" data-screen="H2-22-Agree" data-img="ui-h2-22-agree-f28b7e" data-props='{&quot;mine&quot;:5,&quot;theirs&quot;:5}'><img loading="lazy" src="img/ui-h2-22-agree-f28b7e.webp" width="780" height="1688" alt="同点だったときの画面"></div></figure></div><div class="opt"><h4>相手がやめたとき</h4><figure><figcaption>相手がやめたとき</figcaption><div class="phone" data-screen="H2-26-Left" data-img="ui-h2-26-left"><img loading="lazy" src="img/ui-h2-26-left.webp" width="780" height="1688" alt="相手がやめたときの画面"></div></figure></div></div></div></section>
+<section class="part"><h2>早掛けと飛距離</h2><article><figure><figcaption>早掛け</figcaption><div class="phone" data-screen="H2-30-Race" data-img="ui-h2-30-race-531a81" data-props='{&quot;goal&quot;:3}'><img loading="lazy" src="img/ui-h2-30-race-531a81.webp" width="780" height="1688" alt="早掛けの画面"></div></figure><div class="spec"><h3>早掛け</h3></div></article><article><figure><figcaption>相手が先に釣ったとき</figcaption><div class="phone" data-screen="H2-31-Claim" data-img="ui-h2-31-claim-f746ee" data-props='{&quot;side&quot;:&quot;them&quot;}'><img loading="lazy" src="img/ui-h2-31-claim-f746ee.webp" width="780" height="1688" alt="相手が先に釣ったときの画面"></div></figure><div class="spec"><h3>相手が先に釣ったとき</h3><ul><li>「違う」を押すと、続きに戻る</li><li>どちらが先かは、2人で決める</li></ul></div></article><article><figure><figcaption>飛距離</figcaption><div class="phone" data-screen="H2-35-Cast" data-img="ui-h2-35-cast"><img loading="lazy" src="img/ui-h2-35-cast.webp" width="780" height="1688" alt="飛距離の画面"></div></figure><div class="spec"><h3>飛距離</h3><ul><li>1投ごとに、遠い方が1勝</li><li>どちらが遠いかは、2人で決める</li><li>押すのは、勝った人だけ</li></ul></div></article><div class="others"><h3>ほかの場合</h3><div class="opts"><div class="opt"><h4>早掛け 1本</h4><figure><figcaption>早掛け 1本</figcaption><div class="phone" data-screen="H2-30-Race" data-img="ui-h2-30-race-c75d20" data-props='{&quot;goal&quot;:1}'><img loading="lazy" src="img/ui-h2-30-race-c75d20.webp" width="780" height="1688" alt="早掛け 1本の画面"></div></figure><ul><li>決まらなければ、5分ずつ続ける</li><li>釣り座の交代は、2人で決める</li></ul></div><div class="opt"><h4>自分が先に釣ったとき</h4><figure><figcaption>自分が先に釣ったとき</figcaption><div class="phone" data-screen="H2-31-Claim" data-img="ui-h2-31-claim-3dc502" data-props='{&quot;side&quot;:&quot;me&quot;}'><img loading="lazy" src="img/ui-h2-31-claim-3dc502.webp" width="780" height="1688" alt="自分が先に釣ったときの画面"></div></figure></div><div class="opt"><h4>相手が「違う」を押したとき</h4><figure><figcaption>相手が「違う」を押したとき</figcaption><div class="phone" data-screen="H2-30-Race" data-img="ui-h2-30-race-47177f" data-props='{&quot;goal&quot;:3,&quot;mine&quot;:2,&quot;theirs&quot;:2,&quot;lock&quot;:true,&quot;told&quot;:&quot;が「違う」を押した&quot;}'><img loading="lazy" src="img/ui-h2-30-race-47177f.webp" width="780" height="1688" alt="相手が「違う」を押したときの画面"></div></figure><ul><li>3本目は、なかったことになる</li></ul></div><div class="opt"><h4>時間切れになったとき</h4><figure><figcaption>時間切れになったとき</figcaption><div class="phone" data-screen="H2-22-Agree" data-img="ui-h2-22-agree-975b59" data-props='{&quot;by&quot;:&quot;quick&quot;,&quot;of&quot;:3,&quot;mine&quot;:2,&quot;theirs&quot;:1}'><img loading="lazy" src="img/ui-h2-22-agree-975b59.webp" width="780" height="1688" alt="時間切れになったときの画面"></div></figure></div><div class="opt"><h4>同点のとき</h4><figure><figcaption>同点のとき</figcaption><div class="phone" data-screen="H2-15-Ready" data-img="ui-h2-15-ready-924025" data-props='{&quot;rule&quot;:&quot;race1&quot;,&quot;head&quot;:&quot;同点&quot;,&quot;mine&quot;:&quot;5&quot;,&quot;theirs&quot;:&quot;5&quot;,&quot;unit&quot;:&quot;匹&quot;,&quot;draw&quot;:true}'><img loading="lazy" src="img/ui-h2-15-ready-924025.webp" width="780" height="1688" alt="同点のときの画面"></div></figure></div><div class="opt"><h4>相手が引き分けを選んだとき</h4><figure><figcaption>相手が引き分けを選んだとき</figcaption><div class="phone" data-screen="H2-31-Claim" data-img="ui-h2-31-claim-03af17" data-props='{&quot;kind&quot;:&quot;draw&quot;,&quot;side&quot;:&quot;them&quot;}'><img loading="lazy" src="img/ui-h2-31-claim-03af17.webp" width="780" height="1688" alt="相手が引き分けを選んだときの画面"></div></figure><ul><li>「続ける」を押すと、早掛けで決める</li></ul></div><div class="opt"><h4>相手が先に3勝したとき</h4><figure><figcaption>相手が先に3勝したとき</figcaption><div class="phone" data-screen="H2-31-Claim" data-img="ui-h2-31-claim-07e546" data-props='{&quot;kind&quot;:&quot;cast&quot;,&quot;side&quot;:&quot;them&quot;,&quot;mine&quot;:1}'><img loading="lazy" src="img/ui-h2-31-claim-07e546.webp" width="780" height="1688" alt="相手が先に3勝したときの画面"></div></figure></div></div></div></section>
+<section class="part"><h2>対戦の結果</h2><article><figure><figcaption>勝ち：カードを奪った</figcaption><div class="phone" data-screen="H2-4-Win" data-img="ui-h2-4-win"><img loading="lazy" src="img/ui-h2-4-win.webp" width="780" height="1688" alt="勝ち：カードを奪ったの画面"></div></figure><div class="spec"><h3>勝ち：カードを奪った</h3></div></article><article><figure><figcaption>ランクアップ</figcaption><div class="phone" data-screen="H2-25-RankUp" data-img="ui-h2-25-rankup"><img loading="lazy" src="img/ui-h2-25-rankup.webp" width="780" height="1688" alt="ランクアップの画面"></div></figure><div class="spec"><h3>ランクアップ</h3><ul><li>下がって、また上がったときも出る</li></ul></div></article><article><figure><figcaption>負け：カードを取られた</figcaption><div class="phone" data-screen="H2-6-Lose" data-img="ui-h2-6-lose"><img loading="lazy" src="img/ui-h2-6-lose.webp" width="780" height="1688" alt="負け：カードを取られたの画面"></div></figure><div class="spec"><h3>負け：カードを取られた</h3></div></article><article><figure><figcaption>引き分け</figcaption><div class="phone" data-screen="H2-24-Draw" data-img="ui-h2-24-draw"><img loading="lazy" src="img/ui-h2-24-draw.webp" width="780" height="1688" alt="引き分けの画面"></div></figure><div class="spec"><h3>引き分け</h3></div></article><div class="others"><h3>ほかの場合</h3><div class="opts"><div class="opt"><h4>勝ち：カードを取り返した</h4><figure><figcaption>勝ち：カードを取り返した</figcaption><div class="phone" data-screen="H2-4-Win" data-img="ui-h2-4-win-164859" data-props='{&quot;card&quot;:&quot;back&quot;}'><img loading="lazy" src="img/ui-h2-4-win-164859.webp" width="780" height="1688" alt="勝ち：カードを取り返したの画面"></div></figure></div><div class="opt"><h4>勝ち：別の人のカードを奪った</h4><figure><figcaption>勝ち：別の人のカードを奪った</figcaption><div class="phone" data-screen="H2-4-Win" data-img="ui-h2-4-win-ba1826" data-props='{&quot;card&quot;:&quot;other&quot;}'><img loading="lazy" src="img/ui-h2-4-win-ba1826.webp" width="780" height="1688" alt="勝ち：別の人のカードを奪ったの画面"></div></figure></div><div class="opt"><h4>勝ち：もう奪っているカード</h4><figure><figcaption>勝ち：もう奪っているカード</figcaption><div class="phone" data-screen="H2-4-Win" data-img="ui-h2-4-win-a27554" data-props='{&quot;card&quot;:&quot;have&quot;}'><img loading="lazy" src="img/ui-h2-4-win-a27554.webp" width="780" height="1688" alt="勝ち：もう奪っているカードの画面"></div></figure></div><div class="opt"><h4>勝ち：奪えるカードがない</h4><figure><figcaption>勝ち：奪えるカードがない</figcaption><div class="phone" data-screen="H2-4-Win" data-img="ui-h2-4-win-649cc0" data-props='{&quot;card&quot;:&quot;gone&quot;}'><img loading="lazy" src="img/ui-h2-4-win-649cc0.webp" width="780" height="1688" alt="勝ち：奪えるカードがないの画面"></div></figure></div><div class="opt"><h4>勝ち：同点から早掛けで決着</h4><figure><figcaption>勝ち：同点から早掛けで決着</figcaption><div class="phone" data-screen="H2-4-Win" data-img="ui-h2-4-win-424e4d" data-props='{&quot;by&quot;:&quot;tie&quot;,&quot;mine&quot;:5,&quot;theirs&quot;:5}'><img loading="lazy" src="img/ui-h2-4-win-424e4d.webp" width="780" height="1688" alt="勝ち：同点から早掛けで決着の画面"></div></figure><ul><li>レートは、もとのルールの分だけ</li></ul></div><div class="opt"><h4>勝ち：早掛け 3本</h4><figure><figcaption>勝ち：早掛け 3本</figcaption><div class="phone" data-screen="H2-4-Win" data-img="ui-h2-4-win-4f4cc5" data-props='{&quot;by&quot;:&quot;quick&quot;,&quot;of&quot;:3,&quot;mine&quot;:3,&quot;theirs&quot;:1}'><img loading="lazy" src="img/ui-h2-4-win-4f4cc5.webp" width="780" height="1688" alt="勝ち：早掛け 3本の画面"></div></figure></div><div class="opt"><h4>勝ち：飛距離</h4><figure><figcaption>勝ち：飛距離</figcaption><div class="phone" data-screen="H2-4-Win" data-img="ui-h2-4-win-ba3e41" data-props='{&quot;by&quot;:&quot;far&quot;,&quot;of&quot;:3,&quot;mine&quot;:3,&quot;theirs&quot;:2}'><img loading="lazy" src="img/ui-h2-4-win-ba3e41.webp" width="780" height="1688" alt="勝ち：飛距離の画面"></div></figure></div><div class="opt"><h4>勝ち：次のランクに届いた</h4><figure><figcaption>勝ち：次のランクに届いた</figcaption><div class="phone" data-screen="H2-4-Win" data-img="ui-h2-4-win-487dd5" data-props='{&quot;up&quot;:true}'><img loading="lazy" src="img/ui-h2-4-win-487dd5.webp" width="780" height="1688" alt="勝ち：次のランクに届いたの画面"></div></figure></div><div class="opt"><h4>負け：カードを取り返された</h4><figure><figcaption>負け：カードを取り返された</figcaption><div class="phone" data-screen="H2-6-Lose" data-img="ui-h2-6-lose-18e93b" data-props='{&quot;card&quot;:&quot;returned&quot;}'><img loading="lazy" src="img/ui-h2-6-lose-18e93b.webp" width="780" height="1688" alt="負け：カードを取り返されたの画面"></div></figure></div><div class="opt"><h4>負け：奪ったカードを取られた</h4><figure><figcaption>負け：奪ったカードを取られた</figcaption><div class="phone" data-screen="H2-6-Lose" data-img="ui-h2-6-lose-ba1826" data-props='{&quot;card&quot;:&quot;other&quot;}'><img loading="lazy" src="img/ui-h2-6-lose-ba1826.webp" width="780" height="1688" alt="負け：奪ったカードを取られたの画面"></div></figure><ul><li>戻るまでの日数が、いちばん長い1枚</li></ul></div><div class="opt"><h4>負け：取られるカードがない</h4><figure><figcaption>負け：取られるカードがない</figcaption><div class="phone" data-screen="H2-6-Lose" data-img="ui-h2-6-lose-de0c93" data-props='{&quot;card&quot;:&quot;none&quot;}'><img loading="lazy" src="img/ui-h2-6-lose-de0c93.webp" width="780" height="1688" alt="負け：取られるカードがないの画面"></div></figure></div><div class="opt"><h4>負け：ランクが下がった</h4><figure><figcaption>負け：ランクが下がった</figcaption><div class="phone" data-screen="H2-6-Lose" data-img="ui-h2-6-lose-c60b76" data-props='{&quot;down&quot;:true}'><img loading="lazy" src="img/ui-h2-6-lose-c60b76.webp" width="780" height="1688" alt="負け：ランクが下がったの画面"></div></figure></div></div></div></section>
+<section class="part"><h2>カード</h2><article><figure><figcaption>カードの裏</figcaption><div class="phone" data-screen="H2-2-CardBack" data-img="ui-h2-2-cardback"><img loading="lazy" src="img/ui-h2-2-cardback.webp" width="780" height="1688" alt="カードの裏の画面"></div></figure><div class="spec"><h3>カードの裏</h3><ul><li>勝率には、引き分けも入る</li></ul></div></article><article><figure><figcaption>奪ったカード</figcaption><div class="phone" data-screen="H2-40-Loot" data-img="ui-h2-40-loot"><img loading="lazy" src="img/ui-h2-40-loot.webp" width="780" height="1688" alt="奪ったカードの画面"></div></figure><div class="spec"><h3>奪ったカード</h3><ul><li>持ち主に戻るとき、通知は出ない</li><li>何枚でも持てる</li></ul></div></article><article><figure><figcaption>対戦履歴</figcaption><div class="phone" data-screen="H2-42-History" data-img="ui-h2-42-history"><img loading="lazy" src="img/ui-h2-42-history.webp" width="780" height="1688" alt="対戦履歴の画面"></div></figure><div class="spec"><h3>対戦履歴</h3><ul><li>見られるのは、自分だけ</li><li>上のグラフは、最近20戦のレート</li><li>左は相手、右は動いたカード</li></ul></div></article><div class="others"><h3>ほかの場合</h3><div class="opts"><div class="opt"><h4>写真と名前</h4><figure><figcaption>写真と名前</figcaption><div class="phone" data-screen="H2-43-MyCard" data-img="ui-h2-43-mycard"><img loading="lazy" src="img/ui-h2-43-mycard.webp" width="780" height="1688" alt="写真と名前の画面"></div></figure><ul><li>いつでも変えられる</li><li>写真は、使う部分を自分で切り取る</li><li>取られているカードも変わる</li></ul></div><div class="opt"><h4>奪ったカードが増えたとき</h4><figure><figcaption>奪ったカードが増えたとき</figcaption><div class="phone" data-screen="H2-40-Loot" data-img="ui-h2-40-loot-f36191" data-props='{&quot;rank&quot;:&quot;S&quot;}'><img loading="lazy" src="img/ui-h2-40-loot-f36191.webp" width="780" height="1688" alt="奪ったカードが増えたときの画面"></div></figure><ul><li>7枚以上なら、ランクで絞り込める</li></ul></div><div class="opt"><h4>奪ったカードがないとき</h4><figure><figcaption>奪ったカードがないとき</figcaption><div class="phone" data-screen="H2-40-Loot" data-img="ui-h2-40-loot-fcfa1e" data-props='{&quot;state&quot;:&quot;first&quot;}'><img loading="lazy" src="img/ui-h2-40-loot-fcfa1e.webp" width="780" height="1688" alt="奪ったカードがないときの画面"></div></figure><ul><li>全部戻ったときも、この画面</li></ul></div><div class="opt"><h4>奪ったカードを1枚ずつ</h4><figure><figcaption>奪ったカードを1枚ずつ</figcaption><div class="phone" data-screen="H2-41-LootCard" data-img="ui-h2-41-lootcard"><img loading="lazy" src="img/ui-h2-41-lootcard.webp" width="780" height="1688" alt="奪ったカードを1枚ずつの画面"></div></figure><ul><li>裏返すと、奪ったときの対戦</li></ul></div><div class="opt"><h4>奪ったカードの裏</h4><figure><figcaption>奪ったカードの裏</figcaption><div class="phone" data-screen="H2-41-LootCard" data-img="ui-h2-41-lootcard-ed4d8a" data-props='{&quot;at&quot;:1,&quot;flipped&quot;:true}'><img loading="lazy" src="img/ui-h2-41-lootcard-ed4d8a.webp" width="780" height="1688" alt="奪ったカードの裏の画面"></div></figure><ul><li>戦った相手と、カードの人が違うこともある</li><li>奪ったときの記録。あとで変わらない</li></ul></div><div class="opt"><h4>対戦履歴（まだ0戦）</h4><figure><figcaption>対戦履歴（まだ0戦）</figcaption><div class="phone" data-screen="H2-42-History" data-img="ui-h2-42-history-fcfa1e" data-props='{&quot;state&quot;:&quot;first&quot;}'><img loading="lazy" src="img/ui-h2-42-history-fcfa1e.webp" width="780" height="1688" alt="対戦履歴（まだ0戦）の画面"></div></figure></div></div></div></section>
+<section class="part"><h2>ランキングとランク</h2><article><figure><figcaption>ランキング（レート）</figcaption><div class="phone" data-screen="H2-3-Ranking" data-img="ui-h2-3-ranking"><img loading="lazy" src="img/ui-h2-3-ranking.webp" width="780" height="1688" alt="ランキング（レート）の画面"></div></figure><div class="spec"><h3>ランキング（レート）</h3><ul><li>一覧は、全国の50位まで。自分の順位は、何位でも下に出る</li><li>解約した人も残る</li><li>レート0の人は、順位なし</li></ul></div></article><article><figure><figcaption>ランキング（ポイント）</figcaption><div class="phone" data-screen="H2-3-Ranking" data-img="ui-h2-3-ranking-42f23d" data-props='{&quot;tab&quot;:&quot;point&quot;}'><img loading="lazy" src="img/ui-h2-3-ranking-42f23d.webp" width="780" height="1688" alt="ランキング（ポイント）の画面"></div></figure><div class="spec"><h3>ランキング（ポイント）</h3></div></article><article><figure><figcaption>ほかの人を見る</figcaption><div class="phone" data-screen="H2-11-Opponent" data-img="ui-h2-11-opponent-43cdd8" data-props='{&quot;by&quot;:&quot;look&quot;}'><img loading="lazy" src="img/ui-h2-11-opponent-43cdd8.webp" width="780" height="1688" alt="ほかの人を見るの画面"></div></figure><div class="spec"><h3>ほかの人を見る</h3><ul><li>ランキングや、対戦履歴から開く</li><li>奪ったカードを押すと、全部見られる</li><li>取られたカードは、持っている人が出る</li></ul></div></article><article><figure><figcaption>ランク</figcaption><div class="phone" data-screen="H2-5-Ranks" data-img="ui-h2-5-ranks"><img loading="lazy" src="img/ui-h2-5-ranks.webp" width="780" height="1688" alt="ランクの画面"></div></figure><div class="spec"><h3>ランク</h3></div></article><div class="others"><h3>ほかの場合</h3><div class="opts"><div class="opt"><h4>見ている人が、近くにいるとき</h4><figure><figcaption>見ている人が、近くにいるとき</figcaption><div class="phone" data-screen="H2-11-Opponent" data-img="ui-h2-11-opponent-a70c83" data-props='{&quot;by&quot;:&quot;look&quot;,&quot;here&quot;:true}'><img loading="lazy" src="img/ui-h2-11-opponent-a70c83.webp" width="780" height="1688" alt="見ている人が、近くにいるときの画面"></div></figure><ul><li>「対戦する」が出るのは、近くにいる人だけ</li></ul></div><div class="opt"><h4>ランキング（公開してすぐ）</h4><figure><figcaption>ランキング（公開してすぐ）</figcaption><div class="phone" data-screen="H2-3-Ranking" data-img="ui-h2-3-ranking-31d390" data-props='{&quot;state&quot;:&quot;early&quot;}'><img loading="lazy" src="img/ui-h2-3-ranking-31d390.webp" width="780" height="1688" alt="ランキング（公開してすぐ）の画面"></div></figure><ul><li>3人に足りない間は、点線の行が出る</li></ul></div></div></div></section>
+<section class="part"><h2>お題</h2><article><figure><figcaption>お題を回す</figcaption><div class="phone" data-screen="H2-50-Odai" data-img="ui-h2-50-odai"><img loading="lazy" src="img/ui-h2-50-odai.webp" width="780" height="1688" alt="お題を回すの画面"></div></figure><div class="spec"><h3>お題を回す</h3><ul><li>1人で遊べる</li></ul></div></article><article><figure><figcaption>お題に挑戦中</figcaption><div class="phone" data-screen="H2-51-OdaiTry" data-img="ui-h2-51-odaitry"><img loading="lazy" src="img/ui-h2-51-odaitry.webp" width="780" height="1688" alt="お題に挑戦中の画面"></div></figure><div class="spec"><h3>お題に挑戦中</h3><ul><li>対戦の間、時間は止まる</li></ul></div></article><article><figure><figcaption>達成</figcaption><div class="phone" data-screen="H2-52-OdaiClear" data-img="ui-h2-52-odaiclear"><img loading="lazy" src="img/ui-h2-52-odaiclear.webp" width="780" height="1688" alt="達成の画面"></div></figure><div class="spec"><h3>達成</h3></div></article><div class="others"><h3>ほかの場合</h3><div class="opts"><div class="opt"><h4>今日はおしまい</h4><figure><figcaption>今日はおしまい</figcaption><div class="phone" data-screen="H2-50-Odai" data-img="ui-h2-50-odai-dc324b" data-props='{&quot;left&quot;:0}'><img loading="lazy" src="img/ui-h2-50-odai-dc324b.webp" width="780" height="1688" alt="今日はおしまいの画面"></div></figure><ul><li>夜の0時から、また回せる</li><li>0時をまたいだお題は、続けられる</li></ul></div><div class="opt"><h4>あきらめる</h4><figure><figcaption>あきらめる</figcaption><div class="phone" data-screen="H2-51-OdaiTry" data-img="ui-h2-51-odaitry-cb9dbb" data-props='{&quot;asking&quot;:true}'><img loading="lazy" src="img/ui-h2-51-odaitry-cb9dbb.webp" width="780" height="1688" alt="あきらめるの画面"></div></figure></div><div class="opt"><h4>時間切れ</h4><figure><figcaption>時間切れ</figcaption><div class="phone" data-screen="H2-53-OdaiTimeUp" data-img="ui-h2-53-odaitimeup"><img loading="lazy" src="img/ui-h2-53-odaitimeup.webp" width="780" height="1688" alt="時間切れの画面"></div></figure><ul><li>0:00 のあとも、30秒は「できた！」を押せる</li><li>ほかの画面にいる間は出ない</li></ul></div></div></div></section>
+<section class="part"><h2>設定</h2><article><figure><figcaption>設定</figcaption><div class="phone" data-screen="H2-64-Settings" data-img="ui-h2-64-settings"><img loading="lazy" src="img/ui-h2-64-settings.webp" width="780" height="1688" alt="設定の画面"></div></figure><div class="spec"><ul><li>解約は、いつでもできる</li><li>音楽は流れない。効果音は、マナーモードで消える</li></ul></div></article><article><figure><figcaption>アカウントの削除</figcaption><div class="phone" data-screen="H2-66-Delete" data-img="ui-h2-66-delete"><img loading="lazy" src="img/ui-h2-66-delete.webp" width="780" height="1688" alt="アカウントの削除の画面"></div></figure><div class="spec"><h3>アカウントの削除</h3><ul><li>取られている自分のカードも消える</li><li>相手の履歴から、名前と写真が消える</li></ul></div></article><article><figure><figcaption>通報とブロック</figcaption><div class="phone" data-screen="H2-67-Report" data-img="ui-h2-67-report"><img loading="lazy" src="img/ui-h2-67-report.webp" width="780" height="1688" alt="通報とブロックの画面"></div></figure><div class="spec"><h3>通報とブロック</h3><ul><li>通報すると、名前と写真が運営に届く</li><li>ブロックすると、対戦できなくなる</li><li>どちらも、相手には知らせない</li></ul></div></article><div class="others"><h3>ほかの場合</h3><div class="opts"><div class="opt"><h4>解約したあとの設定</h4><figure><figcaption>解約したあとの設定</figcaption><div class="phone" data-screen="H2-64-Settings" data-img="ui-h2-64-settings-a7ae76" data-props='{&quot;plan&quot;:&quot;canceled&quot;}'><img loading="lazy" src="img/ui-h2-64-settings-a7ae76.webp" width="780" height="1688" alt="解約したあとの設定の画面"></div></figure><ul><li>解約は、期間の終わりまで取り消せる</li></ul></div><div class="opt"><h4>削除前の確認</h4><figure><figcaption>削除前の確認</figcaption><div class="phone" data-screen="H2-66-Delete" data-img="ui-h2-66-delete-cb9dbb" data-props='{&quot;asking&quot;:true}'><img loading="lazy" src="img/ui-h2-66-delete-cb9dbb.webp" width="780" height="1688" alt="削除前の確認の画面"></div></figure><ul><li>解約したあとなら、注意は出ない</li></ul></div><div class="opt"><h4>ブロックした人</h4><figure><figcaption>ブロックした人</figcaption><div class="phone" data-screen="H2-65-Blocked" data-img="ui-h2-65-blocked"><img loading="lazy" src="img/ui-h2-65-blocked.webp" width="780" height="1688" alt="ブロックした人の画面"></div></figure><ul><li>解除すると、また対戦できる</li></ul></div><div class="opt"><h4>アプリの更新</h4><figure><figcaption>アプリの更新</figcaption><div class="phone" data-screen="H2-68-Update" data-img="ui-h2-68-update"><img loading="lazy" src="img/ui-h2-68-update.webp" width="780" height="1688" alt="アプリの更新の画面"></div></figure><ul><li>古いバージョンを止めたときだけ出る</li><li>更新するまで遊べない</li></ul></div><div class="opt"><h4>電波がないとき</h4><figure><figcaption>電波がないとき</figcaption><div class="phone" data-screen="H2-69-Offline" data-img="ui-h2-69-offline"><img loading="lazy" src="img/ui-h2-69-offline.webp" width="780" height="1688" alt="電波がないときの画面"></div></figure><ul><li>対戦中に切れても、数えられる</li><li>始めるときと終わるときは、電波が必要</li></ul></div></div></div></section>
+</div>
+
+<div class="tab" id="tab-rules" hidden>
+<section class="rule"><h2>レート</h2>
+<p>強い相手に勝つほど、大きく増える</p>
+<div class="calc" id="calc">
+  <label class="field"><span>ルール</span><select><option value="1">早掛け 1本</option><option value="2">早掛け 3本</option><option value="3">早掛け 5本</option><option value="2">飛距離</option><option value="5" selected>10分ハーフ</option><option value="10">20分ハーフ</option><option value="15">30分ハーフ</option></select></label>
+  <label class="field"><span>相手のレート</span><output class="gap"></output><input type="range" min="-7000" max="7000" step="100" value="1700" aria-label="相手のレートと、自分のレートの差"></label>
+  <div class="ends"><span>弱い</span><span>同じ</span><span>強い</span></div>
+  <div class="result"><div class="up"><span>勝つと</span><b></b></div><div class="down"><span>負けると</span><b></b></div></div>
+</div>
+<table class="grid rates"><caption>勝つと増えるレート</caption>
+<tr><th>相手のレート</th><th>3,000低い</th><th>同じ</th><th>3,000高い</th></tr>
+<tr><th>早掛け 1本</th><td>+40</td><td>+70</td><td>+100</td></tr>
+<tr><th>早掛け 3本<br>飛距離</th><td>+80</td><td>+140</td><td>+200</td></tr>
+<tr><th>早掛け 5本</th><td>+120</td><td>+210</td><td>+300</td></tr>
+<tr><th>10分ハーフ</th><td>+200</td><td>+350</td><td>+500</td></tr>
+<tr><th>20分ハーフ</th><td>+400</td><td>+700</td><td>+1,000</td></tr>
+<tr><th>30分ハーフ</th><td>+600</td><td>+1,050</td><td>+1,500</td></tr>
+</table>
+<ul><li>負けた人は、勝った人が増えた分だけ減る</li><li>0 より下にはならない</li><li>同じ相手に何回勝っても増える <i>確認</i></li></ul>
+</section>
+
+<section class="rule"><h2>ランク</h2>
+<table class="grid"><tr><th></th><th>レート</th></tr>
+<tr><th>Sランク</th><td>10,000〜</td></tr>
+<tr><th>Aランク</th><td>6,000〜</td></tr>
+<tr><th>Bランク</th><td>3,000〜</td></tr>
+<tr><th>Cランク</th><td>1,000〜</td></tr>
+<tr><th>Dランク</th><td>0〜</td></tr>
+</table>
+<ul><li>奪ったカードの枠は、持ち主の今のランクの色</li><li>レートが境目より下がると、ランクも下がる</li></ul>
+</section>
+
+<section class="rule"><h2>対戦のルール</h2>
+<table class="grid"><tr><th></th><th>ハーフ</th><th>早掛け</th><th>飛距離</th></tr>
+<tr><th>勝ち</th><td>多く釣る</td><td>先に釣る</td><td>先に3勝</td></tr>
+<tr><th>時間</th><td>10分 × 2<br>20分 × 2<br>30分 × 2</td><td>1本 5分<br>3本 10分<br>5本 15分</td><td>なし</td></tr>
+<tr><th>時間切れ</th><td>数を比べる</td><td>多い方</td><td>—</td></tr>
+<tr><th>同点</th><td>早掛け1本</td><td>早掛け1本</td><td>なし</td></tr>
+</table>
+<ul><li>ハーフは、前半と後半の間に、釣り座を交代する（大会の1対1と同じ）</li><li>どのルールでも、カードとレートが変わる</li><li>釣った数も飛距離も、自己申告。アプリは測らない <i>確認</i></li></ul>
+</section>
+
+<section class="rule"><h2>勝ち負けのあと</h2>
+<table class="grid"><tr><th></th><th>カード</th><th>レート</th><th>戦績</th></tr>
+<tr><th>勝ち・負け</th><td>1枚移る</td><td>増減する</td><td>残る</td></tr>
+<tr><th>引き分け</th><td colspan="2">変わらない</td><td>残る</td></tr>
+<tr><th>やめた</th><td colspan="2">変わらない</td><td>残らない</td></tr>
+</table>
+<ul><li>2人が「OK」を押して決まる。押さなければ、勝ち負けはつかない <i>確認</i></li><li>押さないままなら、対戦は次の日に消える</li><li>決まる前なら、負けていてもやめられる <i>確認</i></li><li>引き分けは、同点のあと、2人とも選んだときだけ</li></ul>
+</section>
+
+<section class="rule"><h2>カード</h2>
+<table class="grid"><caption>勝った人がもらう1枚（上から順に）</caption>
+<tr><th>1</th><td>相手が持っている、自分のカード</td></tr>
+<tr><th>2</th><td>相手のカード</td></tr>
+<tr><th>3</th><td>相手が奪っていた、ほかの人のカード</td></tr>
+<tr><th>—</th><td>どれもなければ、レートだけ変わる</td></tr>
+</table>
+<ul><li>取られたカードは、30日で必ず戻る。ほかの人に渡っても延びない</li><li>カードがなくても対戦できる</li><li>NFC カード（実物のカード）は1人1枚。負けても取られない</li></ul>
+</section>
+
+<section class="rule"><h2>お題</h2>
+<table class="grid"><tr><th></th><th>+1</th><th>+2</th><th>+3</th></tr>
+<tr><th>出やすさ</th><td>6回に2回</td><td>6回に3回</td><td>6回に1回</td></tr>
+<tr><th>お題の数</th><td>6個</td><td>12個</td><td>8個</td></tr>
+</table>
+<ul><li>1日10回、1回は最大30分</li><li>もらうのは「ポイント」。レートとは別で、減らない</li><li>できたかどうかは自己申告</li></ul>
+<div class="lists"><table class="odai"><caption>+1 ポイント</caption><tr><th>スプーンで1匹</th></tr><tr><th>クランクで1匹</th></tr><tr><th>ボトム系ルアーで1匹</th></tr><tr><th>今日まだ使っていないルアーで1匹</th></tr><tr><th>今日まだ使っていないカラーで1匹</th></tr><tr><th>今と違う釣り座に移って1匹</th></tr></table><table class="odai"><caption>+2 ポイント</caption><tr><th>スプーンの同じカラーで2匹</th></tr><tr><th>1g未満のマイクロスプーンで1匹</th></tr><tr><th>クランクで2匹</th></tr><tr><th>潜行深度の違うクランク2種類で1匹ずつ</th></tr><tr><th>ミノーで1匹</th></tr><tr><th>ボトム系ルアーで2匹</th></tr><tr><th>スプーン → クランクの順に1匹ずつ</th></tr><tr><th>2種類のルアーで1匹ずつ</th></tr><tr><th>10分以内に1匹</th></tr><tr><th>釣り座を動かずに2匹</th></tr><tr><th>一番遠くまで投げて1匹（フルキャスト）</th></tr><tr><th>足元（5m以内）で1匹</th></tr></table><table class="odai"><caption>+3 ポイント</caption><tr><th>スプーンで3匹</th></tr><tr><th>ミノーで2匹</th></tr><tr><th>3種類のルアーで1匹ずつ</th></tr><tr><th>トップウォーター（水面系）で1匹</th></tr><tr><th>5分以内に1匹</th></tr><tr><th>15分で2匹</th></tr><tr><th>20分で3匹</th></tr><tr><th>30分で5匹</th></tr></table></div>
+</section>
+
+<section class="rule"><h2>加入</h2>
+<table class="grid"><tr><th></th><th>遊べる？</th><th>支払い</th></tr>
+<tr><th>加入なし</th><td class="no">遊べない</td><td>—</td></tr>
+<tr><th>はじめの1か月</th><td class="yes">遊べる</td><td>0円<br>1人1回</td></tr>
+<tr><th>そのあと</th><td class="yes">遊べる</td><td>毎月、自動</td></tr>
+<tr><th>解約した</th><td class="yes">期間の<br>終わりまで</td><td>止まる</td></tr>
+<tr><th>支払いに失敗</th><td class="no">支払うまで<br>遊べない</td><td>支払い方法を<br>更新すると再開</td></tr>
+<tr><th>アカウント<br>を削除</th><td class="no">遊べない</td><td><b class="no">止まらない</b><br>解約は別</td></tr>
+</table>
+<ul><li>加入が切れても、カードとレートは残る</li><li>スマホを変えたら、カードとレートは問い合わせで戻す <i>確認</i></li></ul>
+</section>
+
+</div>
+<nav class="tabs"><a href="#pick">デザイン案</a><a href="#screens">画面</a><a href="#rules">仕様</a></nav>
+</div>
+<script type="application/json" id="choices">[{"key":"home","title":"ホームの配置","on":["H2-1-Home","H2-2-CardBack","H2-69-Offline"],"options":[{"id":"rank","name":"ランクの札","best":true},{"id":"card","name":"大きいカード","props":{"layout":"card"}},{"id":"badge","name":"大きいバッジ","props":{"layout":"badge"}}]},{"key":"sew","title":"刺繍","on":"all","options":[{"id":"none","name":"なし","best":true},{"id":"card","name":"カードだけ","props":{"sew":"card"}},{"id":"all","name":"カードとバッジ","props":{"sew":"all"}}]},{"key":"motif","title":"背景の釣り要素","on":"all","except":["H2-4-Win","H2-6-Lose","H2-25-RankUp","H2-52-OdaiClear","H2-53-OdaiTimeUp"],"options":[{"id":"trout","name":"マス","best":true},{"id":"lure","name":"ルアー","props":{"motif":"lure"}},{"id":"net","name":"網目","props":{"motif":"net"}},{"id":"ripple","name":"波紋","props":{"motif":"ripple"}},{"id":"none","name":"なし","props":{"motif":"none"}}]},{"key":"go","title":"「対戦する」の色","on":["H2-1-Home","H2-2-CardBack","H2-69-Offline","H2-11-Opponent","H2-67-Report","H2-40-Loot","H2-42-History"],"options":[{"id":"black","name":"黒","best":true},{"id":"red","name":"赤","props":{"go":"red"}},{"id":"navy","name":"紺","props":{"go":"navy"}}]},{"key":"deco","title":"ボタンの釣り要素","on":["H2-1-Home","H2-2-CardBack","H2-69-Offline","H2-11-Opponent","H2-67-Report","H2-40-Loot","H2-42-History"],"options":[{"id":"fish","name":"魚の絵","best":true},{"id":"line","name":"釣り糸とルアー","props":{"deco":"line"}},{"id":"none","name":"なし","props":{"deco":"none"}}]},{"key":"battle","title":"対戦中の画面","on":["H2-23-Quit"],"options":[{"id":"time","name":"時間","best":true},{"id":"count","name":"釣った数","swap":{"H2-7-Battle":"H2-8-BattleCount"},"props":{"battle":"count"}},{"id":"cards","name":"2人","swap":{"H2-7-Battle":"H2-9-BattleCards"},"props":{"battle":"cards"}}]},{"key":"win","title":"勝ちの画面","on":["H2-4-Win"],"options":[{"id":"both","name":"ぜんぶ","best":true},{"id":"card","name":"カード","props":{"shape":"card"}},{"id":"rate","name":"レート","props":{"shape":"rate"}}]},{"key":"lose","title":"負けの色","on":["H2-6-Lose","H2-53-OdaiTimeUp"],"options":[{"id":"indigo","name":"紺","best":true},{"id":"gray","name":"灰色","props":{"tone":"gray"}},{"id":"linen","name":"ベージュ","props":{"tone":"linen"}}]}]</script>
+<script>
+// デザイン案の、選んだ組み合わせ。picked には、おすすめと違うものだけを入れる（項目の key → 案の id）。項目の中身は、share/spec/_page.json の choices
+const CHOICES = JSON.parse(document.getElementById('choices').textContent);
+let picked = {};
+const chosen = (picks, c) => c.options.find((o) => o.id === picks[c.key]) ?? c.options.find((o) => o.best);
+// その組み合わせのとき、この画面の代わりに何を、どのつまみで出すか。おすすめは、画面のふだんの形なので、何も足さない
+const wear = (picks, screen, props) => {
+  const all = CHOICES.map((c) => [c, chosen(picks, c)]);
+  for (const [, o] of all) screen = o.swap?.[screen] ?? screen;
+  for (const [c, o] of all) if (o.props && (c.on === 'all' ? !c.except?.includes(screen) : c.on.includes(screen))) props = { ...props, ...o.props };
+  return [screen, props];
+};
+// 開いているタブと、選んだ組み合わせは、URL の後ろに残す（#screens&sew=all&motif=lure）。読み直しても、人に送っても、同じ形で開く
+const names = ['pick', 'screens', 'rules'];
+const read = () => {
+  const [tab, ...rest] = location.hash.slice(1).split('&'), asked = new URLSearchParams(rest.join('&'));
+  return { tab: names.includes(tab) ? tab : 'pick', picks: Object.fromEntries(CHOICES.map((c) => [c.key, c.options.find((o) => o.id === asked.get(c.key))]).filter(([, o]) => o && !o.best).map(([key, o]) => [key, o.id])) };
+};
+const hashOf = (tab) => '#' + [tab, ...CHOICES.filter((c) => picked[c.key]).map((c) => c.key + '=' + picked[c.key])].join('&');
+picked = read().picks;
+// タブ
+{
+  const navs = [...document.querySelectorAll('.tabs')];
+  let now = null;
+  const open = (low) => {
+    const to = read().tab;
+    if (to === now) return;
+    now = to;
+    for (const n of names) document.getElementById('tab-' + n).hidden = n !== to;
+    for (const nav of navs) [...nav.children].forEach((a, i) => a.setAttribute('aria-current', names[i] === to));
+    if (low === true) scrollTo(0, navs[0].offsetTop - 16);      // 下のタブを押したら、その中身の頭から
+  };
+  navs.forEach((nav, i) => nav.addEventListener('click', (e) => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); history.replaceState(null, '', a.hash); open(i === 1); }));
+  addEventListener('hashchange', () => open());
+  addEventListener('picked', () => navs.forEach((nav) => [...nav.children].forEach((a, i) => { a.hash = hashOf(names[i]); })));
+  open();
+}
+// レートをためす所。1単位は 70 ＋ レートの差 ÷ 100（1〜139）。それに、ルールの倍を掛ける
+{
+  const box = document.getElementById('calc'), rule = box.querySelector('select'), gap = box.querySelector('input'), [up, down] = box.querySelectorAll('.result b');
+  const unit = (d) => Math.max(1, Math.min(139, 70 + Math.round(d / 100)));
+  const show = () => {
+    const d = +gap.value, k = +rule.value, n = Math.abs(d).toLocaleString('en-US');
+    box.querySelector('.gap').textContent = d ? `自分より ${n} ${d > 0 ? '高い' : '低い'}` : '自分と同じ';
+    up.textContent = '+' + (unit(d) * k).toLocaleString('en-US'); down.textContent = '−' + (unit(-d) * k).toLocaleString('en-US');
+  };
+  rule.addEventListener('input', show); gap.addEventListener('input', show); show();
+}
+// 画面は、写真を下絵にして、見えている間だけ、本物の動く画面（live/）を重ねる。離れたら外す。
+// 中のリンクを押すと、その枠の中で次の画面へ移る。「最初から」で、もとの画面に戻る。
+// 「早送り」は、時計のある画面のときだけ出る。アプリの時計は本番と同じ速さで動くので、待たずに先を見るためのもの。アプリの中には置かない。
+{
+  const phones = [...document.querySelectorAll('.phone')];
+  const known = new Set([...phones.map((p) => p.dataset.screen), ...CHOICES.flatMap((c) => c.options.flatMap((o) => Object.values(o.swap ?? {})))]);
+  const speed = (phone, on) => { phone.fast.setAttribute('aria-pressed', on); phone.next?.contentWindow?.postMessage({ trout: 'fast', on }, '*'); };
+  const play = (phone) => phone.next?.contentWindow?.postMessage({ trout: 'play' }, '*');
+  const drop = (phone) => { phone.classList.remove('live'); phone.fast.hidden = true; phone.querySelectorAll('iframe').forEach((f) => f.remove()); };
+  const show = (phone, screen, props) => {
+    const frame = document.createElement('iframe');
+    if (!phone.querySelector('iframe')) drop(phone);
+    frame.title = phone.querySelector('img').alt; frame.scrolling = 'no';
+    frame.src = 'live/' + screen + '.dc.html?props=' + encodeURIComponent(JSON.stringify(props));
+    phone.append(frame);          // 前の画面は、次がそろうまで残す（移るときに、下絵がちらつかないように）
+    phone.next = frame; phone.fast.hidden = true;
+  };
+  // その枠の組み合わせ。デザイン案の見本は、自分の項目だけは、いつも自分の案
+  const own = (phone) => { const opt = phone.closest('[data-option]'); return opt ? { [opt.closest('[data-choice]').dataset.choice]: opt.dataset.option } : {}; };
+  const looks = (phone) => ({ ...picked, ...own(phone) });
+  // はじめに出すもの（start）。下絵の形と違えば、other にして、下絵を隠す
+  const dress = (phone) => {
+    const { screen, props = '{}' } = phone.dataset, was = phone.start, [start, still] = [looks(phone), own(phone)].map((picks) => JSON.stringify(wear(picks, screen, JSON.parse(props))));
+    phone.start = start; phone.other = start !== still; phone.classList.toggle('other', phone.other);
+    return start !== was;
+  };
+  const first = (phone) => { phone.me = null; show(phone, ...JSON.parse(phone.start)); };
+  // 押して移るとき。今の自分（me。canvas/project/H2-1-Home）と、選んだ案の形は、画面のリンクごとに足すと抜けるので、どの移り方でも通る、ここで足す。
+  // me は、行き先が持っていなければ、前の画面までのもの。加入の画面まで戻ったら、忘れる
+  const carry = (phone, to, sent) => {
+    const props = JSON.parse(sent || '{}');
+    phone.me = to === 'H2-0-Join' ? null : props.me ?? props.match?.me ?? phone.me;
+    if (phone.me && !props.match?.me) props.me = phone.me;
+    return wear(looks(phone), to, props);
+  };
+  phones.forEach((phone) => {
+    phone.insertAdjacentHTML('afterend', '<div class="tools"><button type="button" class="tool"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8a5.2 5.2 0 1 0 1.7-3.9M4.6 1.2v3.1h3.1"/></svg>最初から</button><button type="button" class="tool" aria-pressed="false" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5 L7.5 8 L2.5 12.5 Z M8.5 3.5 L13.5 8 L8.5 12.5 Z" fill="currentColor"/></svg>時計を早送り</button><p class="out" role="status"></p></div>');
+    const [again, fast, out] = phone.nextElementSibling.children;
+    phone.fast = fast; phone.out = out;
+    again.addEventListener('click', () => first(phone));
+    dress(phone);
+    fast.addEventListener('click', () => speed(phone, fast.getAttribute('aria-pressed') !== 'true'));
+  });
+  addEventListener('message', (e) => {
+    if (!e.data?.trout) return;
+    const phone = phones.find((p) => [...p.querySelectorAll('iframe')].some((f) => f.contentWindow === e.source));
+    if (!phone) return;
+    if (e.data.trout === 'ready' && phone.next?.contentWindow === e.source) { phone.classList.add('live'); phone.querySelectorAll('iframe').forEach((f) => { if (f !== phone.next) f.remove(); }); if (phone.seen) play(phone); speed(phone, false); phone.fast.hidden = !e.data.clock; }
+    if (e.data.trout === 'todo' && e.data.name) { phone.out.textContent = e.data.name; clearTimeout(phone.hush); phone.hush = setTimeout(() => { phone.out.textContent = ''; }, 2600); }
+    if (e.data.trout === 'go' && known.has(e.data.to)) show(phone, ...carry(phone, e.data.to, e.data.props));
+  });
+  // 見えたら動かし、離れたら外す。下絵を隠した枠だけは、待つ印が見えないように、1画面ほど手前から読み始める（動きは、見えてから始める）
+  const enter = new IntersectionObserver((list) => list.forEach(({ target: p, isIntersecting }) => { p.seen = isIntersecting; if (!isIntersecting) return; if (p.next?.isConnected) play(p); else first(p); }), { threshold: .3 });
+  const leave = new IntersectionObserver((list) => list.forEach(({ target: p, isIntersecting }) => { if (!isIntersecting && !(p.other && p.near)) drop(p); }), { rootMargin: '10% 0px' });
+  const near = new IntersectionObserver((list) => list.forEach(({ target: p, isIntersecting }) => { p.near = isIntersecting; if (!isIntersecting) drop(p); else early(p); }), { rootMargin: '90% 0px', scrollMargin: '0px 90%' });
+  const early = (p) => { if (p.other && p.near && !p.next?.isConnected) first(p); };
+  const fit = new ResizeObserver((list) => list.forEach((x) => x.target.style.setProperty('--fit', x.contentRect.width / 390)));
+  phones.forEach((p) => { fit.observe(p); near.observe(p); leave.observe(p); enter.observe(p); });
+  // 選んだとき。形が変わる枠だけ、出し直す
+  addEventListener('picked', () => phones.forEach((p) => { if (dress(p) && p.next?.isConnected) first(p); early(p); }));
+  addEventListener('load', () => {   // 残りの下絵も、上から4枚ずつ読んでおく（速く流したときに、空の枠が見えないように）
+    const rest = [...document.querySelectorAll('img[loading="lazy"]')];
+    const next = () => { const i = rest.shift(); if (!i) return; if (i.complete && i.naturalWidth) return next(); i.addEventListener('load', next, { once: true }); i.addEventListener('error', next, { once: true }); i.loading = 'eager'; };
+    for (let n = 0; n < 4; n++) next();
+  });
+}
+// 選ぶボタンと、選んだ案のまとめ
+{
+  const paint = () => {
+    for (const box of document.querySelectorAll('[data-choice]')) {
+      const now = chosen(picked, CHOICES.find((c) => c.key === box.dataset.choice));
+      box.querySelector('h3 em').textContent = now.name;
+      for (const opt of box.querySelectorAll('[data-option]')) {
+        const on = opt.dataset.option === now.id, take = opt.querySelector('.take');
+        opt.toggleAttribute('data-on', on); take.setAttribute('aria-pressed', on); take.lastElementChild.textContent = on ? '選択中' : 'これにする';
+      }
+    }
+    const changed = CHOICES.filter((c) => picked[c.key]);
+    for (const mix of document.querySelectorAll('.mix')) {
+      mix.hidden = !changed.length; mix.querySelector('.link').hidden = true; mix.querySelector('.copy').textContent = 'リンクをコピー';
+      mix.querySelector('ul').replaceChildren(...changed.map((c) => { const li = document.createElement('li'), name = document.createElement('b'); name.textContent = chosen(picked, c).name; li.append(c.title + '：', name); return li; }));
+    }
+  };
+  const pick = (picks) => { picked = picks; history.replaceState(null, '', hashOf(read().tab)); dispatchEvent(new Event('picked')); };
+  addEventListener('picked', paint);
+  addEventListener('hashchange', () => { const { picks } = read(); if (JSON.stringify(picks) !== JSON.stringify(picked)) { picked = picks; dispatchEvent(new Event('picked')); } });
+  // リンクをコピー。昔からのやり方を先に試す（file:// や、アプリの中のブラウザでも動くことが多い）。だめなら新しいやり方、それもだめなら、選んだ形のリンクを見せる
+  const copy = async (mix) => {
+    const link = mix.querySelector('.link'), button = mix.querySelector('.copy');
+    link.value = location.href.split('#')[0] + hashOf(read().tab); link.hidden = false;
+    link.focus({ preventScroll: true }); link.setSelectionRange(0, link.value.length);
+    let done = false;
+    try { done = document.execCommand('copy'); } catch {}
+    if (!done) done = await Promise.race([Promise.resolve(navigator.clipboard?.writeText(link.value)).then(() => !!navigator.clipboard, () => false), new Promise((r) => setTimeout(r, 1000, false))]);
+    button.textContent = done ? '✓ コピーした' : '下のリンクを写す';
+    clearTimeout(mix.hush); if (done) mix.hush = setTimeout(() => { button.textContent = 'リンクをコピー'; }, 3000);
+  };
+  addEventListener('click', (e) => {
+    if (e.target.closest('.again')) return pick({});
+    if (e.target.closest('.copy')) return copy(e.target.closest('.mix'));
+    if (e.target.closest('.link')) return e.target.setSelectionRange(0, e.target.value.length);
+    const take = e.target.closest('.take'); if (!take) return;
+    const c = CHOICES.find((x) => x.key === take.closest('[data-choice]').dataset.choice), id = take.closest('[data-option]').dataset.option;
+    pick(Object.fromEntries(CHOICES.map((x) => [x.key, x === c ? id : picked[x.key]]).filter(([key, v]) => v && !CHOICES.find((x) => x.key === key).options.find((o) => o.id === v).best)));
+  });
+  dispatchEvent(new Event('picked'));
+  // 横に流す見せ方のとき、選んだ案が見える所まで流しておく
+  for (const on of document.querySelectorAll('.opt[data-on]:not(:first-child)')) on.parentElement.scrollLeft = on.offsetLeft - on.parentElement.offsetLeft - 22;
+}
+</script>
+</body>
+</html>

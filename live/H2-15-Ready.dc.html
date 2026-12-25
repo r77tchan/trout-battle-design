@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>準備とカウントダウン（H2）</title>
+<script src="./parts-H2.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+/* 対戦ができたら、地は水の色（対戦中と同じ） */
+.h2.h2ready { --ground: #CFE4E3; --lip: #93B3B2; --seam: #7F9F9F }
+/* 2人が、左右から来て、真ん中でぶつかって止まる。入れ替わるときは、逆の側から、すれ違って来る */
+@keyframes h2ready-left { 0% { transform: translateX(-210px) } 62% { transform: translateX(12px) } 100% { transform: none } }
+@keyframes h2ready-right { 0% { transform: translateX(210px) } 62% { transform: translateX(-12px) } 100% { transform: none } }
+@keyframes h2ready-vs { 0% { transform: scale(2.4); opacity: 0 } 60% { transform: scale(.9); opacity: 1 } 100% { transform: scale(1); opacity: 1 } }
+@keyframes h2ready-cross-left { 0%, 25% { transform: translateX(202px) } 60% { transform: translate(101px, -26px) } 100% { transform: none } }
+@keyframes h2ready-cross-right { 0%, 25% { transform: translateX(-202px) } 60% { transform: translate(-101px, 22px) } 100% { transform: none } }
+@keyframes h2ready-before { 0%, 40% { opacity: 1 } 70%, 100% { opacity: 0 } }
+@keyframes h2ready-word { 0%, 22% { opacity: 1 } 34%, 74% { opacity: 0 } 92%, 100% { opacity: 1 } }
+@keyframes h2ready-stamp { 0% { transform: rotate(-6deg) scale(1.7); opacity: 0 } 70% { transform: rotate(-6deg) scale(.95); opacity: 1 } 100% { transform: rotate(-6deg) scale(1); opacity: 1 } }
+@keyframes h2ready-pop { from { transform: scale(.6); opacity: 0 } to { transform: scale(1); opacity: 1 } }
+@keyframes h2ready-draw { from { stroke-dashoffset: 500 } to { stroke-dashoffset: 0 } }
+@keyframes h2ready-run { from { stroke-dashoffset: 0 } to { stroke-dashoffset: -1000 } }
+@keyframes h2ready-beat { 0% { transform: scale(1.14) } 22%, 100% { transform: scale(1) } }
+@keyframes h2ready-swim { from { transform: translateX(-46px) } to { transform: translateX(46px) } }
+@keyframes h2ready-lock { from { transform: translateY(11px); background: rgba(0,0,0,0); color: #47595A; pointer-events: none } }
+@keyframes h2ready-hide { from { opacity: 0 } to { opacity: 1 } }
+.h2ready-left, .h2ready-right { position: absolute; top: 0; width: 188px; display: flex; flex-direction: column; align-items: center; white-space: nowrap }
+.h2ready-left { left: 0; animation: h2ready-left .5s cubic-bezier(.3,.6,.4,1) both }
+.h2ready-right { left: 202px; animation: h2ready-right .5s cubic-bezier(.3,.6,.4,1) both }
+.h2ready-before { position: absolute; left: 0; top: 0; animation: h2ready-before 1s linear both }
+.h2ready-vs { animation: h2ready-vs .4s cubic-bezier(.2,.9,.3,1.2) .3s both }
+.h2ready-swap .h2ready-vs { animation-delay: .9s }
+.h2ready-swap .h2ready-left { animation: h2ready-cross-left 1s cubic-bezier(.4,0,.2,1) both }
+.h2ready-swap .h2ready-right { animation: h2ready-cross-right 1s cubic-bezier(.4,0,.2,1) both }
+.h2ready-ok { position: absolute; left: 0; right: 0; display: flex; justify-content: center }
+.h2ready-ok > div { padding: 5px 15px 6px; font-weight: 900; font-size: 23px; color: var(--deep); white-space: nowrap; box-shadow: 0 5px 10px rgba(20,50,60,.32); transform: rotate(-6deg); animation: h2ready-stamp .35s cubic-bezier(.2,.9,.3,1.2) both }
+.h2ready-mid { animation: h2ready-pop .35s cubic-bezier(.2,.9,.3,1.3) .3s both }
+.h2ready-swap .h2ready-mid { animation-delay: .9s }
+/* すれ違う間は、名前と数を消す（重なって読めないため） */
+.h2ready-swap .h2ready-word { animation: h2ready-word 1s linear both }
+.h2ready-arc { animation: h2ready-draw .4s ease-out both }
+.h2ready-face { position: absolute; left: 28px; top: 21px; width: 312px; height: 312px; box-sizing: border-box; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; white-space: nowrap }
+.h2ready-black { background: var(--ink); color: #FFFFFF; transition: transform .07s }
+.h2ready-hit:active .h2ready-black { transform: translateY(11px) }
+.h2ready-locked .h2ready-black { animation: h2ready-lock .2s cubic-bezier(.3,1.7,.5,1) 1s backwards }
+.h2ready-locked .h2ready-lip { animation: h2ready-hide .1s 1s both }
+.h2ready-locked .h2ready-edge { animation: h2ready-hide .1s 1s reverse both }
+.h2ready-edge { opacity: 0 }
+.h2ready-swim { animation: h2ready-swim 1.6s ease-in-out infinite alternate }
+.h2ready-run { animation: h2ready-run 1s linear infinite }
+.h2ready-beat { display: inline-block; animation: h2ready-beat 1s ease-out infinite }
+</style>
+</helmet>
+<dc-import name="H2-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+<!-- 前半・後半・早掛けの前は、どれもこの画面。輪の左半分が左の人、右半分が右の人。押すと、その人の半分が太くなって、つながるとカウントダウン -->
+<div class="h2 h2ready">
+  <dc-import name="H2-Ground" motif="{{ motif }}" on="water" hint-size="0px,0px"></dc-import>
+  <button type="button" class="h2-push" onClick="{{ quit }}" style="position: absolute; left: 16px; top: 60px; width: 104px; height: 56px; gap: 4px; font-size: 19px; font-weight: 900"><dc-import name="H2-Icon" kind="close" size="{{ 20 }}" hint-size="20px,20px"></dc-import>やめる</button>
+  <div style="position: absolute; left: 136px; right: {{ headRight }}px; top: 60px; height: 56px; display: flex; align-items: center; font-weight: 900; font-size: {{ headSize }}px; line-height: 1.25; white-space: nowrap"><span>{{ head }}<sc-if value="{{ note }}" hint-placeholder-val="{{ true }}"><span style="display: block; font-size: 15px; font-weight: 800">{{ note }}</span></sc-if></span></div>
+  <sc-if value="{{ draw }}" hint-placeholder-val="{{ false }}"><a href="{{ drawTo }}" class="{{ drawLook }}" style="position: absolute; right: 16px; top: 60px; width: 112px; height: 56px; font-size: 17px; font-weight: 900; line-height: 1.2; text-align: center">引き分け<br>にする</a></sc-if>
+
+  <!-- 2人。帯は、それぞれのランクの色 -->
+  <div class="{{ stage }}" style="position: absolute; left: 0; top: 128px; width: 390px; height: {{ tall }}px; overflow: hidden">
+    <dc-import name="H2-Versus" left="{{ left.rank }}" right="{{ right.rank }}" height="{{ tall }}" hint-size="390px,270px"></dc-import>
+    <sc-if value="{{ swap }}" hint-placeholder-val="{{ false }}"><div class="h2ready-before"><dc-import name="H2-Versus" left="{{ right.rank }}" right="{{ left.rank }}" height="{{ tall }}" hint-size="390px,270px"></dc-import></div></sc-if>
+    <sc-for list="{{ sides }}" as="s" hint-placeholder-count="2"><div class="{{ s.at }}" style="padding-top: {{ faceTop }}px; color: {{ s.ink }}">
+      <dc-import name="H2-Face" who="{{ s.who }}" tone="{{ s.tone }}" rank="{{ s.rank }}" badge="{{ s.shoulder }}" size="{{ face }}" hint-size="172px,172px"></dc-import>
+      <div class="h2ready-word" style="margin-top: 9px; font-weight: 900; font-size: {{ nameSize }}px; line-height: 1.35">{{ s.label }}</div>
+      <sc-if value="{{ counted }}" hint-placeholder-val="{{ false }}"><div class="h2ready-word"><div class="h2-row" style="margin-top: 2px; font-weight: 900; font-size: 21px; opacity: {{ s.dim }}"><span class="h2-num" style="font-size: 52px; margin-right: 4px">{{ s.n }}</span>{{ unit }}</div></div></sc-if>
+      <sc-if value="{{ s.ok }}" hint-placeholder-val="{{ false }}"><div class="h2ready-ok" style="top: {{ okTop }}px"><div class="h2-tag">準備OK！</div></div></sc-if>
+    </div></sc-for>
+    <div style="position: absolute; left: 135px; top: {{ vsTop }}px; width: 120px; display: flex; justify-content: center"><div class="h2ready-vs"><dc-import name="H2-VS" size="{{ vs }}" hint-size="120px,80px"></dc-import></div></div>
+    <!-- 始める前に知っておくこと。後半は釣り座の交代、同点の早掛けは何で決まるか（自分で選んだルールではないので、ここで言う） -->
+    <sc-if value="{{ sign }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; left: 0; right: 0; top: 10px; display: flex; justify-content: center"><div class="h2-tag h2ready-mid" style="display: flex; align-items: center; gap: 9px; height: 44px; padding: 0 18px; font-weight: 900; font-size: 22px; color: var(--navy); white-space: nowrap; box-shadow: 0 5px 10px rgba(20,30,50,.4)"><sc-if value="{{ swap }}" hint-placeholder-val="{{ false }}"><dc-import name="H2-Icon" kind="swap" size="{{ 26 }}" hint-size="26px,26px"></dc-import></sc-if>{{ sign }}</div></div></sc-if>
+  </div>
+
+  <!-- スタート。「釣れた！」と同じ所・同じ大きさ -->
+  <div class="{{ dial }}" style="position: absolute; left: 11px; top: 432px; width: 368px; height: 368px">
+    <svg width="368" height="368" viewBox="0 0 368 368" aria-hidden="true" style="position: absolute; left: 0; top: 0; display: block">
+      <sc-if value="{{ running }}" hint-placeholder-val="{{ false }}"><circle cx="184" cy="184" r="177" fill="none" stroke="var(--past)" stroke-width="11"></circle></sc-if><sc-if value="{{ idle }}" hint-placeholder-val="{{ true }}"><circle cx="184" cy="184" r="177" fill="none" stroke="var(--seam)" stroke-width="4" stroke-dasharray="8 6.5"></circle></sc-if>
+      <sc-if value="{{ left.ok }}" hint-placeholder-val="{{ false }}"><path class="h2ready-arc" d="M174.7 360.8 A177 177 0 0 1 174.7 7.2" fill="none" stroke="{{ leftLine }}" stroke-width="11" stroke-linecap="round" pathLength="500" stroke-dasharray="500 500"></path></sc-if>
+      <sc-if value="{{ right.ok }}" hint-placeholder-val="{{ false }}"><path class="h2ready-arc" d="M193.3 7.2 A177 177 0 0 1 193.3 360.8" fill="none" stroke="{{ rightLine }}" stroke-width="11" stroke-linecap="round" pathLength="500" stroke-dasharray="500 500"></path></sc-if>
+      <sc-if value="{{ running }}" hint-placeholder-val="{{ false }}"><circle class="h2ready-run" cx="184" cy="184" r="177" fill="none" stroke="#1F2B57" stroke-width="11" stroke-linecap="butt" pathLength="1000" stroke-dasharray="1000 1000" transform="rotate(-90 184 184)"></circle></sc-if>
+    </svg>
+    <sc-if value="{{ pressable }}" hint-placeholder-val="{{ true }}"><button type="button" class="h2ready-hit" onClick="{{ press }}" aria-label="{{ what }}スタート" style="position: absolute; left: 0; top: 0; width: 368px; height: 368px; border-radius: 50%; display: block">
+      <span class="h2ready-lip" style="position: absolute; left: 28px; top: 37px; width: 312px; height: 312px; border-radius: 50%; background: #5F7676"></span>
+      <svg class="h2ready-edge" width="312" height="312" viewBox="0 0 312 312" aria-hidden="true" style="position: absolute; left: 28px; top: 32px; display: block"><circle cx="156" cy="156" r="153" fill="none" stroke="var(--seam)" stroke-width="3" stroke-dasharray="9 7" stroke-linecap="round"></circle></svg>
+      <span class="h2ready-face h2ready-black"><span style="font-weight: 900; font-size: 38px; line-height: 1.25">{{ what }}</span><span style="font-weight: 900; font-size: 66px; line-height: 1.2; letter-spacing: -.01em">スタート</span></span>
+    </button></sc-if>
+    <!-- 押して待っている：沈んで、藍になった形。取り消せる -->
+    <sc-if value="{{ waiting }}" hint-placeholder-val="{{ false }}"><div class="h2ready-face h2-fresh" style="top: 32px; background: var(--navy); color: #FFFFFF">
+      <svg width="312" height="312" viewBox="0 0 312 312" aria-hidden="true" style="position: absolute; left: 0; top: 0; display: block"><circle class="h2-hem" cx="156" cy="156" r="147" fill="none" stroke="rgba(247,240,226,.55)" stroke-width="2" stroke-dasharray="7 6"></circle></svg>
+      <span class="h2ready-swim" style="color: #FFFFFF"><dc-import name="H2-Trout" width="{{ 74 }}" eye="#1F2B57" hint-size="74px,29px"></dc-import></span>
+      <span style="margin-top: 14px; font-weight: 900; font-size: 22px; line-height: 1.4">相手も「スタート」を</span><span style="font-weight: 900; font-size: 34px; line-height: 1.3">押すと始まる</span>
+      <button type="button" class="h2-push" onClick="{{ undo }}" style="position: relative; margin-top: 16px; width: 164px; height: 58px; gap: 7px; color: var(--ink); font-size: 20px; font-weight: 900; --lip: #131B3D"><dc-import name="H2-Icon" kind="undo" size="{{ 22 }}" hint-size="22px,22px"></dc-import>取り消す</button>
+    </div></sc-if>
+    <!-- カウントダウン：押す物ではないので、名札。輪の太い線が、1秒で1周減る -->
+    <sc-if value="{{ counting }}" hint-placeholder-val="{{ false }}"><div class="h2ready-face" role="timer" style="top: 28px; background: var(--cloth); color: var(--navy); box-shadow: 0 5px 12px rgba(20,50,60,.26)">
+      <svg width="312" height="312" viewBox="0 0 312 312" aria-hidden="true" style="position: absolute; left: 0; top: 0; display: block"><circle class="h2-hem" cx="156" cy="156" r="145" fill="none" stroke="rgba(31,43,87,.4)" stroke-width="2" stroke-dasharray="7 6"></circle></svg>
+      <span style="font-weight: 900; font-size: {{ tillSize }}px; line-height: 1.2">{{ what }}スタートまで</span>
+      <span class="{{ pulse }}" onAnimationIteration="{{ beat }}" style="margin-top: 4px; font-size: 176px; line-height: 184px">{{ sec }}</span>
+    </div></sc-if>
+  </div>
+  <a ref="{{ out }}" href="{{ to }}" tabindex="-1" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 1px; height: 1px; opacity: 0"></a>
+  <sc-if value="{{ quitting }}" hint-placeholder-val="{{ false }}"><dc-import name="H2-Ask" title="対戦をやめる？" note="カードもレートも変わらない" yes="対戦をやめる" no="続ける" sc-camel-yes-to="{{ home }}" sc-camel-on-no="{{ stay }}" hint-size="390px,844px"></dc-import></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["ready","opp","me","count"],"default":"ready"},"rule":{"editor":"enum","options":["half10","half20","half30","race1","race3","race5","cast"]},"note":{"editor":null},"what":{"editor":"string","default":""},"head":{"editor":"string","default":""},"mine":{"editor":"string","default":""},"theirs":{"editor":"string","default":""},"unit":{"editor":"string","default":"匹"},"swap":{"editor":"boolean","default":false},"lock":{"editor":"boolean","default":false},"draw":{"editor":"boolean","default":false},"drawTo":{"editor":null},"to":{"editor":null},"go":{"editor":null},"still":{"editor":null},"of":{"editor":null},"match":{"editor":null},"motif":{"editor":"enum","options":["trout","lure","net","ripple","none"],"default":"trout"},"$preview":{"width":390,"height":844}}'>
+// 使い方（ほかの画面から）：
+//   state：ready＝まだ、opp＝相手が先に押した、me＝自分が押して待っている、count＝カウントダウン。押すと、画面の中で me（待つ）→ both（輪が閉じる）→ count → to の画面へ進む
+//   what＝始まるもの（「後半」「2本目」）、head＝上の見出し（「前半終了」「同点」）。どちらも、省くと rule から決まる
+//   note＝見出しの下の1行。省くと、始めるときだけ、ルールの中身が出る（かざされた人は、ルールを見ないまま、ここに来るため）
+//   mine・theirs・unit＝名前の下の数（見えない数は「?」）。省くと出ない。swap＝釣り座の交代。lock＝出て1秒は押せない。draw＝同点のあと。「引き分けにする」（drawTo へ）と、何で決まるかの札が出る
+//   to＝カウントダウンのあとの行き先。state="count" を直接開いたときは、go を付けると、終わって次へ進む（付けないと、見本として 5→1 をくり返す）。still＝数を止める（撮るとき）
+//   match＝相手とルール。相手の画面（H2-11）で見せた数を、そのまま結果まで持って回る（中身は H2-7-Battle）。省くと、見本のニジマスハンターと10分ハーフ
+const MATCH = { who: 'hunter', label: 'ニジマスハンター', rank: 'A', rule: 'half10', win: 435, lose: 265, fish: 5 };
+const HEAD = { half10: '10分ハーフ', half20: '20分ハーフ', half30: '30分ハーフ', race1: '早掛け 1本', race3: '早掛け 3本', race5: '早掛け 5本', cast: '飛距離' };
+const NOTE = { half10: '前半10分＋後半10分で、多く釣る', half20: '前半20分＋後半20分で、多く釣る', half30: '前半30分＋後半30分で、多く釣る', race1: '先に1本 釣った方の勝ち', race3: '先に3本 釣った方の勝ち', race5: '先に5本 釣った方の勝ち', cast: '1投ごとに遠い方が1勝。先に3勝' };
+const INK = { S: '#F0C566', C: '#FBF5E6', D: '#4A2A17' };   // 帯の上の字。ランクの字の色（H2-Badge）と同じ。A と B は白
+const LINE = { S: '#1D1B18', A: '#1B2F86', B: '#B00219', C: '#59692F', D: '#7A4B2C' };   // 押した人の輪。帯の色と同じ（D は、水色の地で見えるように、ふちの色）
+const link = (name, props) => `${name}.dc.html?props=${encodeURIComponent(JSON.stringify(props))}`;
+class Component extends DCLogic {
+  state = { at: null, sec: 5, quitting: false };
+  out = { current: null };
+  componentWillUnmount() { clearTimeout(this.wait); }
+  now = () => this.state.at ?? this.props.state ?? 'ready';
+  press = () => {   // 相手が先に押していれば、すぐカウントダウン。まだなら待つ（見本では、2.2秒で相手も押す）
+    if (this.now() === 'opp') return this.both();
+    this.setState({ at: 'me' });
+    this.wait = setTimeout(this.both, 2200);
+  };
+  both = () => { this.setState({ at: 'both', sec: 5 }); this.wait = setTimeout(() => this.setState({ at: 'count' }), 900); };   // 輪が閉じて、「5」のまま待つ（始まりの時刻を2台でそろえる間）
+  undo = () => { clearTimeout(this.wait); this.setState({ at: 'ready' }); };
+  quit = () => { clearTimeout(this.wait); this.setState({ quitting: true }); };
+  stay = () => this.setState({ quitting: false });
+  beat = () => {
+    if (this.props.still || this.state.quitting) return;
+    if (this.state.sec > 1) return this.setState({ sec: this.state.sec - 1 });
+    if (this.state.at === 'count' || this.props.go) return this.out.current?.click();
+    this.setState({ sec: 5 });
+  };
+  renderVals() {
+    const p = this.props, at = this.now(), match = { ...MATCH, ...p.match }, rule = p.rule ?? match.rule, race = rule.startsWith('race'), cast = rule === 'cast', what = p.what || (race ? '早掛け' : cast ? '飛距離' : '前半'), head = p.head || HEAD[rule], running = at === 'count', counting = running || at === 'both', swap = !!p.swap, draw = !!p.draw, lock = !!p.lock && !this.state.at;
+    const me = { who: 'hiroshi', label: '自分', rank: 'B', ...match.me?.card, ok: at === 'me' || at === 'both', n: p.mine || '0', dim: 1 }, foe = { who: match.who, label: match.label, tone: match.tone, rank: match.rank, ok: at === 'opp' || at === 'both', n: p.theirs || '?', dim: (p.theirs || '?') === '?' ? .62 : 1 };
+    const level = { n: Number(p.mine) || 0, unit: p.unit ?? '匹', of: p.of, head }, tied = head === '同点' ? level : undefined, next = cast ? link('H2-35-Cast', { fresh: true, match }) : race ? link('H2-30-Race', { goal: Number(rule.slice(4)), fresh: true, tied, match }) : link('H2-7-Battle', { half: what === '後半' ? '後半' : '前半', count: what === '後半' ? Number(p.mine) || 0 : 0, fresh: true, match });
+    const left = swap ? foe : me, right = swap ? me : foe, counted = !!p.mine, sides = [[left, 'left'], [right, 'right']].map(([s, side]) => ({ ...s, at: 'h2ready-' + side, shoulder: side, ink: INK[s.rank] ?? '#FFFFFF' }));
+    return { left, right, leftLine: LINE[left.rank], rightLine: LINE[right.rank], sides, swap, ...(counted ? { tall: 292, faceTop: 62, face: 122, nameSize: 19, okTop: 132, vsTop: 82, vs: 40 } : { tall: 270, faceTop: 22, face: 172, nameSize: 20, okTop: 142, vsTop: 66, vs: 56 }), sign: swap ? '釣り座を交代' : draw ? NOTE.race1 : '', stage: swap ? 'h2ready-swap' : '', counted, unit: p.unit ?? '匹', what, head, note: p.note ?? (p.head ? '' : NOTE[rule]), headSize: head.length > 6 ? 24 : 27, headRight: draw ? 136 : 16, draw: draw && !counting && at !== 'me', drawTo: p.drawTo || link('H2-31-Claim', { kind: 'draw', side: 'me', go: true, tied: level, match }), drawLook: lock ? 'h2-push h2-lock' : 'h2-push',
+      dial: lock ? 'h2ready-locked' : '', pressable: at === 'ready' || at === 'opp', waiting: at === 'me', counting, running, idle: !running, pulse: running ? 'h2ready-beat h2-num' : 'h2-num', tillSize: what.length > 2 ? 21 : 24, sec: this.state.sec, press: this.press, undo: this.undo, beat: this.beat, quit: this.quit, stay: this.stay, quitting: this.state.quitting, home: 'H2-1-Home.dc.html?props=' + encodeURIComponent(JSON.stringify({ me: this.props.match?.me ?? {} })), out: this.out, to: p.to || next,
+      motif: p.motif ?? 'trout' };
+  }
+}
+</script>
+</body>
+</html>

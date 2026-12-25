@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ホーム（H2）</title>
+<script src="./parts-H2.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@keyframes h2home-pop { from { transform: scale(.86) } to { transform: scale(1) } }
+@keyframes h2home-fill { from { transform: scaleX(.15) } to { transform: scaleX(1) } }
+/* 裏返すと（V-Flip の data-side が back）、カードが手前に来て、ほかの物が引っ込む */
+.h2home-card { position: absolute; left: 16px; top: 111px; width: 358px; height: 501px; transform-origin: 0 0; transform: translateY(-45px) scale(.7263); transition: transform .6s cubic-bezier(.3, 1.2, .5, 1) }
+.h2home-card[data-layout="badge"] { transform: translateY(-45px) scale(.6592) }
+.h2home-rest { transition: opacity .25s ease-out .3s }
+.h2home-under { opacity: 0; visibility: hidden; transform: translateY(24px); transition: opacity .15s, transform .15s, visibility 0s .15s }
+/* バッジも押せるので、ほかの押せる物と同じ厚み */
+.h2home-lip { position: absolute; inset: 1px; border-radius: 50%; background: var(--lip); transform: translateY(5px) }
+[data-sew="all"] .h2home-lip { inset: 3% }
+.h2home-badge { position: relative; transition: transform .08s }
+.h2home-rank { transition: transform .08s }
+.h2home-rank:active .h2home-badge { transform: translateY(5px) }
+/* ランクの札が沈むときは、載っているバッジも一緒に沈む */
+.h2home-plate:active + .h2home-rank { transform: translateY(4px) }
+.h2home:has(.vflip[data-side="back"]) .h2home-card { transform: none }
+.h2home:has(.vflip[data-side="back"]) .h2home-rest { opacity: 0; visibility: hidden; transition: opacity .2s ease-out, visibility 0s .2s }
+.h2home:has(.vflip[data-side="back"]) .h2home-under { opacity: 1; visibility: visible; transform: none; transition: opacity .3s ease-out .25s, transform .3s ease-out .25s }
+</style>
+</helmet>
+<dc-import name="H2-Style" sew="{{ sew }}" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+<div class="h2 h2home" ref="{{ root }}">
+<dc-import name="H2-Ground" motif="{{ motif }}" hint-size="0px,0px"></dc-import>
+<!-- 配置は3つ。渡邉さんに選んでもらう候補（つまみ layout）：rank＝ランクの札（ふだんの形。すぐ下）、card＝大きいカード（H2-HomeCard）、badge＝大きいバッジ（H2-HomeBadge）。
+     どれも、出すものは、下の renderVals が1回だけ計算する。rank に決まったら：card と badge の行、2つのファイル、つまみ layout、badge の大きさの決まり（.h2home-card の2行目）を消す -->
+<sc-if value="{{ at.card }}" hint-placeholder-val="{{ false }}"><dc-import name="H2-HomeCard" v="{{ v }}" hint-size="0px,0px"></dc-import></sc-if>
+<sc-if value="{{ at.badge }}" hint-placeholder-val="{{ false }}"><dc-import name="H2-HomeBadge" v="{{ v }}" hint-size="0px,0px"></dc-import></sc-if>
+<sc-if value="{{ at.rank }}" hint-placeholder-val="{{ true }}"><div class="h2home-rest" style="position: absolute; inset: 0; box-sizing: border-box; display: flex; flex-direction: column; padding: 66px 16px 36px">
+  <!-- 上：設定と、奪ったカード。左は、自分のカードの場所（カードは、いちばん下に書いてある。裏返すと、ほかの物の上に出て大きくなるため） -->
+  <div style="display: flex; height: 364px; padding-left: 274px; flex: none">
+    <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+      <a href="{{ to.settings }}" aria-label="設定" class="h2-push" style="width: 56px; height: 56px; align-self: flex-end; flex: none"><dc-import name="H2-Icon" kind="gear" size="{{ 30 }}" hint-size="30px,30px"></dc-import></a>
+      <a href="{{ to.loot }}" aria-label="奪ったカード {{ cards }}枚" class="h2-push" style="flex: 1; flex-direction: column; gap: 10px">
+        <span style="position: relative; display: block; width: 60px; height: 190px">
+          <sc-for list="{{ slots }}" as="c" hint-placeholder-count="0"><svg width="60" height="84" viewBox="0 0 60 84" aria-hidden="true" style="position: absolute; left: 0; top: {{ c.y }}px; transform: rotate({{ c.turn }}deg)"><rect x="1" y="1" width="58" height="82" rx="6" fill="#FFFDF8" stroke="#A39B8C" stroke-width="1.8" stroke-dasharray="6 5" stroke-linecap="round"></rect></svg></sc-for>
+          <sc-for list="{{ loot }}" as="c" hint-placeholder-count="3"><span style="position: absolute; left: 0; top: {{ c.y }}px; transform: rotate({{ c.turn }}deg)"><dc-import name="H2-Card" who="{{ c.who }}" tone="{{ c.tone }}" rank="{{ c.rank }}" plain="{{ true }}" width="{{ 60 }}" hint-size="60px,84px"></dc-import></span></sc-for>
+        </span>
+        <span style="text-align: center; font-weight: 900; font-size: 17px; line-height: 1.2">奪った<br>カード<br><span class="h2-num" style="font-size: 24px">{{ cards }}</span><span style="font-weight: 800; font-size: 15px">枚</span></span>
+      </a>
+    </div>
+  </div>
+
+  <!-- 中：ランクの話は、全部この1枚。札を押すとランキング、バッジを押すとランクの一覧 -->
+  <div style="position: relative; height: 212px; margin-top: 18px; flex: none">
+    <a href="{{ to.ranking }}" aria-label="{{ rateLabel }}" class="h2-push h2home-plate" style="position: absolute; inset: 0; display: block; border-radius: 22px">
+      <span style="position: absolute; left: 146px; right: 18px; top: 21px; display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 17px">レート</span><span class="h2-num" style="font-size: 33px">{{ rate }}</span></span>
+      <span class="h2-line" style="position: absolute; left: 146px; right: 18px; top: 71px; height: 2px"></span>
+      <span style="position: absolute; left: 146px; right: 42px; top: {{ placeTop }}px; display: flex; justify-content: space-between; align-items: baseline; white-space: nowrap"><span style="font-size: 17px">ランキング</span><span><span class="h2-num" style="font-size: {{ placeSize }}px">{{ place }}</span><sc-if value="{{ placed }}" hint-placeholder-val="{{ true }}"><span style="font-size: 17px">位</span></sc-if></span></span>
+      <span style="position: absolute; right: 13px; top: 91px"><dc-import name="H2-Icon" kind="next" size="{{ 24 }}" hint-size="24px,24px"></dc-import></span>
+      <sc-if value="{{ climbing }}" hint-placeholder-val="{{ true }}"><span style="position: absolute; left: 18px; right: 18px; top: 146px; height: 14px"><span class="h2-seam" style="position: absolute; left: 0; right: 0; top: 5px; height: 4px; border-radius: 2px"></span><span style="position: absolute; left: 0; top: 0; width: {{ done }}%; height: 14px; border-radius: 7px; background: var(--red); transform-origin: left center; animation: h2home-fill 1.2s cubic-bezier(.2,.8,.2,1) .2s both"></span></span>
+      <span class="h2-row" style="position: absolute; right: 18px; bottom: 12px; font-size: 18px">{{ next }}ランクまで あと<span class="h2-num" style="margin-left: 6px; font-size: 32px; color: var(--deep)">{{ toGo }}</span></span></sc-if>
+      <sc-if value="{{ top }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; left: 0; right: 0; bottom: 20px; display: flex; align-items: center; justify-content: center; gap: 14px"><span style="color: #B5842B"><dc-import name="H2-Trout" width="{{ 104 }}" eye="#FFFDF8" hint-size="104px,41px"></dc-import></span><span style="font-size: 24px; font-weight: 900">最高ランク</span></span></sc-if>
+    </a>
+    <a href="{{ to.ranks }}" aria-label="{{ rank }}ランク。ランクの一覧を見る" class="h2home-rank" style="position: absolute; left: 16px; top: 16px"><div style="animation: h2home-pop .5s cubic-bezier(.2,.9,.3,1.2) both"><div style="position: relative"><div class="h2home-lip"></div><div class="h2home-badge"><dc-import name="H2-Badge" rank="{{ rank }}" size="{{ 112 }}" hint-size="112px,112px"></dc-import></div></div></div></a>
+  </div>
+
+  <!-- 下：すること。対戦（2人）と、お題（1人） -->
+  <div style="display: flex; gap: 14px; height: 126px; margin-top: auto; flex: none">
+    <div style="position: relative; flex: 1"><dc-import name="H2-Go" to="{{ to.start }}" shape="tall" hint-size="260px,126px"></dc-import></div>
+    <a href="{{ to.odai }}" aria-label="{{ odaiLabel }}" class="h2-push" style="width: 84px; flex: none; flex-direction: column; gap: 3px; border-radius: 24px">
+      <dc-import name="H2-Icon" kind="wheel" size="{{ 36 }}" hint-size="36px,36px"></dc-import>
+      <span style="font-weight: 900; font-size: 18px; line-height: 1.15">お題</span>
+      <sc-if value="{{ calm }}" hint-placeholder-val="{{ true }}"><span class="h2-num" style="font-size: 24px">{{ points }}</span><span style="font-size: 15px; line-height: 1">ポイント</span></sc-if>
+      <sc-if value="{{ odai }}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; line-height: 1">あと</span><span class="h2-num" style="font-size: 25px; color: var(--deep)">{{ odaiClock }}</span></sc-if>
+    </a>
+  </div>
+</div></sc-if>
+
+<sc-if value="{{ shared }}" hint-placeholder-val="{{ true }}"><!-- 自分のカード（layout="card" だけは、H2-HomeCard が出す）。押すか、横に滑らせると、その場で裏返りながら、手前に来て大きくなる。ほかの物は引っ込む。裏は H2-Back。
+     大きさは裏（358×501）が元で、表のときは、いつもの場所に 260×364 で置く -->
+<div class="h2home-card" data-layout="{{ layout }}">
+  <dc-import name="V-Flip" width="{{ 358 }}" height="{{ 501 }}" flipped="{{ flipped }}" hint-size="358px,501px"><div style="position: absolute; left: 0; top: 0; width: 236px; height: 330px; transform: scale(1.517); transform-origin: 0 0">
+    <sc-if value="{{ mine }}" hint-placeholder-val="{{ true }}"><dc-import name="H2-Card" who="{{ me }}" label="{{ name }}" rank="{{ rank }}" width="{{ 236 }}" hint-size="236px,330px"></dc-import></sc-if>
+    <!-- 写真を、まだ入れていないとき -->
+    <sc-if value="{{ blank }}" hint-placeholder-val="{{ false }}"><a href="{{ to.photo }}" draggable="false" style="position: absolute; left: 33px; right: 33px; bottom: 74px; height: 56px; gap: 7px; font-size: 18px; font-weight: 900; white-space: nowrap" class="h2-push"><dc-import name="H2-Icon" kind="photo" size="{{ 25 }}" weight="{{ 2.2 }}" hint-size="25px,25px"></dc-import>写真を入れる</a></sc-if>
+    <!-- 取られているとき：点線の跡だけが残る。中を押すと、持っている人の画面へ（取り返しに行く近道） -->
+    <sc-if value="{{ taken }}" hint-placeholder-val="{{ false }}"><dc-import name="H2-Card" away="{{ true }}" hole="#F2EEE6" width="{{ 236 }}" hint-size="236px,330px"></dc-import>
+    <a href="{{ to.holder }}" draggable="false" aria-label="自分のカードは、{{ holder.label }}に取られている。あと{{ holder.days }}日で戻る" style="position: absolute; inset: 40px 20px 20px; display: flex; flex-direction: column; align-items: center; justify-content: center">
+      <dc-import name="H2-Face" who="{{ holder.who }}" tone="{{ holder.tone }}" size="{{ 100 }}" hint-size="100px,100px"></dc-import>
+      <span style="margin-top: 12px; font-size: 19px; font-weight: 900; color: var(--navy)">{{ holder.label }}</span>
+      <span style="display: flex; align-items: center; gap: 2px; font-size: 17px; white-space: nowrap">に取られている<dc-import name="H2-Icon" kind="next" size="{{ 18 }}" hint-size="18px,18px"></dc-import></span>
+      <span class="h2-row" style="margin-top: 8px; gap: 3px; font-size: 16px"><span>あと</span><span class="h2-num" style="font-size: 32px; color: var(--deep)">{{ holder.days }}</span><span>日で戻る</span></span>
+    </a></sc-if>
+    <button type="button" data-flip="" class="h2-push" style="position: absolute; left: 140px; top: -10px; height: 42px; gap: 5px; padding: 0 13px 0 11px; border-radius: 21px; font-size: 17px; white-space: nowrap"><dc-import name="H2-Icon" kind="flip" size="{{ 17 }}" hint-size="17px,17px"></dc-import>裏返す</button>
+  </div><dc-import name="H2-Back" who="{{ backOf }}" label="{{ name }}" away="{{ taken }}" ranks="{{ to.ranks }}" rate="{{ now }}" won="{{ won }}" lost="{{ lost }}" even="{{ even }}" hint-size="358px,501px"></dc-import></dc-import>
+</div>
+
+<!-- 裏のときだけ出る -->
+<div class="h2home-under" style="position: absolute; left: 16px; right: 16px; bottom: 38px">
+  <a href="{{ to.history }}" class="h2-main" style="height: 64px; gap: 10px; font-weight: 900; font-size: 22px"><dc-import name="H2-Icon" kind="history" size="{{ 28 }}" weight="{{ 2.2 }}" hint-size="28px,28px"></dc-import>対戦履歴</a>
+  <div style="display: flex; gap: 14px; margin-top: 16px">
+    <a href="{{ to.card }}" class="h2-push" style="flex: 1; height: 60px; gap: 7px; font-weight: 900; font-size: 19px; white-space: nowrap"><dc-import name="H2-Icon" kind="pen" size="{{ 23 }}" hint-size="23px,23px"></dc-import>写真と名前</a>
+    <button type="button" onClick="{{ front }}" class="h2-push" style="flex: 1; height: 60px; gap: 7px; font-weight: 900; font-size: 19px; white-space: nowrap"><dc-import name="H2-Icon" kind="flip" size="{{ 21 }}" hint-size="21px,21px"></dc-import>表に戻す</button>
+  </div>
+</div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"rank":{"editor":"enum","options":["S","A","B","C","D"],"default":"B"},"state":{"editor":"enum","options":["normal","taken","odai","first"],"default":"normal"},"layout":{"editor":"enum","options":["rank","card","badge"],"default":"rank"},"flipped":{"editor":"boolean","default":false},"me":{"editor":null},"sew":{"editor":"enum","options":["none","card","all"]},"motif":{"editor":"enum","options":["trout","lure","net","ripple","none"],"default":"trout"},"$preview":{"width":390,"height":844}}'>
+// state：normal＝ふつう、taken＝自分のカードが取られているとき、odai＝お題に挑戦中、first＝入れたばかり（全部 0。写真もまだ）。rank で、見本の人が丸ごと替わる。
+// me＝今の自分。画面から画面へ持って回るものは、これ1つだけ。どの画面も、中を選ばずにそのまま次の画面へ渡し、自分の数はここから出す（変わったものだけを書き替えて渡す）。
+//     持って回るものを増やすときは、使う画面で読み書きするだけでよく、間の画面は直さない。直接開いた見本では、つまみ（rank・state など）から作る
+//   card＝自分のカード：who（写真）・label（名前。見本では「自分」。見る人が、どれが自分か迷わないように。はじめての人が名前を打ったら、その名前）・rank（今のランク）。H2-Card にそのまま渡す。ここ（ホーム）で決める。写真と名前を変える画面だけが、書き替える
+//   rank＝見本のどの人か（数のもと。今のランクではない）、first＝始めたばかりの人、rate＝今のレート、points＝お題のポイント、left＝お題の今日の残り、gained＝今日もらったポイント、odai＝お題に挑戦中（出たお題と残りの秒。H2-51-OdaiTry が入れる）
+//   holder＝自分のカードを持っている人：who・label・tone・rank・days（あと何日で戻るか）。手元にあれば、ない
+//   loot＝奪っているカードの人（新しい順）。取られているときの見本だけが持つ（1枚。いちばんよくある1〜2枚の姿を、ここで見せる）。省くと、見本の人（rank）の決まった枚数
+//   games＝見本を開いてから、押して通した対戦。新しい順：who・label・tone・rank（相手）、rule、mine・theirs（2人の数）、won（勝ち 1・負け -1・引き分け 0）、gain（レートの増減）、rate（対戦のあとのレート）。
+//          カードが動いたら：got＝奪ったカード、back＝自分のカードを取り返した、gave＝取られた（取り返された）、奪っていたカード、lost＝自分のカードを取られた
+// layout＝配置の候補（上の3つ）。見た目の候補は、どれも me には入れない（押して移っても変わらないようにするのは、見せるページの側）
+// flipped＝カードが裏のまま開く（H2-2-CardBack は、これを渡すだけ）
+const ME = {
+  S: { me: 'take', rate: '12,840', place: 1, cards: 48, points: 350, done: 100, took: ['crank', 'big', 'hunter'] },
+  A: { me: 'yui', rate: '6,630', place: 5, cards: 21, points: 120, done: 16, next: 'S', toGo: '3,370', took: ['big', 'nushi', 'sunday'] },
+  B: { me: 'hiroshi', rate: '4,280', place: 12, cards: 3, points: 86, done: 43, next: 'A', toGo: '1,720', took: ['yui', 'sunday', 'ren'] },
+  C: { me: 'sunday', rate: '1,640', place: 31, cards: 2, points: 40, done: 32, next: 'B', toGo: '1,360', took: ['ren', 'nushi'] },
+  D: { me: 'ren', rate: '120', place: 58, cards: 1, points: 10, done: 12, next: 'C', toGo: '880', took: ['nushi'] },
+};
+const FIRST = { me: 'blank', rate: '0', place: '−', cards: 0, points: 0, done: 0, next: 'C', toGo: '1,000', took: [] };
+const HOLDER = { who: 'hunter', label: 'ニジマスハンター', rank: 'A', days: 28 };
+const LOW = { D: 0, C: 1000, B: 3000, A: 6000, S: 10000 }, comma = (n) => n.toLocaleString('en-US'), clock = (s) => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+const RATES = [12840, 10950, 8720, 7410, 6630, 6010, 5160, 4960, 4810, 4590, 4410, 4280, 4120, 3870, 3650, 3480, 3310, 3190, 3060, 2940, 2810, 2690, 2540, 2420, 2310, 2200, 2090, 1980, 1890, 1770, 1640, 1590, 1510, 1440, 1360, 1290, 1210, 1150, 1080, 1020, 940, 870, 790, 710, 620, 540, 450, 370, 290, 210, 120], UNSEEN = 7;   // 見本の人たちのレートと、50位より下の、見本にいない人の数（どちらも H2-3-Ranking と同じ）。レートが変わったあとの順位を数える
+const later = (m, rate, games) => {   // 対戦のあとの、ホームの数
+  const ranks = 'DCBAS', rank = [...ranks].reverse().find((r) => rate >= LOW[r]), next = ranks[ranks.indexOf(rank) + 1], usual = Number(m.rate.replace(',', '')), above = RATES.filter((r) => r > rate).length - (usual > rate ? 1 : 0) + 1, gone = new Set();
+  let took = m.took, cards = m.cards;
+  for (const g of [...games].reverse()) {
+    if (g.gave && !gone.has(g.gave)) { gone.add(g.gave); cards--; took = took.filter((w) => w !== g.gave && w.who !== g.gave); }
+    if (g.got) { gone.delete(g.got.who); cards++; took = [g.got, ...took]; }
+  }
+  return { ...m, rank, next, rate: comma(rate), place: rate ? above + (above > 50 ? UNSEEN : 0) : '−', done: next ? (rate - LOW[rank]) / (LOW[next] - LOW[rank]) * 100 : 100, toGo: next ? comma(LOW[next] - rate) : '', cards, took: took.slice(0, 3) };
+};
+const HANG = [[0, -4], [53, 3], [106, -3]].map(([y, turn]) => ({ y, turn }));   // 奪ったカードの3枚。上が新しい。足りない分は、点線
+class Component extends DCLogic {
+  root = { current: null };
+  front = () => this.root.current.querySelector('.vflip-grab').click();
+  renderVals() {
+    const p = this.props, was = p.me ?? { rank: p.rank, first: p.state === 'first' || undefined, holder: p.state === 'taken' ? HOLDER : undefined, loot: p.state === 'taken' && (p.rank ?? 'B') === 'B' ? ['yui'] : undefined, odai: p.state === 'odai' || undefined };
+    const { first, holder = HOLDER, odai, games = [] } = was, base = first ? 'D' : was.rank ?? 'B', usual = first ? FIRST : was.loot ? { ...ME[base], cards: was.loot.length, took: was.loot } : ME[base], moved = was.rate !== undefined && comma(was.rate) !== usual.rate || games.length > 0, rate = was.rate ?? Number(usual.rate.replace(',', '')), m = moved ? later(usual, rate, games) : usual, rank = m.rank ?? base, points = was.points ?? m.points, taken = !!was.holder;
+    const card = { who: was.card?.who ?? m.me, label: was.card?.label ?? '自分', rank }, me = { ...was, rank: base, card, rate, points }, to = (name, more) => name + '.dc.html?props=' + encodeURIComponent(JSON.stringify({ me, ...more }));
+    const layout = p.layout ?? 'rank', long = String(m.place).length > 3;
+    const v = { ...m, me: card.who, name: card.label, rank, points: comma(points), took: m.took.map((c) => (c.who ? c : { who: c })), next: m.next ?? '', toGo: m.toGo ?? '', climbing: !!m.next, top: !m.next, placed: m.place !== '−', rateLabel: `レート ${m.rate}、${m.place === '−' ? '順位なし' : m.place + '位'}。ランキングを見る`, blank: card.who === 'blank' && !taken,
+      front: this.front, flipped: !!p.flipped, backOf: first ? 'first' : m.me, now: rate, won: games.filter((g) => g.won > 0).length, lost: games.filter((g) => g.won < 0).length, even: games.filter((g) => g.won === 0).length, holder, taken, mine: !taken, odai: !!odai, calm: !odai, odaiClock: clock(odai?.rest ?? 1450), odaiLabel: odai ? `お題に挑戦中。あと${clock(odai.rest ?? 1450).replace(':', '分')}秒` : `お題 ${points}ポイント`,
+      to: { start: to('H2-10-Start'), settings: to('H2-64-Settings'), ranking: to('H2-3-Ranking'), ranks: to('H2-5-Ranks'), loot: to('H2-40-Loot'), history: to('H2-42-History'), card: to('H2-43-MyCard'), photo: to('H2-43-MyCard', { front: true }), odai: to(odai ? 'H2-51-OdaiTry' : 'H2-50-Odai'), holder: to('H2-11-Opponent', { who: holder.who, label: holder.who === 'blank' ? holder.label : undefined, tone: holder.tone, by: 'near', holds: true, back: to('H2-1-Home') }) } };
+    return { ...v, v, root: this.root, sew: p.sew, motif: p.motif ?? 'trout', layout, at: { [layout]: true }, shared: layout !== 'card',
+      loot: v.took.map((c, i) => ({ ...HANG[i], ...c })), slots: HANG.slice(v.took.length), placeSize: long ? 25 : 33, placeTop: long ? 87 : 83 };
+  }
+}
+</script>
+</body>
+</html>

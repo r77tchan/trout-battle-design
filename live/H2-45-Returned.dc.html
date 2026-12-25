@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>自分のカードが戻って来た（H2）</title>
+<script src="./parts-H2.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+/* 跡だけの所に、カードが帰って来て、ぴったりはまる（負けの画面の裏返し） */
+@keyframes h2back-home { 0% { transform: translate(150px, -260px) rotate(16deg) scale(1.05); opacity: 0 } 25% { opacity: 1 } 78% { transform: translate(-5px, 6px) rotate(-1.5deg) scale(.985); opacity: 1 } 100% { transform: none; opacity: 1 } }
+@keyframes h2back-stamp { 0% { transform: scale(1.7); opacity: 0 } 70% { transform: scale(.95); opacity: 1 } 100% { transform: scale(1); opacity: 1 } }
+.h2back-card { animation: h2back-home .85s cubic-bezier(.25,.8,.3,1) .35s both }
+.h2back-tag { animation: h2back-stamp .4s cubic-bezier(.2,.9,.3,1.2) 1.25s both }
+</style>
+</helmet>
+<dc-import name="H2-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+<div class="h2">
+  <dc-import name="H2-Ground" motif="{{ motif }}" hint-size="0px,0px"></dc-import>
+
+  <div style="position: absolute; left: 47px; top: 178px">
+    <dc-import name="H2-Card" away="{{ true }}" width="{{ 296 }}" hint-size="296px,414px"></dc-import>
+    <div class="h2back-card" style="position: absolute; left: 0; top: 0"><dc-import name="H2-Card" who="{{ me }}" label="自分" width="{{ 296 }}" hint-size="296px,414px"></dc-import></div>
+  </div>
+
+  <div style="position: absolute; left: 0; right: 0; top: 128px; display: flex; justify-content: center"><div style="transform: rotate(-4deg)"><div class="h2-tag h2back-tag" role="status" style="height: 76px; padding: 0 28px; display: flex; align-items: center; box-shadow: 0 6px 14px rgba(60,30,20,.30); font-weight: 900; font-size: 42px; letter-spacing: .01em; color: var(--deep); white-space: nowrap">戻って来た！</div></div></div>
+
+  <a href="{{ home }}" class="h2-main h2-lock" style="position: absolute; left: 16px; right: 16px; top: 742px; height: 60px; gap: 10px; font-weight: 900; font-size: 22px"><dc-import name="H2-Icon" kind="home" size="{{ 24 }}" hint-size="24px,24px"></dc-import>ホームへ</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"rank":{"editor":"enum","options":["S","A","B","C","D"],"default":"B"},"motif":{"editor":"enum","options":["trout","lure","net","ripple","none"],"default":"trout"},"$preview":{"width":390,"height":844}}'>
+const ME = { S: 'take', A: 'yui', B: 'hiroshi', C: 'sunday', D: 'ren' };
+class Component extends DCLogic { renderVals() { const { rank, motif } = this.props; return { me: ME[rank ?? 'B'], motif: motif ?? 'trout', home: 'H2-1-Home.dc.html?props=' + encodeURIComponent(JSON.stringify({ me: { rank, motif } })) }; } }
+</script>
+</body>
+</html>

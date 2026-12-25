@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>自分の数を決める（H2）</title>
+<script src="./parts-H2.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+.h2.h2count { --ground: #CFE4E3; --lip: #93B3B2; --seam: #7F9F9F; --lip-main: #7C9795 }
+@keyframes h2count-pop { 0% { transform: scale(1.3); opacity: 0 } 60% { transform: scale(.97); opacity: 1 } 100% { transform: scale(1); opacity: 1 } }
+</style>
+</helmet>
+<dc-import name="H2-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+<div class="h2 h2count">
+  <dc-import name="H2-Ground" motif="{{ motif }}" on="water" hint-size="0px,0px"></dc-import>
+
+  <button type="button" onClick="{{ quit }}" class="h2-push" style="position: absolute; left: 16px; top: 60px; width: 104px; height: 56px; gap: 4px; font-size: 19px; font-weight: 900"><dc-import name="H2-Icon" kind="close" size="{{ 20 }}" hint-size="20px,20px"></dc-import>やめる</button>
+
+  <!-- 終わったばかりのときは「終了！」、直しに戻ったときは「数を直す」 -->
+  <sc-if value="{{ first }}" hint-placeholder-val="{{ true }}"><div style="position: absolute; left: 0; right: 0; top: 140px; animation: h2count-pop .45s cubic-bezier(.2,.9,.3,1.1) both"><dc-import name="H2-Shout" text="終了！" size="{{ 76 }}" left="{{ 14 }}" hint-size="390px,88px"></dc-import></div></sc-if>
+  <sc-if value="{{ fix }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; left: 0; right: 0; top: 160px; text-align: center; font-weight: 900; font-size: 40px; line-height: 1.3">数を直す</div></sc-if>
+
+  <!-- 自分の数。相手の数は、2人とも決めるまで見えない -->
+  <div class="h2-tag" style="position: absolute; left: 16px; right: 16px; top: 256px; height: 266px; box-sizing: border-box; padding-top: 22px; display: flex; flex-direction: column; align-items: center">
+    <div style="font-weight: 900; font-size: 22px; line-height: 1.3; color: var(--navy)">自分が釣った数</div>
+    <div class="h2-row" aria-live="polite" style="margin-top: 6px"><span ref="{{ tally }}" class="h2-num" style="display: inline-block; font-size: 116px; letter-spacing: -.03em">{{ count }}</span><span style="font-size: 32px; font-weight: 900; margin-left: 7px">{{ unit }}</span></div>
+    <div style="margin-top: 12px; color: var(--deep)"><dc-import name="H2-School" count="{{ count }}" width="{{ 310 }}" height="{{ 64 }}" align="center" max="{{ 52 }}" eye="#F7F0E2" hint-size="310px,64px"></dc-import></div>
+  </div>
+  <div style="position: absolute; left: 16px; right: 16px; top: 542px; display: flex; gap: 14px">
+    <button type="button" class="{{ lessLook }}" onClick="{{ less }}" aria-label="1つ減らす" style="position: relative; flex: 1; height: 84px; gap: 6px; font-weight: 900; font-size: 22px"><dc-import name="H2-Icon" kind="minus" size="{{ 34 }}" weight="{{ 3.2 }}" hint-size="34px,34px"></dc-import>減らす</button>
+    <button type="button" class="{{ moreLook }}" onClick="{{ more }}" aria-label="1つ増やす" style="position: relative; flex: 1; height: 84px; gap: 6px; font-weight: 900; font-size: 22px"><dc-import name="H2-Icon" kind="plus" size="{{ 34 }}" weight="{{ 3.2 }}" hint-size="34px,34px"></dc-import>増やす</button>
+  </div>
+
+  <a href="{{ then }}" class="{{ look }}" style="position: absolute; left: 16px; right: 16px; top: 716px; height: 86px; gap: 12px; border-radius: 24px; font-weight: 900; font-size: 30px"><dc-import name="H2-Icon" kind="check" size="{{ 32 }}" weight="{{ 3.4 }}" hint-size="32px,32px"></dc-import>これで決定</a>
+  <sc-if value="{{ quitting }}" hint-placeholder-val="{{ false }}"><dc-import name="H2-Ask" title="対戦をやめる？" note="カードもレートも変わらない" yes="対戦をやめる" no="続ける" sc-camel-yes-to="{{ home }}" sc-camel-on-no="{{ stay }}" hint-size="390px,844px"></dc-import></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"match":{"editor":null},"count":{"editor":"int","default":7},"fix":{"editor":"boolean","default":false},"back":{"editor":null},"by":{"editor":"enum","options":["count","quick"],"default":"count"},"of":{"editor":"int","default":3},"theirs":{"editor":null},"motif":{"editor":"enum","options":["trout","lure","net","ripple","none"],"default":"trout"},"$preview":{"width":390,"height":844}}'>
+// fix＝決めたあとに、直しに戻ったとき（back は、決めたあとに戻る姿。相手がまだなら wait、もう決めていれば ready）。by="quick" は、早掛け3・5本の時間切れ（単位は本で、上限は of）。theirs は、見本の相手の数（次の画面へ渡すだけ。省くと match の fish）。match＝相手とルール（H2-7-Battle と同じ）
+class Component extends DCLogic {
+  state = { count: null, quitting: false };
+  tally = { current: null };
+  count = () => this.state.count ?? this.props.count ?? 7;
+  bump = (n) => { const top = this.props.by === 'quick' ? this.props.of ?? 3 : 99; this.setState({ count: Math.max(0, Math.min(top, this.count() + n)) }); this.tally.current?.animate([{ transform: 'scale(1)' }, { transform: n > 0 ? 'scale(1.18)' : 'scale(.88)' }, { transform: 'scale(1)' }], { duration: 240, easing: 'ease-out' }); };
+  more = () => this.bump(1);
+  less = () => this.bump(-1);
+  quit = () => this.setState({ quitting: true });
+  stay = () => this.setState({ quitting: false });
+  renderVals() {
+    const p = this.props, count = this.count(), by = p.by ?? 'count', of = p.of ?? 3, fix = !!p.fix, push = fix ? 'h2-push' : 'h2-push h2-lock';
+    return { count, lessLook: count > 0 ? push : 'h2-push h2-off', moreLook: count < (by === 'quick' ? of : 99) ? push : 'h2-push h2-off', quit: this.quit, stay: this.stay, quitting: this.state.quitting, home: 'H2-1-Home.dc.html?props=' + encodeURIComponent(JSON.stringify({ me: this.props.match?.me ?? {} })), fix, first: !fix, more: this.more, less: this.less, tally: this.tally, unit: by === 'quick' ? '本' : '匹', motif: p.motif ?? 'trout', look: fix ? 'h2-main' : 'h2-main h2-lock',
+      then: 'H2-22-Agree.dc.html?props=' + encodeURIComponent(JSON.stringify({ state: fix ? p.back ?? 'ready' : 'wait', mine: count, theirs: p.theirs ?? p.match?.fish ?? 5, match: p.match, ...(by === 'quick' ? { by, of } : {}) })) };
+  }
+}
+</script>
+</body>
+</html>

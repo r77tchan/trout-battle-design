@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>加入の確認（H2）</title>
+<script src="./parts-H2.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@keyframes h2restore-in { from { transform: translateY(14px); opacity: 0 } to { transform: none; opacity: 1 } }
+.h2restore-in { animation: h2restore-in .4s ease-out both }
+</style>
+</helmet>
+<dc-import name="H2-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+<div class="h2">
+  <dc-import name="H2-Ground" motif="{{ motif }}" hint-size="0px,0px"></dc-import>
+  <a href="{{ back }}" class="h2-push" style="position: absolute; left: 16px; top: 54px; width: 104px; height: 56px; gap: 3px; font-size: 19px; font-weight: 900"><dc-import name="H2-Icon" kind="back" size="{{ 20 }}" hint-size="20px,20px"></dc-import>戻る</a>
+  <div style="position: absolute; left: 136px; top: 54px; height: 56px; display: flex; align-items: center; font-size: 27px; font-weight: 900; white-space: nowrap">加入の確認</div>
+
+  <!-- 加入が見つからない。別の Google アカウントで払っている人もいるので、「加入していない」とは言わない -->
+  <sc-if value="{{ none }}" hint-placeholder-val="{{ true }}">
+    <div class="h2restore-in">
+      <div style="position: absolute; left: 0; right: 0; top: 164px; text-align: center; font-weight: 900; font-size: 28px; line-height: 1.35">加入が見つからない</div>
+      <div style="position: absolute; left: 20px; right: 16px; top: 246px"><span style="display: flex; align-items: center; gap: 12px; font-size: 18px; line-height: 1.45"><span class="h2-num" style="width: 34px; height: 34px; flex: none; border-radius: 50%; background: var(--navy); color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 19px">1</span><span>加入したときの Google アカウントに<br>切り替える</span></span></div>
+      <button type="button" class="h2-push" style="position: absolute; left: 16px; top: 316px; width: 358px; height: 64px; gap: 10px; font-weight: 900; font-size: 20px">Google Play を開く<dc-import name="H2-Icon" kind="out" size="{{ 22 }}" weight="{{ 2.2 }}" hint-size="22px,22px"></dc-import></button>
+      <div style="position: absolute; left: 20px; right: 16px; top: 432px"><span style="display: flex; align-items: center; gap: 12px; font-size: 18px; line-height: 1.45"><span class="h2-num" style="width: 34px; height: 34px; flex: none; border-radius: 50%; background: var(--navy); color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 19px">2</span><span>このアプリに戻って、確認する</span></span></div>
+      <a href="H2-1-Home.dc.html" class="h2-main" style="position: absolute; left: 16px; top: 484px; width: 358px; height: 72px; gap: 12px; font-weight: 900; font-size: 24px"><dc-import name="H2-Icon" kind="flip" size="{{ 26 }}" hint-size="26px,26px"></dc-import>もう一度確認する</a>
+      <div style="position: absolute; left: 0; right: 0; top: 592px; display: flex; justify-content: center"><button type="button" style="padding: 0 16px; font-size: 16px; line-height: 48px; text-decoration: underline; text-underline-offset: 4px">問い合わせ</button></div>
+    </div>
+  </sc-if>
+
+  <!-- 加入は続いているが、このスマホに、前のカードがない（機種変更、入れ直し） -->
+  <sc-if value="{{ moved }}" hint-placeholder-val="{{ false }}">
+    <div class="h2restore-in" style="position: absolute; left: 105px; top: 148px; width: 180px; height: 252px"><dc-import name="H2-Card" away="{{ true }}" width="{{ 180 }}" hint-size="180px,252px"></dc-import><div style="position: absolute; left: 0; right: 0; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center; font-size: 18px; line-height: 1.5; text-align: center; color: var(--sub)">前のカードは<br>このスマホに<br>ない</div></div>
+    <div style="position: absolute; left: 66px; top: 132px; transform: rotate(-6deg)"><div class="h2-tag" style="height: 50px; padding: 0 18px; display: flex; align-items: center; gap: 8px; box-shadow: 0 5px 10px rgba(60,30,20,.30); font-weight: 900; font-size: 24px; color: var(--deep); white-space: nowrap"><dc-import name="H2-Icon" kind="check" size="{{ 26 }}" weight="{{ 3.4 }}" hint-size="26px,26px"></dc-import>加入中</div></div>
+    <div style="position: absolute; left: 16px; right: 16px; top: 424px; text-align: center"><div style="font-weight: 900; font-size: 26px; line-height: 1.35">加入は続いている</div><div style="margin-top: 6px; font-size: 17px; line-height: 1.5">新しいカードで、すぐ遊べる。<br>前のカードとレートは、問い合わせで戻せる。<br>戻すと、新しいカードは消える。</div></div>
+    <button type="button" class="h2-push" style="position: absolute; left: 16px; top: 556px; width: 358px; height: 64px; gap: 10px; font-weight: 900; font-size: 20px">前のカードに戻したい<dc-import name="H2-Icon" kind="mail" size="{{ 24 }}" weight="{{ 2.2 }}" hint-size="24px,24px"></dc-import></button>
+    <a href="H2-60-Name.dc.html" class="h2-main" style="position: absolute; left: 16px; top: 638px; width: 358px; height: 72px; font-weight: 900; font-size: 24px">新しいカードで始める</a>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["none","moved"],"default":"none"},"join":{"editor":"enum","options":["new","used","back","hold"],"default":"new"},"motif":{"editor":"enum","options":["trout","lure","net","ripple","none"],"default":"trout"},"$preview":{"width":390,"height":844}}'>
+// 見つかって、このスマホに前のカードもあるときは、この画面を出さずに、そのままホームへ。見本の「もう一度確認する」は、見つかったことにして、ホームへ。join＝加入の画面の、どの姿から来たか（「戻る」で、同じ姿に戻る）
+class Component extends DCLogic { renderVals() { const moved = this.props.state === 'moved'; return { back: 'H2-0-Join.dc.html?props=' + encodeURIComponent(JSON.stringify({ state: this.props.join ?? 'new' })), none: !moved, moved, motif: this.props.motif ?? 'trout' }; } }
+</script>
+</body>
+</html>

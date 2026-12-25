@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>お題を達成（H2）</title>
+<script src="./parts-H2.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@keyframes h2clear-drop { 0% { transform: scale(.5); opacity: 0 } 60% { transform: scale(1.08); opacity: 1 } 100% { transform: none; opacity: 1 } }
+/* お題の札が、上から押される */
+@keyframes h2clear-stamp { 0% { transform: scale(1.7) rotate(14deg); opacity: 0 } 65% { transform: scale(.95) rotate(-5deg); opacity: 1 } 100% { transform: rotate(-4deg); opacity: 1 } }
+@keyframes h2clear-up { from { transform: translateY(16px); opacity: 0 } to { transform: none; opacity: 1 } }
+@keyframes h2clear-new { 0% { transform: scale(1) } 40% { transform: scale(1.22) } 100% { transform: scale(1) } }
+</style>
+</helmet>
+<dc-import name="H2-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+<div class="h2 h2-win">
+  <div style="position: absolute; left: 0; right: 0; top: 54px; animation: h2clear-drop .5s cubic-bezier(.2,.9,.3,1.1) both"><dc-import name="H2-Shout" text="達成！" left="{{ 14 }}" hint-size="390px,102px"></dc-import></div>
+
+  <!-- ルーレットで当たった色が、もらった点になる -->
+  <div style="position: absolute; left: 73px; top: 178px; width: 244px; height: 244px; transform: rotate(-4deg); animation: h2clear-stamp .5s cubic-bezier(.3,.7,.3,1) .3s both">
+    <svg width="244" height="244" viewBox="-122 -122 244 244" aria-hidden="true" style="position: absolute; left: 0; top: 0; display: block; overflow: visible"><ellipse cx="0" cy="12" rx="108" ry="106" fill="rgba(40,4,8,.35)"></ellipse><circle r="106" fill="{{ fill }}" stroke="{{ rim }}" stroke-width="5"></circle><circle r="88" fill="none" stroke="{{ hem }}" stroke-width="2.5"></circle></svg>
+    <div style="position: absolute; left: 0; right: 0; top: 48px; display: flex; flex-direction: column; align-items: center; color: {{ text }}">
+      <span style="color: {{ fish }}"><dc-import name="H2-Trout" width="{{ size }}" eye="{{ fill }}" hint-size="100px,39px"></dc-import></span>
+      <span class="h2-num" style="margin-top: 5px; font-size: 80px; letter-spacing: -.02em">+{{ points }}</span>
+      <span style="margin-top: 1px; font-weight: 900; font-size: 18px; line-height: 1.2">ポイント</span>
+    </div>
+  </div>
+
+  <!-- 何を達成して、いくつになったか -->
+  <div class="h2-tag" style="position: absolute; left: 16px; right: 16px; top: 452px; height: 146px; box-sizing: border-box; padding: 0 20px; color: var(--ink); box-shadow: 0 8px 18px rgba(50,6,12,.35); animation: h2clear-up .4s ease-out .9s both">
+    <div style="height: 77px; box-sizing: border-box; padding-top: 7px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: {{ font }}px; line-height: 1.26; text-align: center; white-space: pre-line; color: var(--navy)">{{ odai }}</div>
+    <div style="border-top: 2px solid var(--hair); height: 64px; display: flex; align-items: center; justify-content: space-between">
+      <span class="h2-row" style="gap: 7px"><span style="font-size: 16px; color: var(--sub)">ポイント</span><span class="h2-num" style="font-size: {{ small }}px; color: var(--sub)">{{ before }}</span><span style="align-self: center; margin-top: 8px"><dc-import name="H2-Icon" kind="arrow" size="{{ 20 }}" hint-size="20px,20px"></dc-import></span><span class="h2-num" style="display: inline-block; font-size: {{ big }}px; line-height: 40px; animation: h2clear-new .5s ease-out 1.3s backwards">{{ after }}</span></span>
+      <dc-import name="H2-PointPlace" points="{{ now }}" first="{{ first }}" place="{{ place }}" hint-size="34px,28px"></dc-import>
+    </div>
+  </div>
+
+  <sc-if value="{{ more }}" hint-placeholder-val="{{ true }}"><a href="{{ next }}" class="h2-main" style="position: absolute; left: 16px; top: 630px; width: 358px; height: 92px; flex-direction: column; gap: 2px; border-radius: 24px"><span style="font-weight: 900; font-size: 30px; line-height: 1.2">次のお題へ</span><span style="font-size: 16px; line-height: 1.3">今日はあと {{ left }}回</span></a>
+  <a href="{{ home }}" class="h2-push" style="position: absolute; left: 16px; top: 746px; width: 358px; height: 60px; gap: 10px; font-weight: 900; font-size: 22px; color: var(--ink)"><dc-import name="H2-Icon" kind="home" size="{{ 24 }}" hint-size="24px,24px"></dc-import>ホームへ</a></sc-if>
+  <sc-if value="{{ last }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; left: 0; right: 0; top: 648px; text-align: center; font-weight: 900; font-size: 22px; line-height: 1.5">今日のお題は、これで終わり。<br>また明日！</div>
+  <a href="{{ home }}" class="h2-main" style="position: absolute; left: 16px; top: 742px; width: 358px; height: 60px; gap: 10px; font-weight: 900; font-size: 22px"><dc-import name="H2-Icon" kind="home" size="{{ 24 }}" hint-size="24px,24px"></dc-import>ホームへ</a></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"points":{"editor":"enum","options":["1","2","3"],"default":"3"},"odai":{"editor":"string","default":""},"total":{"editor":"int","default":86},"place":{"editor":"int"},"left":{"editor":"int","default":6},"me":{"editor":null},"$preview":{"width":390,"height":844}}'>
+const PIECE = { 1: { odai: 'スプーンで1匹', fill: '#F0E4CE', rim: '#CDBB98', hem: 'rgba(31,43,87,.4)', text: '#1D1B18', fish: '#8F8674', size: 62 }, 2: { odai: 'クランクで2匹', fill: '#1F2B57', rim: '#131B3D', hem: 'rgba(247,240,226,.5)', text: '#FFFFFF', fish: '#F7F0E2', size: 88 }, 3: { odai: 'スプーンで3匹', fill: '#D42835', rim: '#6E0D16', hem: '#F0C566', text: '#FFFFFF', fish: '#FFFFFF', size: 104 } };
+class Component extends DCLogic { renderVals() {
+  const p = this.props, points = Number(p.points ?? 3), piece = PIECE[points] ?? PIECE[3], odai = (p.odai || piece.odai), lines = odai.split('\n').length, total = p.me?.points ?? p.total ?? 86, left = p.me?.left ?? p.left ?? 6, me = { ...p.me, points: total + points, left, gained: (p.me?.gained ?? 4) + points }, comma = (n) => n.toLocaleString('en-US');
+  return { ...piece, points, odai, font: [26, 22, 17][lines - 1] ?? 17, big: total >= 9990 ? 30 : 40, small: total >= 9990 ? 18 : 22, before: comma(total), after: comma(total + points), now: total + points, first: me.first, place: p.place, left, more: left > 0, last: left === 0, next: 'H2-50-Odai.dc.html?props=' + encodeURIComponent(JSON.stringify({ me })), home: 'H2-1-Home.dc.html?props=' + encodeURIComponent(JSON.stringify({ me })) };
+} }
+</script>
+</body>
+</html>

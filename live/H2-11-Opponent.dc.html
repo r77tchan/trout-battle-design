@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>相手のカードを見る（H2）</title>
+<script src="./parts-H2.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@keyframes h2opp-in { from { transform: translateY(-22px) scale(1.05); opacity: 0 } to { transform: none; opacity: 1 } }
+.h2opp-in { animation: h2opp-in .4s cubic-bezier(.2,.9,.3,1.1) both }
+</style>
+</helmet>
+<dc-import name="H2-Style" sew="{{ sew }}" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+<!-- その人が奪ったカードの一覧（奪ったカードの箱を押したとき）。自分の一覧（H2-40-Loot）を、そのまま使う -->
+<sc-if value="{{ listing }}" hint-placeholder-val="{{ false }}"><dc-import name="H2-40-Loot" cards="{{ held }}" whose="{{ fullName }}" only="{{ only }}" open="{{ open }}" back="{{ back }}" me="{{ me }}" sew="{{ sew }}" motif="{{ motif }}" hint-size="390px,844px"></dc-import></sc-if>
+<sc-if value="{{ facing }}" hint-placeholder-val="{{ true }}"><div class="h2">
+  <dc-import name="H2-Ground" motif="{{ motif }}" hint-size="0px,0px"></dc-import>
+
+  <!-- 戻る（申し込まれたときは、見出し）／通報・ブロック -->
+  <sc-if value="{{ opened }}" hint-placeholder-val="{{ true }}"><a href="{{ back }}" class="h2-push" style="position: absolute; left: 16px; top: 60px; width: 104px; height: 56px; gap: 3px; font-size: 19px; font-weight: 900"><dc-import name="H2-Icon" kind="back" size="{{ 20 }}" hint-size="20px,20px"></dc-import>戻る</a></sc-if>
+  <sc-if value="{{ asked }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; left: 18px; top: 60px; height: 56px; display: flex; align-items: center; font-weight: 900; font-size: 27px; white-space: nowrap">申し込みが来た！</div></sc-if>
+  <a href="{{ report }}" class="h2-push" aria-label="通報・ブロック" style="position: absolute; right: 16px; top: 60px; width: 112px; height: 56px; gap: 7px; font-size: 14px; line-height: 1.25"><dc-import name="H2-Icon" kind="flag" size="{{ 22 }}" hint-size="22px,22px"></dc-import><span>通報・<br>ブロック</span></a>
+
+  <!-- 相手。上の1行が「人」（丸い写真）。下に出る四角いカードは「カードそのもの」 -->
+  <div style="position: absolute; left: 16px; right: 16px; top: 132px; height: 70px; display: flex; align-items: center; gap: 12px; white-space: nowrap">
+    <dc-import name="H2-Face" who="{{ who }}" tone="{{ tone }}" size="{{ 68 }}" hint-size="68px,68px"></dc-import>
+    <span><span style="display: block; font-weight: 900; font-size: 23px; line-height: 1.3; color: var(--navy)">{{ fullName }}</span><span class="h2-row" style="gap: 6px; margin-top: 2px; font-size: 16px">レート<span class="h2-num" style="font-size: 27px; letter-spacing: -.01em">{{ rate }}</span></span></span>
+    <span style="margin-left: auto"><dc-import name="H2-Badge" rank="{{ rank }}" size="{{ 68 }}" hint-size="68px,68px"></dc-import></span>
+  </div>
+
+  <!-- 対戦の前：勝つと・負けると、どのカードがどうなるか。動く1枚だけを大きく出し、動かなければ、点線の中に理由 -->
+  <sc-if value="{{ fights }}" hint-placeholder-val="{{ true }}"><div class="h2-tag" style="position: absolute; left: 16px; right: 16px; top: 218px; height: 372px; display: flex; white-space: nowrap; text-align: center">
+    <div aria-hidden="true" class="h2-line" style="position: absolute; left: 178px; top: 16px; bottom: 16px; width: 2px"></div>
+    <sc-for list="{{ sides }}" as="s" hint-placeholder-count="2"><div style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; padding-top: 12px">
+      <div style="font-weight: 900; font-size: 22px; line-height: 30px">{{ s.title }}</div>
+      <div class="h2opp-in" style="margin-top: 7px; height: 213px; animation-delay: {{ s.wait }}s">
+        <sc-if value="{{ s.card }}" hint-placeholder-val="{{ true }}"><dc-import name="H2-Card" who="{{ s.card.who }}" label="{{ s.card.label }}" tone="{{ s.card.tone }}" rank="{{ s.card.rank }}" width="{{ 152 }}" hint-size="152px,213px"></dc-import></sc-if>
+        <sc-if value="{{ s.why }}" hint-placeholder-val="{{ false }}"><div style="position: relative"><dc-import name="H2-Card" away="{{ true }}" hole="#FFFDF8" width="{{ 152 }}" hint-size="152px,213px"></dc-import><div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: {{ s.small }}px; line-height: 1.55; white-space: pre-line">{{ s.why }}</div></div></sc-if>
+      </div>
+      <div style="margin-top: 11px; font-weight: 900; font-size: {{ s.size }}px; line-height: 30px; color: {{ s.ink }}">{{ s.verb }}</div>
+      <div class="h2-row" style="gap: 5px; margin-top: 5px; font-size: 16px">レート<span class="h2-num" style="font-size: 32px; letter-spacing: -.02em; color: {{ s.hue }}">{{ s.move }}</span></div>
+    </div></sc-for>
+  </div></sc-if>
+
+  <!-- 見るだけ：その人のカード、戦績、その人が奪ったカード -->
+  <sc-if value="{{ look }}" hint-placeholder-val="{{ false }}">
+    <div class="h2opp-in" style="position: absolute; left: 16px; top: 220px">
+      <sc-if value="{{ inHand }}" hint-placeholder-val="{{ true }}"><dc-import name="H2-Card" who="{{ who }}" label="{{ label }}" tone="{{ tone }}" rank="{{ rank }}" width="{{ 194 }}" hint-size="194px,271px"></dc-import></sc-if>
+      <!-- 手元にない：点線の中に、今持っている人（人なので、丸）。ほかの人なら、押すと、その人の画面へ。印はホームの「取られているとき」と同じ -->
+      <sc-if value="{{ keeper }}" hint-placeholder-val="{{ false }}"><div style="position: relative"><dc-import name="H2-Card" away="{{ true }}" hole="#F2EEE6" width="{{ 194 }}" hint-size="194px,271px"></dc-import><a href="{{ keeper.to }}" style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; white-space: pre-line">
+        <dc-import name="H2-Face" who="{{ keeper.who }}" tone="{{ keeper.tone }}" size="{{ 96 }}" hint-size="96px,96px"></dc-import>
+        <sc-if value="{{ keeper.name }}" hint-placeholder-val="{{ true }}"><span style="margin-top: 12px; font-size: 19px; line-height: 1.35; font-weight: 900; color: var(--navy)">{{ keeper.name }}</span></sc-if>
+        <span style="margin-top: {{ keeper.gap }}px; display: flex; align-items: center; gap: 2px; font-size: 17px; line-height: 1.45">{{ keeper.say }}<sc-if value="{{ keeper.to }}" hint-placeholder-val="{{ true }}"><dc-import name="H2-Icon" kind="next" size="{{ 18 }}" hint-size="18px,18px"></dc-import></sc-if></span></a></div></sc-if>
+    </div>
+    <div style="position: absolute; left: 232px; right: 18px; top: 226px">
+      <sc-for list="{{ record }}" as="n" hint-placeholder-count="4"><div style="height: 65px; display: flex; align-items: center; box-sizing: border-box; border-bottom: {{ n.line }}px solid var(--hair)"><span class="h2-row" style="flex: 1; justify-content: space-between; font-weight: 900; font-size: 17px">{{ n.name }}<span class="h2-num" style="font-size: 31px">{{ n.n }}</span></span></div></sc-for>
+    </div>
+    <!-- 奪ったカード。新しい8枚まで（4枚までなら1段。近くにいるときは、下に「対戦する」が入るので、1段だけ）。箱ごと押すと、全部の一覧へ。0枚なら、押せない。足りない所は、点線 -->
+    <a href="{{ toList }}" aria-label="奪ったカード {{ total }}枚" class="{{ lootLook }}" style="position: absolute; left: 16px; right: 16px; top: 510px; height: {{ lootTall }}px; display: block; box-sizing: border-box; padding: 12px 18px 0">
+      <span class="h2-row" style="gap: 7px; font-weight: 900; font-size: 18px">奪ったカード<span><span class="h2-num" style="font-size: 28px">{{ total }}</span><span style="margin-left: 1px; font-size: 16px">枚</span></span><sc-if value="{{ toList }}" hint-placeholder-val="{{ true }}"><span style="margin-left: auto; align-self: center; line-height: 0"><dc-import name="H2-Icon" kind="next" size="{{ 22 }}" hint-size="22px,22px"></dc-import></span></sc-if></span>
+      <span style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 17px">
+        <sc-for list="{{ loot }}" as="c" hint-placeholder-count="4"><span style="position: relative; display: block; width: 70px; height: 98px"><dc-import name="H2-Card" who="{{ c.who }}" tone="{{ c.tone }}" rank="{{ c.rank }}" plain="{{ true }}" width="{{ 70 }}" hint-size="70px,98px"></dc-import><sc-if value="{{ c.mine }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; left: 50%; top: -13px; transform: translateX(-50%); padding: 0 9px; border: 2px solid var(--paper); border-radius: 8px; background: var(--navy); color: #FFFFFF; font-weight: 900; font-size: 15px; line-height: 23px; white-space: nowrap">自分</span></sc-if></span></sc-for>
+        <sc-for list="{{ slots }}" as="c" hint-placeholder-count="0"><svg width="70" height="98" viewBox="0 0 70 98" aria-hidden="true" style="display: block; flex: none"><rect x="1.5" y="1.5" width="67" height="95" rx="6" fill="{{ slotFill }}" stroke="#A39B8C" stroke-width="2" stroke-dasharray="6 5" stroke-linecap="round"></rect></svg></sc-for>
+      </span>
+    </a>
+    <!-- 近くにいる人だけ。押すと、「勝つと」「負けると」の画面へ -->
+    <sc-if value="{{ here }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; left: 16px; right: 16px; top: 712px; height: 90px"><dc-import name="H2-Go" to="{{ fight }}" hint-size="358px,90px"></dc-import></div></sc-if>
+  </sc-if>
+
+  <!-- ルール。押すと、選ぶ画面へ。申し込まれたときは、読むだけ -->
+  <sc-if value="{{ picks }}" hint-placeholder-val="{{ true }}"><a href="{{ toRule }}" class="h2-push" aria-label="ルールは{{ rule }}。変える" style="position: absolute; left: 16px; right: 16px; top: 614px; height: 70px; justify-content: flex-start; padding: 0 14px 0 18px">
+    <span style="white-space: nowrap"><span style="display: block; font-weight: 900; font-size: 23px; line-height: 1.25">{{ rule }}</span><span style="display: block; font-size: 15px; line-height: 1.35; color: var(--sub)">{{ goal }}</span></span>
+    <span style="margin-left: auto; display: flex; align-items: center; gap: 3px; font-size: 17px; white-space: nowrap">変える<dc-import name="H2-Icon" kind="next" size="{{ 20 }}" hint-size="20px,20px"></dc-import></span>
+  </a></sc-if>
+  <sc-if value="{{ asked }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; left: 0; right: 0; top: 614px; text-align: center; white-space: nowrap"><div style="font-weight: 900; font-size: 27px; line-height: 1.3">{{ rule }}</div><div style="margin-top: 4px; font-size: 17px; line-height: 1.3; color: var(--sub)">{{ goal }}</div></div></sc-if>
+
+  <!-- 進む -->
+  <sc-if value="{{ picks }}" hint-placeholder-val="{{ true }}"><div style="position: absolute; left: 16px; right: 16px; top: 712px; height: 90px"><dc-import name="H2-Go" to="{{ next }}" say="{{ go }}" hint-size="358px,90px"></dc-import></div></sc-if>
+  <sc-if value="{{ asked }}" hint-placeholder-val="{{ false }}">
+    <a href="{{ home }}" class="h2-push h2-lock" style="position: absolute; left: 16px; top: 712px; width: 112px; height: 90px; font-size: 21px; font-weight: 900; border-radius: 24px">しない</a>
+    <div style="position: absolute; left: 142px; right: 16px; top: 712px; height: 90px"><dc-import name="H2-Go" to="{{ next }}" shape="slim" lock="{{ true }}" hint-size="232px,90px"></dc-import></div>
+  </sc-if>
+</div></sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"by":{"editor":"enum","options":["near","tap","asked","look"],"default":"near"},"here":{"editor":"boolean","default":false},"holds":{"editor":"boolean","default":false},"card":{"editor":"enum","options":["steal","have","gone"]},"rule":{"editor":"enum","options":["half10","half20","half30","race1","race3","race5","cast"],"default":"half10"},"who":{"editor":"enum","options":["hunter","sunday","ren","take","crank","big","asa","yui","nushi","blank"],"default":"hunter"},"label":{"editor":null},"tone":{"editor":null},"rate":{"editor":null},"mine":{"editor":null},"me":{"editor":null},"back":{"editor":null},"holder":{"editor":null},"list":{"editor":"boolean","default":false},"only":{"editor":null},"trail":{"editor":null},"sew":{"editor":"enum","options":["none","card","all"]},"motif":{"editor":"enum","options":["trout","lure","net","ripple","none"],"default":"trout"},"$preview":{"width":390,"height":844}}'>
+// by：near＝近くの人から（申し込む）、tap＝カードにかざした（承認なしで始まる）、asked＝申し込みが来た、look＝ほかの人を見る（here＝その人が、近くにいる。list＝その人が奪ったカードの一覧。only は、しぼっているランク）。holds＝相手が自分のカードを持っている。card＝相手本人のカードがある所（steal＝相手の手元。勝てば奪える、have＝もう自分が持っている、gone＝ほかの人が持っている。省くと、下の world で決まる）。me＝今の自分（H2-1-Home）。結果まで、match に入れて持って回る。mine＝自分のレート（省くと、me のもの。つまみに既定の数を書くと、いつもそれになり、対戦のあとの数にならない）。back＝「戻る」の行き先（省くと by で決まる）。写真のない人は who="blank" と、label（名前）・tone・rate
+const PEOPLE = { hunter: [6010, 41, 21, 2], sunday: [1640, 11, 14, 1], ren: [120, 1, 4, 0], take: [12840, 158, 49, 5], crank: [10950, 126, 48, 6], big: [8720, 79, 38, 4], asa: [7410, 58, 35, 4], yui: [6630, 52, 33, 3], nushi: [5160, 34, 25, 2] };   // レート、勝ち、負け、引き分け
+const NAMES = { hunter: 'ニジマスハンター', sunday: '日曜アングラー', ren: 'はじめてのレン', take: 'ミノーのタケ', crank: 'クランク名人', big: '大物ねらい', asa: '朝イチ一番', yui: 'トラウト女子ゆい', nushi: '池のヌシ', blank: '釣り人' }, FISH = { take: 8, crank: 7, big: 6, asa: 6, nushi: 4, sunday: 3, ren: 2, blank: 2 };
+const rankOf = (rate) => rate >= 10000 ? 'S' : rate >= 6000 ? 'A' : rate >= 3000 ? 'B' : rate >= 1000 ? 'C' : 'D';
+// カードのある所（見本）。LOOT＝見本の自分が奪ったカード（H2-40-Loot と同じ）、AWAY＝ほかの人に取られたカードと、その人。HELD＝その人が奪ったカードの枚数と、中身の名前の始まり（下の crowd の何番目から。書いていない人は、レートから決める）
+const LOOT = { S: ['crank', 'big', 'hunter', 'yui', 'sunday', 'hiroshi', 'nushi', 'asa', 'ren'], A: ['big', 'nushi', 'sunday', 'hiroshi', 'hunter', 'ren'], B: ['yui', 'sunday', 'ren'], C: ['ren', 'nushi'], D: ['nushi'] };
+const AWAY = { crank: 'hunter', big: 'take' }, HELD = { take: [48, 0], crank: [26, 48], big: [12, 74], hunter: [8, 86], nushi: [5, 94], asa: [3, 99], sunday: [1, 102], yui: [0, 0], ren: [0, 0] };
+const WHERE = '湖 川 朝 夜 北 南 山 冬 春 雨 風 霧'.split(' '), WHAT = 'のつり人 のマス の親方 の新人 の達人 の先生 の旅人 の釣り部 の兄弟 の店長 の一匹 のさんぽ の仙人 の見習い の常連'.split(' ');
+const crowd = (i) => { const n = i * 7 % 180; return { who: 'blank', label: WHERE[n % 12] + WHAT[Math.floor(n / 12)], tone: (i * 3 + (i >> 2)) % 4, rank: 'CBDCABDCCBAD'[i % 12] }; };   // 写真のない人。i＝0〜179。ランキングの人とは重ならない名前
+const USUAL = { S: 10400, A: 6900, B: 3900, C: 1800, D: 420 };   // 写真のない人のレート（ランクから）
+const id = (one) => one.who === 'blank' ? one.label : one.who, known = (who) => ({ who, label: NAMES[who], rank: rankOf(PEOPLE[who]?.[0] ?? 4280) });
+// 今、だれのカードがだれの手にあるか（by＝持っている人。me は自分）。押して通した対戦のあとも合う。本人の手元にあれば、ここにはない
+const world = (me) => {
+  const at = new Map(Object.entries(AWAY).map(([who, by]) => [who, { by, holder: known(by), card: known(who) }]));
+  for (const who of me.first ? [] : me.loot ?? LOOT[me.rank ?? 'B']) at.set(who, { by: 'me', card: known(who) });
+  for (const g of [...(me.games ?? [])].reverse()) {
+    if (g.gave && at.has(g.gave)) { if (g.gave === id(g)) at.delete(g.gave); else Object.assign(at.get(g.gave), { by: id(g), holder: { who: g.who, label: g.label, tone: g.tone, rank: g.rank } }); }
+    if (g.got) { at.delete(id(g.got)); at.set(id(g.got), { by: 'me', from: id(g), card: g.got }); }
+  }
+  return at;
+};
+// 自分が奪ったカードのうち、戻る日がいちばん遠い1枚（いま奪ったもの。なければ、見本の並びの頭）
+const farthest = (at) => { const own = [...at.values()].filter((c) => c.by === 'me'); return (own.filter((c) => c.from).at(-1) ?? own[0])?.card; };
+// 相手が奪ったカード。新しい順に、全部
+const heldBy = (foe, rate, at) => {
+  const key = id(foe), named = Object.keys(AWAY).filter((who) => AWAY[who] === key), [n, from] = HELD[foe.who] ?? [Math.min(4, Math.round(rate / 1300)), 104 + [...(foe.label ?? '')].reduce((s, c) => s + c.charCodeAt(0), 0) * 4 % 72];
+  const base = [...named.map(known), ...Array.from({ length: Math.max(0, n - named.length) }, (_, i) => crowd(from + i))];
+  return [...[...at.values()].filter((c) => c.by === key && !named.includes(id(c.card))).map((c) => c.card), ...base.filter((c) => !at.has(id(c)) || at.get(id(c)).by === key)];
+};
+const RULES = { half10: ['10分ハーフ', 5, '前半10分＋後半10分で、多く釣る'], half20: ['20分ハーフ', 10, '前半20分＋後半20分で、多く釣る'], half30: ['30分ハーフ', 15, '前半30分＋後半30分で、多く釣る'], race1: ['早掛け 1本', 1, '先に1本 釣った方の勝ち'], race3: ['早掛け 3本', 2, '先に3本 釣った方の勝ち'], race5: ['早掛け 5本', 3, '先に5本 釣った方の勝ち'], cast: ['飛距離', 2, '1投ごとに遠い方が1勝。先に3勝'] };
+const unit = (from, to) => Math.max(1, Math.min(139, 70 + Math.round((to - from) / 100)));   // from が to に勝ったときの1単位
+const comma = (n) => n.toLocaleString('en-US');
+const link = (name, props) => `${name}.dc.html?props=${encodeURIComponent(JSON.stringify(props))}`;
+class Component extends DCLogic { renderVals() {
+  const p = this.props, by = p.by ?? 'near', who = p.who ?? 'hunter', key = p.rule ?? 'half10', me = p.me ?? {}, self = { who: 'hiroshi', label: '自分', rank: 'B', ...me.card }, foe = { who, label: p.label, tone: p.tone, rate: p.rate }, at = world(me), place = at.get(id(foe));
+  const holds = !!p.holds || (!!me.holder && id(me.holder) === id(foe)), card = p.card ?? (!place ? 'steal' : place.by === 'me' ? 'have' : 'gone'), mine = p.mine ?? me.rate ?? 4280, wins = Math.round((p.rate ?? 0) / 145), [own, won, lost, even] = PEOPLE[who] ?? [0, wins, Math.round(wins * .72), Math.min(1, wins)], rate = p.rate ?? own, rank = rankOf(rate), held = heldBy(foe, rate, at), [rule, times, goal] = RULES[key];
+  const asked = by === 'asked', look = by === 'look', near = by === 'near', win = unit(mine, rate) * times, lose = Math.min(mine, unit(rate, mine) * times), whole = { ...foe, label: p.label ?? NAMES[who], rank };
+  // 相手のカードを持っている人（ほかの人のとき）。holder＝見本で、ほかの人にするとき（blocked＝自分がブロックした人）
+  const holder = card !== 'gone' ? null : p.holder === 'blocked' ? { who: 'blank', label: 'ブロックした人', blocked: true } : p.holder ?? place?.holder ?? known('big');
+  // 動く1枚。勝つと：相手が持つ自分のカード → 相手のカード → 相手が奪ったカード。負けると：自分が奪った相手のカード → 自分のカード → 自分が奪ったカード。どれもなければ、点線
+  const gain = holds ? self : card === 'steal' ? whole : held[0] ?? null, risk = card === 'have' ? whole : holds || me.holder ? farthest(at) ?? null : self;
+  // 相手とルールを、結果まで持って回る。先の画面は計算し直さず、ここで見せたものをそのまま出す。gain・risk は、勝つと・負けると動く1枚（なければ null）。holder は、相手のカードを持っている人。fish は、見本の相手がハーフで釣る数（多く押せば勝ち、少なければ負け、同じなら早掛け）
+  const match = { me, who, label: whole.label, tone: p.tone, rank, rule: key, win, lose, holds, card, holder, gain, risk, fish: FISH[who] ?? 5 };
+  const still = { verb: 'カードは変わらない', ink: 'var(--ink)', size: 17, small: 16 }, red = 'var(--deep)', blue = '#34477F';
+  const sides = [
+    { title: '勝つと', wait: 0, card: gain, move: '+' + comma(win), hue: red, ...(gain ? { verb: holds ? '取り返す' : '奪う', ink: red, size: 22 } : { ...still, why: card === 'have' ? '相手のカードは\nもう奪っている' : `相手のカードは\n${holder.label}に\n取られている`, small: holder?.label.length > 7 ? 15 : 16 }) },
+    { title: '負けると', wait: .1, card: risk, move: lose ? '−' + comma(lose) : '0', hue: blue, ...(risk ? { verb: card === 'have' ? '取り返される' : '取られる', ink: blue, size: 22 } : { ...still, why: '取られる\nカードがない' }) },
+  ];
+  const here = look && !!p.here, all = [...(holds ? [{ ...self, mine: true }] : []), ...held], loot = all.slice(0, here ? 4 : 8), lines = loot.length > 4 ? 2 : 1;
+  // 来た道。人から人へ何回進んでも、「戻る」で1つずつ戻る。back は、いちばんはじめに来た画面
+  const trail = p.trail ?? [], now = { by, ...foe, holds: p.holds, here: p.here, card: p.card, holder: p.holder, mine: p.mine }, step = (one, from = now) => link('H2-11-Opponent', { me, back: p.back, trail: [...trail, from], ...one });
+  const see = (one) => ({ by: 'look', who: one.who, ...(one.who === 'blank' && { label: one.label, tone: one.tone, rate: one.rate ?? USUAL[one.rank] }) });
+  const listing = look && !!p.list, open = (c, only) => c.mine ? undefined : step({ ...see(c), ...(c.who === 'blank' && { card: 'gone', holder: whole }) }, { ...now, list: true, only });
+  const keeper = !look || card === 'steal' ? null : card === 'have' ? { who: self.who, name: '', say: '自分が奪って\n持っている', gap: 14 } : { ...holder, name: holder.label, say: 'に取られている', gap: 1, to: holder.blocked ? undefined : step(see(holder)) };
+  return { who, label: p.label, tone: p.tone, rank, rate: comma(rate), fullName: whole.label, rule, goal, asked, look, opened: !asked, fights: !look, picks: !asked && !look, sides,
+    listing, facing: !listing, me, open, only: p.only, held: all, inHand: card === 'steal', keeper, record: [['勝ち', won], ['負け', lost], ['引き分け', even], ['勝率', won + lost + even ? Math.round(won / (won + lost + even) * 100) + '%' : '−']].map(([name, n], i) => ({ name, n, line: i < 3 ? 2 : 0 })),
+    total: all.length, toList: all.length ? step({ ...now, list: true }) : undefined, lootLook: all.length ? 'h2-push' : 'h2-tag', slotFill: all.length ? '#FAF6ED' : '#FFFDF8', loot, lootTall: lines === 2 ? 292 : 180, slots: Array.from({ length: lines * 4 - loot.length }, (_, i) => i), here,
+    go: near ? '申し込む' : '対戦する', back: trail.length ? link('H2-11-Opponent', { me, back: p.back, trail: trail.slice(0, -1), ...trail.at(-1) }) : p.back ? p.back : link(near ? 'H2-10-Start' : look ? 'H2-3-Ranking' : 'H2-1-Home', { me }), home: link('H2-1-Home', { me }), fight: step({ ...now, by: 'near', here: undefined }), report: link('H2-67-Report', { ...foe, name: whole.label, me, by, here: p.here, holds, card: p.card, holder: p.holder, back: p.back, trail: p.trail, rule: key, mine: p.mine }), toRule: link('H2-12-Rule', { me, by, ...foe, holds, card: p.card, holder: p.holder, back: p.back, trail: p.trail, rule: key, mine }),
+    next: near ? link('H2-13-Wait', { me, ...foe, holds, card: p.card, holder: p.holder, back: p.back, trail: p.trail, rule: key, mine, go: true, match }) : link('H2-15-Ready', { match }),
+    sew: p.sew, motif: p.motif ?? 'trout' };
+} }
+</script>
+</body>
+</html>

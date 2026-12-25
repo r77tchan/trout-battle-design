@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>奪ったカードを1枚ずつ見る（H2）</title>
+<script src="./parts-H2.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@keyframes h2one-in { from { transform: translateX(var(--side)) rotate(var(--lean)); opacity: 0 } to { transform: none; opacity: 1 } }
+.h2one-card { animation: h2one-in .32s cubic-bezier(.2,.9,.3,1.05) both }
+</style>
+</helmet>
+<dc-import name="H2-Style" sew="{{ sew }}" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+<div class="h2">
+  <dc-import name="H2-Ground" motif="{{ motif }}" hint-size="0px,0px"></dc-import>
+  <a href="{{ back }}" class="h2-push" style="position: absolute; left: 16px; top: 60px; width: 104px; height: 56px; gap: 3px; font-size: 19px; font-weight: 900"><dc-import name="H2-Icon" kind="back" size="{{ 20 }}" hint-size="20px,20px"></dc-import>戻る</a>
+  <a href="{{ person }}" class="h2-push" style="position: absolute; right: 16px; top: 60px; height: 56px; padding: 0 12px 0 16px; gap: 3px; font-size: 17px; font-weight: 900; white-space: nowrap">レートと戦績<dc-import name="H2-Icon" kind="next" size="{{ 19 }}" hint-size="19px,19px"></dc-import></a>
+
+  <!-- カード。押すか、横に滑らせると裏返る。裏は、奪ったときの勝負。相手は、カードの持ち主とは限らないので、だれから奪ったかを、いつも先に書く。前へ・次へで入れ替えるたびに、表から始まる -->
+  <sc-for list="{{ shown }}" as="v" hint-placeholder-count="2"><sc-if value="{{ v.on }}" hint-placeholder-val="{{ true }}"><div class="h2one-card" style="position: absolute; left: 47px; top: 146px; width: 296px; height: 414px; --side: {{ side }}px; --lean: {{ lean }}deg">
+    <dc-import name="V-Flip" width="{{ 296 }}" height="{{ 414 }}" flipped="{{ flipped }}" hint-size="296px,414px"><div style="position: relative; width: 296px; height: 414px"><dc-import name="H2-Card" who="{{ c.who }}" label="{{ c.label }}" rank="{{ c.rank }}" tone="{{ c.tone }}" width="{{ 296 }}" hint-size="296px,414px"></dc-import>
+      <button type="button" data-flip="" class="h2-push" style="position: absolute; right: -10px; top: -14px; height: 44px; gap: 6px; padding: 0 15px 0 13px; border-radius: 22px; font-size: 18px; white-space: nowrap"><dc-import name="H2-Icon" kind="flip" size="{{ 18 }}" hint-size="18px,18px"></dc-import>裏返す</button></div><div style="position: relative; width: 296px; height: 414px">
+      <div style="position: absolute; inset: 7px; border-radius: 18px; background: #2A2420; box-shadow: 0 14px 24px rgba(60,30,20,.26)"></div><div class="h2-cloth" style="position: absolute; inset: 18px"></div><dc-import name="H2-Frame" rank="{{ c.rank }}" band="{{ 22 }}" hint-size="0px,0px"></dc-import>
+      <div style="position: absolute; left: 0; right: 0; top: 11px; display: flex; justify-content: center"><div class="h2-tag" style="height: 36px; padding: 0 18px; display: flex; align-items: center; font-weight: 900; font-size: 18px; color: var(--navy); white-space: nowrap">{{ c.name }}</div></div>
+      <div style="position: absolute; left: 38px; right: 38px; top: 62px; bottom: 42px; display: flex; flex-direction: column; align-items: center; justify-content: space-between">
+        <div style="text-align: center; white-space: nowrap"><div style="font-size: 16px; line-height: 1.4; color: var(--sub)">{{ c.date }}</div><div style="font-weight: 900; font-size: 16px; line-height: 1.4">{{ c.foe }} から奪った</div><div style="margin-top: 4px; font-weight: 900; font-size: 24px; line-height: 1.3">{{ c.rule }}</div></div>
+        <div style="align-self: stretch">
+          <div style="display: flex; align-items: center; height: 70px"><span style="width: 46px; font-weight: 900; font-size: 17px">自分</span><span style="flex: 1; color: var(--red)"><sc-if value="{{ c.fish }}" hint-placeholder-val="{{ true }}"><dc-import name="H2-School" count="{{ c.win }}" fit="{{ c.win }}" width="{{ 96 }}" height="{{ 58 }}" max="{{ 30 }}" enter="swim" eye="#F6F0E3" hint-size="96px,50px"></dc-import></sc-if></span><span class="h2-row" style="color: var(--deep)"><span class="h2-num" style="font-size: 46px">{{ c.win }}</span><span style="font-weight: 900; font-size: 17px">{{ c.unit }}</span></span></div>
+          <div class="h2-line" style="height: 2px"></div>
+          <div style="display: flex; align-items: center; height: 70px"><span style="width: 46px; font-weight: 900; font-size: 17px">相手</span><span style="flex: 1; color: #A79F92"><sc-if value="{{ c.fish }}" hint-placeholder-val="{{ true }}"><dc-import name="H2-School" count="{{ c.lose }}" fit="{{ c.win }}" width="{{ 96 }}" height="{{ 58 }}" max="{{ 30 }}" enter="swim" eye="#F6F0E3" hint-size="96px,50px"></dc-import></sc-if></span><span class="h2-row" style="color: var(--sub)"><span class="h2-num" style="font-size: 46px">{{ c.lose }}</span><span style="font-weight: 900; font-size: 17px">{{ c.unit }}</span></span></div>
+        </div>
+        <div class="h2-row" style="justify-content: center; gap: 8px"><span style="font-size: 17px; color: var(--sub)">レート</span><span class="h2-num" style="font-size: 34px; color: var(--deep)">+{{ c.gain }}</span></div>
+      </div></div></dc-import>
+  </div></sc-if></sc-for>
+
+  <!-- 戻る日。太い線が、残りの日 -->
+  <div style="position: absolute; left: 47px; width: 296px; top: 586px">
+    <div class="h2-row" style="justify-content: center; font-size: 19px; font-weight: 900">あと<span class="h2-num" style="margin: 0 3px 0 6px; font-size: 44px; color: {{ c.color }}">{{ c.days }}</span>日で戻る</div>
+    <div style="position: relative; height: 12px; margin-top: 12px"><div class="h2-past" style="position: absolute; left: 0; right: 0; top: 1px; height: 10px"></div><div style="position: absolute; left: 0; top: 1px; width: {{ c.share }}%; height: 10px; border-radius: 5px; background: {{ c.color }}"></div></div>
+  </div>
+
+  <sc-if value="{{ several }}" hint-placeholder-val="{{ true }}"><div style="position: absolute; left: 16px; right: 16px; top: 742px; display: flex; align-items: center; justify-content: space-between">
+    <button type="button" class="h2-push" onClick="{{ prev }}" style="width: 124px; height: 64px; gap: 4px; font-weight: 900; font-size: 21px"><dc-import name="H2-Icon" kind="back" size="{{ 22 }}" hint-size="22px,22px"></dc-import>前へ</button>
+    <span class="h2-row" aria-live="polite" style="gap: 6px"><span class="h2-num" style="font-size: 28px">{{ at }}</span><span class="h2-num" style="font-size: 18px; color: var(--sub)">/ {{ total }}</span></span>
+    <button type="button" class="h2-push" onClick="{{ next }}" style="width: 124px; height: 64px; gap: 4px; font-weight: 900; font-size: 21px">次へ<dc-import name="H2-Icon" kind="next" size="{{ 22 }}" hint-size="22px,22px"></dc-import></button>
+  </div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"rank":{"editor":"enum","options":["S","A","B","C","D"],"default":"B"},"at":{"editor":"int","default":0},"only":{"editor":null},"flipped":{"editor":"boolean","default":false},"me":{"editor":null},"sew":{"editor":null},"motif":{"editor":"enum","options":["trout","lure","net","ripple","none"],"default":"trout"},"$preview":{"width":390,"height":844}}'>
+// 見本の人（rank）が奪ったカード（H2-40-Loot と同じ並び。日付は、12月25日に見ている）。at＝何枚目から開くか。only＝一覧でしぼっていたランク（前へ・次へは、その中を送る）
+const KNOWN = { take: ['ミノーのタケ', 'S'], crank: ['クランク名人', 'S'], big: ['大物ねらい', 'A'], asa: ['朝イチ一番', 'A'], yui: ['トラウト女子ゆい', 'A'], hunter: ['ニジマスハンター', 'A'], nushi: ['池のヌシ', 'B'], hiroshi: ['スプーン好き', 'B'], sunday: ['日曜アングラー', 'C'], ren: ['はじめてのレン', 'D'] };
+const HAS = { S: [['crank', 30], ['big', 30], ['hunter', 29], ['yui', 29], ['sunday', 28], ['hiroshi', 28], ['nushi', 27], ['asa', 27], ['ren', 27]], A: [['big', 30], ['nushi', 29], ['sunday', 29], ['hiroshi', 28], ['hunter', 26], ['ren', 26]], B: [['yui', 30], ['sunday', 20], ['ren', 3]], C: [['ren', 21], ['nushi', 9]], D: [['nushi', 25]] };
+const COUNT = { S: 48, A: 21 };
+const CROWD = 'ヤマメ一筋 湖畔のシゲ クランク三郎 ペレット侍 朝マヅメ ひとり釣り部 イワナ太郎 マスオ フェザー職人 池田 放流待ち 夕マヅメの鬼 タナ3メートル ノーフィッシュ タカシ 尾びれピン アルビノ探し ボトム番長 桟橋の主 イトウ狙い まき ロッド二刀流 週末トラウト ネット名人 トップ大好き 水車の横 ミユキ 冬将軍 スプーン職人 縦釣りケン カウントダウン 釣り仲間A 小林 レインボー サクラマス隊 のんびり屋 ラインの先 おにぎり 1匹でいい はらぺこ'.split(' ');
+const FACES = ['blank', 'yui', 'blank', 'nushi', 'big', 'blank', 'ren', 'hunter', 'blank', 'asa', 'blank', 'sunday', 'hiroshi', 'crank'], MIX = 'BCBDCBACBDCABCDBC';
+// 勝負（H2-42-History と同じ）：ルール、自分の数、相手の数、増えたレート、（ほかの人から奪ったとき）だれから。その人は、3日前に奪っていたことにする（残りの日は、はじめに取られた日から数えるので、対戦した日とずれる）
+const FOUGHT = {
+  S: [['10分ハーフ', 12, 8, 285], ['20分ハーフ', 21, 17, 370], ['早掛け 5本', 5, 4, 39], ['飛距離', 3, 1, 32], ['10分ハーフ', 9, 2, 5], ['30分ハーフ', 34, 19, 15]], A: [['10分ハーフ', 8, 7, 495], ['10分ハーフ', 9, 6, 325], ['早掛け 3本', 3, 1, 58]],
+  B: [['10分ハーフ', 7, 5, 485], ['早掛け 3本', 3, 1, 204, 'ニジマスハンター'], ['20分ハーフ', 9, 2, 400]], C: [['早掛け 1本', 1, 0, 56], ['10分ハーフ', 6, 5, 565]], D: [['早掛け 1本', 1, 0, 120]],
+};
+const SOME = [['10分ハーフ', 9, 6, 45, '朝イチ一番'], ['早掛け 3本', 3, 2, 26], ['20分ハーフ', 14, 9, 120], ['飛距離', 3, 0, 18], ['早掛け 1本', 1, 0, 4]];
+const loot = (rank) => { const own = HAS[rank].map(([who, days]) => ({ who, days, name: KNOWN[who][0], rank: KNOWN[who][1] })), more = (COUNT[rank] ?? 0) - own.length, last = own.at(-1).days;
+  for (let i = 0; i < more; i++) own.push({ who: FACES[i % FACES.length], label: CROWD[i], name: CROWD[i], rank: MIX[i % MIX.length], tone: i % 4, days: Math.max(1, Math.round(last - 1 - i * (last - 2) / more)) }); return own; };
+const RULE = { half10: '10分ハーフ', half20: '20分ハーフ', half30: '30分ハーフ', race1: '早掛け 1本', race3: '早掛け 3本', race5: '早掛け 5本', cast: '飛距離' };
+// 今の自分（me。H2-1-Home）が奪っているカード。押して通した対戦で奪ったカードが前に入り、取られたカードは抜ける
+const taken = (me) => {
+  let list = me.first ? [] : loot(me.rank ?? 'B').map((c, no) => ({ ...c, no })).filter((c) => !me.loot || me.loot.includes(c.who));
+  for (const g of [...(me.games ?? [])].reverse()) { if (g.gave) list = list.filter((c) => c.who !== g.gave); if (g.got) list = [{ ...g.got, name: g.got.label, label: g.got.who === 'blank' ? g.got.label : undefined, days: 30, game: g }, ...list]; }
+  return list;
+};
+class Component extends DCLogic {
+  state = { at: null, turn: 0, way: 0 };
+  me = () => { const p = this.props; return p.me ?? { rank: p.rank }; };
+  all = () => taken(this.me()).filter((c) => !this.props.only || c.rank === this.props.only);
+  step = (n) => () => { const total = this.all().length; this.setState((s) => ({ at: ((s.at ?? this.props.at ?? 0) + n + total) % total, turn: s.turn + 1, way: n })); };
+  next = this.step(1); prev = this.step(-1);
+  renderVals() {
+    const p = this.props, me = this.me(), all = this.all(), at = Math.min(this.state.at ?? p.at ?? 0, all.length - 1), one = all[at], g = one.game, go = (name, more) => name + '.dc.html?props=' + encodeURIComponent(JSON.stringify({ me, ...more })), here = { ...(p.only && { only: p.only }) };
+    const [rule, win, lose, gain, from] = g ? [RULE[g.rule], g.mine, g.theirs, g.gain, g.label] : FOUGHT[me.rank ?? 'B'][one.no] ?? SOME[one.no % SOME.length], day = new Date(2026, 11, 25 - (30 - one.days) + (from && !g ? 3 : 0));
+    const known = one.who === 'blank' || one.label ? { who: 'blank', label: one.label, tone: one.tone, rate: { S: 10400, A: 6900, B: 3900, C: 1800, D: 420 }[one.rank] } : { who: one.who };
+    return { shown: [0, 1].map((k) => ({ on: this.state.turn % 2 === k })), c: { ...one, share: one.days / 30 * 100, color: one.days <= 3 ? '#A8141F' : '#1F2B57', date: `${day.getMonth() + 1}月${day.getDate()}日`, foe: from ?? one.name, rule: win === lose ? rule + ' 早掛け' : rule, win, lose, gain: gain.toLocaleString('en-US'), unit: rule === '飛距離' ? '勝' : rule.startsWith('早掛け') ? '本' : '匹', fish: rule !== '飛距離' },
+      side: this.state.way * 120, lean: this.state.way * 5, flipped: !!p.flipped && !this.state.turn, at: at + 1, total: all.length, several: all.length > 1, next: this.next, prev: this.prev, sew: p.sew, motif: p.motif ?? 'trout',
+      back: go('H2-40-Loot', here), person: go('H2-11-Opponent', { ...known, card: 'have', by: 'look', back: go('H2-41-LootCard', { ...here, at }) }) };
+  }
+}
+</script>
+</body>
+</html>

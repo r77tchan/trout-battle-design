@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>早掛けの対戦中（H2）</title>
+<script src="./parts-H2.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+.h2.h2battle { --ground: #CFE4E3; --lip: #93B3B2; --seam: #7F9F9F }
+.h2battle-face { transition: transform .07s }
+.h2battle-hit:active .h2battle-face { transform: translateY(11px) }
+/* 確かめから戻ってすぐの1秒は、押せない（OK を押そうとした指で、釣れた！を押さない） */
+@keyframes h2race-lock { from { transform: translateY(11px); background: var(--ground); border-color: var(--seam); color: var(--seam) } }
+@keyframes h2race-slab { from { opacity: 0 } }
+.h2race-lock { animation: h2race-lock .2s cubic-bezier(.3,1.7,.5,1) 1s backwards }
+.h2race-lock-slab { animation: h2race-slab .1s 1s backwards }
+</style>
+</helmet>
+<dc-import name="H2-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+<!-- 早掛け。主役は、どちらが先に「勝ち」まで届くか。相手の本数も、その場で見える -->
+<div class="h2 h2battle">
+  <dc-import name="H2-Ground" motif="{{ motif }}" on="water" hint-size="0px,0px"></dc-import>
+
+  <!-- やめる／相手 -->
+  <button type="button" onClick="{{ quit }}" class="h2-push" style="position: absolute; left: 16px; top: 60px; width: 104px; height: 56px; gap: 4px; font-size: 19px; font-weight: 900"><dc-import name="H2-Icon" kind="close" size="{{ 20 }}" hint-size="20px,20px"></dc-import>やめる</button>
+  <div style="position: absolute; right: 16px; top: 58px; height: 60px; display: flex; align-items: center; gap: 9px">
+    <div style="text-align: right; line-height: 1.3; white-space: nowrap"><div style="font-size: 15px; color: #47595A">相手</div><div style="font-size: 18px; font-weight: 900">{{ foe.label }}</div></div>
+    <dc-import name="H2-Face" who="{{ foe.who }}" tone="{{ foe.tone }}" size="{{ 54 }}" hint-size="54px,54px"></dc-import>
+  </div>
+
+  <!-- ルールと、残り時間 -->
+  <div style="position: absolute; left: 16px; right: 16px; top: 126px; height: 62px; display: flex; align-items: center; justify-content: {{ row }}; gap: 12px">
+    <span class="h2-tag" style="padding: 5px 14px 6px; font-size: 20px; font-weight: 900; line-height: 1.25; color: var(--navy); white-space: nowrap">早掛け {{ goal }}本</span>
+    <span role="timer" data-clock="{{ runs }}" aria-label="残り {{ clock }}" class="h2-num" style="font-size: 46px; letter-spacing: -.03em">{{ clock }}</span>
+    <sc-if value="{{ some }}" hint-placeholder-val="{{ true }}"><button type="button" class="{{ lessLook }}" onClick="{{ less }}" aria-label="1本減らす" style="position: relative; margin-left: auto; width: 64px; height: 56px; flex: none; flex-direction: column; gap: 0; font-size: 16px; line-height: 1.1"><dc-import name="H2-Icon" kind="minus" size="{{ 24 }}" hint-size="24px,24px"></dc-import>減らす</button></sc-if>
+  </div>
+
+  <!-- 2人の並び -->
+  <div aria-live="polite" aria-label="{{ goal }}本のうち、自分 {{ mine }}本、相手 {{ theirs }}本" style="position: absolute; left: 16px; top: 198px"><dc-import name="H2-Lanes" goal="{{ goal }}" mine="{{ mine }}" theirs="{{ theirs }}" hint-size="358px,216px"></dc-import></div>
+
+  <!-- 釣れた！ -->
+  <button type="button" class="h2battle-hit" onClick="{{ more }}" aria-label="釣れた！ 1本増やす" style="position: absolute; left: 11px; top: 424px; width: 368px; height: 368px; border-radius: 50%; display: block">
+    <svg width="368" height="368" viewBox="0 0 368 368" aria-hidden="true" style="position: absolute; inset: 0; display: block">
+      <circle cx="184" cy="184" r="177" fill="none" stroke="var(--past)" stroke-width="10"></circle>
+      <circle cx="184" cy="184" r="177" fill="none" stroke="{{ thread }}" stroke-width="10" stroke-linecap="round" pathLength="1000" stroke-dasharray="{{ left }} 1000" transform="rotate(-90 184 184)"></circle>
+      <circle class="{{ holdSlab }}" cx="184" cy="193" r="156" fill="#5E0C14"></circle>
+    </svg>
+    <span class="h2battle-face {{ hold }}" style="position: absolute; left: 28px; top: 21px; width: 312px; height: 312px; box-sizing: border-box; border-radius: 50%; background: var(--red); border: 10px solid var(--navy); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: #FFFFFF">
+      <dc-import name="H2-Trout" width="{{ 150 }}" eye="#C8202E" hint-size="150px,59px"></dc-import>
+      <span style="margin: 2px -14px 18px 0; font-weight: 900; font-size: 60px; line-height: 1.1; letter-spacing: .01em; white-space: nowrap">釣れた！</span>
+    </span>
+  </button>
+  <dc-import name="H2-Clock" total="{{ total }}" every="{{ every }}" paused="{{ quitting }}" still="{{ still }}" sc-camel-on-pass="{{ pass }}" sc-camel-on-rival="{{ rival }}" hint-size="0px,0px"></dc-import>
+  <sc-if value="{{ told }}" hint-placeholder-val="{{ false }}"><dc-import name="H2-Toast" whose="{{ foe.label }}" text="{{ told }}" hint-size="358px,68px"></dc-import></sc-if>
+  <a ref="{{ exit }}" href="{{ then }}" aria-hidden="true" tabindex="-1" style="display: none"></a>
+  <sc-if value="{{ quitting }}" hint-placeholder-val="{{ false }}"><dc-import name="H2-Ask" title="対戦をやめる？" note="カードもレートも変わらない" yes="対戦をやめる" no="続ける" sc-camel-yes-to="{{ home }}" sc-camel-on-no="{{ stay }}" hint-size="390px,844px"></dc-import></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"match":{"editor":null},"goal":{"editor":"enum","options":[1,3,5],"default":3},"mine":{"editor":"int","default":1},"theirs":{"editor":"int","default":2},"rest":{"editor":null},"tied":{"editor":null},"still":{"editor":"boolean","default":false},"fresh":{"editor":"boolean","default":false},"lock":{"editor":"boolean","default":false},"told":{"editor":"enum","options":["","が「違う」を押した","が取り消した"],"default":""},"motif":{"editor":"enum","options":["trout","lure","net","ripple","none"],"default":"trout"},"$preview":{"width":390,"height":844}}'>
+// 時間は 1本＝5分、3本＝10分、5本＝15分。fresh＝始まったところ（0本と0本、時間は満ちている）。rest＝残りの秒。lock＝確かめから戻った時。told＝戻ったわけの、軽い知らせ（相手がしたこと）
+// tied＝同点のあとの早掛け（もとの数 n と、単位 unit・of）。時計を進めるのと、見本の相手が釣るのは H2-Clock。still で止める
+// match＝相手とルール（H2-7-Battle と同じ）。相手の画面で見せた数を、そのまま結果まで持って回る
+const MATCH = { who: 'hunter', label: 'ニジマスハンター', rank: 'A' };
+const TOTAL = { 1: 300, 3: 600, 5: 900 }, EVERY = { 1: 135, 3: 180, 5: 160 };   // EVERY＝見本の相手が、時計の何秒ごとに1本釣るか（何もしないと、時間の前に負ける）
+const go = (name, props) => name + '.dc.html?props=' + encodeURIComponent(JSON.stringify(props));
+class Component extends DCLogic {
+  state = { mine: null, theirs: null, rest: null, quitting: false };
+  exit = { current: null };
+  spent = 0;
+  born = Date.now();
+  componentWillUnmount() { clearTimeout(this.wait); }
+  goal = () => +(this.props.goal ?? 3);
+  start = () => this.props.rest ?? (this.props.fresh ? TOTAL[this.goal()] : { 1: 282, 3: 412, 5: 655 }[this.goal()]);
+  mine = () => this.state.mine ?? (this.props.fresh ? 0 : Math.min(this.goal() - 1, this.props.mine ?? 1));
+  theirs = () => this.state.theirs ?? (this.props.fresh ? 0 : Math.min(this.goal() - 1, this.props.theirs ?? 2));
+  leave = (ms) => { this.over = true; this.wait = setTimeout(() => { if (this.state.quitting) this.over = false; else this.exit.current?.click(); }, ms); };
+  pass = (sec) => {   // 時計を進める。0:00 か、どちらかが届いていたら次へ
+    if (this.over) return;
+    if (this.mine() >= this.goal() || this.theirs() >= this.goal()) { if (!this.state.quitting) this.leave(300); return; }
+    this.spent += sec;
+    const rest = Math.max(0, Math.ceil(this.start() - this.spent));
+    if (rest !== this.state.rest) this.setState({ rest });
+    if (rest === 0 && !this.state.quitting) this.leave(900);
+  };
+  rival = () => { if (this.over) return; const n = this.theirs() + 1; this.setState({ theirs: n }); if (n >= this.goal()) this.leave(900); };
+  more = () => { if (this.over || (this.props.lock && Date.now() - this.born < 1000)) return; const n = this.mine() + 1; if (n > this.goal()) return; this.setState({ mine: n }); if (n === this.goal()) this.leave(650); };
+  less = () => { if (!this.over) this.setState({ mine: Math.max(0, this.mine() - 1) }); };
+  quit = () => this.setState({ quitting: true });
+  stay = () => this.setState({ quitting: false });
+  renderVals() {
+    const p = this.props, goal = this.goal(), mine = this.mine(), theirs = this.theirs(), rest = this.state.rest ?? this.start(), tied = p.tied, total = TOTAL[goal], match = p.match;
+    const then = mine >= goal ? go('H2-31-Claim', { goal, theirs, side: 'me', tied, rest, go: true, match })
+      : theirs >= goal ? go('H2-31-Claim', { goal, mine, side: 'them', tied, rest, match })
+      : goal > 1 ? go('H2-22-Agree', { by: 'quick', of: goal, mine, theirs, match })
+      : go('H2-15-Ready', tied ? { rule: 'race1', head: '同点', mine: String(tied.n), theirs: String(tied.n), unit: tied.unit, of: tied.of, draw: true, lock: true, match } : { rule: 'race1', head: '時間切れ', mine: '0', theirs: '0', unit: '本', of: 1, draw: true, lock: true, match });
+    return { told: p.told ?? '', foe: { ...MATCH, ...match }, total, every: EVERY[goal], runs: p.still ? undefined : 'on', still: !!p.still, pass: this.pass, rival: this.rival, quit: this.quit, stay: this.stay, quitting: this.state.quitting, home: 'H2-1-Home.dc.html?props=' + encodeURIComponent(JSON.stringify({ me: this.props.match?.me ?? {} })),
+      goal, mine, theirs, then, row: goal > 1 ? 'flex-start' : 'center', exit: this.exit, hold: p.lock ? 'h2race-lock' : '', holdSlab: p.lock ? 'h2race-lock-slab' : '', some: goal > 1, lessLook: mine > 0 ? 'h2-push' : 'h2-push h2-off', more: this.more, less: this.less, thread: rest === 0 ? 'none' : rest <= 60 ? '#C8202E' : '#1F2B57', clock: Math.floor(rest / 60) + ':' + String(rest % 60).padStart(2, '0'), left: Math.round(rest / total * 1000), motif: p.motif ?? 'trout' };
+  }
+}
+</script>
+</body>
+</html>

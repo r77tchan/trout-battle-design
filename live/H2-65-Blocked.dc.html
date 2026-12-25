@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ブロックした人（H2）</title>
+<script src="./parts-H2.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0 }
+</style>
+</helmet>
+<dc-import name="H2-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+<div class="h2">
+  <dc-import name="H2-Ground" motif="{{ motif }}" hint-size="0px,0px"></dc-import>
+  <a href="{{ back }}" class="h2-push" style="position: absolute; left: 16px; top: 54px; width: 104px; height: 56px; gap: 3px; font-size: 19px; font-weight: 900"><dc-import name="H2-Icon" kind="back" size="{{ 20 }}" hint-size="20px,20px"></dc-import>戻る</a>
+  <div style="position: absolute; left: 136px; top: 54px; height: 56px; display: flex; align-items: center; font-size: 27px; font-weight: 900; white-space: nowrap">ブロックした人</div>
+
+  <div style="position: absolute; left: 16px; right: 16px; top: 130px; bottom: 34px; overflow-y: auto; padding-bottom: 12px"><sc-for list="{{ people }}" as="p" hint-placeholder-count="2"><div style="display: flex; align-items: center; gap: 14px; height: 88px; border-bottom: 2px solid var(--hair)"><dc-import name="H2-Face" who="blank" tone="{{ p.tone }}" size="{{ 60 }}" hint-size="60px,60px"></dc-import><span style="flex: 1; min-width: 0; font-weight: 900; font-size: 20px; white-space: nowrap">{{ p.label }}</span><button type="button" onClick="{{ p.ask }}" aria-label="{{ p.label }}のブロックを解除する" class="h2-push" style="width: 84px; height: 54px; flex: none; font-size: 19px; font-weight: 900">解除</button></div></sc-for></div>
+  <sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; left: 16px; right: 16px; top: 142px; height: 120px; box-sizing: border-box; border: 3px dashed #A39B8C; border-radius: 16px; background: rgba(29,27,24,.035); display: flex; align-items: center; justify-content: center; font-size: 20px; color: var(--sub)">だれもいない</div></sc-if>
+  <sc-if value="{{ asking }}" hint-placeholder-val="{{ false }}"><dc-import name="H2-Ask" who="blank" tone="{{ tone }}" title="{{ title }}" note="また対戦できるようになる" yes="解除する" sc-camel-on-yes="{{ drop }}" no="解除しない" sc-camel-on-no="{{ stay }}" hint-size="390px,844px"></dc-import></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"people":{"editor":"int","default":2},"asking":{"editor":"boolean","default":false},"settings":{"editor":"enum","options":["trial","paid","canceled"],"default":"trial"},"motif":{"editor":"enum","options":["trout","lure","net","ripple","none"],"default":"trout"},"$preview":{"width":390,"height":844}}'>
+// settings＝設定の、どの姿から来たか（「戻る」で、同じ姿に戻る）
+// 見本の人は、ほかの画面に出てこない名前にする（ブロックした人は、近くの人にも、ランキングにも出ないため）
+const ALL = [{ label: 'ミノー専門', tone: 0 }, { label: '早起きの人', tone: 2 }, { label: 'ベタ底', tone: 3 }];
+class Component extends DCLogic {
+  state = { gone: [], who: null };
+  stay = () => this.setState({ who: '' });
+  drop = () => this.setState((s) => ({ gone: [...s.gone, this.asking()], who: '' }));
+  asking = () => this.state.who ?? (this.props.asking ? ALL[0].label : '');
+  renderVals() {
+    const people = ALL.slice(0, this.props.people ?? 2).filter((p) => !this.state.gone.includes(p.label)), who = this.asking(), one = ALL.find((p) => p.label === who);
+    return { back: 'H2-64-Settings.dc.html?props=' + encodeURIComponent(JSON.stringify({ plan: this.props.settings ?? 'trial' })), people: people.map((p) => ({ ...p, ask: () => this.setState({ who: p.label }) })), empty: people.length === 0, asking: who, tone: one?.tone, title: `${who}の\nブロックを解除する？`, stay: this.stay, drop: this.drop, motif: this.props.motif ?? 'trout' };
+  }
+}
+</script>
+</body>
+</html>

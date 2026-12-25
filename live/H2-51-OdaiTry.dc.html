@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>お題に挑戦中（H2）</title>
+<script src="./parts-H2.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@keyframes h2try-in { from { transform: translateY(-26px) rotate(-5deg) scale(1.08); opacity: 0 } to { transform: none; opacity: 1 } }
+.h2try-piece { animation: h2try-in .42s cubic-bezier(.2,.9,.3,1.15) both }
+</style>
+</helmet>
+<dc-import name="H2-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+<div class="h2">
+  <dc-import name="H2-Ground" motif="{{ motif }}" hint-size="0px,0px"></dc-import>
+
+  <div style="position: absolute; left: 20px; top: 58px; font-size: 30px; font-weight: 900; line-height: 44px">お題</div>
+  <button type="button" onClick="{{ ask }}" class="h2-push" style="position: absolute; right: 16px; top: 54px; width: 146px; height: 52px; gap: 6px; font-size: 18px; font-weight: 900"><dc-import name="H2-Icon" kind="flag" size="{{ 20 }}" hint-size="20px,20px"></dc-import>あきらめる</button>
+
+  <!-- ルーレットで当たった色が、そのまま、お題の札になる（色が、点） -->
+  <div class="h2try-piece" style="position: absolute; left: 16px; top: 142px; width: 358px; height: 192px; box-sizing: border-box; border-radius: 9px; background: {{ fill }}; color: {{ text }}; box-shadow: 0 8px 16px rgba(60,30,20,.24); display: flex; align-items: center; justify-content: center; padding-top: 16px">
+    <span class="h2-hem" aria-hidden="true" style="position: absolute; left: 7px; right: 7px; top: 7px; bottom: 7px; border: 2.5px dashed {{ hem }}; border-radius: 6px"></span>
+    <span style="font-weight: 900; font-size: {{ font }}px; line-height: 1.32; text-align: center; white-space: pre-line">{{ odai }}</span>
+    <span class="h2-tag" style="position: absolute; left: 50%; top: -20px; transform: translateX(-50%); height: 42px; display: flex; align-items: center; gap: 8px; padding: 0 18px; color: var(--ink); white-space: nowrap"><span style="color: {{ mark }}"><dc-import name="H2-Trout" width="{{ size }}" eye="#F7F0E2" hint-size="40px,16px"></dc-import></span><span class="h2-row" style="gap: 3px; font-size: 16px; font-weight: 900"><span class="h2-num" style="font-size: 26px; color: var(--deep)">+{{ points }}</span>ポイント</span></span>
+  </div>
+
+  <!-- 残り時間。太い線が減って、点線だけになっていく（対戦中と同じ） -->
+  <div role="timer" aria-label="残り {{ clock }}" style="position: absolute; left: 70px; top: 356px; width: 250px; height: 250px">
+    <svg width="250" height="250" viewBox="0 0 250 250" aria-hidden="true" style="position: absolute; left: 0; top: 0; display: block"><circle cx="125" cy="125" r="118" fill="none" stroke="var(--past)" stroke-width="11"></circle><circle cx="125" cy="125" r="118" fill="none" stroke="{{ thread }}" stroke-width="11" stroke-linecap="round" pathLength="1000" stroke-dasharray="{{ rest }} 1000" transform="rotate(-90 125 125)"></circle></svg>
+    <div style="position: absolute; left: 0; right: 0; top: 66px; text-align: center; font-size: 20px; line-height: 1.2">残り</div>
+    <div class="h2-num" style="position: absolute; left: 0; right: 0; top: 94px; text-align: center; font-size: 68px; letter-spacing: -.02em">{{ clock }}</div>
+  </div>
+
+  <a href="{{ clear }}" class="h2-main h2-lock" style="position: absolute; left: 16px; top: 630px; width: 358px; height: 92px; gap: 12px; border-radius: 24px; font-weight: 900; font-size: 36px; letter-spacing: .02em"><dc-import name="H2-Icon" kind="check" size="{{ 40 }}" weight="{{ 3.4 }}" hint-size="40px,40px"></dc-import>できた！</a>
+  <a href="{{ home }}" class="h2-push" style="position: absolute; left: 16px; top: 746px; width: 358px; height: 60px; gap: 10px; font-weight: 900; font-size: 22px"><dc-import name="H2-Icon" kind="home" size="{{ 24 }}" hint-size="24px,24px"></dc-import>ホームへ</a>
+  <a ref="{{ over }}" href="{{ timeup }}" tabindex="-1" aria-hidden="true" style="display: none"></a>
+
+  <sc-if value="{{ asking }}" hint-placeholder-val="{{ false }}"><dc-import name="H2-Ask" title="お題をあきらめる？" note="使った1回は、戻らない" yes="あきらめる" sc-camel-yes-icon="flag" sc-camel-yes-to="{{ quit }}" no="続ける" sc-camel-on-no="{{ stay }}" hint-size="390px,844px"></dc-import></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"points":{"editor":"enum","options":["1","2","3"],"default":"3"},"odai":{"editor":"string","default":""},"limit":{"editor":"int","default":30},"rest":{"editor":"int","default":1450},"asking":{"editor":"boolean","default":false},"still":{"editor":"boolean","default":false},"me":{"editor":null},"motif":{"editor":"enum","options":["trout","lure","net","ripple","none"],"default":"trout"},"$preview":{"width":390,"height":844}}'>
+// 時計は、見本では開いた時から実際に減る（still で止める）。0:00 のあとも、30秒は「できた！」を押せる。odai が空なら、点に合う見本のお題を出す。改行は、言葉の途中で折れない所に、お題のデータが持つ。me＝今の自分（H2-1-Home）。ホームへ戻っても、挑戦は続く。出たお題と残りの秒を me.odai に入れて渡し、戻って来たら、そこから続ける。終わったら消す
+const PIECE = { 1: { odai: 'スプーンで1匹', fill: '#F0E4CE', hem: 'rgba(31,43,87,.4)', text: '#1D1B18', mark: '#8F8674', size: 26 }, 2: { odai: 'クランクで2匹', fill: '#1F2B57', hem: 'rgba(247,240,226,.5)', text: '#FFFFFF', mark: '#1F2B57', size: 38 }, 3: { odai: 'スプーンで3匹', fill: '#C8202E', hem: '#F0C566', text: '#FFFFFF', mark: '#C8202E', size: 50 } };
+const to = (name, props) => name + '.dc.html?props=' + encodeURIComponent(JSON.stringify(props));
+class Component extends DCLogic {
+  state = { gone: 0, asking: null };
+  over = { current: null };
+  componentDidMount() { if (!this.props.still) this.tick = setInterval(() => this.setState((s) => ({ gone: s.gone + 1 }), () => { if (this.state.gone >= this.from() + 30) { clearInterval(this.tick); this.over.current?.click(); } }), 1000); }
+  componentWillUnmount() { clearInterval(this.tick); }
+  from = () => this.props.me?.odai?.rest ?? this.props.rest ?? 1450;   // 開いた時の、残りの秒
+  left = () => Math.max(0, this.from() - this.state.gone);
+  ask = () => this.setState({ asking: true });
+  stay = () => this.setState({ asking: false });
+  renderVals() {
+    const p = this.props, me = p.me ?? {}, on = me.odai ?? {}, points = Number(on.points ?? p.points ?? 3), piece = PIECE[points] ?? PIECE[3], odai = on.text || p.odai || piece.odai, limit = on.limit ?? p.limit ?? 30, left = this.left(), lines = odai.split('\n'), long = Math.max(...lines.map((l) => l.length)), over = { ...me, left: me.left ?? 6, odai: undefined }, carry = { me: over, points, odai };
+    return { ...piece, points, odai, font: Math.min(lines.length > 2 ? 34 : 42, Math.floor(318 / long)), clock: Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0'), rest: Math.max(1, Math.round(left / (limit * 60) * 1000)), thread: left <= 60 ? '#C8202E' : '#1F2B57',
+      over: this.over, ask: this.ask, stay: this.stay, asking: this.state.asking ?? !!p.asking, clear: to('H2-52-OdaiClear', carry), timeup: to('H2-53-OdaiTimeUp', carry), quit: to('H2-50-Odai', { me: over }), home: to('H2-1-Home', { me: { ...over, odai: { points, text: odai, limit, rest: left } } }), motif: p.motif ?? 'trout' };
+  }
+}
+</script>
+</body>
+</html>

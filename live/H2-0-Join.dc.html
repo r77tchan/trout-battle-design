@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>加入（H2）</title>
+<script src="./parts-H2.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@keyframes h2join-in { from { transform: translateY(18px) rotate(var(--from)) scale(.9); opacity: 0 } to { transform: rotate(var(--to)); opacity: 1 } }
+.h2join-card { position: absolute; animation: h2join-in .5s cubic-bezier(.2,.9,.3,1.15) both; transform: rotate(var(--to)) }
+.h2 .h2join-link { display: flex; align-items: center; justify-content: center; height: 44px; padding: 0 10px; font-size: 14px; text-decoration: underline; text-underline-offset: 4px; white-space: nowrap }
+.h2join-line { display: flex; gap: 10px; font-size: 14px; line-height: 21px; white-space: nowrap }
+.h2join-line > :first-child { width: 70px; flex: none; color: var(--sub) }
+</style>
+</helmet>
+<dc-import name="H2-Style" sew="{{ sew }}" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+<div class="h2">
+  <dc-import name="H2-Ground" motif="{{ motif }}" hint-size="0px,0px"></dc-import>
+
+  <!-- 1. はじめての人：何のアプリか。遊び方（2人で釣った数を競い、勝つと相手のカードを奪う）は、読まなくても絵で分かるようにする。本番でも全員に出る絵なので、架空の人の写真や名前は使わず、写真を入れていない人の絵にする -->
+  <sc-if value="{{ fresh }}" hint-placeholder-val="{{ true }}">
+    <div class="h2-num" style="position: absolute; left: 0; right: 0; top: 54px; text-align: center; font-size: 39px; letter-spacing: .02em; color: var(--navy); white-space: nowrap">TROUT BATTLE</div>
+    <div style="position: absolute; left: 0; right: 0; top: 98px; text-align: center; font-weight: 900; font-size: 21px; line-height: 1.35">エリアトラウトの対戦アプリ</div>
+    <div role="img" aria-label="釣った数が7対5。多く釣った方が、相手のカードを奪う" style="position: absolute; left: 0; right: 0; top: 136px; height: 160px">
+      <div class="h2join-card" style="left: 34px; top: 4px; --from: -10deg; --to: -3deg; animation-delay: .1s"><dc-import name="H2-Card" who="blank" rank="A" tone="{{ 0 }}" plain="{{ true }}" width="{{ 108 }}" hint-size="108px,151px"></dc-import><div class="h2-tag" style="position: absolute; left: 14px; right: 14px; bottom: 10px; height: 32px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 19px; color: var(--navy)">自分</div></div>
+      <div class="h2join-card" style="left: 248px; top: 4px; --from: 10deg; --to: 5deg; animation-delay: .2s"><dc-import name="H2-Card" who="blank" rank="B" tone="{{ 1 }}" plain="{{ true }}" width="{{ 108 }}" hint-size="108px,151px"></dc-import><div class="h2-tag" style="position: absolute; left: 14px; right: 14px; bottom: 10px; height: 32px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 19px; color: var(--navy)">相手</div></div>
+      <div style="position: absolute; left: 142px; top: 22px; width: 106px; display: flex; flex-direction: column; align-items: center">
+        <span style="font-size: 15px; line-height: 20px">釣った数</span>
+        <span style="display: flex; align-items: center; gap: 8px; margin-top: 4px"><span class="h2-num" style="font-size: 44px; color: var(--deep)">7</span><span style="width: 12px; height: 4px; border-radius: 2px; background: var(--seam)"></span><span class="h2-num" style="font-size: 44px; color: var(--sub)">5</span></span>
+        <svg width="84" height="30" viewBox="0 0 84 30" style="margin-top: 12px"><path d="M80 15 H12 M24 4 L11 15 L24 26" fill="none" stroke="#A8141F" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </div>
+    </div>
+    <div style="position: absolute; left: 0; right: 0; top: 304px; text-align: center; font-size: 19px; line-height: 1.4">勝つと、相手のカードを奪える。</div>
+  </sc-if>
+
+  <!-- 1'. 期限が切れた人と、支払いができていない人：自分のカードとレートが、残っている -->
+  <sc-if value="{{ back }}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; left: 0; right: 0; top: 60px; text-align: center; font-weight: 900; font-size: 38px; line-height: 1.25"><span style="{{ topLook }}">{{ top }}</span></div>
+    <div class="h2join-card" style="left: 40px; top: 122px; --from: -10deg; --to: -4deg"><dc-import name="H2-Card" who="hiroshi" label="自分" width="{{ 154 }}" hint-size="154px,215px"></dc-import></div>
+    <div style="position: absolute; left: 212px; top: 122px; width: 162px; height: 215px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 20px">
+      <span style="display: flex; align-items: center; gap: 9px"><dc-import name="H2-Badge" rank="B" size="{{ 54 }}" hint-size="54px,54px"></dc-import><span class="h2-row"><span class="h2-num" style="font-size: 25px">B</span><span style="font-weight: 900; font-size: 18px">ランク</span></span></span>
+      <span class="h2-row" style="gap: 6px; font-size: 16px">レート<span class="h2-num" style="font-size: 28px">4,280</span></span>
+      <span class="h2-row" style="gap: 6px; font-size: 16px">ポイント<span class="h2-num" style="font-size: 28px">86</span></span>
+    </div>
+  </sc-if>
+
+  <!-- 2. 値段と決まり。買う前に知らせることは、押さずに、ここで全部読める（送らない、折りたたまない） -->
+  <div class="h2-tag" style="position: absolute; left: 16px; right: 16px; top: {{ tagTop }}px; height: {{ tagHeight }}px; box-sizing: border-box; padding: 14px 20px 0; background: var(--paper)">
+    <sc-if value="{{ hold }}" hint-placeholder-val="{{ false }}"><div style="padding-top: 6px; text-align: center; font-size: 16px; line-height: 26px; white-space: nowrap">クレジットカードの期限切れなどが原因。<br>支払い方法を更新すると、<br>すぐ続きから遊べる。</div>
+    <div class="h2-row" style="margin-top: 14px; padding-top: 14px; border-top: 2px solid var(--hair); justify-content: center; font-size: 18px">毎月&nbsp;<span style="-webkit-text-stroke: {{ thin }}">{{ price }}</span>円（税込）</div></sc-if>
+    <sc-if value="{{ buying }}" hint-placeholder-val="{{ true }}"><div><div style="display: flex; align-items: center; justify-content: center; height: 28px; font-weight: 900; font-size: 18px; color: var(--navy)">{{ head }}</div>
+    <sc-if value="{{ trial }}" hint-placeholder-val="{{ true }}"><div style="position: relative">
+      <span aria-hidden="true" style="position: absolute; left: 10px; top: 32px; width: 4px; height: 52px; background: repeating-linear-gradient(180deg, var(--seam) 0 7px, rgba(0,0,0,0) 7px 12px)"></span>
+      <div style="position: relative; display: flex; align-items: center; height: 56px; padding-left: 40px">
+        <span style="position: absolute; left: 0; top: 16px; width: 24px; height: 24px; box-sizing: border-box; border-radius: 50%; background: var(--red); border: 4px solid var(--navy)"></span>
+        <span style="width: 104px; flex: none; font-size: 18px; line-height: 1.22">はじめの<br>1か月</span>
+        <span class="h2-row" style="margin-left: auto; gap: 1px"><span class="h2-num" style="font-size: 46px; color: var(--deep)">0</span><span style="font-size: 22px; font-weight: 900; color: var(--deep)">円</span></span>
+      </div>
+      <div style="position: relative; display: flex; align-items: center; height: 56px; padding-left: 40px">
+        <span style="position: absolute; left: 0; top: 16px; width: 24px; height: 24px; box-sizing: border-box; border-radius: 50%; background: var(--paper); border: 4px solid var(--navy)"></span>
+        <span style="width: 104px; flex: none; font-size: 18px; line-height: 1.22">そのあと<br>毎月</span>
+        <span class="h2-row" style="margin-left: auto; gap: 1px"><span class="h2-num" style="font-size: {{ big }}px; font-family: {{ face }}; -webkit-text-stroke: {{ bold }}">{{ price }}</span><span style="font-size: 22px; font-weight: 900">円</span><span style="font-size: 15px; margin-left: 5px">税込</span></span>
+      </div>
+    </div></sc-if>
+    <sc-if value="{{ paid }}" hint-placeholder-val="{{ false }}"><div class="h2-row" style="height: 72px; align-items: center; justify-content: center; gap: 12px"><span style="font-size: 20px">毎月</span><span class="h2-row" style="gap: 1px"><span class="h2-num" style="font-size: {{ big }}px; font-family: {{ face }}; -webkit-text-stroke: {{ bold }}">{{ price }}</span><span style="font-size: 22px; font-weight: 900">円</span><span style="font-size: 15px; margin-left: 5px">税込</span></span></div></sc-if>
+    <div style="margin-top: 5px; padding-top: 8px; border-top: 2px solid var(--hair)">
+      <div style="margin-bottom: 5px; font-size: 15px; line-height: 23px; white-space: pre-line">{{ start }}</div>
+      <div class="h2join-line"><span>期間</span><span>解約するまで、毎月自動更新</span></div>
+      <div class="h2join-line"><span>支払い方法</span><span>{{ how }}</span></div>
+      <div class="h2join-line"><span>解約</span><span>Google Play の「定期購入」から</span></div>
+      <div class="h2join-line"><span>解約後</span><span>期間の終わりまで遊べる</span></div>
+    </div></div></sc-if>
+  </div>
+
+  <!-- 3. 加入する。押すと、Google Play の購入の画面が出る -->
+  <a href="{{ go }}" class="h2-main" style="position: absolute; left: 16px; top: 669px; width: 358px; height: 68px; flex-direction: column; gap: 0">
+    <span style="font-weight: 900; font-size: 26px; line-height: 1.2">{{ join }}</span>
+    <sc-if value="{{ buying }}" hint-placeholder-val="{{ true }}"><span style="font-size: 15px; line-height: 1.3">{{ after }} <span style="-webkit-text-stroke: {{ thin }}">{{ price }}</span>円（税込）</span></sc-if><sc-if value="{{ hold }}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; line-height: 1.3">Google Play の「定期購入」が開く</span></sc-if>
+  </a>
+
+  <!-- 4. 同意と、ほかの入口 -->
+  <sc-if value="{{ buying }}" hint-placeholder-val="{{ true }}"><div style="position: absolute; left: 0; right: 0; top: 743px; display: flex; align-items: center; justify-content: center; height: 32px; font-size: 14px; white-space: nowrap">加入すると、<button type="button" class="h2join-link" style="padding: 0 1px; margin: -6px 0">利用規約</button>に同意したことになる</div></sc-if>
+  <div style="position: absolute; left: 0; right: 0; top: 770px; display: flex; justify-content: center"><sc-if value="{{ buying }}" hint-placeholder-val="{{ true }}"><a href="{{ restore }}" class="h2join-link">加入済みの方</a></sc-if><button type="button" class="h2join-link">特定商取引法の表記</button><a href="{{ other }}" class="h2join-link">その他</a></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["new","used","back","hold"],"default":"new"},"price":{"editor":"string","default":"○○○"},"sew":{"editor":"enum","options":["none","card","all"]},"motif":{"editor":"enum","options":["trout","lure","net","ripple","none"],"default":"trout"},"$preview":{"width":390,"height":844}}'>
+// state：new＝はじめて（1か月無料）、back＝期限が切れて戻った人（カードとレートが残っている。無料はもう使っている）、hold＝支払いができていない人（買い直さずに、支払い方法を更新する。買う画面ではないので、期間などの行も「加入済みの方」も出さない）、used＝このスマホにカードがなく、無料はもう使っている人
+class Component extends DCLogic { renderVals() {
+  const state = this.props.state ?? 'new', from = state === 'new' ? '' : '?props=' + encodeURIComponent(JSON.stringify({ join: state })), trial = state === 'new', hold = state === 'hold', back = state === 'back' || hold, price = this.props.price ?? '○○○', tbd = price.startsWith('○');
+  return { fresh: !back, back, hold, buying: !hold, trial, paid: back && !hold || state === 'used', restore: 'H2-61-Restore.dc.html' + from, other: 'H2-62-Other.dc.html' + from, top: hold ? '支払いができていない' : 'おかえり！', topLook: hold ? 'font-size: 32px; line-height: 48px' : 'margin-left: 14px', how: trial ? '無料でも Google Play に登録が必要' : 'Google Play に登録した方法で', sew: this.props.sew, motif: this.props.motif ?? 'trout', price, bold: tbd ? '3.5px currentColor' : '0', thin: tbd ? '1.2px currentColor' : '0', big: tbd ? 32 : 46, face: tbd ? "'M PLUS 1'" : "'Roboto Slab'",
+    tagTop: trial ? 343 : hold ? 396 : back ? 378 : 374, tagHeight: trial ? 316 : hold ? 180 : 257, head: back ? '続きから遊ぶには、定期購入が必要' : '遊ぶには、定期購入が必要',
+    start: trial ? '1か月たつと、自動で支払いが始まる。\nその前に解約すれば 0円。' : '加入した日に、最初の支払いがある。',
+    join: trial ? '1か月 無料で始める' : hold ? '支払い方法を更新' : back ? '加入して続ける' : '加入する', after: trial ? 'そのあと 毎月' : '毎月', go: back ? 'H2-1-Home.dc.html' : 'H2-60-Name.dc.html' };
+} }
+</script>
+</body>
+</html>

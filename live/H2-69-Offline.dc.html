@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>電波がないとき（H2）</title>
+<script src="./parts-H2.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0 }
+</style>
+</helmet>
+<dc-import name="H2-Style" sew="{{ sew }}" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+<div class="h2">
+  <!-- 画面は、押す前のまま。上から知らせが出て、4秒で消える -->
+  <dc-import name="H2-1-Home" motif="{{ motif }}" sew="{{ sew }}" layout="{{ layout }}" hint-size="390px,844px"></dc-import>
+  <dc-import name="H2-Toast" text="電波がない" hint-size="358px,68px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"layout":{"editor":null},"sew":{"editor":"enum","options":["none","card","all"]},"motif":{"editor":"enum","options":["trout","lure","net","ripple","none"],"default":"trout"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic { renderVals() { const p = this.props; return { motif: p.motif ?? 'trout', sew: p.sew, layout: p.layout }; } }
+</script>
+</body>
+</html>

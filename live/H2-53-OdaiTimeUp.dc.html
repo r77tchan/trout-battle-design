@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>お題の時間切れ（H2）</title>
+<script src="./parts-H2.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@keyframes h2timeup-sink { from { transform: translateY(-26px); opacity: 0 } to { transform: none; opacity: 1 } }
+/* もらえずに、落ちていく点 */
+@keyframes h2timeup-fall { 0%, 15% { transform: none; opacity: 1 } 100% { transform: translate(26px, 250px) rotate(28deg); opacity: 0 } }
+@keyframes h2timeup-show { from { opacity: 0 } to { opacity: 1 } }
+</style>
+</helmet>
+<dc-import name="H2-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+<!-- tone＝負けの色の候補（H2-6-Lose と同じ） -->
+<div class="h2 h2-lose {{ look.kind }}">
+  <div style="position: absolute; left: 0; right: 0; top: 66px; animation: h2timeup-sink .7s cubic-bezier(.2,.8,.3,1) both"><dc-import name="H2-Shout" text="時間切れ…" size="{{ 68 }}" edge="{{ look.edge }}" left="{{ 6 }}" hint-size="390px,79px"></dc-import></div>
+
+  <!-- もらえなかった跡 -->
+  <div style="position: absolute; left: 73px; top: 178px; width: 244px; height: 244px">
+    <svg width="244" height="244" viewBox="-122 -122 244 244" aria-hidden="true" style="position: absolute; left: 0; top: 0; display: block"><circle r="106" fill="{{ look.hole }}" stroke="{{ look.trace }}" stroke-width="3" stroke-dasharray="9 7" stroke-linecap="round"></circle></svg>
+    <div style="position: absolute; left: 0; right: 0; top: 74px; display: flex; flex-direction: column; align-items: center; color: {{ look.none }}; animation: h2timeup-show .5s ease-out .9s both"><span class="h2-num" style="font-size: 72px; letter-spacing: -.02em">+0</span><span style="margin-top: 4px; font-weight: 900; font-size: 19px; line-height: 1.2">ポイント</span></div>
+    <div style="position: absolute; left: 16px; top: 16px; width: 212px; height: 212px; border-radius: 50%; background: {{ fill }}; color: {{ fish }}; opacity: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; animation: h2timeup-fall .9s cubic-bezier(.5,0,.8,.6) .3s backwards"><dc-import name="H2-Trout" width="{{ size }}" eye="{{ fill }}" hint-size="100px,39px"></dc-import></div>
+  </div>
+
+  <div class="h2-tag" style="position: absolute; left: 16px; right: 16px; top: 452px; height: 146px; box-sizing: border-box; padding: 0 20px; color: var(--ink); box-shadow: 0 8px 18px rgba(10,14,44,.35)">
+    <div style="height: 77px; box-sizing: border-box; padding-top: 7px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: {{ font }}px; line-height: 1.26; text-align: center; white-space: pre-line; color: var(--navy)">{{ odai }}</div>
+    <div style="border-top: 2px solid var(--hair); height: 64px; display: flex; align-items: center; justify-content: space-between">
+      <span class="h2-row" style="gap: 7px"><span style="font-size: 16px; color: var(--sub)">ポイント</span><span class="h2-num" style="font-size: 40px; line-height: 40px">{{ total }}</span><span style="font-size: 16px">のまま</span></span>
+      <dc-import name="H2-PointPlace" points="{{ now }}" first="{{ first }}" place="{{ place }}" hint-size="34px,28px"></dc-import>
+    </div>
+  </div>
+
+  <sc-if value="{{ more }}" hint-placeholder-val="{{ true }}"><a href="{{ next }}" class="h2-main h2-lock" style="position: absolute; left: 16px; top: 630px; width: 358px; height: 92px; flex-direction: column; gap: 2px; border-radius: 24px"><span style="font-weight: 900; font-size: 30px; line-height: 1.2">次のお題へ</span><span style="font-size: 16px; line-height: 1.3">今日はあと {{ left }}回</span></a>
+  <a href="{{ home }}" class="h2-push h2-lock" style="position: absolute; left: 16px; top: 746px; width: 358px; height: 60px; gap: 10px; font-weight: 900; font-size: 22px; color: var(--ink)"><dc-import name="H2-Icon" kind="home" size="{{ 24 }}" hint-size="24px,24px"></dc-import>ホームへ</a></sc-if>
+  <sc-if value="{{ last }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; left: 0; right: 0; top: 648px; text-align: center; font-weight: 900; font-size: 22px; line-height: 1.5">今日のお題は、これで終わり。<br>また明日！</div>
+  <a href="{{ home }}" class="h2-main h2-lock" style="position: absolute; left: 16px; top: 742px; width: 358px; height: 60px; gap: 10px; font-weight: 900; font-size: 22px"><dc-import name="H2-Icon" kind="home" size="{{ 24 }}" hint-size="24px,24px"></dc-import>ホームへ</a></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"points":{"editor":"enum","options":["1","2","3"],"default":"3"},"odai":{"editor":"string","default":""},"total":{"editor":"int","default":86},"place":{"editor":"int"},"left":{"editor":"int","default":6},"tone":{"editor":"enum","options":["indigo","gray","linen"],"default":"indigo"},"me":{"editor":null},"$preview":{"width":390,"height":844}}'>
+const PIECE = { 1: { odai: 'スプーンで1匹', fill: '#F0E4CE', fish: '#8F8674', size: 62 }, 2: { odai: 'クランクで2匹', fill: '#1F2B57', fish: '#F7F0E2', size: 96 }, 3: { odai: 'スプーンで3匹', fill: '#C8202E', fish: '#FFFFFF', size: 130 } };
+const DIM = { hole: 'rgba(10,16,50,.20)', trace: 'rgba(247,240,226,.75)', none: 'rgba(247,240,226,.72)' };
+const LOOK = { indigo: { ...DIM, kind: '', edge: '#16204A' }, gray: { ...DIM, kind: 'h2-gray', edge: '#232527', hole: 'rgba(0,0,0,.16)' }, linen: { kind: 'h2-linen', edge: '#1F2B57', hole: 'rgba(29,27,24,.035)', trace: '#A39B8C', none: '#665F54' } };
+class Component extends DCLogic { renderVals() {
+  const p = this.props, piece = PIECE[Number(p.points ?? 3)] ?? PIECE[3], odai = (p.odai || piece.odai), lines = odai.split('\n').length, total = p.me?.points ?? p.total ?? 86, left = p.me?.left ?? p.left ?? 6, me = { ...p.me, points: total, left };
+  return { ...piece, look: LOOK[p.tone ?? 'indigo'], odai, font: [26, 22, 17][lines - 1] ?? 17, total: total.toLocaleString('en-US'), now: total, first: me.first, place: p.place, left, more: left > 0, last: left === 0, next: 'H2-50-Odai.dc.html?props=' + encodeURIComponent(JSON.stringify({ me })), home: 'H2-1-Home.dc.html?props=' + encodeURIComponent(JSON.stringify({ me })) };
+} }
+</script>
+</body>
+</html>

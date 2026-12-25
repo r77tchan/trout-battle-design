@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ルールを選ぶ（H2）</title>
+<script src="./parts-H2.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+.h2rule-head { display: flex; align-items: center; height: 32px; white-space: nowrap }
+.h2rule-icon { width: 48px; flex: none; display: flex; justify-content: center; color: var(--navy) }
+.h2rule-name { margin-left: 10px; font-weight: 900; font-size: 25px }
+.h2rule-goal { margin-left: 12px; font-size: 16px; color: var(--sub) }
+.h2 .h2rule-key { flex: 1; min-width: 0; height: 118px; flex-direction: column; gap: 11px }
+.h2 .h2rule-gain { font-size: 24px; letter-spacing: -.01em; color: var(--deep) }
+.h2 .h2-pick[aria-pressed="true"] .h2rule-gain { color: #FFFFFF }
+</style>
+</helmet>
+<dc-import name="H2-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+<div class="h2">
+  <dc-import name="H2-Ground" motif="{{ motif }}" hint-size="0px,0px"></dc-import>
+  <a href="{{ back }}" class="h2-push" style="position: absolute; left: 16px; top: 60px; width: 104px; height: 56px; gap: 3px; font-size: 19px; font-weight: 900"><dc-import name="H2-Icon" kind="back" size="{{ 20 }}" hint-size="20px,20px"></dc-import>戻る</a>
+  <div style="position: absolute; left: 136px; top: 60px; height: 56px; display: flex; align-items: center; font-weight: 900; font-size: 27px">ルールを選ぶ</div>
+
+  <!-- 数が何かを、ここで1回だけ言う -->
+  <div style="position: absolute; left: 20px; right: 16px; top: 138px; height: 46px; display: flex; align-items: center; font-size: 19px; white-space: nowrap">数字は、勝つと<span style="font-weight: 900; color: var(--deep)">増えるレート</span></div>
+
+  <!-- 1つ押すと、そのルールになって、相手の画面へ戻る -->
+  <div style="position: absolute; left: 16px; right: 16px; top: 212px; display: flex; flex-direction: column; gap: 37px">
+    <section>
+      <div class="h2rule-head"><span class="h2rule-icon"><dc-import name="H2-Icon" kind="clock" size="{{ 30 }}" hint-size="30px,30px"></dc-import></span><span class="h2rule-name">ハーフ</span><span class="h2rule-goal">前半＋後半で、多く釣る</span></div>
+      <div style="display: flex; gap: 10px; margin-top: 10px"><sc-for list="{{ halves }}" as="k" hint-placeholder-count="3"><a href="{{ k.to }}" class="h2-pick h2rule-key" aria-pressed="{{ k.on }}" aria-label="{{ k.label }}"><span class="h2-row"><span class="h2-num" style="font-size: 38px">{{ k.n }}</span><span style="font-weight: 900; font-size: 20px; margin-left: 1px">分</span><span class="h2-num" style="font-size: 20px; margin-left: 3px">×2</span></span><span class="h2-num h2rule-gain">{{ k.gain }}</span></a></sc-for></div>
+    </section>
+    <section>
+      <div class="h2rule-head"><span class="h2rule-icon"><dc-import name="H2-Trout" width="{{ 46 }}" eye="#FAF6ED" hint-size="48px,19px"></dc-import></span><span class="h2rule-name">早掛け</span><span class="h2rule-goal">先に釣った方の勝ち</span></div>
+      <div style="display: flex; gap: 10px; margin-top: 10px"><sc-for list="{{ races }}" as="k" hint-placeholder-count="3"><a href="{{ k.to }}" class="h2-pick h2rule-key" aria-pressed="{{ k.on }}" aria-label="{{ k.label }}"><span class="h2-row"><span class="h2-num" style="font-size: 38px">{{ k.n }}</span><span style="font-weight: 900; font-size: 20px; margin-left: 1px">本</span></span><span class="h2-num h2rule-gain">{{ k.gain }}</span></a></sc-for></div>
+    </section>
+    <section>
+      <div class="h2rule-head"><span class="h2rule-icon"><dc-import name="H2-Lure" width="{{ 44 }}" eye="#FAF6ED" hint-size="44px,20px"></dc-import></span><span class="h2rule-name">飛距離</span><span class="h2rule-goal">遠くへ飛んだ方の勝ち</span></div>
+      <div style="display: flex; margin-top: 10px"><sc-for list="{{ casts }}" as="k" hint-placeholder-count="1"><a href="{{ k.to }}" class="h2-pick" aria-pressed="{{ k.on }}" aria-label="{{ k.label }}" style="flex: 1; height: 92px; gap: 22px"><span class="h2-row"><span style="font-weight: 900; font-size: 22px">先に</span><span class="h2-num" style="font-size: 38px; margin-left: 5px">{{ k.n }}</span><span style="font-weight: 900; font-size: 20px; margin-left: 1px">勝</span></span><span class="h2-num h2rule-gain">{{ k.gain }}</span></a></sc-for></div>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"rule":{"editor":"enum","options":["half10","half20","half30","race1","race3","race5","cast"],"default":"half10"},"who":{"editor":"enum","options":["hunter","sunday","ren","take","crank","big","asa","yui","nushi","blank"],"default":"hunter"},"label":{"editor":null},"tone":{"editor":null},"rate":{"editor":null},"by":{"editor":null},"holds":{"editor":null},"card":{"editor":null},"holder":{"editor":null},"back":{"editor":null},"trail":{"editor":null},"mine":{"editor":"int","default":4280},"me":{"editor":null},"motif":{"editor":"enum","options":["trout","lure","net","ripple","none"],"default":"trout"},"$preview":{"width":390,"height":844}}'>
+// rule＝今のルール。me・by・holds・card・holder・back・trail は、相手の画面へそのまま返す
+const RATE = { hunter: 6010, sunday: 1640, ren: 120, take: 12840, crank: 10950, big: 8720, asa: 7410, yui: 6630, nushi: 5160, blank: 0 };
+const RULES = { half10: ['10分ハーフ', 5, 10], half20: ['20分ハーフ', 10, 20], half30: ['30分ハーフ', 15, 30], race1: ['早掛け 1本', 1, 1], race3: ['早掛け 3本', 2, 3], race5: ['早掛け 5本', 3, 5], cast: ['飛距離', 2, 3] };
+class Component extends DCLogic { renderVals() {
+  const p = this.props, now = p.rule ?? 'half10', who = p.who ?? 'hunter', mine = p.mine ?? 4280, rate = p.rate ?? RATE[who], one = Math.max(1, Math.min(139, 70 + Math.round((rate - mine) / 100)));
+  const link = (rule) => 'H2-11-Opponent.dc.html?props=' + encodeURIComponent(JSON.stringify({ me: p.me, by: p.by ?? 'near', who, label: p.label, tone: p.tone, rate: p.rate, holds: !!p.holds, card: p.card, holder: p.holder, back: p.back, trail: p.trail, mine, rule }));
+  const key = (rule) => { const [label, times, n] = RULES[rule], gain = '+' + (one * times).toLocaleString('en-US'); return { n, gain, on: String(rule === now), to: link(rule), label: `${label}。勝つと ${gain}` }; };
+  return { back: link(now), halves: ['half10', 'half20', 'half30'].map(key), races: ['race1', 'race3', 'race5'].map(key), casts: [key('cast')], motif: p.motif ?? 'trout' };
+} }
+</script>
+</body>
+</html>

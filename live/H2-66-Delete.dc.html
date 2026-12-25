@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>アカウントの削除（H2）</title>
+<script src="./parts-H2.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0 }
+</style>
+</helmet>
+<dc-import name="H2-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+<div class="h2">
+  <dc-import name="H2-Ground" motif="{{ motif }}" hint-size="0px,0px"></dc-import>
+  <a href="{{ from }}" class="h2-push" style="position: absolute; left: 16px; top: 54px; width: 104px; height: 56px; gap: 3px; font-size: 19px; font-weight: 900"><dc-import name="H2-Icon" kind="back" size="{{ 20 }}" hint-size="20px,20px"></dc-import>戻る</a>
+  <div style="position: absolute; left: 136px; top: 54px; height: 56px; display: flex; align-items: center; font-size: 24px; font-weight: 900; white-space: nowrap">アカウントの削除</div>
+
+  <!-- 定期購入は、アカウントを消しても解約されない。消す前に、必ずここを通る。まだ1円も払っていない無料期間中の人と、支払いができていない人にも当てはまる言葉にする -->
+  <sc-if value="{{ on }}" hint-placeholder-val="{{ true }}"><div style="position: absolute; left: 16px; right: 16px; top: 130px; height: 214px; box-sizing: border-box; border-radius: 9px; background: var(--paper); box-shadow: inset 0 0 0 5px var(--red), 0 6px 14px rgba(60,30,20,.2); padding: 24px 20px 0; text-align: center">
+    <div style="display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 900; font-size: 24px; line-height: 1.3; color: var(--deep); white-space: nowrap"><dc-import name="H2-Icon" kind="warn" size="{{ 30 }}" weight="{{ 2.4 }}" hint-size="30px,30px"></dc-import>削除しても解約されない</div>
+    <div style="margin-top: 10px; font-size: 17px; line-height: 1.55">解約しないと、毎月 <span style="-webkit-text-stroke: {{ thin }}">{{ price }}</span>円かかる。</div>
+    <button type="button" class="h2-main" style="position: absolute; left: 20px; bottom: 26px; width: 318px; height: 68px; flex-direction: column; gap: 0"><span style="font-weight: 900; font-size: 23px; line-height: 1.25">先に解約する</span><span style="font-size: 14px; line-height: 1.3">Google Play の「定期購入」が開く</span></button>
+  </div></sc-if>
+  <sc-if value="{{ ended }}" hint-placeholder-val="{{ false }}"><div class="h2-tag" style="position: absolute; left: 16px; right: 16px; top: 130px; height: 84px; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 19px; font-weight: 900; color: var(--navy)"><dc-import name="H2-Icon" kind="check" size="{{ 28 }}" weight="{{ 3.2 }}" hint-size="28px,28px"></dc-import>今後の支払いはない</div></sc-if>
+
+  <!-- 消えるもの -->
+  <div style="position: absolute; left: 16px; right: 16px; top: {{ top }}px">
+    <div style="font-weight: 900; font-size: 22px; line-height: 1.4; margin-left: 4px">消えるもの</div>
+    <div style="display: flex; align-items: center; gap: 20px; margin-top: 12px"><dc-import name="H2-Card" who="{{ self.who }}" label="{{ self.label }}" rank="{{ self.rank }}" width="{{ 122 }}" hint-size="122px,171px"></dc-import>
+      <div style="flex: 1; font-size: 18px; line-height: 1.3"><div style="padding: 8px 0; border-bottom: 2px solid var(--hair)">カードと写真</div><div style="padding: 8px 0; border-bottom: 2px solid var(--hair)">レートとランク</div><div style="padding: 8px 0; border-bottom: 2px solid var(--hair)">お題のポイント</div><div style="padding: 8px 0">対戦履歴</div></div></div>
+    <div style="margin: 16px 4px 0; font-size: 17px; line-height: 1.55">奪ったカードは、持ち主に戻る。<br>削除したら、もう戻せない。</div>
+  </div>
+
+  <button type="button" onClick="{{ ask }}" class="h2-push" style="position: absolute; left: 16px; top: 738px; width: 358px; height: 66px; gap: 11px; font-weight: 900; font-size: 22px"><dc-import name="H2-Icon" kind="trash" size="{{ 26 }}" weight="{{ 2.2 }}" hint-size="26px,26px"></dc-import>アカウントを削除する</button>
+  <sc-if value="{{ asking }}" hint-placeholder-val="{{ false }}"><dc-import name="H2-Ask" title="本当に削除する？" note="{{ note }}" yes="削除する" sc-camel-yes-icon="trash" sc-camel-yes-to="H2-0-Join.dc.html" no="削除しない" sc-camel-on-no="{{ stay }}" hint-size="390px,844px"></dc-import></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"plan":{"editor":"enum","options":["on","ended"],"default":"on"},"from":{"editor":"enum","options":["settings","other"],"default":"settings"},"join":{"editor":"enum","options":["new","used","back","hold"],"default":"new"},"settings":{"editor":"enum","options":["trial","paid","canceled"],"default":"trial"},"asking":{"editor":"boolean","default":false},"price":{"editor":"string","default":"○○○"},"me":{"editor":null},"motif":{"editor":"enum","options":["trout","lure","net","ripple","none"],"default":"trout"},"$preview":{"width":390,"height":844}}'>
+// plan：on＝加入が続いている、支払いができていない（解約されないことを、いちばん上に出す）、ended＝解約した、期限が切れた。from＝どこから開いたか（「戻る」の先）。settings＝設定の、どの姿から来たか、join＝加入の画面の、どの姿から来たか（「戻る」で、同じ姿に戻る）
+class Component extends DCLogic {
+  state = { asking: null };
+  ask = () => this.setState({ asking: true });
+  stay = () => this.setState({ asking: false });
+  renderVals() {
+    const on = (this.props.plan ?? 'on') === 'on', price = this.props.price ?? '○○○';
+    return { self: { who: 'hiroshi', label: '自分', rank: 'B', ...this.props.me?.card }, on, ended: !on, price, thin: price.startsWith('○') ? '1.2px currentColor' : '0', top: on ? 376 : 246, from: this.props.from === 'other' ? 'H2-62-Other.dc.html?props=' + encodeURIComponent(JSON.stringify({ join: this.props.join ?? 'back' })) : 'H2-64-Settings.dc.html?props=' + encodeURIComponent(JSON.stringify({ plan: this.props.settings ?? 'trial' })), asking: this.state.asking ?? !!this.props.asking, ask: this.ask, stay: this.stay, note: on ? 'もう戻せない。\n定期購入は解約されない' : 'もう戻せない', motif: this.props.motif ?? 'trout' };
+  }
+}
+</script>
+</body>
+</html>

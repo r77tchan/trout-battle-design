@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ランク（H2）</title>
+<script src="./parts-H2.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@keyframes h2ranks-climb { from { transform: scaleY(0) } to { transform: scaleY(1) } }
+.h2ranks-thread { transform-origin: 50% 100%; animation: h2ranks-climb 1s cubic-bezier(.3,.7,.2,1) .15s both }
+</style>
+</helmet>
+<dc-import name="H2-Style" sew="{{ sew }}" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+<div class="h2">
+  <dc-import name="H2-Ground" motif="{{ motif }}" hint-size="0px,0px"></dc-import>
+  <div style="position: absolute; left: 20px; top: 58px; font-weight: 900; font-size: 30px; line-height: 1.2">ランク</div>
+
+  <!-- D から S への道。登った所は太い線、これからの所は点線 -->
+  <svg width="390" height="844" viewBox="0 0 390 844" aria-hidden="true" style="position: absolute; left: 0; top: 0; pointer-events: none"><path d="M64 {{ way.top }} L64 {{ way.bottom }}" stroke="#B4AC9E" stroke-width="5" stroke-dasharray="9 8" fill="none"></path></svg>
+  <div class="h2ranks-thread" style="position: absolute; left: 59px; top: {{ way.now }}px; width: 10px; height: {{ way.done }}px; border-radius: 5px; background: var(--red)"></div>
+
+  <sc-for list="{{ rows }}" as="r" hint-placeholder-count="5">
+    <!-- 自分のランク：自分のランクの色の枠で囲む。章の上に、次のランクへ登っていく線 -->
+    <sc-if value="{{ r.mine }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; left: 8px; top: {{ r.y }}px; width: 374px; height: {{ r.h }}px">
+      <div style="position: absolute; inset: 4px; border-radius: 12px; background: var(--cloth); box-shadow: 0 10px 20px rgba(60,30,20,.20)"></div>
+      <sc-if value="{{ r.climbing }}" hint-placeholder-val="{{ true }}"><svg width="20" height="{{ r.gap }}" aria-hidden="true" style="position: absolute; left: 46px; top: 0; overflow: visible"><path d="M10 14 L10 {{ r.gap }}" stroke="#B4AC9E" stroke-width="5" stroke-dasharray="9 8" fill="none"></path></svg><div class="h2ranks-thread" style="position: absolute; left: 51px; top: {{ r.tip }}px; width: 10px; height: {{ r.climbed }}px; border-radius: 5px; background: var(--red)"></div></sc-if>
+      <dc-import name="H2-Frame" rank="{{ r.rank }}" band="{{ 10 }}" hint-size="0px,0px"></dc-import>
+      <div style="position: absolute; left: 11px; bottom: 16px"><dc-import name="H2-Badge" rank="{{ r.rank }}" size="{{ 90 }}" hint-size="90px,90px"></dc-import></div>
+      <sc-if value="{{ r.climbing }}" hint-placeholder-val="{{ true }}"><div class="h2-row" style="position: absolute; left: 80px; top: {{ r.say }}px; font-size: 17px">{{ r.next }}ランクまで あと<span class="h2-num" style="margin-left: 5px; font-size: 27px; color: var(--deep)">{{ r.toGo }}</span></div></sc-if>
+      <sc-if value="{{ r.top }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; left: 114px; top: 30px; font-size: 19px; font-weight: 900; color: var(--deep)">最高ランク</div></sc-if>
+      <div style="position: absolute; left: 114px; bottom: 21px; white-space: nowrap">
+        <div class="h2-row"><span class="h2-num" style="font-size: 32px">{{ r.rank }}</span><span style="font-weight: 900; font-size: 22px">ランク</span></div>
+        <div class="h2-row" style="margin-top: 6px; gap: 5px"><span style="font-size: 15px; color: var(--sub)">レート</span><span class="h2-num" style="font-size: 30px">{{ rate }}</span></div>
+      </div>
+      <div style="position: absolute; right: 24px; bottom: 20px"><dc-import name="H2-Face" who="{{ who }}" size="{{ 88 }}" hint-size="88px,88px"></dc-import></div>
+      <div class="h2-me" style="left: 96px">自分</div>
+    </div></sc-if>
+    <!-- ほかのランク：いくつから、そのランクか -->
+    <sc-if value="{{ r.other }}" hint-placeholder-val="{{ true }}"><div style="position: absolute; left: 0; right: 0; top: {{ r.y }}px; height: {{ r.h }}px">
+      <div style="position: absolute; left: 19px; top: 5px"><dc-import name="H2-Badge" rank="{{ r.rank }}" size="{{ 90 }}" hint-size="90px,90px"></dc-import></div>
+      <div style="position: absolute; left: 122px; top: 14px; white-space: nowrap">
+        <div class="h2-row"><span class="h2-num" style="font-size: 32px">{{ r.rank }}</span><span style="font-weight: 900; font-size: 22px">ランク</span></div>
+        <div class="h2-row" style="margin-top: 6px; gap: 5px"><span style="font-size: 15px; color: var(--sub)">レート</span><span class="h2-num" style="font-size: 30px">{{ r.from }}</span><span style="font-size: 22px; margin-left: -3px">〜</span></div>
+      </div>
+    </div></sc-if>
+  </sc-for>
+
+  <a href="{{ home }}" class="h2-push" style="position: absolute; left: 16px; right: 16px; top: 746px; height: 60px; gap: 9px; font-weight: 900; font-size: 22px"><dc-import name="H2-Icon" kind="home" size="{{ 25 }}" hint-size="25px,25px"></dc-import>ホームへ</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"rank":{"editor":"enum","options":["S","A","B","C","D"],"default":"B"},"state":{"editor":"enum","options":["normal","first"],"default":"normal"},"me":{"editor":null},"sew":{"editor":"enum","options":["none","card","all"]},"motif":{"editor":"enum","options":["trout","lure","net","ripple","none"],"default":"trout"},"$preview":{"width":390,"height":844}}'>
+// me＝今の自分（H2-1-Home）
+const ME = { S: ['take', 12840], A: ['yui', 6630], B: ['hiroshi', 4280], C: ['sunday', 1640], D: ['ren', 120] };
+const RANKS = [['S', 10000], ['A', 6000], ['B', 3000], ['C', 1000], ['D', 0]];
+const comma = (n) => n.toLocaleString('en-US'), ROW = 104, OWN = 192, TOP = 126, SPAN = ROW * 4 + OWN;   // どのランクでも、並びの高さは同じ
+class Component extends DCLogic { renderVals() {
+  const p = this.props, me = p.me ?? { rank: p.rank, first: p.state === 'first' || undefined }, [who, usual] = me.first ? ['blank', 0] : ME[me.rank ?? 'B'], rate = me.rate ?? usual, at = RANKS.findIndex(([, from]) => rate >= from);
+  const own = at ? OWN : 168, rest = (SPAN - own) / 4;
+  let y = TOP;
+  const rows = RANKS.map(([r, from], i) => {
+    const mine = i === at, h = mine ? own : rest, up = RANKS[i - 1], share = up ? (rate - from) / (up[1] - from) : 1, gap = h - 106, room = gap - 8;
+    const row = { rank: r, y: y + (mine ? 0 : (rest - ROW) / 2), h: mine ? h - 8 : h, mine, other: !mine, from: comma(from), climbing: mine && !!up, top: mine && !up, next: up ? up[0] : '', toGo: up ? comma(up[1] - rate) : '', gap, climbed: room * share + 14, tip: gap - room * share, say: Math.max(16, gap / 2 - 10) };
+    y += h; return row;
+  });
+  const bottom = TOP + SPAN - rest / 2, now = rows[at].y + rows[at].h - 20;
+  return { rows, who: me.card?.who ?? who, rate: comma(rate), sew: p.sew, motif: p.motif ?? 'trout', way: { top: TOP + 50, bottom: at === 4 ? now : bottom, now, done: at === 4 ? 0 : bottom - now }, home: 'H2-1-Home.dc.html?props=' + encodeURIComponent(JSON.stringify({ me })) };
+} }
+</script>
+</body>
+</html>

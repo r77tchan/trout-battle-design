@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>アプリの更新（H2）</title>
+<script src="./parts-H2.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@keyframes h2update-in { from { transform: translate(-44px, 26px) rotate(-16deg); opacity: 0 } to { transform: rotate(-4deg); opacity: 1 } }
+.h2update-new { transform: rotate(-4deg); animation: h2update-in .5s cubic-bezier(.2,.9,.3,1.1) .15s both }
+</style>
+</helmet>
+<dc-import name="H2-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+<div class="h2">
+  <dc-import name="H2-Ground" motif="{{ motif }}" hint-size="0px,0px"></dc-import>
+  <div class="h2-num" style="position: absolute; left: 0; right: 0; top: 74px; text-align: center; font-size: 25px; letter-spacing: .05em; color: var(--navy)">TROUT BATTLE</div>
+  <!-- 古い跡の上に、新しいバージョンが来る -->
+  <svg width="236" height="236" viewBox="-118 -118 236 236" aria-hidden="true" style="position: absolute; left: 47px; top: 148px; display: block"><circle r="104" fill="rgba(29,27,24,.035)" stroke="#A39B8C" stroke-width="3" stroke-dasharray="9 7" stroke-linecap="round"></circle></svg>
+  <div class="h2update-new" style="position: absolute; left: 90px; top: 166px; width: 244px; height: 244px"><svg width="244" height="244" viewBox="-122 -122 244 244" aria-hidden="true" style="position: absolute; left: 0; top: 0; display: block; overflow: visible"><ellipse cx="0" cy="11" rx="102" ry="100" fill="rgba(60,30,20,.24)"></ellipse><circle r="102" fill="#C8202E" stroke="#1F2B57" stroke-width="8"></circle><circle r="84" fill="none" stroke="#F0C566" stroke-width="2.5"></circle></svg><div style="position: absolute; left: 48px; top: 92px; color: #FFFFFF"><dc-import name="H2-Trout" width="{{ 148 }}" eye="#C8202E" hint-size="148px,58px"></dc-import></div></div>
+  <div style="position: absolute; left: 16px; right: 16px; top: 462px; text-align: center"><div style="font-weight: 900; font-size: 32px; line-height: 1.35">アプリの更新が必要</div><div style="margin-top: 10px; font-size: 18px; line-height: 1.6">更新すると、続きから遊べる。<br>カードもレートも、そのまま。</div></div>
+  <button type="button" class="h2-main" style="position: absolute; left: 16px; top: 696px; width: 358px; height: 92px; flex-direction: column; gap: 1px; border-radius: 24px"><span style="font-weight: 900; font-size: 32px; line-height: 1.2">更新する</span><span style="font-size: 15px; line-height: 1.3">Google Play が開く</span></button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"motif":{"editor":"enum","options":["trout","lure","net","ripple","none"],"default":"trout"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic { renderVals() { return { motif: this.props.motif ?? 'trout' }; } }
+</script>
+</body>
+</html>

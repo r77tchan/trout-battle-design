@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>勝ちの結果（H2）</title>
+<script src="./parts-H2.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@keyframes h2win-pop { 0% { transform: scale(1.5); opacity: 0 } 55% { transform: scale(.94); opacity: 1 } 100% { transform: scale(1); opacity: 1 } }
+/* 相手の側から引き寄せられて、点線の跡にはまる（負けの、持っていかれる動きの、裏返し） */
+@keyframes h2win-haul { 0% { transform: translate(280px, -60px) rotate(34deg) } 50% { transform: translate(-22px, 10px) rotate(-12deg) scale(1.07) } 74% { transform: translate(6px, -3px) rotate(2deg) scale(.985) } 100% { transform: none } }
+@keyframes h2win-glow { from { transform: scale(.4); opacity: 0 } to { transform: none; opacity: 1 } }
+/* 札が押されたとき、カードごと、ひと沈みする */
+@keyframes h2win-thud { 0%, 100% { transform: none } 30% { transform: scale(.965) } 65% { transform: scale(1.015) } }
+@keyframes h2win-stamp { 0% { transform: scale(2); opacity: 0 } 60% { transform: scale(.93); opacity: 1 } 100% { transform: scale(1); opacity: 1 } }
+/* はまった拍に飛び散る、紙吹雪 */
+@keyframes h2win-scrap { 0% { transform: translate(0, 0) rotate(0deg) scale(.5); opacity: 1 } 70% { opacity: 1 } 100% { transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(1); opacity: 0 } }
+@keyframes h2win-show { from { opacity: 0 } to { opacity: 1 } }
+.h2win-scrap { position: absolute; left: 193px; top: 416px; width: 9px; height: 16px; border-radius: 2px; opacity: 0; animation: h2win-scrap .95s cubic-bezier(.1,.7,.3,1) 1.2s forwards; pointer-events: none }
+</style>
+</helmet>
+<dc-import name="H2-Style" sew="{{ sew }}" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+<div class="h2 h2-win">
+  <!-- shape で、何を大きく見せるかが替わる（渡邉さんに選んでもらう候補：both 今の形、card カード、rate レート）。中身と部品は同じで、置き場所と大きさだけが違う -->
+  <!-- 1. 勝ち！ -->
+  <div style="position: absolute; left: 0; right: 0; top: {{ at.shout }}px; animation: h2win-pop .5s cubic-bezier(.2,.9,.3,1.2) both"><dc-import name="H2-Shout" text="勝ち！" size="{{ at.size }}" left="{{ 14 }}" hint-size="390px,102px"></dc-import></div>
+
+  <!-- 2. 2人の数 -->
+  <div style="position: absolute; left: 16px; top: {{ at.tally }}px"><dc-import name="H2-Tally" line="{{ line }}" by="{{ by }}" mine="{{ mine }}" theirs="{{ theirs }}" of="{{ of }}" unit="{{ unit }}" won="mine" ground="#A3121D" hint-size="358px,98px"></dc-import></div>
+
+  <!-- 3. 動いたカード -->
+  <div style="position: absolute; left: 0; top: 0; width: 390px; height: 0; transform: {{ at.card }}; transform-origin: 195px 0">
+  <div aria-hidden="true" style="position: absolute; left: 15px; top: 240px; width: 360px; height: 360px; background: radial-gradient(closest-side, rgba(255,226,180,.55), rgba(255,226,180,0)); animation: h2win-glow .7s ease-out 1.1s both; pointer-events: none"></div>
+  <sc-if value="{{ moves }}" hint-placeholder-val="{{ true }}"><div>
+    <div style="position: absolute; left: 97px; top: {{ cardTop }}px; transform: rotate(3deg)">
+      <dc-import name="H2-Card" away="{{ true }}" dark="{{ true }}" width="{{ 196 }}" hint-size="196px,274px"></dc-import>
+      <div style="position: absolute; left: 0; top: 0; animation: h2win-thud .3s ease-out {{ thud }}s both"><div style="animation: h2win-haul .6s cubic-bezier(.3,.1,.3,1) .7s both"><sc-if value="{{ flat }}" hint-placeholder-val="{{ true }}"><dc-import name="H2-Card" who="{{ got.who }}" label="{{ got.label }}" tone="{{ got.tone }}" rank="{{ got.rank }}" width="{{ 196 }}" hint-size="196px,274px"></dc-import></sc-if><sc-if value="{{ sewn }}" hint-placeholder-val="{{ false }}"><dc-import name="H2-Sewn" who="{{ got.who }}" label="{{ got.label }}" tone="{{ got.tone }}" rank="{{ got.rank }}" wait="{{ 1.35 }}" time="{{ 0.85 }}" hint-size="196px,274px"></dc-import></sc-if></div>
+        <sc-if value="{{ whoRank }}" hint-placeholder-val="{{ true }}"><div style="position: absolute; left: -20px; top: -13px; transform: rotate(-10deg); animation: h2win-show .15s ease-out 1.3s both"><dc-import name="H2-Badge" rank="{{ whoRank }}" size="{{ 62 }}" hint-size="62px,62px"></dc-import></div></sc-if></div>
+    </div>
+    <sc-for list="{{ scraps }}" as="s" hint-placeholder-count="4"><span class="h2win-scrap" aria-hidden="true" style="background: {{ s.hue }}; --x: {{ s.x }}px; --y: {{ s.y }}px; --r: {{ s.r }}deg"></span></sc-for>
+    <div style="position: absolute; {{ at.stamp }}; transform-origin: right top"><div class="h2-tag" style="padding: 9px 18px 10px; box-shadow: 0 6px 12px rgba(40,0,0,.45); line-height: 1.2; color: var(--deep); white-space: nowrap; animation: h2win-stamp .4s cubic-bezier(.2,.9,.3,1.2) {{ stamp }}s both"><div style="font-size: 15px; font-weight: 900; color: var(--navy)">{{ foe.label }}から</div><div style="font-weight: 900; font-size: 30px">{{ cry }}</div></div></div>
+  </div></sc-if>
+  <!-- カードが動かなかったとき。大きいカードは「動いたカード」だけなので、点線の跡の中に、小さく訳を書く -->
+  <!-- もう自分の手にある（同じ人に続けて勝った） -->
+  <sc-if value="{{ have }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; left: 97px; top: {{ cardTop }}px">
+    <dc-import name="H2-Card" away="{{ true }}" dark="{{ true }}" width="{{ 196 }}" hint-size="196px,274px"></dc-import>
+    <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 17px; line-height: 1.35; white-space: nowrap"><span>相手のカードは</span><span style="margin: 9px 0 10px"><dc-import name="H2-Card" who="{{ foe.who }}" label="{{ foe.label }}" tone="{{ foe.tone }}" rank="{{ foe.rank }}" width="{{ 118 }}" hint-size="118px,165px"></dc-import></span><span style="font-weight: 900; font-size: 20px">もう奪っている</span></div>
+  </div></sc-if>
+  <!-- 相手の手に、カードが1枚もない。丸い写真は、今持っている「人」 -->
+  <sc-if value="{{ gone }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; left: 97px; top: {{ cardTop }}px">
+    <dc-import name="H2-Card" away="{{ true }}" dark="{{ true }}" width="{{ 196 }}" hint-size="196px,274px"></dc-import>
+    <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 17px; line-height: 1.35; white-space: nowrap"><span style="flex: none; border-radius: 50%; box-shadow: 0 0 0 3px #F7F0E2"><dc-import name="H2-Face" who="{{ holder.who }}" tone="{{ holder.tone }}" size="{{ 100 }}" hint-size="100px,100px"></dc-import></span><span style="margin-top: 14px">相手のカードは</span><span style="margin-top: 4px"><span style="font-weight: 900; font-size: 19px">{{ holder.label }}</span> に</span><span style="margin-top: 2px">取られている</span></div>
+  </div></sc-if>
+  </div>
+
+  <!-- 4. レート -->
+  <div style="position: absolute; left: 16px; top: {{ rateTop }}px"><dc-import name="H2-Rate" look="{{ at.rate }}" before="{{ before }}" after="{{ after }}" note="{{ note }}" sc-camel-note-rank="{{ foe.rank }}" wait="{{ rateWait }}" hint-size="358px,168px"></dc-import></div>
+
+  <a href="{{ then }}" class="h2-main h2-lock" style="position: absolute; left: 16px; right: 16px; top: 744px; height: 60px; --sub: #F7F0E2; --seam: rgba(247,240,226,.75); gap: 10px; font-weight: 900; font-size: 22px"><sc-if value="{{ home }}" hint-placeholder-val="{{ true }}"><dc-import name="H2-Icon" kind="home" size="{{ 24 }}" hint-size="24px,24px"></dc-import></sc-if>{{ go }}<sc-if value="{{ up }}" hint-placeholder-val="{{ false }}"><dc-import name="H2-Icon" kind="next" size="{{ 22 }}" hint-size="22px,22px"></dc-import></sc-if></a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"match":{"editor":null},"unit":{"editor":null},"card":{"editor":"enum","options":["steal","back","other","have","gone"]},"holder":{"editor":"enum","options":["known","blocked"],"default":"known"},"rank":{"editor":"enum","options":["S","A","B","C","D"],"default":"B"},"up":{"editor":"boolean","default":false},"by":{"editor":"enum","options":["count","tie","quick","far"],"default":"count"},"mine":{"editor":"int","default":7},"theirs":{"editor":"int","default":5},"of":{"editor":"int","default":3},"rule":{"editor":"enum","options":["half10","half20","half30","race1","race3","race5","cast"]},"sew":{"editor":"enum","options":["none","card","all"]},"shape":{"editor":"enum","options":["both","card","rate"],"default":"both"},"$preview":{"width":390,"height":844}}'>
+// card：steal＝相手のカードを奪った、back＝自分のカードを取り返した、other＝相手が奪っていたカードを奪った、have＝もう奪っている、gone＝相手の手にカードがない（holder＝今持っている人。blocked は、自分がブロックした人）
+// match＝相手とルール（H2-7-Battle と同じ）。押して通して来たときは、ここに入っている win を、そのまま足す。1枚だけの見本では、相手のレート（FOE・HELD）から計算する。up＝見本で、ランクが上がる直前のレートから始める
+const ME = { S: ['take', 12840, 9870], A: ['yui', 6630, 9870], B: ['hiroshi', 4280, 5745], C: ['sunday', 1640, 2610], D: ['ren', 120, 640] };   // 見本の人、ふだんのレート、上がる直前のレート
+const TIMES = { half10: 5, half20: 10, half30: 15, race1: 1, race3: 2, race5: 3, cast: 2 }, FOE = { who: 'hunter', label: 'ニジマスハンター', rank: 'A', rate: 6010 }, HELD = { who: 'yui', label: 'トラウト女子ゆい', rank: 'A', rate: 6630 };   // 見本の相手。HELD＝見本の自分が、もうカードを奪っている人（ホームの「奪ったカード」にいる）
+const LOW = { D: 0, C: 1000, B: 3000, A: 6000, S: 10000 }, rankOf = (n) => 'SABCD'.split('').find((r) => n >= LOW[r]);
+// 置き場所。card は、カードのまとまり（上が 286）を、何倍にして、どこへ動かすか。stamp は、その中での「奪った！」の札
+const STAMP = 'right: 8px; top: 288px; transform: rotate(6deg)';   // 名前が長くても、上の「相手」の魚にかからない所
+const PLACE = (shape, note) => ({
+  both: { at: { shout: 54, size: 88, tally: 164, card: 'none', stamp: STAMP, rate: 'full' }, cardTop: note ? 278 : 286, rateTop: note ? 564 : 578, line: false },
+  card: { at: { shout: 46, size: 76, tally: 138, card: 'translateY(-224px) scale(1.52)', stamp: 'right: 74px; top: 296px; transform: rotate(6deg) scale(.8)', rate: 'slim' }, cardTop: 286, rateTop: 660, line: true },
+  rate: { at: { shout: 46, size: 76, tally: 138, card: 'translateY(261px) scale(.84)', stamp: STAMP, rate: 'big' }, cardTop: 286, rateTop: 190, line: true },
+})[shape];
+const link = (name, props) => name + '.dc.html?props=' + encodeURIComponent(JSON.stringify(props));
+class Component extends DCLogic { renderVals() {
+  const p = this.props, match = p.match, card = p.card ?? (match?.holds ? 'back' : match?.card === 'steal' || !match?.gain ? match?.card ?? 'steal' : 'other'), foe = match ?? (card === 'have' ? HELD : FOE), by = p.by ?? 'count', of = p.of ?? 3, mine = p.mine ?? 7, theirs = p.theirs ?? 5, old = match?.me ?? { rank: p.rank }, [me, usual, near] = ME[old.rank ?? 'B'], before = p.up ? near : old.rate ?? usual;
+  const rule = p.rule ?? (by === 'quick' ? 'race' + of : by === 'far' ? 'cast' : 'half10'), after = before + (match?.win ?? TIMES[rule] * Math.max(1, Math.min(139, 70 + Math.round((foe.rate - before) / 100))));
+  const sewn = (p.sew ?? 'none') !== 'none';   // 刺繍の候補だけ、カードがはまったあとに、針が1周して縫い付ける（H2-Sewn）
+  const was = rankOf(before), is = rankOf(after), up = is !== was, note = LOW[foe.rank] > LOW[was] && !up ? `${foe.rank}ランクに勝った！` : '', moves = !['have', 'gone'].includes(card), got = card === 'back' ? { who: me, label: '自分', ...old.card } : card === 'other' ? match?.gain ?? { who: 'nushi', label: '池のヌシ', rank: 'B' } : foe;
+  // 次の画面へ渡す、今の自分（H2-1-Home の me）。対戦を1つ足し、レートと、自分のカードの場所を書き替える
+  const now = { ...old, rate: after, games: [{ who: foe.who, label: foe.label, tone: foe.tone, rank: foe.rank, rule: match?.rule ?? rule, mine, theirs, won: 1, gain: after - before, rate: after, ...(card === 'back' ? { back: true } : moves && { got: { who: got.who, label: got.label, tone: got.tone, rank: got.rank } }) }, ...(old.games ?? [])], holder: card === 'back' ? undefined : old.holder };
+  return { by, of, unit: p.unit, mine, theirs, sew: p.sew, sewn, flat: !sewn, thud: sewn ? 2.25 : 1.6, stamp: sewn ? 2.1 : 1.45, before, after, note, up, home: !up, go: up ? '次へ' : 'ホームへ', then: link(up ? 'H2-25-RankUp' : 'H2-1-Home', { me: now, ...(up && { rank: is, rate: after }) }),
+    foe, got, moves, holder: p.holder === 'blocked' ? { who: 'blank', label: 'ブロックした人' } : { ...(match?.holder ?? { who: 'big', label: '大物ねらい' }) }, have: card === 'have', gone: card === 'gone', whoRank: card === 'back' ? '' : got.rank, cry: card === 'back' ? '取り返した！' : '奪った！',
+    ...PLACE(p.shape ?? 'both', note), rateWait: moves && p.shape !== 'rate' ? sewn ? 2.4 : 1.75 : 1,
+    scraps: Array.from({ length: 18 }, (_, i) => { const a = i / 18 * Math.PI * 2 + (i % 3) * .11, far = 170 + (i * 47 % 5) * 16; return { x: Math.round(Math.cos(a) * far), y: Math.round(Math.sin(a) * far * 1.12), r: 200 + i * 83 % 360, hue: ['#F7F0E2', '#F2B84B', '#FFFFFF', '#1F2B57'][i % 4] }; }) };
+} }
+</script>
+</body>
+</html>

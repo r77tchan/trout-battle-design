@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>2人の数を確かめる（H2）</title>
+<script src="./parts-H2.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+.h2.h2agree { --ground: #CFE4E3; --lip: #93B3B2; --seam: #7F9F9F; --lip-main: #7C9795 }
+@keyframes h2agree-in { from { transform: translateX(200px) rotate(8deg) } to { transform: none } }
+@keyframes h2agree-stamp { 0% { transform: rotate(-6deg) scale(1.8); opacity: 0 } 70% { transform: rotate(-6deg) scale(.95); opacity: 1 } 100% { transform: rotate(-6deg) scale(1); opacity: 1 } }
+/* 直された数だけが、はねる */
+@keyframes h2agree-jump { 0%, 100% { transform: none } 25% { transform: translateY(-16px) scale(1.1) } 50% { transform: translateY(0) scale(.97, .94) } 75% { transform: translateY(-6px) scale(1.03) } }
+@keyframes h2agree-near-l { from { transform: none } to { transform: translateX(7px) } }
+@keyframes h2agree-near-r { from { transform: none } to { transform: translateX(-7px) } }
+@keyframes h2agree-seal { 0% { transform: scale(0) rotate(-30deg); opacity: 0 } 60% { transform: scale(1.18) rotate(4deg); opacity: 1 } 100% { transform: none; opacity: 1 } }
+@keyframes h2agree-dot { 0%, 60%, 100% { transform: none; opacity: .45 } 30% { transform: translateY(-9px); opacity: 1 } }
+.h2agree-arrive { animation: h2agree-in .4s cubic-bezier(.2,.9,.3,1.08) both }
+.h2agree-jump { display: inline-block; animation: h2agree-jump .7s ease-in-out .5s both }
+.h2agree-ok { position: absolute; left: 0; right: 0; top: 124px; display: flex; justify-content: center; pointer-events: none }
+.h2agree-ok > div { padding: 5px 17px 6px; font-weight: 900; font-size: 27px; line-height: 1.25; color: var(--deep); white-space: nowrap; box-shadow: 0 5px 10px rgba(20,50,60,.35); transform: rotate(-6deg); animation: h2agree-stamp .35s cubic-bezier(.2,.9,.3,1.2) both }
+.h2agree-near .h2agree-l { animation: h2agree-near-l .3s ease-out both }
+.h2agree-near .h2agree-r { animation: h2agree-near-r .3s ease-out both }
+.h2agree-seal { animation: h2agree-seal .4s cubic-bezier(.2,.9,.3,1.2) .25s both }
+.h2agree-dot { width: 15px; height: 15px; border-radius: 50%; background: #47595A; animation: h2agree-dot 1.2s ease-in-out infinite }
+</style>
+</helmet>
+<dc-import name="H2-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+<!-- 2人の数を、2枚の札に。2人とも「OK」すると、くっついて、1つの結果になる -->
+<div class="h2 h2agree">
+  <dc-import name="H2-Ground" motif="{{ motif }}" on="water" hint-size="0px,0px"></dc-import>
+  <sc-if value="{{ fixable }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ quit }}" class="h2-push" style="position: absolute; left: 16px; top: 60px; width: 104px; height: 56px; gap: 4px; font-size: 19px; font-weight: 900"><dc-import name="H2-Icon" kind="close" size="{{ 20 }}" hint-size="20px,20px"></dc-import>やめる</button></sc-if>
+
+  <div aria-live="polite" style="position: absolute; left: 0; right: 0; top: 140px; text-align: center; font-weight: 900; font-size: {{ headSize }}px; line-height: 56px; white-space: nowrap">{{ head }}</div>
+
+  <div class="{{ near }}">
+    <!-- 自分 -->
+    <div class="h2agree-l" style="position: absolute; left: 16px; top: 214px; width: 172px; height: 420px"><div class="h2-tag" style="width: 172px; height: 420px; box-sizing: border-box; padding-top: 18px; display: flex; flex-direction: column; align-items: center">
+      <div style="font-weight: 900; font-size: 17px; line-height: 1.4; color: var(--navy); white-space: nowrap">{{ self.label }}</div>
+      <div style="margin-top: 10px"><dc-import name="H2-Face" who="{{ self.who }}" tone="{{ self.tone }}" rank="{{ self.rank }}" size="{{ 112 }}" hint-size="112px,112px"></dc-import></div>
+      <div class="h2-row" style="margin-top: 12px; line-height: 1"><span class="h2-num" style="font-size: {{ big }}px; letter-spacing: -.03em">{{ mine }}</span><span style="font-size: 26px; font-weight: 900; margin-left: 4px">{{ unit }}</span></div>
+      <div style="margin-top: 14px; color: var(--deep)"><dc-import name="H2-School" count="{{ mine }}" fit="{{ most }}" width="{{ 144 }}" height="{{ 72 }}" max="{{ 40 }}" align="center" enter="swim" eye="#F7F0E2" hint-size="144px,72px"></dc-import></div>
+    </div><sc-if value="{{ mineOk }}" hint-placeholder-val="{{ false }}"><div class="h2agree-ok"><div class="h2-tag">OK！</div></div></sc-if></div>
+    <!-- 相手。まだ数を決めていない間は、点線だけ -->
+    <div class="h2agree-r" style="position: absolute; left: 202px; top: 214px; width: 172px; height: 420px">
+      <sc-if value="{{ waiting }}" hint-placeholder-val="{{ false }}"><div><svg width="172" height="420" viewBox="0 0 172 420" aria-hidden="true" style="position: absolute; left: 0; top: 0; display: block"><rect x="2" y="2" width="168" height="416" rx="6" fill="rgba(29,27,24,.04)" stroke="var(--seam)" stroke-width="3" stroke-dasharray="9 7" stroke-linecap="round"></rect></svg>
+        <div style="position: absolute; left: 0; right: 0; top: 18px; display: flex; flex-direction: column; align-items: center"><div style="font-weight: 900; font-size: 17px; line-height: 1.4; color: var(--navy); white-space: nowrap">{{ foe.label }}</div><div style="margin-top: 10px"><dc-import name="H2-Face" who="{{ foe.who }}" tone="{{ foe.tone }}" rank="{{ foe.rank }}" size="{{ 112 }}" hint-size="112px,112px"></dc-import></div>
+        <div style="display: flex; gap: 12px; margin-top: 74px"><span class="h2agree-dot"></span><span class="h2agree-dot" style="animation-delay: .16s"></span><span class="h2agree-dot" style="animation-delay: .32s"></span></div></div></div></sc-if>
+      <sc-if value="{{ shown }}" hint-placeholder-val="{{ true }}"><div class="{{ arrive }}"><div class="h2-tag" style="width: 172px; height: 420px; box-sizing: border-box; padding-top: 18px; display: flex; flex-direction: column; align-items: center">
+        <div style="font-weight: 900; font-size: 17px; line-height: 1.4; color: var(--navy); white-space: nowrap">{{ foe.label }}</div>
+        <div style="margin-top: 10px"><dc-import name="H2-Face" who="{{ foe.who }}" tone="{{ foe.tone }}" rank="{{ foe.rank }}" size="{{ 112 }}" hint-size="112px,112px"></dc-import></div>
+        <div class="h2-row" style="margin-top: 12px; line-height: 1"><span class="{{ jump }}" style="font-size: {{ big }}px; letter-spacing: -.03em">{{ theirs }}</span><span style="font-size: 26px; font-weight: 900; margin-left: 4px">{{ unit }}</span></div>
+        <div style="margin-top: 14px; color: var(--deep)"><dc-import name="H2-School" count="{{ theirs }}" fit="{{ most }}" width="{{ 144 }}" height="{{ 72 }}" max="{{ 40 }}" align="center" enter="swim" eye="#F7F0E2" hint-size="144px,72px"></dc-import></div>
+      </div><sc-if value="{{ theirsOk }}" hint-placeholder-val="{{ false }}"><div class="h2agree-ok"><div class="h2-tag">OK！</div></div></sc-if>
+      <sc-if value="{{ fixed }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; left: 0; right: 0; top: 146px; display: flex; justify-content: center"><div style="padding: 4px 13px 5px; border-radius: 5px; background: var(--navy); color: #FFFFFF; font-weight: 900; font-size: 17px; line-height: 1.3; white-space: nowrap; box-shadow: 0 4px 8px rgba(20,50,60,.35)">{{ was }}{{ unit }}から直した</div></div></sc-if></div></sc-if>
+    </div>
+    <!-- 2枚の真ん中に押す、決まりの印 -->
+    <sc-if value="{{ sealed }}" hint-placeholder-val="{{ false }}"><div class="h2agree-seal" aria-hidden="true" style="position: absolute; left: 163px; top: 292px; width: 64px; height: 64px; box-sizing: border-box; border: 4px solid var(--cloth); border-radius: 50%; background: var(--red); color: #FFFFFF; box-shadow: 0 5px 10px rgba(20,50,60,.35); display: flex; align-items: center; justify-content: center"><dc-import name="H2-Icon" kind="check" size="{{ 34 }}" weight="{{ 3.6 }}" hint-size="34px,34px"></dc-import></div></sc-if>
+  </div>
+
+  <!-- 自分の数は、2人の OK がそろうまで、いつでも直せる -->
+  <sc-if value="{{ fixable }}" hint-placeholder-val="{{ true }}"><a href="{{ fix }}" class="{{ fixLook }}" style="position: absolute; left: 16px; top: 722px; width: 140px; height: 80px; font-weight: 900; font-size: 20px; line-height: 1.3; text-align: center">自分の<br>数を直す</a></sc-if>
+  <sc-if value="{{ asking }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ ok }}" class="{{ okLook }}" style="position: absolute; left: 170px; right: 16px; top: 722px; height: 80px; gap: 10px; border-radius: 24px; font-weight: 900; font-size: 36px"><dc-import name="H2-Icon" kind="check" size="{{ 34 }}" weight="{{ 3.6 }}" hint-size="34px,34px"></dc-import>OK</button></sc-if>
+  <sc-if value="{{ resting }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; left: 170px; top: 728px"><dc-import name="H2-Waiting" text="{{ rest }}" width="{{ 204 }}" height="{{ 74 }}" hint-size="204px,74px"></dc-import></div></sc-if>
+  <a ref="{{ out }}" href="{{ then }}" tabindex="-1" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 1px; height: 1px; opacity: 0"></a>
+  <sc-if value="{{ quitting }}" hint-placeholder-val="{{ false }}"><dc-import name="H2-Ask" title="対戦をやめる？" note="カードもレートも変わらない" yes="対戦をやめる" no="続ける" sc-camel-yes-to="{{ home }}" sc-camel-on-no="{{ stay }}" hint-size="390px,844px"></dc-import></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"match":{"editor":null},"state":{"editor":"enum","options":["wait","ready","opp","fixed","again","me","both"],"default":"ready"},"mine":{"editor":"int","default":7},"theirs":{"editor":"int","default":5},"was":{"editor":"int","default":4},"by":{"editor":"enum","options":["count","quick"],"default":"count"},"of":{"editor":"int","default":3},"still":{"editor":"boolean","default":false},"motif":{"editor":"enum","options":["trout","lure","net","ripple","none"],"default":"trout"},"$preview":{"width":390,"height":844}}'>
+// state：wait＝自分は決めた、相手がまだ／ready＝2人の数が出た。これでいい？／opp＝相手は先に OK した／fixed＝相手が数を直した（was が前の数）／again＝相手が、数を直しに戻った／me＝自分は OK、相手がまだ／both＝2人とも OK（くっついて、結果へ）
+// 見本では、待っていると相手も進む。still で止める。by="quick" は、早掛け3・5本の時間切れ
+const MATCH = { who: 'hunter', label: 'ニジマスハンター', rank: 'A' };   // match＝相手とルール（H2-7-Battle と同じ）
+const link = (name, props) => `${name}.dc.html?props=${encodeURIComponent(JSON.stringify(props))}`;
+class Component extends DCLogic {
+  state = { at: null, quitting: false };
+  out = { current: null };
+  now = () => this.state.at ?? this.props.state ?? 'ready';
+  componentDidMount() { this.wait = setTimeout(this.along, 1900); }
+  componentWillUnmount() { clearTimeout(this.wait); }
+  along = () => { if (!this.props.still && !this.state.quitting && this.now() === 'wait') this.setState({ at: 'ready' }); if (!this.props.still && !this.state.quitting && this.now() === 'again') this.setState({ at: 'fixed' }); };
+  ok = () => { if (this.now() === 'opp') return this.both(); this.setState({ at: 'me' }); clearTimeout(this.wait); this.wait = setTimeout(this.both, 1900); };
+  both = () => { this.setState({ at: 'both' }); this.wait = setTimeout(() => this.out.current?.click(), 1500); };
+  quit = () => { clearTimeout(this.wait); this.setState({ quitting: true }); };
+  stay = () => { const at = this.now(); this.setState({ quitting: false }); this.wait = setTimeout(at === 'me' ? this.both : this.along, 1900); };
+  renderVals() {
+    const p = this.props, at = this.now(), mine = p.mine ?? 7, theirs = p.theirs ?? 5, by = p.by ?? 'count', of = p.of ?? 3, quick = by === 'quick', unit = quick ? '本' : '匹', tie = mine === theirs, extra = quick ? { by, of, match: p.match } : { match: p.match };
+    const head = { wait: '相手が数えている', again: '相手が数を直している', me: '相手の OK を待っている', both: tie ? '同点！' : '決まり！' }[at] ?? (tie ? '同点！ これでいい？' : quick ? '時間切れ！ これでいい？' : 'これでいい？'), locked = !this.state.at || this.props.state === 'wait' || this.props.state === 'again';
+    return { self: { who: 'hiroshi', label: '自分', rank: 'B', ...p.match?.me?.card }, foe: { ...MATCH, ...p.match }, rest: at === 'me' ? '相手の OK 待ち' : '待っている', head, headSize: head.length > 9 ? 29 : 38, near: at === 'both' ? 'h2agree-near' : '', mine, theirs, was: p.was ?? 4, unit, big: Math.max(mine, theirs) > 9 ? 106 : 128, most: Math.max(mine, theirs), waiting: at === 'wait' || at === 'again', shown: at !== 'wait' && at !== 'again', arrive: at === 'both' || at === 'me' ? '' : 'h2agree-arrive', jump: at === 'fixed' ? 'h2-num h2agree-jump' : 'h2-num', fixed: at === 'fixed',
+      mineOk: at === 'me' || at === 'both', theirsOk: at === 'opp' || at === 'both', sealed: at === 'both', fixable: at !== 'both', fixLook: ['wait', 'again', 'me'].includes(at) ? 'h2-push' : 'h2-push h2-lock', asking: ['ready', 'opp', 'fixed'].includes(at), okLook: locked ? 'h2-main h2-lock' : 'h2-main', resting: ['wait', 'again', 'me'].includes(at),
+      fix: link('H2-21-Count', { fix: true, back: at === 'wait' ? 'wait' : 'ready', count: mine, theirs, ...extra }), then: tie ? link('H2-15-Ready', { rule: 'race1', head: '同点', mine: String(mine), theirs: String(theirs), unit, of, draw: true, lock: true, match: p.match }) : link(mine > theirs ? 'H2-4-Win' : 'H2-6-Lose', { mine, theirs, ...extra }),
+      ok: this.ok, quit: this.quit, stay: this.stay, quitting: this.state.quitting, home: 'H2-1-Home.dc.html?props=' + encodeURIComponent(JSON.stringify({ me: this.props.match?.me ?? {} })), out: this.out, motif: p.motif ?? 'trout' };
+  }
+}
+</script>
+</body>
+</html>
