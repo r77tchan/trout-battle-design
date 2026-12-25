@@ -89,11 +89,12 @@ b { font-weight: 900 }
 .head .track { min-height: 54px }
 .head .d { grid-row: 1; z-index: 1; text-align: center; font-size: 15px; font-weight: 700; line-height: 1.35; font-variant-numeric: tabular-nums }
 .head .d small { display: block; font-size: 12px; font-weight: 500; color: var(--sub) }
+.head .wk { display: none }
 .head .name { font-size: 15px; color: var(--sub) }
 .group { padding: 20px 0 6px; border-top: 1px solid var(--line); font-size: 15px; font-weight: 900; color: var(--accent) }
 .head + .group { border-top: 0 }
 
-/* 狭い画面では、名前と日付を棒のすぐ上に並べる。1日の幅が狭いので、線は週の頭だけにする */
+/* 狭い画面では、名前と日付を棒のすぐ上に並べる。横には流さない（1か月と公開日が、一目で入るように） */
 @media (max-width: 860px) {
   .row { grid-template-columns: minmax(0, 1fr) }
   .row:not(.head) { position: relative }
@@ -101,9 +102,6 @@ b { font-weight: 900 }
   .one .name { padding-right: 76px }   /* 1日だけの行は、日付が短い */
   .track { position: static; min-height: 34px }
   .head .name { display: none }
-  .head .cell.mon { border-left-color: transparent }   /* 数字に重なる */
-  .cell { border-left-color: transparent }
-  .cell:last-of-type { border-right-color: transparent }
   .when, .when.left { position: absolute; right: 0; top: 10px; margin: 0; padding: 0; color: var(--sub); line-height: 1.6 }
   .goal .when { color: var(--ink) }
 }
@@ -112,9 +110,13 @@ b { font-weight: 900 }
   .policy { padding: 18px 18px 20px }
   .gantt { padding: 0 12px 10px }
   .head { margin: 0 -12px; padding: 0 12px }
-  .head .track { min-height: 44px }
-  .head .d { font-size: 14px; justify-self: center }
-  .head .d:not(.mon) { display: none }
+  /* 1日ごとの数字は入らないので、週の頭だけ。「4」の下に「月」と置くと「4月」に読めるので、1/4（月）と書く */
+  .head .track { min-height: 38px }
+  .head .d { display: none }
+  .head .wk { grid-row: 1; z-index: 1; display: block; margin-left: 5px; font-size: 13px; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums }
+  .head .cell { border-left-color: transparent; background: none }
+  .head .cell:last-of-type { border-right-color: transparent }
+  .head .cell.mon { border-left-color: var(--week) }
   .bar { height: 18px }
 }
 @media (max-width: 360px) {
@@ -207,7 +209,8 @@ const row = (cls, name, track) => `<div class="row ${cls}"><div class="name">${n
 const gantt = document.getElementById('gantt')
 gantt.style.setProperty('--days', days.length)
 gantt.innerHTML = row('head', '2027年1月', days.map(d =>
-  `<span class="d${week(d) === '月' ? ' mon' : ''}" style="grid-column:${col(d)}">${d}<small>${week(d)}</small></span>`).join('')) +
+  `<span class="d" style="grid-column:${col(d)}">${d}<small>${week(d)}</small></span>` +
+  (week(d) === '月' ? `<span class="wk" style="grid-column:${col(d)} / span 7">${say(d)}</span>` : '')).join('')) +
   PLAN.map(([name, who, from, to]) => {
     if (!who) return `<div class="group">${name}</div>`
     const left = LAST - to < 8   // 右に日付を書く幅がなければ、棒の左に書く
