@@ -17,6 +17,8 @@
   --sub: #4A5D69;
   --line: #C6D0D6;
   --off: #DDE4E8;
+  --grid: #E1E7EA;
+  --week: #A9B7BF;
   --accent: #0B5C7D;
   --decide: #257DE0;
   --build: #E0621F;
@@ -32,6 +34,8 @@
     --sub: #A9BAC4;
     --line: #33444F;
     --off: #22323C;
+    --grid: #263742;
+    --week: #4C616E;
     --accent: #7CCBEA;
     --decide: #338CED;
     --build: #E76624;
@@ -42,7 +46,7 @@
 
 * { box-sizing: border-box }
 body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 17px; font-weight: 500; line-height: 1.65; -webkit-text-size-adjust: 100% }
-.wrap { max-width: 1120px; margin: 0 auto; padding: 40px 20px 72px }
+.wrap { max-width: 1320px; margin: 0 auto; padding: 40px 20px 72px }
 .eyebrow { margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.12em; color: var(--accent) }
 h1 { margin: 6px 0 0; font-size: clamp(28px, 5.4vw, 42px); font-weight: 900; line-height: 1.3; text-wrap: balance; word-break: auto-phrase }
 .lead { margin: 10px 0 0; font-size: 19px; font-weight: 700 }
@@ -63,41 +67,58 @@ b { font-weight: 900 }
 .who .day { background: var(--off); border: 1px solid var(--line) }
 .decide { --c: var(--decide) } .build { --c: var(--build) } .google { --c: var(--google) }
 
-/* チャート。日付の列は、見出しと全部の行で同じ幅 */
-.gantt { --label: 380px; margin: 18px 0 0; padding: 0 20px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px }
+/* チャート。日付の列は、見出しと全部の行で同じ幅。
+   何日から何日かを、上の日付までたどらずに読めるように、日付は棒のすぐ横に書き、日ごとに線を引く */
+.gantt { --label: 232px; margin: 18px 0 0; padding: 0 20px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px }
 .row { display: grid; grid-template-columns: var(--label) minmax(0, 1fr); align-items: center; border-top: 1px solid var(--line) }
 .row:first-child { border-top: 0 }
-.name { display: flex; flex-wrap: wrap; justify-content: space-between; word-break: auto-phrase; gap: 0 12px; padding: 0 16px 0 0; font-size: 16px; font-weight: 700; line-height: 1.4 }
-.name time { flex: none; color: var(--sub); font-size: 14px; line-height: 1.6; font-variant-numeric: tabular-nums }
+.name { padding: 0 12px 0 0; font-size: 16px; font-weight: 700; line-height: 1.4; word-break: auto-phrase }
 .track { position: relative; display: grid; grid-template-columns: repeat(var(--days), minmax(0, 1fr)); align-items: center; align-self: stretch; min-height: 46px }
-.off { grid-row: 1; align-self: stretch; background: var(--off) }
-.bar { grid-row: 1; z-index: 1; height: 20px; margin: 0 1px; border-radius: 5px; background: var(--c) }
-.bar.spare { background: repeating-linear-gradient(135deg, var(--c) 0 5px, transparent 5px 9px); border: 2px solid var(--c) }
+.cell { grid-row: 1; align-self: stretch; border-left: 1px solid var(--grid) }
+.cell:last-of-type { border-right: 1px solid var(--grid) }
+.cell.mon { border-left: 2px solid var(--week) }
+.cell.off { background: var(--off) }
+.bar { grid-row: 1; z-index: 1; height: 22px; margin: 0 1px 0 2px; border-radius: 5px; background: var(--c) }
+.bar.spare { background: repeating-linear-gradient(135deg, var(--c) 0 5px, var(--panel) 5px 9px); border: 2px solid var(--c) }
+.when { grid-row: 1; z-index: 1; justify-self: start; margin: 0 6px; padding: 1px 5px; border-radius: 4px; background: var(--panel); font-size: 14px; font-weight: 700; line-height: 1.5; white-space: nowrap; font-variant-numeric: tabular-nums }
+.when.left { justify-self: end }
 .goal .name { font-size: 19px; font-weight: 900 }
-.goal .name time { color: var(--ink); font-size: 16px; line-height: 1.7 }
-.flag { grid-row: 1; z-index: 1; justify-self: center; width: 22px; height: 22px; border-radius: 4px; background: var(--ink); transform: rotate(45deg) }
+.goal .when { font-size: 17px; font-weight: 900 }
+.flag { grid-row: 1; z-index: 1; justify-self: center; width: 20px; height: 20px; border-radius: 4px; background: var(--ink); transform: rotate(45deg) }
+.head { position: sticky; top: 0; z-index: 3; margin: 0 -20px; padding: 0 20px; background: var(--panel); border-bottom: 1px solid var(--line); border-radius: 14px 14px 0 0 }
 .head .track { min-height: 54px }
-.head .d { grid-row: 1; z-index: 1; text-align: center; font-size: 13px; font-weight: 700; line-height: 1.35; font-variant-numeric: tabular-nums }
+.head .d { grid-row: 1; z-index: 1; text-align: center; font-size: 15px; font-weight: 700; line-height: 1.35; font-variant-numeric: tabular-nums }
 .head .d small { display: block; font-size: 12px; font-weight: 500; color: var(--sub) }
 .head .name { font-size: 15px; color: var(--sub) }
 .group { padding: 20px 0 6px; border-top: 1px solid var(--line); font-size: 15px; font-weight: 900; color: var(--accent) }
+.head + .group { border-top: 0 }
 
+/* 狭い画面では、名前と日付を棒のすぐ上に並べる。1日の幅が狭いので、線は週の頭だけにする */
 @media (max-width: 860px) {
   .row { grid-template-columns: minmax(0, 1fr) }
-  .name { padding: 10px 0 0 }
-  .track { min-height: 34px }
-  .head { position: sticky; top: 0; z-index: 3; background: var(--panel); border-bottom: 1px solid var(--line) }
+  .row:not(.head) { position: relative }
+  .name { padding: 10px 146px 0 0 }
+  .one .name { padding-right: 76px }   /* 1日だけの行は、日付が短い */
+  .track { position: static; min-height: 34px }
   .head .name { display: none }
-  .head + .group { border-top: 0 }
+  .head .cell.mon { border-left-color: transparent }   /* 数字に重なる */
+  .cell { border-left-color: transparent }
+  .cell:last-of-type { border-right-color: transparent }
+  .when, .when.left { position: absolute; right: 0; top: 10px; margin: 0; padding: 0; color: var(--sub); line-height: 1.6 }
+  .goal .when { color: var(--ink) }
 }
 @media (max-width: 560px) {
   .wrap { padding: 28px 16px 56px }
   .policy { padding: 18px 18px 20px }
   .gantt { padding: 0 12px 10px }
+  .head { margin: 0 -12px; padding: 0 12px }
   .head .track { min-height: 44px }
-  .head .d { font-size: 14px; white-space: nowrap; overflow: visible; justify-self: center }
+  .head .d { font-size: 14px; justify-self: center }
   .head .d:not(.mon) { display: none }
-  .bar { height: 18px; margin: 0 }
+  .bar { height: 18px }
+}
+@media (max-width: 360px) {
+  .row:not(.goal) .when { font-size: 13px }
 }
 </style>
 </head>
@@ -110,13 +131,14 @@ b { font-weight: 900 }
 
 <section class="policy">
 <h2>スピード最優先。品質は優先しない</h2>
-<p>3月1日の予定を1月に縮めるための、かなり無理のある日程。</p>
+<p>公開を3月1日から1月29日に早めるため、次の形で進める。</p>
 <ul>
-<li><b>やらないこと</b>：iPhone 版、テストコード、コードのレビュー、使いやすさの作り込み。パソコン上での動作確認も、やらないか、最後に少しだけ</li>
+<li><b>出すのは Android 版だけ。</b>iOS 版は、1月には出さない</li>
+<li><b>確認は最小限にする。</b>テストコードやコードのレビューなどは省く。公開前に直すのは、遊べない・加入できないなどの大きな不具合だけ</li>
+<li><b>使いやすさは作り込まない。</b>細かい調整は、公開後にする</li>
 <li><b>不具合が残ったまま公開する可能性がある。</b>見つかったものは、公開後に直す</li>
 <li><b>裏側は、あとで作り直しになる可能性がある。</b>その分の工数は、公開後にかかる</li>
-<li>UI と仕様だけは先に見せて、了承をもらってから実装する</li>
-<li>公開前の実機確認は2日だけ。そこで直すのは、遊べない・加入できないなどの大きな不具合だけ</li>
+<li><b>UI と仕様だけは、先に見せる。</b>了承をもらってから実装する</li>
 </ul>
 </section>
 
@@ -142,22 +164,13 @@ b { font-weight: 900 }
 </section>
 
 <section>
-<h2>遅れるとしたら</h2>
+<h2>審査について</h2>
 <ul>
-<li>審査の日数は Google しだい。1回7日と見ている</li>
-<li>審査に落ちたときのやり直しは、1回分だけ見込んだ。1回で通れば、1月22日（金）から公開できる</li>
+<li>前に伝えた「2週間以上のテスト」は、会社のアカウントには要らないと分かったので、入れていない</li>
+<li>審査は、1回7日と見ている。日数は Google しだい</li>
+<li>落ちたときのやり直しは、1回分だけ見込んだ。1回で通れば、1月22日（金）から公開できる</li>
 <li>やり直しが2回以上になるか、審査が長引くと、<b>2月前半にずれる</b></li>
 <li>やり直しを減らすため、今のテスト版で先に審査を受けて、引っかかる所を早めに見つける</li>
-</ul>
-</section>
-
-<section>
-<h2>前に共有した流れから変えたこと</h2>
-<ul>
-<li>公開を、3月1日から1月29日に早めた</li>
-<li>iPhone 版を外して、Android だけにした</li>
-<li>サブスク（加入必須、無料体験1か月）を足した</li>
-<li>「2週間以上のテスト」を外した。個人のアカウントだけの決まりで、会社のアカウントには要らないと分かった</li>
 </ul>
 </section>
 
@@ -188,8 +201,8 @@ const isOff = d => '土日'.includes(week(d)) || HOLIDAY.includes(d)
 const say = d => `1/${d}（${week(d)}）`
 const col = d => d - FIRST + 1
 const days = Array.from({ length: LAST - FIRST + 1 }, (_, i) => FIRST + i)
-const off = days.filter(isOff).map(d => `<span class="off" style="grid-column:${col(d)}"></span>`).join('')
-const row = (cls, name, track) => `<div class="row ${cls}"><div class="name">${name}</div><div class="track">${off}${track}</div></div>`
+const cells = days.map(d => `<span class="cell${isOff(d) ? ' off' : ''}${week(d) === '月' ? ' mon' : ''}" style="grid-column:${col(d)}"></span>`).join('')
+const row = (cls, name, track) => `<div class="row ${cls}"><div class="name">${name}</div><div class="track">${cells}${track}</div></div>`
 
 const gantt = document.getElementById('gantt')
 gantt.style.setProperty('--days', days.length)
@@ -197,10 +210,11 @@ gantt.innerHTML = row('head', '2027年1月', days.map(d =>
   `<span class="d${week(d) === '月' ? ' mon' : ''}" style="grid-column:${col(d)}">${d}<small>${week(d)}</small></span>`).join('')) +
   PLAN.map(([name, who, from, to]) => {
     if (!who) return `<div class="group">${name}</div>`
-    const when = `<span>${name}</span><time>${from === to ? say(from) : say(from) + '〜' + say(to)}</time>`
+    const left = LAST - to < 8   // 右に日付を書く幅がなければ、棒の左に書く
+    const when = `<span class="when${left ? ' left' : ''}" style="grid-column:${left ? `1 / ${col(from)}` : `${col(to) + 1} / -1`}">${from === to ? say(from) : say(from) + '〜' + say(to)}</span>`
     return who === 'goal'
-      ? row('goal', when, `<span class="flag" style="grid-column:${col(from)}"></span>`)
-      : row('', when, `<span class="bar ${who}" style="grid-column:${col(from)} / ${col(to) + 1}"></span>`)
+      ? row('goal', name, `<span class="flag" style="grid-column:${col(from)}"></span>${when}`)
+      : row(from === to ? 'one' : '', name, `<span class="bar ${who}" style="grid-column:${col(from)} / ${col(to) + 1}"></span>${when}`)
   }).join('')
 </script>
 </body>
