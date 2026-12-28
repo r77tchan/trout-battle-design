@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>軽い知らせが出たところ（H2）</title>
+<script src="./parts-H2.js"></script>
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+<script src="./frame.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0 }
+</style>
+</helmet>
+<dc-import name="H2-Style" sew="{{ sew }}" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
+<div class="h2">
+  <!-- 画面は、知らせが出る前のまま。知らせ（H2-Toast）が重なる -->
+  <sc-if value="{{ home }}" hint-placeholder-val="{{ true }}"><dc-import name="H2-1-Home" layout="{{ layout }}" motif="{{ motif }}" sew="{{ sew }}" hint-size="390px,844px"></dc-import></sc-if>
+  <sc-if value="{{ start }}" hint-placeholder-val="{{ false }}"><dc-import name="H2-10-Start" motif="{{ motif }}" sew="{{ sew }}" hint-size="390px,844px"></dc-import></sc-if>
+  <sc-if value="{{ foe }}" hint-placeholder-val="{{ false }}"><dc-import name="H2-11-Opponent" by="{{ by }}" motif="{{ motif }}" sew="{{ sew }}" hint-size="390px,844px"></dc-import></sc-if>
+  <sc-if value="{{ ready }}" hint-placeholder-val="{{ false }}"><dc-import name="H2-15-Ready" motif="{{ motif }}" hint-size="390px,844px"></dc-import></sc-if>
+  <sc-if value="{{ tie }}" hint-placeholder-val="{{ false }}"><dc-import name="H2-15-Ready" rule="race1" head="同点" mine="5" theirs="5" draw="{{ true }}" motif="{{ motif }}" hint-size="390px,844px"></dc-import></sc-if>
+  <sc-if value="{{ join }}" hint-placeholder-val="{{ false }}"><dc-import name="H2-0-Join" motif="{{ motif }}" sew="{{ sew }}" hint-size="390px,844px"></dc-import></sc-if>
+  <dc-import name="H2-Toast" whose="{{ whose }}" text="{{ text }}" before="{{ before }}" hint-size="358px,68px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"at":{"editor":"enum","options":["home","start","foe","ready","tie","join"],"default":"home"},"whose":{"editor":"string","default":""},"text":{"editor":"string","default":"が断りました"},"before":{"editor":null},"by":{"editor":"enum","options":["near","tap","look"],"default":"near"},"layout":{"editor":null},"sew":{"editor":"enum","options":["none","card","all"]},"motif":{"editor":"enum","options":["trout","lure","net","ripple","none"],"default":"trout"},"$preview":{"width":390,"height":844}}'>
+// 言葉だけが仕様にあり、どの画面にも出ていなかった知らせを、出る場所の画面に重ねて見せる（見るための画面。アプリでは、その画面に H2-Toast を出すだけ）。通信エラーは H2-69、通報とブロックのあとは H2-67
+// at＝後ろの画面：home＝ホーム、start＝対戦する、foe＝相手（by で、近くの人から・ほかの人を見る）、ready＝準備、tie＝同点のあとの準備、join＝加入。whose＝だれが（省ける）、text＝どうした、before＝先に出ていた知らせ
+class Component extends DCLogic { renderVals() { const p = this.props; return { [p.at ?? 'home']: true, whose: p.whose ?? '', text: p.text ?? 'が断りました', before: p.before, by: p.by ?? 'near', layout: p.layout, sew: p.sew, motif: p.motif ?? 'trout' }; } }
+</script>
+</body>
+</html>
