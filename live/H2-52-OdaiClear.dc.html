@@ -44,7 +44,7 @@
 
   <sc-if value="{{ more }}" hint-placeholder-val="{{ true }}"><a href="{{ next }}" class="h2-main" style="position: absolute; left: 16px; top: 630px; width: 358px; height: 92px; flex-direction: column; gap: 2px; border-radius: 24px"><span style="font-weight: 900; font-size: 30px; line-height: 1.2">次のお題へ</span><span style="font-size: 16px; line-height: 1.3">今日はあと {{ left }}回</span></a>
   <a href="{{ home }}" class="h2-push" style="position: absolute; left: 16px; top: 746px; width: 358px; height: 60px; gap: 10px; font-weight: 900; font-size: 22px; color: var(--ink)"><dc-import name="H2-Icon" kind="home" size="{{ 24 }}" hint-size="24px,24px"></dc-import>ホームへ</a></sc-if>
-  <sc-if value="{{ last }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; left: 0; right: 0; top: 648px; text-align: center; font-weight: 900; font-size: 22px; line-height: 1.5">今日のお題は、これで終わり。<br>また明日！</div>
+  <sc-if value="{{ last }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; left: 0; right: 0; top: 648px; text-align: center; font-weight: 900; font-size: 22px; line-height: 1.5">今日のお題は、これで終わりです。<br>また明日！</div>
   <a href="{{ home }}" class="h2-main" style="position: absolute; left: 16px; top: 742px; width: 358px; height: 60px; gap: 10px; font-weight: 900; font-size: 22px"><dc-import name="H2-Icon" kind="home" size="{{ 24 }}" hint-size="24px,24px"></dc-import>ホームへ</a></sc-if>
 </div>
 </x-dc>

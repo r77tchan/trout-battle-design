@@ -38,11 +38,11 @@
   </div>
 
   <a href="{{ then }}" class="{{ look }}" style="position: absolute; left: 16px; right: 16px; top: 716px; height: 86px; gap: 12px; border-radius: 24px; font-weight: 900; font-size: 30px"><dc-import name="H2-Icon" kind="check" size="{{ 32 }}" weight="{{ 3.4 }}" hint-size="32px,32px"></dc-import>これで決定</a>
-  <sc-if value="{{ quitting }}" hint-placeholder-val="{{ false }}"><dc-import name="H2-Ask" title="対戦をやめる？" note="カードもレートも変わらない" yes="対戦をやめる" no="続ける" sc-camel-yes-to="{{ home }}" sc-camel-on-no="{{ stay }}" hint-size="390px,844px"></dc-import></sc-if>
+  <sc-if value="{{ quitting }}" hint-placeholder-val="{{ false }}"><dc-import name="H2-Ask" sc-camel-yes-to="{{ home }}" sc-camel-on-no="{{ stay }}" hint-size="390px,844px"></dc-import></sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"match":{"editor":null},"count":{"editor":"int","default":7},"fix":{"editor":"boolean","default":false},"back":{"editor":null},"by":{"editor":"enum","options":["count","quick"],"default":"count"},"of":{"editor":"int","default":3},"theirs":{"editor":null},"motif":{"editor":"enum","options":["trout","lure","net","ripple","none"],"default":"trout"},"$preview":{"width":390,"height":844}}'>
-// fix＝決めたあとに、直しに戻ったとき（back は、決めたあとに戻る姿。相手がまだなら wait、もう決めていれば ready）。by="quick" は、早掛け3・5本の時間切れ（単位は本で、上限は of）。theirs は、見本の相手の数（次の画面へ渡すだけ。省くと match の fish）。match＝相手とルール（H2-7-Battle と同じ）
+<script type="text/x-dc" data-dc-script data-props='{"match":{"editor":null},"count":{"editor":"int","default":7},"fix":{"editor":"boolean","default":false},"back":{"editor":null},"by":{"editor":"enum","options":["count","quick"],"default":"count"},"of":{"editor":"int","default":3},"theirs":{"editor":null},"tied":{"editor":null},"motif":{"editor":"enum","options":["trout","lure","net","ripple","none"],"default":"trout"},"$preview":{"width":390,"height":844}}'>
+// fix＝決めたあとに、直しに戻ったとき（back は、決めたあとに戻る姿。相手がまだなら wait、もう決めていれば ready）。by="quick" は、早掛けの時間切れ（単位は本で、上限は of）。tied＝同点のあとの早掛けなら、もとの数（次へ渡すだけ）。theirs は、見本の相手の数（次の画面へ渡すだけ。省くと match の fish）。match＝相手とルール（H2-7-Battle と同じ）
 class Component extends DCLogic {
   state = { count: null, quitting: false };
   tally = { current: null };
@@ -55,7 +55,7 @@ class Component extends DCLogic {
   renderVals() {
     const p = this.props, count = this.count(), by = p.by ?? 'count', of = p.of ?? 3, fix = !!p.fix, push = fix ? 'h2-push' : 'h2-push h2-lock';
     return { count, lessLook: count > 0 ? push : 'h2-push h2-off', moreLook: count < (by === 'quick' ? of : 99) ? push : 'h2-push h2-off', quit: this.quit, stay: this.stay, quitting: this.state.quitting, home: 'H2-1-Home.dc.html?props=' + encodeURIComponent(JSON.stringify({ me: this.props.match?.me ?? {} })), fix, first: !fix, more: this.more, less: this.less, tally: this.tally, unit: by === 'quick' ? '本' : '匹', motif: p.motif ?? 'trout', look: fix ? 'h2-main' : 'h2-main h2-lock',
-      then: 'H2-22-Agree.dc.html?props=' + encodeURIComponent(JSON.stringify({ state: fix ? p.back ?? 'ready' : 'wait', mine: count, theirs: p.theirs ?? p.match?.fish ?? 5, match: p.match, ...(by === 'quick' ? { by, of } : {}) })) };
+      then: 'H2-22-Agree.dc.html?props=' + encodeURIComponent(JSON.stringify({ state: fix ? p.back ?? 'ready' : 'wait', mine: count, theirs: p.theirs ?? p.match?.fish ?? 5, match: p.match, ...(by === 'quick' ? { by, of, tied: p.tied } : {}) })) };
   }
 }
 </script>

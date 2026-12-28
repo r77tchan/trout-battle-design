@@ -89,10 +89,10 @@
     <sc-if value="{{ blank }}" hint-placeholder-val="{{ false }}"><a href="{{ to.photo }}" draggable="false" style="position: absolute; left: 33px; right: 33px; bottom: 74px; height: 56px; gap: 7px; font-size: 18px; font-weight: 900; white-space: nowrap" class="h2-push"><dc-import name="H2-Icon" kind="photo" size="{{ 25 }}" weight="{{ 2.2 }}" hint-size="25px,25px"></dc-import>写真を入れる</a></sc-if>
     <!-- 取られているとき：点線の跡だけが残る。中を押すと、持っている人の画面へ（取り返しに行く近道） -->
     <sc-if value="{{ taken }}" hint-placeholder-val="{{ false }}"><dc-import name="H2-Card" away="{{ true }}" hole="#F2EEE6" width="{{ 236 }}" hint-size="236px,330px"></dc-import>
-    <a href="{{ to.holder }}" draggable="false" aria-label="自分のカードは、{{ holder.label }}に取られている。あと{{ holder.days }}日で戻る" style="position: absolute; inset: 40px 20px 20px; display: flex; flex-direction: column; align-items: center; justify-content: center">
+    <a href="{{ to.holder }}" draggable="false" aria-label="自分のカードは、{{ holder.label }}に取られています。あと{{ holder.days }}日で戻る" style="position: absolute; inset: 40px 20px 20px; display: flex; flex-direction: column; align-items: center; justify-content: center">
       <dc-import name="H2-Face" who="{{ holder.who }}" tone="{{ holder.tone }}" size="{{ 100 }}" hint-size="100px,100px"></dc-import>
       <span style="margin-top: 12px; font-size: 19px; font-weight: 900; color: var(--navy)">{{ holder.label }}</span>
-      <span style="display: flex; align-items: center; gap: 2px; font-size: 17px; white-space: nowrap">に取られている<dc-import name="H2-Icon" kind="next" size="{{ 18 }}" hint-size="18px,18px"></dc-import></span>
+      <span style="display: flex; align-items: center; gap: 2px; font-size: 17px; white-space: nowrap">に取られています<dc-import name="H2-Icon" kind="next" size="{{ 18 }}" hint-size="18px,18px"></dc-import></span>
       <span class="h2-row" style="margin-top: 8px; gap: 3px; font-size: 16px"><span>あと</span><span class="h2-num" style="font-size: 32px; color: var(--deep)">{{ holder.days }}</span><span>日で戻る</span></span>
     </a></sc-if>
     <button type="button" data-flip="" class="h2-push" style="position: absolute; left: 140px; top: -10px; height: 42px; gap: 5px; padding: 0 13px 0 11px; border-radius: 21px; font-size: 17px; white-space: nowrap"><dc-import name="H2-Icon" kind="flip" size="{{ 17 }}" hint-size="17px,17px"></dc-import>裏返す</button>

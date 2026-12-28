@@ -34,7 +34,7 @@
     <div style="position: absolute; left: 0; right: 0; bottom: 14px; height: 78px; display: flex; align-items: center; justify-content: space-between; padding: 0 2px">
       <div class="h2-row" aria-live="polite" style="width: 156px; justify-content: center; color: {{ selfInk }}"><span ref="{{ tally }}" class="h2-num" style="display: inline-block; font-size: 82px; line-height: 78px; letter-spacing: -.03em">{{ count }}</span><span style="font-size: 24px; font-weight: 900; margin-left: 4px">匹</span></div>
       <div style="flex: none; padding: 5px 5px 8px; border-radius: 23px; background: var(--cloth)"><button type="button" class="{{ lessLook }}" onClick="{{ less }}" aria-label="1匹減らす" style="position: relative; width: 60px; height: 58px; flex-direction: column; font-size: 16px; line-height: 1.1"><dc-import name="H2-Icon" kind="minus" size="{{ 24 }}" hint-size="24px,24px"></dc-import>減らす</button></div>
-      <div class="h2-row" aria-label="相手の数は、終わるまで見えない" style="width: 156px; justify-content: center; color: {{ foeInk }}; opacity: .62"><span class="h2-num" style="font-size: 76px; line-height: 78px">?</span><span style="font-size: 24px; font-weight: 900; margin-left: 4px">匹</span></div>
+      <div class="h2-row" aria-label="相手の数は、終わるまで見えません" style="width: 156px; justify-content: center; color: {{ foeInk }}; opacity: .62"><span class="h2-num" style="font-size: 76px; line-height: 78px">?</span><span style="font-size: 24px; font-weight: 900; margin-left: 4px">匹</span></div>
     </div>
   </div>
   <button type="button" class="h2battle-hit" onClick="{{ more }}" aria-label="釣れた！ 1匹増やす" style="position: absolute; left: 16px; top: 498px; width: 358px; height: 294px; display: block">
@@ -46,7 +46,7 @@
   </button>
   <dc-import name="H2-Clock" total="{{ total }}" still="{{ still }}" sc-camel-on-pass="{{ pass }}" hint-size="0px,0px"></dc-import>
   <a ref="{{ exit }}" href="{{ then }}" aria-hidden="true" tabindex="-1" style="display: none"></a>
-  <sc-if value="{{ quitting }}" hint-placeholder-val="{{ false }}"><dc-import name="H2-Ask" title="対戦をやめる？" note="カードもレートも変わらない" yes="対戦をやめる" no="続ける" sc-camel-yes-to="{{ home }}" sc-camel-on-no="{{ stay }}" hint-size="390px,844px"></dc-import></sc-if>
+  <sc-if value="{{ quitting }}" hint-placeholder-val="{{ false }}"><dc-import name="H2-Ask" sc-camel-yes-to="{{ home }}" sc-camel-on-no="{{ stay }}" hint-size="390px,844px"></dc-import></sc-if>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"match":{"editor":null},"half":{"editor":"enum","options":["前半","後半"],"default":"前半"},"count":{"editor":"int","default":3},"rest":{"editor":null},"fresh":{"editor":"boolean","default":false},"still":{"editor":"boolean","default":false},"motif":{"editor":"enum","options":["trout","lure","net","ripple","none"],"default":"trout"},"$preview":{"width":390,"height":844}}'>

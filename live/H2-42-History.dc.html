@@ -91,7 +91,7 @@ class Component extends DCLogic { renderVals() {
   const rows = all.map(({ date, foe, opp, rule, won, own, theirs, word, moved, before = past(after, opp, RULE[rule][1], won) }) => {
     const diff = after - before, [m, d] = date.split('/'), [result, face, edge, ink] = LOOK[won], fresh = date !== last, quick = won && own === theirs;
     after = before; last = date; trail.push(before);
-    return { day: fresh ? `${m}月${d}日` : '', same: !fresh, foe, name: foe.name, rule: RULE[rule][0], mine: own, theirs, quick: quick ? '早掛け' : '', ...(quick ? { small: 13, count: 15, gap: 4 } : { small: 15, count: 17, gap: 6 }), result, face, edge, ink, move: diff > 0 ? '+' + comma(diff) : diff < 0 ? '−' + comma(-diff) : '±0', hue: diff > 0 ? '#A8141F' : diff < 0 ? '#34477F' : '#665F54', card: word, moved, cardHue: won > 0 ? '#A8141F' : '#34477F',
+    return { day: fresh ? `${m}月${d}日` : '', same: !fresh, foe, name: foe.name, rule: quick ? RULE[rule][0].replace('ハーフ', '') : RULE[rule][0], mine: own, theirs, quick: quick && !rule.startsWith('race') ? '早掛け' : '', ...(quick ? { small: 13, count: 15, gap: 4 } : { small: 15, count: 17, gap: 6 }), result, face, edge, ink, move: diff > 0 ? '+' + comma(diff) : diff < 0 ? '−' + comma(-diff) : '±0', hue: diff > 0 ? '#A8141F' : diff < 0 ? '#34477F' : '#665F54', card: word, moved, cardHue: won > 0 ? '#A8141F' : '#34477F',
       say: `${m}月${d}日、${foe.name}に${{ 1: '勝ち', '-1': '負け', 0: '引き分け' }[won]}。${own}対${theirs}${word && `。${moved.name}のカードを${word}`}`, to: go('H2-11-Opponent', { who: foe.who, label: foe.label, tone: foe.tone, rate: foe.rate, by: 'look', me, back: go('H2-42-History', { me }) }) };
   });
   // グラフ：左が前。上下は、いちばん低い所と高い所に合わせる（動きが小さいときは、大げさに見せない）

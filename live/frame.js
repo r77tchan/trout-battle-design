@@ -15,7 +15,7 @@ if (asked) addEventListener('load', () => __dcSetProps(__dcRootName(), JSON.pars
 { const look = JSON.parse(asked || '{}'); for (const key of ['sew', 'motif', 'go', 'deco']) if (typeof look[key] === 'string') document.documentElement.dataset[key] = look[key]; }
 const fixed = /\/H2-/.test(location.pathname);   // 決まった形（H2）は、画面どうしがつながっているので、下の、案のための飛ばし方は使わない
 const TODO = [[/対戦履歴/, '対戦履歴'], [/ポイントのランキング|^ポイント$/, 'ポイントのランキング'], [/お題/, 'お題'], [/設定/, '設定'], [/カード/, 'カード']];
-const OUTSIDE = [[/Google Play/, 'Google Play が開く'], [/利用規約|プライバシーポリシー|特定商取引法|問い合わせ|前のカードに戻したい/, 'Web ページが開く']];   // H2 で、アプリの外が開くボタン（前のカードに戻したい＝問い合わせのページ）
+const OUTSIDE = [[/Google Play|^更新する$/, 'Google Play が開く'], [/利用規約|プライバシーポリシー|特定商取引法|問い合わせ|前のカードに戻したい/, 'Web ページが開く']];   // H2 で、アプリの外が開くボタン（前のカードに戻したい＝問い合わせのページ）
 addEventListener('click', (e) => {
   const el = e.target.closest && e.target.closest('a[href], button');
   if (!el) return;

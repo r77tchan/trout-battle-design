@@ -19,7 +19,7 @@ body { margin: 0 }
 <div class="h2">
   <!-- 後ろは、押したときの画面のまま。battle＝対戦中の画面の候補（time＝H2-7、count＝H2-8、cards＝H2-9） -->
   <div aria-hidden="true"><sc-if value="{{ at.time }}" hint-placeholder-val="{{ true }}"><dc-import name="H2-7-Battle" half="{{ half }}" count="{{ count }}" motif="{{ motif }}" still="{{ true }}" hint-size="390px,844px"></dc-import></sc-if><sc-if value="{{ at.count }}" hint-placeholder-val="{{ false }}"><dc-import name="H2-8-BattleCount" half="{{ half }}" count="{{ count }}" motif="{{ motif }}" still="{{ true }}" hint-size="390px,844px"></dc-import></sc-if><sc-if value="{{ at.cards }}" hint-placeholder-val="{{ false }}"><dc-import name="H2-9-BattleCards" half="{{ half }}" count="{{ count }}" motif="{{ motif }}" still="{{ true }}" hint-size="390px,844px"></dc-import></sc-if></div>
-  <dc-import name="H2-Ask" title="対戦をやめる？" note="カードもレートも変わらない" yes="対戦をやめる" sc-camel-yes-to="H2-1-Home.dc.html" no="続ける" sc-camel-no-to="{{ back }}" hint-size="390px,844px"></dc-import>
+  <dc-import name="H2-Ask" sc-camel-yes-to="H2-1-Home.dc.html" sc-camel-no-to="{{ back }}" hint-size="390px,844px"></dc-import>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"half":{"editor":"enum","options":["前半","後半"],"default":"前半"},"count":{"editor":"int","default":3},"battle":{"editor":"enum","options":["time","count","cards"],"default":"time"},"motif":{"editor":"enum","options":["trout","lure","net","ripple","none"],"default":"trout"},"$preview":{"width":390,"height":844}}'>

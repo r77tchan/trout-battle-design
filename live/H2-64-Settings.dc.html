@@ -12,7 +12,7 @@
 <x-dc>
 <helmet>
 <style>
-.h2 .h2set-cell { height: 54px; font-size: 15px; font-weight: 900; gap: 5px; white-space: nowrap }
+body { margin: 0 }
 </style>
 </helmet>
 <dc-import name="H2-Style" quiet="{{ true }}" hint-size="0px,0px"></dc-import>
@@ -30,12 +30,9 @@
 
   <div style="position: absolute; left: 16px; right: 16px; top: 354px"><dc-import name="H2-Item" icon="block" label="ブロックした人" note="2人" to="{{ blocked }}" h="{{ 58 }}" hint-size="358px,58px"></dc-import></div>
 
-  <!-- 規約など（アプリの外のページ） -->
-  <div style="position: absolute; left: 16px; right: 16px; top: 434px; display: grid; grid-template-columns: 1fr 1fr; gap: 15px 12px">
-    <button type="button" class="h2-push h2set-cell">利用規約</button><button type="button" class="h2-push h2set-cell">プライバシーポリシー</button>
-    <button type="button" class="h2-push h2set-cell">特定商取引法の表記</button><button type="button" class="h2-push h2set-cell">問い合わせ</button>
-  </div>
-  <div style="position: absolute; left: 20px; right: 20px; top: 590px; height: 48px; display: flex; align-items: center; justify-content: space-between"><a href="{{ remove }}" style="display: flex; align-items: center; height: 48px; font-size: 16px; text-decoration: underline; text-underline-offset: 4px">アカウントの削除</a><span style="font-size: 14px; color: var(--sub)">バージョン 1.0.0</span></div>
+  <!-- 規約、問い合わせ、アカウントの削除は、加入の前と同じ「その他」 -->
+  <div style="position: absolute; left: 16px; right: 16px; top: 430px"><dc-import name="H2-Item" icon="doc" label="その他" note="規約・問い合わせなど" to="{{ other }}" h="{{ 58 }}" hint-size="358px,58px"></dc-import></div>
+  <div style="position: absolute; left: 20px; right: 20px; top: 506px; text-align: right; font-size: 14px; color: var(--sub)">バージョン 1.0.0</div>
 
   <a href="{{ home }}" class="h2-push" style="position: absolute; left: 16px; top: 746px; width: 358px; height: 60px; gap: 10px; font-weight: 900; font-size: 22px"><dc-import name="H2-Icon" kind="home" size="{{ 24 }}" hint-size="24px,24px"></dc-import>ホームへ</a>
 </div>
@@ -45,13 +42,13 @@
 const PLAN = {
   trial: { status: '無料期間中', mark: 'check', tone: 'var(--deep)', what: '最初の支払い', month: 1, day: 25, until: '', how: '自動更新', priced: true, act: '解約・支払い方法' },
   paid: { status: '加入中', mark: 'check', tone: 'var(--deep)', what: '次の支払い', month: 2, day: 25, until: '', how: '自動更新', priced: true, act: '解約・支払い方法' },
-  canceled: { status: '解約済み', mark: 'close', tone: 'var(--sub)', what: '遊べるのは', month: 2, day: 25, until: 'まで', how: '今後の支払いはない', priced: false, act: '解約を取り消す' },
+  canceled: { status: '解約済み', mark: 'close', tone: 'var(--sub)', what: '遊べるのは', month: 2, day: 25, until: 'まで', how: '今後の支払いはありません', priced: false, act: '解約を取り消す' },
 };
 class Component extends DCLogic {
   renderVals() {
     const key = this.props.plan ?? 'trial', price = this.props.price ?? '○○○';
     return { ...PLAN[key], price, thin: price.startsWith('○') ? '1.2px currentColor' : '0',
-      remove: 'H2-66-Delete.dc.html?props=' + encodeURIComponent(JSON.stringify({ plan: key === 'canceled' ? 'ended' : 'on', settings: key })), blocked: 'H2-65-Blocked.dc.html?props=' + encodeURIComponent(JSON.stringify({ settings: key })), motif: this.props.motif ?? 'trout', home: 'H2-1-Home.dc.html?props=' + encodeURIComponent(JSON.stringify({ me: this.props.me ?? {} })) };
+      other: 'H2-62-Other.dc.html?props=' + encodeURIComponent(JSON.stringify({ settings: key, me: this.props.me })), blocked: 'H2-65-Blocked.dc.html?props=' + encodeURIComponent(JSON.stringify({ settings: key })), motif: this.props.motif ?? 'trout', home: 'H2-1-Home.dc.html?props=' + encodeURIComponent(JSON.stringify({ me: this.props.me ?? {} })) };
   }
 }
 </script>

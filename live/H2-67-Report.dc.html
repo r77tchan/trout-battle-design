@@ -19,11 +19,11 @@ body { margin: 0 }
 <div class="h2">
   <!-- 後ろは、押したときの画面のまま。ブロックしたあとは、相手を選ぶ画面に戻る（その人は、もう出ない） -->
   <sc-if value="{{ there }}" hint-placeholder-val="{{ true }}"><dc-import name="H2-11-Opponent" who="{{ it.who }}" label="{{ it.label }}" tone="{{ it.tone }}" rate="{{ it.rate }}" me="{{ it.me }}" by="{{ it.by }}" holds="{{ it.holds }}" here="{{ it.here }}" card="{{ it.card }}" holder="{{ it.holder }}" back="{{ it.back }}" rule="{{ it.rule }}" mine="{{ it.mine }}" motif="{{ motif }}" sew="{{ sew }}" hint-size="390px,844px"></dc-import></sc-if>
-  <sc-if value="{{ left }}" hint-placeholder-val="{{ false }}"><dc-import name="H2-10-Start" me="{{ it.me }}" motif="{{ motif }}" sew="{{ sew }}" near="empty" hint-size="390px,844px"></dc-import></sc-if>
-  <sc-if value="{{ menu }}" hint-placeholder-val="{{ true }}"><dc-import name="H2-Ask" who="{{ who }}" tone="{{ it.tone }}" title="{{ name }}" yes="通報する" sc-camel-yes-icon="flag" sc-camel-on-yes="{{ report }}" also="ブロックする" sc-camel-also-icon="block" sc-camel-on-also="{{ block }}" no="何もしない" sc-camel-no-to="{{ back }}" hint-size="390px,844px"></dc-import></sc-if>
-  <sc-if value="{{ reporting }}" hint-placeholder-val="{{ false }}"><dc-import name="H2-Ask" who="{{ who }}" tone="{{ it.tone }}" title="{{ askReport }}" note="名前と写真を、運営が確認する" yes="通報する" sc-camel-yes-icon="flag" sc-camel-on-yes="{{ reported }}" no="通報しない" sc-camel-on-no="{{ again }}" hint-size="390px,844px"></dc-import></sc-if>
-  <sc-if value="{{ blocking }}" hint-placeholder-val="{{ false }}"><dc-import name="H2-Ask" who="{{ who }}" tone="{{ it.tone }}" title="{{ askBlock }}" note="もう対戦できなくなる。
-設定から、いつでも解除できる" yes="ブロックする" sc-camel-yes-icon="block" sc-camel-on-yes="{{ blocked }}" no="ブロックしない" sc-camel-on-no="{{ again }}" hint-size="390px,844px"></dc-import></sc-if>
+  <sc-if value="{{ left }}" hint-placeholder-val="{{ false }}"><dc-import name="H2-10-Start" me="{{ it.me }}" motif="{{ motif }}" sew="{{ sew }}" without="{{ who }}" hint-size="390px,844px"></dc-import></sc-if>
+  <sc-if value="{{ menu }}" hint-placeholder-val="{{ true }}"><dc-import name="H2-Ask" who="{{ who }}" tone="{{ it.tone }}" title="{{ name }}" yes="通報する" sc-camel-yes-icon="flag" sc-camel-on-yes="{{ report }}" also="ブロックする" sc-camel-also-icon="block" sc-camel-on-also="{{ block }}" no="キャンセル" sc-camel-no-to="{{ back }}" hint-size="390px,844px"></dc-import></sc-if>
+  <sc-if value="{{ reporting }}" hint-placeholder-val="{{ false }}"><dc-import name="H2-Ask" who="{{ who }}" tone="{{ it.tone }}" title="{{ askReport }}" note="名前と写真を、運営が確認します。" yes="通報する" sc-camel-yes-icon="flag" sc-camel-on-yes="{{ reported }}" no="通報しない" sc-camel-on-no="{{ again }}" hint-size="390px,844px"></dc-import></sc-if>
+  <sc-if value="{{ blocking }}" hint-placeholder-val="{{ false }}"><dc-import name="H2-Ask" who="{{ who }}" tone="{{ it.tone }}" title="{{ askBlock }}" note="もう対戦できなくなります。
+設定から、いつでも解除できます。" yes="ブロックする" sc-camel-yes-icon="block" sc-camel-on-yes="{{ blocked }}" no="ブロックしない" sc-camel-on-no="{{ again }}" hint-size="390px,844px"></dc-import></sc-if>
   <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}"><dc-import name="H2-Toast" whose="{{ name }}" text="{{ toast }}" hint-size="358px,68px"></dc-import></sc-if>
 </div>
 </x-dc>
@@ -35,7 +35,7 @@ class Component extends DCLogic {
   again = this.go('menu'); report = this.go('report'); block = this.go('block'); reported = this.go('reported'); blocked = this.go('blocked');
   renderVals() {
     const p = this.props, step = this.state.step ?? p.step ?? 'menu', name = p.name ?? 'ニジマスハンター', { step: _, name: _n, sew: _s, motif: _m, ...open } = p;
-    return { it: p, who: p.who ?? 'hunter', name, askReport: `${name}を\n通報する？`, askBlock: `${name}を\nブロックする？`, back: 'H2-11-Opponent.dc.html?props=' + encodeURIComponent(JSON.stringify(open)), there: step !== 'blocked', left: step === 'blocked', menu: step === 'menu', reporting: step === 'report', blocking: step === 'block', toast: step === 'reported' ? 'を通報した' : step === 'blocked' ? 'をブロックした' : '',
+    return { it: p, who: p.who ?? 'hunter', name, askReport: `${name}を\n通報しますか？`, askBlock: `${name}を\nブロックしますか？`, back: 'H2-11-Opponent.dc.html?props=' + encodeURIComponent(JSON.stringify(open)), there: step !== 'blocked', left: step === 'blocked', menu: step === 'menu', reporting: step === 'report', blocking: step === 'block', toast: step === 'reported' ? 'を通報しました' : step === 'blocked' ? 'をブロックしました' : '',
       again: this.again, report: this.report, block: this.block, reported: this.reported, blocked: this.blocked, motif: this.props.motif ?? 'trout', sew: this.props.sew };
   }
 }

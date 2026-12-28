@@ -30,7 +30,7 @@
   </a>
 
   <!-- ルーレット。扇は6つ。色と魚の大きさが、点。数が、そのまま出やすさ -->
-  <sc-if value="{{ open }}" hint-placeholder-val="{{ true }}"><div style="position: absolute; left: 25px; top: 142px; width: 340px; height: 340px">
+  <div style="position: absolute; left: 25px; top: {{ wheelTop }}px; width: 340px; height: 340px; opacity: {{ faded }}">
     <div style="position: absolute; inset: 3px; border-radius: 50%; box-shadow: 0 12px 22px rgba(60,30,20,.26)"></div>
     <div ref="{{ wheel }}" style="position: absolute; inset: 0; transform: {{ angle }}">
       <svg width="340" height="340" viewBox="-170 -170 340 340" aria-hidden="true" style="display: block"><circle r="169" fill="#1D1B18"></circle><sc-for list="{{ slices }}" as="s" hint-placeholder-count="6"><g transform="{{ s.turn }}"><path d="{{ s.cloth }}" fill="{{ s.fill }}"></path><path class="h2-hem" d="{{ s.hem }}" fill="none" stroke="{{ s.hemColor }}" stroke-width="{{ s.hemWidth }}" stroke-dasharray="6 5" stroke-linecap="round"></path><path d="{{ s.rays }}" fill="none" stroke="#F0C566" stroke-width="4" stroke-linecap="round"></path></g></sc-for><sc-for list="{{ pegs }}" as="p" hint-placeholder-count="12"><circle cx="{{ p.x }}" cy="{{ p.y }}" r="4" fill="#F7F0E2"></circle></sc-for></svg>
@@ -41,15 +41,13 @@
     <!-- 真ん中の留めボタンと、針 -->
     <svg width="340" height="340" viewBox="-170 -170 340 340" aria-hidden="true" style="position: absolute; left: 0; top: 0; display: block; overflow: visible"><circle r="24" fill="#F7F0E2" stroke="#1D1B18" stroke-width="6"></circle><circle r="6" fill="#1D1B18"></circle></svg>
     <div ref="{{ needle }}" style="position: absolute; left: 146px; top: -20px; width: 48px; height: 56px; transform-origin: 24px 12px"><svg width="48" height="56" viewBox="0 0 48 56" aria-hidden="true" style="display: block; overflow: visible"><path d="M8 5 L40 5 C43 5 44 8 43 11 L27 48 C26 51 22 51 21 48 L5 11 C4 8 5 5 8 5 Z" fill="#FFFDF8" stroke="#1D1B18" stroke-width="5" stroke-linejoin="round"></path><circle cx="24" cy="16" r="4" fill="#1D1B18"></circle></svg></div>
-  </div></sc-if>
+  </div>
 
-  <!-- 今日はおしまい：点線の跡だけが残る -->
-  <sc-if value="{{ closed }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; left: 25px; top: 142px; width: 340px; height: 340px">
-    <svg width="340" height="340" viewBox="-170 -170 340 340" aria-hidden="true" style="position: absolute; left: 0; top: 0; display: block"><g fill="none" stroke="#A39B8C" stroke-linecap="round"><circle r="167" fill="rgba(29,27,24,.035)" stroke-width="3" stroke-dasharray="9 7"></circle><path d="{{ spokes }}" stroke-width="2" stroke-dasharray="6 7" opacity=".6"></path></g></svg>
-    <div style="position: absolute; left: 0; right: 0; top: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; justify-content: center"><div class="h2-tag" style="padding: 12px 28px 14px; transform: rotate(-4deg); font-weight: 900; font-size: 40px; line-height: 1.2; color: var(--navy); white-space: nowrap">また明日！</div>
-      <div class="h2-row" style="margin-top: 16px; gap: 4px; padding: 3px 14px; border-radius: 6px; background: var(--ground); font-size: 18px">今日は<span class="h2-num" style="font-size: 32px; color: var(--deep); margin-left: 4px">+{{ gained }}</span>ポイント</div></div>
-  </div></sc-if>
+  <!-- 今日はおしまい：ルーレットをうすく残して、「また明日！」と、今日のポイントだけ -->
+  <sc-if value="{{ closed }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; left: 25px; top: 206px; width: 340px; height: 340px; display: flex; flex-direction: column; align-items: center; justify-content: center"><div class="h2-tag" style="padding: 14px 32px 16px; transform: rotate(-4deg); font-weight: 900; font-size: 46px; line-height: 1.2; color: var(--navy); white-space: nowrap">また明日！</div></div>
+    <div class="h2-row" style="position: absolute; left: 0; right: 0; top: 584px; justify-content: center; gap: 5px; font-weight: 900; font-size: 22px">今日は<span class="h2-num" style="font-size: 46px; color: var(--deep); margin-left: 5px">+{{ gained }}</span>ポイント</div></sc-if>
 
+  <sc-if value="{{ open }}" hint-placeholder-val="{{ true }}">
   <!-- 色と点 -->
   <div style="position: absolute; left: 0; right: 0; top: 499px; display: flex; align-items: center; justify-content: center; gap: 9px">
     <sc-for list="{{ legend }}" as="k" hint-placeholder-count="3"><span class="{{ k.look }}" style="display: flex; align-items: center; gap: 7px; height: 36px; box-sizing: border-box; padding: 0 12px 0 10px; border-radius: 5px; background: {{ k.fill }}; color: {{ k.fish }}; opacity: {{ k.seen }}; box-shadow: 0 1px 2px rgba(0,0,0,.25)"><dc-import name="H2-Trout" width="{{ k.size }}" eye="{{ k.fill }}" hint-size="24px,9px"></dc-import><span class="h2-num" style="font-size: 22px; color: {{ k.text }}">+{{ k.points }}</span></span></sc-for>
@@ -63,6 +61,7 @@
   </div>
 
   <button type="button" class="{{ spinLook }}" onClick="{{ spin }}" style="position: absolute; left: 16px; top: 630px; width: 358px; height: 92px; gap: 12px; border-radius: 24px; font-weight: 900; font-size: 36px; letter-spacing: .06em"><dc-import name="H2-Icon" kind="flip" size="{{ 38 }}" hint-size="38px,38px"></dc-import>回す</button>
+  </sc-if>
   <a href="{{ home }}" class="{{ homeLook }}" style="position: absolute; left: 16px; top: 746px; width: 358px; height: 60px; gap: 10px; font-weight: 900; font-size: 22px"><dc-import name="H2-Icon" kind="home" size="{{ 24 }}" hint-size="24px,24px"></dc-import>ホームへ</a>
   <a ref="{{ next }}" href="{{ nextTo }}" tabindex="-1" aria-hidden="true" style="display: none"></a>
 </div>
@@ -101,12 +100,12 @@ class Component extends DCLogic {
   renderVals() {
     const p = this.props, me = p.me ?? {}, still = !!p.stop, phase = still ? 'stop' : this.state.phase, points = still ? Number(p.land) || 3 : this.state.points, off = still ? 21 : this.state.off, busy = phase !== 'ready';
     const had = me.left ?? (me.first ? PER_DAY : p.left ?? 7), left = Math.max(0, Math.min(PER_DAY, had - (busy ? 1 : 0))), total = me.points ?? p.points ?? 86, gained = me.gained ?? Math.round((PER_DAY - had) * 1.4), now = { ...me, points: total, left, gained }, closed = left === 0 && !busy, stopped = phase === 'stop';
-    const angle = still ? -(SECS.indexOf(points) * STEP + off) : START, off2 = busy || closed;
-    return { wheel: this.wheel, needle: this.needle, next: this.next, spin: this.spin, open: !closed, closed, stopped, angle: `rotate(${angle}deg)`, slices: SLICES, pegs: PEGS, miss: wedge(30, 330, R), missTurn: `rotate(${-off})`, spokes: SECS.map((_, i) => `M0 0 L${at(i * STEP + 30, 149)}`).join(' '),
-      legend: [1, 2, 3].map((n) => ({ points: n, fill: LOOK[n].fill, fish: LOOK[n].fish, text: LOOK[n].text, size: LOOK[n].mini, seen: closed || (stopped && n !== points) ? .28 : 1, look: stopped && n === points ? 'h2odai-hit' : '' })),
+    const angle = still ? -(SECS.indexOf(points) * STEP + off) : START;
+    return { wheelTop: closed ? 206 : 142, faded: closed ? .2 : 1, wheel: this.wheel, needle: this.needle, next: this.next, spin: this.spin, open: !closed, closed, stopped, angle: `rotate(${angle}deg)`, slices: SLICES, pegs: PEGS, miss: wedge(30, 330, R), missTurn: `rotate(${-off})`,
+      legend: [1, 2, 3].map((n) => ({ points: n, fill: LOOK[n].fill, fish: LOOK[n].fish, text: LOOK[n].text, size: LOOK[n].mini, seen: stopped && n !== points ? .28 : 1, look: stopped && n === points ? 'h2odai-hit' : '' })),
       left, turns: Array.from({ length: PER_DAY }, (_, i) => i < left ? { h: 22, color: '#1F2B57' } : { h: 4, color: '#B4AC9E' }),
       points: total.toLocaleString('en-US'), total, first: me.first, place: p.place, gained, ranking: to('H2-3-Ranking', { me: now, tab: 'point' }), home: to('H2-1-Home', { me: now }), nextTo: to('H2-51-OdaiTry', { me: now, points, rest: 1800 }),
-      spinLook: off2 ? 'h2-main h2-off' : 'h2-main', homeLook: busy ? 'h2-push h2-off' : 'h2-push', motif: p.motif ?? 'trout' };
+      spinLook: busy ? 'h2-main h2-off' : 'h2-main', homeLook: busy ? 'h2-push h2-off' : closed ? 'h2-main' : 'h2-push', motif: p.motif ?? 'trout' };
   }
 }
 </script>

@@ -23,11 +23,6 @@
   <dc-import name="H2-Ground" motif="{{ motif }}" on="water" hint-size="0px,0px"></dc-import>
 
   <button type="button" onClick="{{ quit }}" class="h2-push" style="position: absolute; left: 16px; top: 60px; width: 104px; height: 56px; gap: 4px; font-size: 19px; font-weight: 900"><dc-import name="H2-Icon" kind="close" size="{{ 20 }}" hint-size="20px,20px"></dc-import>やめる</button>
-  <div style="position: absolute; right: 16px; top: 58px; height: 60px; display: flex; align-items: center; gap: 9px">
-    <div style="text-align: right; line-height: 1.3; white-space: nowrap"><div style="font-size: 15px; color: #47595A">相手</div><div style="font-size: 18px; font-weight: 900">{{ foe.label }}</div></div>
-    <dc-import name="H2-Face" who="{{ foe.who }}" tone="{{ foe.tone }}" size="{{ 54 }}" hint-size="54px,54px"></dc-import>
-  </div>
-
   <!-- 何が起きたか -->
   <div role="status" style="position: absolute; left: 0; right: 0; top: 132px; height: 54px; line-height: 54px; text-align: center; font-size: {{ size }}px; font-weight: 900; letter-spacing: -.01em; white-space: nowrap; color: {{ ink }}">{{ title }}</div>
 
@@ -40,19 +35,20 @@
     <div style="position: absolute; left: 105px; top: 436px"><dc-import name="H2-Face" who="{{ winner.who }}" tone="{{ winner.tone }}" rank="{{ winner.rank }}" badge="left" size="{{ 180 }}" hint-size="180px,180px"></dc-import></div>
     <div style="position: absolute; left: 0; right: 0; top: 604px; display: flex; justify-content: center"><div class="h2-tag" style="padding: 10px 20px 12px; box-shadow: 0 5px 10px rgba(20,40,40,.35); font-weight: 900; font-size: 25px; line-height: 1.25; color: var(--navy); white-space: nowrap; animation: h2claim-stamp .4s cubic-bezier(.2,.9,.3,1.2) .15s both">{{ plate }}</div></div>
   </sc-if>
+  <sc-if value="{{ me }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; left: 0; right: 0; top: 682px; display: flex; justify-content: center; gap: 12px"><span class="h2-dot"></span><span class="h2-dot" style="animation-delay: .16s"></span><span class="h2-dot" style="animation-delay: .32s"></span></div></sc-if>
   <sc-if value="{{ draw }}" hint-placeholder-val="{{ false }}">
     <div style="position: absolute; left: 0; top: 284px; width: 195px; display: flex; flex-direction: column; align-items: center"><dc-import name="H2-Face" who="{{ self.who }}" tone="{{ self.tone }}" rank="{{ self.rank }}" badge="left" size="{{ 158 }}" hint-size="158px,158px"></dc-import><div style="margin-top: 10px; font-weight: 900; font-size: 20px; line-height: 1.35; white-space: nowrap">{{ self.label }}</div></div>
     <div style="position: absolute; right: 0; top: 284px; width: 195px; display: flex; flex-direction: column; align-items: center"><dc-import name="H2-Face" who="{{ foe.who }}" tone="{{ foe.tone }}" rank="{{ foe.rank }}" badge="right" size="{{ 158 }}" hint-size="158px,158px"></dc-import><div style="margin-top: 10px; font-weight: 900; font-size: 20px; line-height: 1.35; white-space: nowrap">{{ foe.label }}</div></div>
-    <div style="position: absolute; left: 0; right: 0; top: 552px; display: flex; justify-content: center"><div class="h2-tag" style="padding: 14px 24px 16px; box-shadow: 0 5px 10px rgba(20,40,40,.35); font-weight: 900; font-size: 23px; line-height: 1.25; color: var(--navy); white-space: nowrap; animation: h2claim-stamp .4s cubic-bezier(.2,.9,.3,1.2) .15s both">カードもレートも変わらない</div></div>
+    <div style="position: absolute; left: 0; right: 0; top: 552px; display: flex; justify-content: center"><div class="h2-tag" style="padding: 14px 24px 16px; box-shadow: 0 5px 10px rgba(20,40,40,.35); font-weight: 900; font-size: 23px; line-height: 1.25; color: var(--navy); white-space: nowrap; animation: h2claim-stamp .4s cubic-bezier(.2,.9,.3,1.2) .15s both">カードもレートも変わりません</div></div>
   </sc-if>
 
-  <!-- 決める。左が戻る、右が OK。待つ人には、OK の所が、藍の「待っている」（H2-Waiting） -->
+  <!-- 決める。左が戻る、右が OK。待つ人は「取り消す」だけで、待っている印は、札の下の点 -->
   <div style="position: absolute; left: 16px; right: 16px; bottom: 38px; height: 68px; display: flex; gap: 12px">
     <sc-if value="{{ them }}" hint-placeholder-val="{{ true }}"><a href="{{ back }}" class="h2-push h2-lock" style="width: 122px; flex: none; font-weight: 900; font-size: 22px">{{ no }}</a><a href="{{ then }}" class="h2-main h2-lock" style="flex: 1; gap: 10px; font-weight: 900; font-size: 30px"><dc-import name="H2-Icon" kind="check" size="{{ 30 }}" weight="{{ 3.4 }}" hint-size="30px,30px"></dc-import>OK</a></sc-if>
-    <sc-if value="{{ me }}" hint-placeholder-val="{{ false }}"><a href="{{ back }}" class="h2-push" style="width: 122px; flex: none; font-weight: 900; font-size: 22px">取り消す</a><div style="padding-top: 4px"><dc-import name="H2-Waiting" width="{{ 224 }}" height="{{ 64 }}" hint-size="224px,64px"></dc-import></div></sc-if>
+    <sc-if value="{{ me }}" hint-placeholder-val="{{ false }}"><a href="{{ back }}" class="h2-push" style="flex: 1; gap: 10px; font-weight: 900; font-size: 24px"><dc-import name="H2-Icon" kind="undo" size="{{ 26 }}" hint-size="26px,26px"></dc-import>取り消す</a></sc-if>
   </div>
   <a ref="{{ exit }}" href="{{ then }}" aria-hidden="true" tabindex="-1" style="display: none"></a>
-  <sc-if value="{{ quitting }}" hint-placeholder-val="{{ false }}"><dc-import name="H2-Ask" title="対戦をやめる？" note="カードもレートも変わらない" yes="対戦をやめる" no="続ける" sc-camel-yes-to="{{ home }}" sc-camel-on-no="{{ stay }}" hint-size="390px,844px"></dc-import></sc-if>
+  <sc-if value="{{ quitting }}" hint-placeholder-val="{{ false }}"><dc-import name="H2-Ask" sc-camel-yes-to="{{ home }}" sc-camel-on-no="{{ stay }}" hint-size="390px,844px"></dc-import></sc-if>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"match":{"editor":null},"kind":{"editor":"enum","options":["race","cast","draw"],"default":"race"},"side":{"editor":"enum","options":["them","me"],"default":"them"},"goal":{"editor":"enum","options":[1,3,5],"default":3},"mine":{"editor":"int","default":2},"theirs":{"editor":"int","default":2},"tied":{"editor":null},"rest":{"editor":null},"go":{"editor":"boolean","default":false},"motif":{"editor":"enum","options":["trout","lure","net","ripple","none"],"default":"trout"},"$preview":{"width":390,"height":844}}'>
@@ -75,9 +71,9 @@ class Component extends DCLogic {
     const end = tied ? { by: 'tie', mine: tied.n, theirs: tied.n, unit: tied.unit, match } : { by: cast ? 'far' : 'quick', of: goal, mine, theirs, rule: cast ? 'cast' : 'race' + goal, match };
     const again = { mine: me ? goal - 1 : mine, theirs: me ? theirs : goal - 1, lock: true, match };
     const level = draw && { rule: 'race1', head: tied.head ?? '同点', mine: String(tied.n), theirs: String(tied.n), unit: tied.unit, of: tied.of };
-    const title = (me ? '' : '相手が ') + (draw ? '引き分けを選んだ' : `先に${goal}${unit}！`);
+    const title = (me ? '' : '相手が ') + (draw ? '引き分けを選びました' : `先に${goal}${unit}！`);
     return { me, them: !me, race: kind === 'race', cast, draw, win: !draw, goal, mine, theirs, exit: this.exit, foe, self: { ...ME, ...match?.me?.card }, winner: me ? { ...ME, ...match?.me?.card } : foe, ink: draw ? 'var(--ink)' : me ? 'var(--deep)' : 'var(--navy)', quit: this.quit, stay: this.stay, quitting: this.state.quitting, home: 'H2-1-Home.dc.html?props=' + encodeURIComponent(JSON.stringify({ me: this.props.match?.me ?? {} })),
-      title, size: title.length > 10 ? 30 : 36, plate: me ? '相手が OK すると勝ち' : 'OK すると相手の勝ち', no: draw ? '続ける' : '違う',
+      title, size: title.length > 12 ? 26 : title.length > 10 ? 30 : 36, plate: me ? '相手が OK すると勝ち' : 'OK すると相手の勝ち', no: draw ? '続ける' : '違う',
       then: draw ? go('H2-24-Draw', { mine: tied.n, by: tied.unit === '本' ? 'quick' : 'count', of: tied.of, match }) : go(me ? 'H2-4-Win' : 'H2-6-Lose', end),
       back: draw ? go('H2-15-Ready', { ...level, draw: true, match }) : cast ? go('H2-35-Cast', again) : go('H2-30-Race', { goal, tied: p.tied, rest: p.rest, ...again }),
       motif: p.motif ?? 'trout' };

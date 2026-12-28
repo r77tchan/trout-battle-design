@@ -24,18 +24,18 @@
 
   <!-- まだ登録されていない：名札の所が、点線だけ。対戦しようとして、相手の新しいカードにかざした人が、自分のカードとして登録してしまわないように、だれのカードかを先に聞く -->
   <sc-if value="{{ asking }}" hint-placeholder-val="{{ true }}">
-    <div style="position: absolute; left: 0; right: 0; top: 112px; text-align: center; font-weight: 900; font-size: 32px; line-height: 1.4">自分のカードとして<br>登録する？</div>
+    <div style="position: absolute; left: 0; right: 0; top: 112px; text-align: center; font-weight: 900; font-size: 32px; line-height: 1.4">自分のカードとして<br>登録しますか？</div>
     <div style="position: absolute; left: 33px; top: 278px"><div class="h2claim-card"><dc-import name="H2-NfcCard" width="{{ 324 }}" hint-size="324px,204px"></dc-import></div></div>
-    <div style="position: absolute; left: 0; right: 0; top: 528px; text-align: center; font-size: 19px; line-height: 1.6">相手のカードなら、相手が登録する。<br>登録できるのは、1人1枚。</div>
+    <div style="position: absolute; left: 0; right: 0; top: 528px; text-align: center; font-size: 19px; line-height: 1.6">相手のカードなら、相手が登録します。<br>登録できるのは、1人1枚です。</div>
     <button type="button" onClick="{{ take }}" class="h2-main h2-lock" style="position: absolute; left: 16px; top: 634px; width: 358px; height: 90px; border-radius: 24px; font-weight: 900; font-size: 29px">登録する</button>
-    <a href="H2-1-Home.dc.html" class="h2-push h2-lock" style="position: absolute; left: 16px; top: 742px; width: 358px; height: 62px; font-weight: 900; font-size: 22px">しない</a>
+    <a href="H2-1-Home.dc.html" class="h2-push h2-lock" style="position: absolute; left: 16px; top: 742px; width: 358px; height: 62px; font-weight: 900; font-size: 22px">登録しない</a>
   </sc-if>
 
   <!-- 登録した：名札が付く。次に起きることを、絵で見せる（相手がかざすと、自分のカードが出る） -->
   <sc-if value="{{ done }}" hint-placeholder-val="{{ false }}">
     <div style="position: absolute; left: 0; right: 0; top: 112px; text-align: center; font-weight: 900; font-size: 32px; line-height: 1.4"><div class="h2claim-title" style="color: var(--deep)">自分のカードを<br>登録した！</div></div>
     <div style="position: absolute; left: 33px; top: 278px"><div style="transform: rotate(-5deg)"><dc-import name="H2-NfcCard" owner="自分" fresh="{{ true }}" width="{{ 324 }}" hint-size="324px,204px"></dc-import></div></div>
-    <div style="position: absolute; left: 0; right: 0; top: 528px; text-align: center; font-size: 19px; line-height: 1.6">相手がスマホをかざすと、対戦できる。<br>負けても、このカードは取られない。</div>
+    <div style="position: absolute; left: 0; right: 0; top: 528px; text-align: center; font-size: 19px; line-height: 1.6">相手がスマホをかざすと、対戦できます。<br>負けても、このカードは取られません。</div>
     <a href="H2-1-Home.dc.html" class="h2-main" style="position: absolute; left: 16px; top: 742px; width: 358px; height: 62px; gap: 10px; font-weight: 900; font-size: 22px"><dc-import name="H2-Icon" kind="home" size="{{ 24 }}" hint-size="24px,24px"></dc-import>ホームへ</a>
   </sc-if>
 </div>

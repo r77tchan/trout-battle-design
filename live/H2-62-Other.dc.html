@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<title>その他（加入の前。H2）</title>
+<title>その他（H2）</title>
 <script src="./parts-H2.js"></script>
 <meta name="robots" content="noindex">
 <script src="./support.js"></script>
@@ -22,24 +22,28 @@ body { margin: 0 }
   <div style="position: absolute; left: 136px; top: 54px; height: 56px; display: flex; align-items: center; font-size: 27px; font-weight: 900; white-space: nowrap">その他</div>
 
   <div style="position: absolute; left: 16px; right: 16px; top: 136px; display: flex; flex-direction: column; gap: 16px">
+    <!-- 加入は、開くだけで見つかる。見つからないのは、別の Google アカウントで払っている人だけなので、入口はここに1つ -->
+    <sc-if value="{{ lost }}" hint-placeholder-val="{{ true }}"><dc-import name="H2-Item" icon="help" label="加入済みなのに遊べないとき" to="{{ restore }}" hint-size="358px,60px"></dc-import></sc-if>
     <dc-import name="H2-Item" icon="lock" label="プライバシーポリシー" hint-size="358px,60px"></dc-import>
     <dc-import name="H2-Item" icon="doc" label="利用規約" hint-size="358px,60px"></dc-import>
     <dc-import name="H2-Item" icon="doc" label="特定商取引法の表記" hint-size="358px,60px"></dc-import>
     <dc-import name="H2-Item" icon="mail" label="問い合わせ" hint-size="358px,60px"></dc-import>
     <dc-import name="H2-Item" icon="trash" label="アカウントの削除" to="{{ remove }}" hint-size="358px,60px"></dc-import>
   </div>
-  <!-- 審査の人の入口。ふつうの人には関係ないので、離して、下に置く。日本語を読まない人にも見つかるように、英語を添える -->
-  <div style="position: absolute; left: 16px; right: 16px; top: 556px"><div class="h2-line" style="height: 2px; margin: 0 4px 22px"></div><dc-import name="H2-Item" icon="key" label="IDでログイン" note="Sign in" to="{{ login }}" hint-size="358px,60px"></dc-import></div>
-  <sc-if value="{{ nobody }}" hint-placeholder-val="{{ false }}"><dc-import name="H2-Toast" text="削除するアカウントがない" hint-size="358px,68px"></dc-import></sc-if>
+  <!-- 審査の人の入口。ふつうの人には関係ないので、離して、下に置く。日本語を読まない人にも見つかるように、英語を添える。設定から来た人は、もう入っているので出さない -->
+  <sc-if value="{{ outside }}" hint-placeholder-val="{{ true }}"><div style="position: absolute; left: 16px; right: 16px; top: {{ loginTop }}px"><div class="h2-line" style="height: 2px; margin: 0 4px 22px"></div><dc-import name="H2-Item" icon="key" label="IDでログイン" note="Sign in" to="{{ login }}" hint-size="358px,60px"></dc-import></div></sc-if>
+  <sc-if value="{{ nobody }}" hint-placeholder-val="{{ false }}"><dc-import name="H2-Toast" text="削除するアカウントがありません" hint-size="358px,68px"></dc-import></sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"join":{"editor":"enum","options":["new","used","back","hold"],"default":"new"},"nobody":{"editor":"boolean","default":false},"motif":{"editor":"enum","options":["trout","lure","net","ripple","none"],"default":"trout"},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"join":{"editor":"enum","options":["new","used","back","hold"],"default":"new"},"settings":{"editor":null},"me":{"editor":null},"nobody":{"editor":"boolean","default":false},"motif":{"editor":"enum","options":["trout","lure","net","ripple","none"],"default":"trout"},"$preview":{"width":390,"height":844}}'>
 // join＝加入の画面の、どの姿から来たか（「戻る」で、同じ姿に戻る）。back＝切れた、hold＝支払いができていない、なら、このスマホにアカウントがある。
 // 支払いができていない間は、加入は止まっているだけで、支払い方法が直ると、また支払いが始まる。だから、削除の画面は、加入中と同じ（plan=on）。nobody＝アカウントがないのに「アカウントの削除」を押したあと
+// settings＝設定から来たとき、設定のどの姿か（H2-64 の plan）。me＝今の自分（H2-1-Home）
 class Component extends DCLogic { renderVals() {
-  const join = this.props.join ?? 'new', has = join === 'back' || join === 'hold', to = (name, props) => name + '.dc.html?props=' + encodeURIComponent(JSON.stringify(props));
-  return { motif: this.props.motif ?? 'trout', nobody: !!this.props.nobody, back: to('H2-0-Join', { state: join }), login: to('H2-63-Login', { join }),
-    remove: has ? to('H2-66-Delete', { plan: join === 'hold' ? 'on' : 'ended', from: 'other', join }) : to('H2-62-Other', { join, nobody: true }) };
+  const { settings, me } = this.props, join = this.props.join ?? 'new', has = join === 'back' || join === 'hold', lost = !settings && join !== 'hold', to = (name, props) => name + '.dc.html?props=' + encodeURIComponent(JSON.stringify(props));
+  return { motif: this.props.motif ?? 'trout', nobody: !!this.props.nobody, outside: !settings, lost, loginTop: lost ? 632 : 556, restore: to('H2-61-Restore', { join }),
+    back: settings ? to('H2-64-Settings', { plan: settings, me }) : to('H2-0-Join', { state: join }), login: to('H2-63-Login', { join }),
+    remove: settings ? to('H2-66-Delete', { plan: settings === 'canceled' ? 'ended' : 'on', settings, me }) : has ? to('H2-66-Delete', { plan: join === 'hold' ? 'on' : 'ended', join }) : to('H2-62-Other', { join, nobody: true }) };
 } }
 </script>
 </body>

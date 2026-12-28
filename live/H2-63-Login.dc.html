@@ -21,16 +21,16 @@ body { margin: 0 }
   <a href="{{ back }}" class="h2-push" style="position: absolute; left: 16px; top: 54px; width: 104px; height: 56px; gap: 3px; font-size: 19px; font-weight: 900"><dc-import name="H2-Icon" kind="back" size="{{ 20 }}" hint-size="20px,20px"></dc-import>戻る</a>
   <div style="position: absolute; left: 136px; top: 54px; height: 56px; display: flex; align-items: center; font-size: 27px; font-weight: 900; white-space: nowrap">IDでログイン</div>
 
-  <div style="position: absolute; left: 20px; right: 20px; top: 132px; font-size: 16px; line-height: 1.5; color: var(--sub)">運営から ID を受け取った人だけが使う。</div>
+  <div style="position: absolute; left: 20px; right: 20px; top: 132px; font-size: 16px; line-height: 1.5; color: var(--sub)">運営から ID を受け取った人だけが使います。</div>
   <label style="position: absolute; left: 16px; right: 16px; top: 172px; display: block; font-size: 17px"><span style="display: block; margin: 0 4px 6px">ID</span><input class="h2-field" type="text" inputmode="text" autocapitalize="none" autocomplete="off" spellcheck="false" value="{{ id }}" onInput="{{ typeId }}" style="width: 358px; height: 60px; font-size: 22px"></label>
   <label style="position: absolute; left: 16px; right: 16px; top: 278px; display: block; font-size: 17px"><span style="display: block; margin: 0 4px 6px">パスワード<span style="margin-left: 8px; font-size: 14px; color: var(--sub)">Password</span></span><input class="h2-field" type="{{ kind }}" autocapitalize="none" autocomplete="off" spellcheck="false" value="{{ pass }}" onInput="{{ typePass }}" style="width: 358px; height: 60px; padding-right: 86px; font-size: 22px"></label>
   <button type="button" onClick="{{ peek }}" aria-pressed="{{ shown }}" style="position: absolute; right: 22px; top: 310px; width: 76px; height: 56px; text-align: center; font-size: 16px; text-decoration: underline; text-underline-offset: 4px">{{ peekWord }}</button>
   <button type="button" onClick="{{ enter }}" class="{{ look }}" style="position: absolute; left: 16px; top: 408px; width: 358px; height: 72px; gap: 12px; font-weight: 900; font-size: 26px">ログイン<span style="font-size: 16px; font-weight: 800">Sign in</span></button>
   <!-- 加入の画面を通らない人にも、名前と写真を入れる前に、規約に同意してもらう -->
-  <div style="position: absolute; left: 0; right: 0; top: 490px; display: flex; align-items: center; justify-content: center; height: 44px; font-size: 14px; white-space: nowrap">ログインすると、<button type="button" style="height: 44px; font-size: 14px; text-decoration: underline; text-underline-offset: 4px">利用規約</button>に同意したことになる</div>
+  <div style="position: absolute; left: 0; right: 0; top: 490px; display: flex; align-items: center; justify-content: center; height: 44px; font-size: 14px; white-space: nowrap">ログインすると、<button type="button" style="height: 44px; font-size: 14px; text-decoration: underline; text-underline-offset: 4px">利用規約</button>に同意したことになります</div>
   <a ref="{{ home }}" href="H2-60-Name.dc.html" tabindex="-1" aria-hidden="true" style="display: none"></a>
   <dc-import name="H2-Keys" hint-size="390px,292px"></dc-import>
-  <sc-if value="{{ wrong }}" hint-placeholder-val="{{ false }}"><dc-import name="H2-Toast" text="ID かパスワードが違う" hint-size="358px,68px"></dc-import></sc-if>
+  <sc-if value="{{ wrong }}" hint-placeholder-val="{{ false }}"><dc-import name="H2-Toast" text="ID かパスワードが違います" hint-size="358px,68px"></dc-import></sc-if>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"filled":{"editor":"boolean","default":false},"wrong":{"editor":"boolean","default":false},"join":{"editor":"enum","options":["new","used","back","hold"],"default":"new"},"motif":{"editor":"enum","options":["trout","lure","net","ripple","none"],"default":"trout"},"$preview":{"width":390,"height":844}}'>

@@ -56,7 +56,7 @@
   </button>
   <dc-import name="H2-Clock" total="{{ total }}" still="{{ still }}" sc-camel-on-pass="{{ pass }}" hint-size="0px,0px"></dc-import>
   <a ref="{{ exit }}" href="{{ then }}" aria-hidden="true" tabindex="-1" style="display: none"></a>
-  <sc-if value="{{ quitting }}" hint-placeholder-val="{{ false }}"><dc-import name="H2-Ask" title="対戦をやめる？" note="カードもレートも変わらない" yes="対戦をやめる" no="続ける" sc-camel-yes-to="{{ home }}" sc-camel-on-no="{{ stay }}" hint-size="390px,844px"></dc-import></sc-if>
+  <sc-if value="{{ quitting }}" hint-placeholder-val="{{ false }}"><dc-import name="H2-Ask" sc-camel-yes-to="{{ home }}" sc-camel-on-no="{{ stay }}" hint-size="390px,844px"></dc-import></sc-if>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"match":{"editor":null},"half":{"editor":"enum","options":["前半","後半"],"default":"前半"},"count":{"editor":"int","default":3},"rest":{"editor":null},"fresh":{"editor":"boolean","default":false},"still":{"editor":"boolean","default":false},"motif":{"editor":"enum","options":["trout","lure","net","ripple","none"],"default":"trout"},"$preview":{"width":390,"height":844}}'>

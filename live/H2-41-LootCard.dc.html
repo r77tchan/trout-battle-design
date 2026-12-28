@@ -41,7 +41,7 @@
 
   <!-- 戻る日。太い線が、残りの日 -->
   <div style="position: absolute; left: 47px; width: 296px; top: 586px">
-    <div class="h2-row" style="justify-content: center; font-size: 19px; font-weight: 900">あと<span class="h2-num" style="margin: 0 3px 0 6px; font-size: 44px; color: {{ c.color }}">{{ c.days }}</span>日で戻る</div>
+    <div class="h2-row" style="justify-content: center; font-size: 19px; font-weight: 900">あと<span class="h2-num" style="margin: 0 3px 0 6px; font-size: 44px; color: {{ c.color }}">{{ c.days }}</span>日で 持ち主に戻ります</div>
     <div style="position: relative; height: 12px; margin-top: 12px"><div class="h2-past" style="position: absolute; left: 0; right: 0; top: 1px; height: 10px"></div><div style="position: absolute; left: 0; top: 1px; width: {{ c.share }}%; height: 10px; border-radius: 5px; background: {{ c.color }}"></div></div>
   </div>
 
@@ -84,7 +84,7 @@ class Component extends DCLogic {
     const p = this.props, me = this.me(), all = this.all(), at = Math.min(this.state.at ?? p.at ?? 0, all.length - 1), one = all[at], g = one.game, go = (name, more) => name + '.dc.html?props=' + encodeURIComponent(JSON.stringify({ me, ...more })), here = { ...(p.only && { only: p.only }) };
     const [rule, win, lose, gain, from] = g ? [RULE[g.rule], g.mine, g.theirs, g.gain, g.label] : FOUGHT[me.rank ?? 'B'][one.no] ?? SOME[one.no % SOME.length], day = new Date(2026, 11, 25 - (30 - one.days) + (from && !g ? 3 : 0));
     const known = one.who === 'blank' || one.label ? { who: 'blank', label: one.label, tone: one.tone, rate: { S: 10400, A: 6900, B: 3900, C: 1800, D: 420 }[one.rank] } : { who: one.who };
-    return { shown: [0, 1].map((k) => ({ on: this.state.turn % 2 === k })), c: { ...one, share: one.days / 30 * 100, color: one.days <= 3 ? '#A8141F' : '#1F2B57', date: `${day.getMonth() + 1}月${day.getDate()}日`, foe: from ?? one.name, rule: win === lose ? rule + ' 早掛け' : rule, win, lose, gain: gain.toLocaleString('en-US'), unit: rule === '飛距離' ? '勝' : rule.startsWith('早掛け') ? '本' : '匹', fish: rule !== '飛距離' },
+    return { shown: [0, 1].map((k) => ({ on: this.state.turn % 2 === k })), c: { ...one, share: one.days / 30 * 100, color: one.days <= 3 ? '#A8141F' : '#1F2B57', date: `${day.getMonth() + 1}月${day.getDate()}日`, foe: from ?? one.name, rule: win === lose && !rule.startsWith('早掛け') ? rule.replace('ハーフ', '') + ' 早掛け' : rule, win, lose, gain: gain.toLocaleString('en-US'), unit: rule === '飛距離' ? '勝' : rule.startsWith('早掛け') ? '本' : '匹', fish: rule !== '飛距離' },
       side: this.state.way * 120, lean: this.state.way * 5, flipped: !!p.flipped && !this.state.turn, at: at + 1, total: all.length, several: all.length > 1, next: this.next, prev: this.prev, sew: p.sew, motif: p.motif ?? 'trout',
       back: go('H2-40-Loot', here), person: go('H2-11-Opponent', { ...known, card: 'have', by: 'look', back: go('H2-41-LootCard', { ...here, at }) }) };
   }

@@ -59,11 +59,11 @@
   <dc-import name="H2-Clock" total="{{ total }}" every="{{ every }}" paused="{{ quitting }}" still="{{ still }}" sc-camel-on-pass="{{ pass }}" sc-camel-on-rival="{{ rival }}" hint-size="0px,0px"></dc-import>
   <sc-if value="{{ told }}" hint-placeholder-val="{{ false }}"><dc-import name="H2-Toast" whose="{{ foe.label }}" text="{{ told }}" hint-size="358px,68px"></dc-import></sc-if>
   <a ref="{{ exit }}" href="{{ then }}" aria-hidden="true" tabindex="-1" style="display: none"></a>
-  <sc-if value="{{ quitting }}" hint-placeholder-val="{{ false }}"><dc-import name="H2-Ask" title="対戦をやめる？" note="カードもレートも変わらない" yes="対戦をやめる" no="続ける" sc-camel-yes-to="{{ home }}" sc-camel-on-no="{{ stay }}" hint-size="390px,844px"></dc-import></sc-if>
+  <sc-if value="{{ quitting }}" hint-placeholder-val="{{ false }}"><dc-import name="H2-Ask" sc-camel-yes-to="{{ home }}" sc-camel-on-no="{{ stay }}" hint-size="390px,844px"></dc-import></sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"match":{"editor":null},"goal":{"editor":"enum","options":[1,3,5],"default":3},"mine":{"editor":"int","default":1},"theirs":{"editor":"int","default":2},"rest":{"editor":null},"tied":{"editor":null},"still":{"editor":"boolean","default":false},"fresh":{"editor":"boolean","default":false},"lock":{"editor":"boolean","default":false},"told":{"editor":"enum","options":["","が「違う」を押した","が取り消した"],"default":""},"motif":{"editor":"enum","options":["trout","lure","net","ripple","none"],"default":"trout"},"$preview":{"width":390,"height":844}}'>
-// 時間は 1本＝5分、3本＝10分、5本＝15分。fresh＝始まったところ（0本と0本、時間は満ちている）。rest＝残りの秒。lock＝確かめから戻った時。told＝戻ったわけの、軽い知らせ（相手がしたこと）
+<script type="text/x-dc" data-dc-script data-props='{"match":{"editor":null},"goal":{"editor":"enum","options":[1,3,5],"default":3},"mine":{"editor":"int","default":1},"theirs":{"editor":"int","default":2},"rest":{"editor":null},"tied":{"editor":null},"still":{"editor":"boolean","default":false},"fresh":{"editor":"boolean","default":false},"lock":{"editor":"boolean","default":false},"told":{"editor":"enum","options":["","が「違う」を押しました","が取り消しました"],"default":""},"motif":{"editor":"enum","options":["trout","lure","net","ripple","none"],"default":"trout"},"$preview":{"width":390,"height":844}}'>
+// 時間は 1本＝5分、3本＝10分、5本＝15分。0:00 になったら、待たずに、2人の数を確かめる画面へ（直前の1本は、そこで足せる）。fresh＝始まったところ（0本と0本、時間は満ちている）。rest＝残りの秒。lock＝確かめから戻った時。told＝戻ったわけの、軽い知らせ（相手がしたこと）
 // tied＝同点のあとの早掛け（もとの数 n と、単位 unit・of）。時計を進めるのと、見本の相手が釣るのは H2-Clock。still で止める
 // match＝相手とルール（H2-7-Battle と同じ）。相手の画面で見せた数を、そのまま結果まで持って回る
 const MATCH = { who: 'hunter', label: 'ニジマスハンター', rank: 'A' };
@@ -97,8 +97,7 @@ class Component extends DCLogic {
     const p = this.props, goal = this.goal(), mine = this.mine(), theirs = this.theirs(), rest = this.state.rest ?? this.start(), tied = p.tied, total = TOTAL[goal], match = p.match;
     const then = mine >= goal ? go('H2-31-Claim', { goal, theirs, side: 'me', tied, rest, go: true, match })
       : theirs >= goal ? go('H2-31-Claim', { goal, mine, side: 'them', tied, rest, match })
-      : goal > 1 ? go('H2-22-Agree', { by: 'quick', of: goal, mine, theirs, match })
-      : go('H2-15-Ready', tied ? { rule: 'race1', head: '同点', mine: String(tied.n), theirs: String(tied.n), unit: tied.unit, of: tied.of, draw: true, lock: true, match } : { rule: 'race1', head: '時間切れ', mine: '0', theirs: '0', unit: '本', of: 1, draw: true, lock: true, match });
+      : go('H2-22-Agree', { by: 'quick', of: goal, mine, theirs, tied, match });
     return { told: p.told ?? '', foe: { ...MATCH, ...match }, total, every: EVERY[goal], runs: p.still ? undefined : 'on', still: !!p.still, pass: this.pass, rival: this.rival, quit: this.quit, stay: this.stay, quitting: this.state.quitting, home: 'H2-1-Home.dc.html?props=' + encodeURIComponent(JSON.stringify({ me: this.props.match?.me ?? {} })),
       goal, mine, theirs, then, row: goal > 1 ? 'flex-start' : 'center', exit: this.exit, hold: p.lock ? 'h2race-lock' : '', holdSlab: p.lock ? 'h2race-lock-slab' : '', some: goal > 1, lessLook: mine > 0 ? 'h2-push' : 'h2-push h2-off', more: this.more, less: this.less, thread: rest === 0 ? 'none' : rest <= 60 ? '#C8202E' : '#1F2B57', clock: Math.floor(rest / 60) + ':' + String(rest % 60).padStart(2, '0'), left: Math.round(rest / total * 1000), motif: p.motif ?? 'trout' };
   }
