@@ -38,7 +38,7 @@ body { margin: 0 }
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"plan":{"editor":"enum","options":["trial","paid","canceled"],"default":"trial"},"price":{"editor":"string","default":"380"},"me":{"editor":null},"motif":{"editor":"enum","options":["trout","lure","net","ripple","none"],"default":"trout"},"$preview":{"width":390,"height":844}}'>
-// plan：trial＝無料の1か月、paid＝加入中、canceled＝解約した（期間の終わりまで遊べる）
+// plan：trial＝無料の1か月、paid＝加入中、canceled＝解約した（次の更新日まで遊べる）
 const PLAN = {
   trial: { status: '無料期間中', mark: 'check', tone: 'var(--deep)', what: '最初の支払い', month: 1, day: 25, until: '', how: '自動更新', priced: true, act: '解約・支払い方法' },
   paid: { status: '加入中', mark: 'check', tone: 'var(--deep)', what: '次の支払い', month: 2, day: 25, until: '', how: '自動更新', priced: true, act: '解約・支払い方法' },

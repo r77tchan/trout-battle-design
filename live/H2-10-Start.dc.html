@@ -70,10 +70,10 @@
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"near":{"editor":"enum","options":["list","many","loading","empty","ask","denied","approx","lost"],"default":"list"},"nfc":{"editor":"enum","options":["on","off","none"],"default":"on"},"holds":{"editor":"boolean","default":false},"note":{"editor":"string","default":""},"without":{"editor":null},"sew":{"editor":"enum","options":["none","card","all"]},"me":{"editor":null},"motif":{"editor":"enum","options":["trout","lure","net","ripple","none"],"default":"trout"},"$preview":{"width":390,"height":844}}'>
-// near：list＝いる、many＝多い（流れる）、loading＝探している、empty＝0人、ask＝はじめて（位置情報の許可の前）、denied＝断っている、approx＝おおよその位置だけ、lost＝現在地が取れない（探し始めて15秒。裏では探し続け、取れたら一覧に変わる）。nfc：on／off（オフ）／none（ない端末）。holds＝自分のカードを持っている人が近くにいる。note＝軽い知らせ（「が断った」など）。without＝いま、ブロックした人（一覧から抜ける）。me＝今の自分（H2-1-Home）
+// near：list＝いる、many＝多い（流れる）、loading＝探している、empty＝0人、ask＝はじめて（位置情報の許可の前）、denied＝断っている、approx＝おおよその位置だけ、lost＝探し始めて15秒たっても、現在地が取れていない（探している表示のまま、下に一言足す。取れたら一覧に変わる）。nfc：on／off（オフ）／none（ない端末）。holds＝自分のカードを持っている人が近くにいる。note＝軽い知らせ（「が断った」など）。without＝いま、ブロックした人（一覧から抜ける）。me＝今の自分（H2-1-Home）
 const PEOPLE = [['hunter', 'ニジマスハンター', 'A', '6,010'], ['asa', '朝イチ一番', 'A', '7,410'], ['nushi', '池のヌシ', 'B', '5,160'], ['blank', 'トラウト太郎', 'D', '0', 1], ['take', 'ミノーのタケ', 'S', '12,840'], ['yui', 'トラウト女子ゆい', 'A', '6,630'], ['ren', 'はじめてのレン', 'D', '120']];
-const HINT = '相手も「対戦する」を押すと、ここに出ます';   // はじめての人も、許可を済ませた人も、これで出る。だれもいないときと、一覧の終わりに出す（ほかの人がいても、隣の人がいないことがある）
-const EMPTY = { loading: { now: '探しています' }, empty: { say: HINT }, ask: { say: '近くの人を見つけるために、正確な位置情報を\nアプリを開いている間、送ります。\n近くの人に、自分の名前と写真が出ます。', fix: '近くの人を探す', icon: 'pin' }, denied: { now: '位置情報がオフです', fix: '位置情報をオンにする', icon: 'gear' }, lost: { now: '現在地を取得できません', say: '空の見える場所だと、取得しやすくなります。' }, approx: { now: '正確な位置情報がオフです', fix: '設定を開く', icon: 'gear' } };
+const HINT = '相手も「対戦する」を押すと表示されます';   // はじめての人も、許可を済ませた人も、これで出る。だれもいないときと、一覧の終わりに出す（ほかの人がいても、隣の人がいないことがある）
+const EMPTY = { loading: { now: '探しています' }, empty: { say: HINT }, ask: { say: '近くの人を見つけるために、正確な位置情報を\nアプリを開いている間だけ送信します。\n名前と写真が、近くの人に表示されます。', fix: '近くの人を探す', icon: 'pin' }, denied: { now: '位置情報がオフです', fix: '位置情報をオンにする', icon: 'gear' }, lost: { now: '探しています', say: '現在地の取得に時間がかかっています。\n屋内や車内の場合は、外でお試しください。' }, approx: { now: '正確な位置情報がオフです', fix: '設定を開く', icon: 'gear' } };
 class Component extends DCLogic {
   state = { near: null, nfc: null };
   onNfc = () => this.setState({ nfc: 'on' });   // 見本：設定でオンにして、戻って来たことにする
@@ -81,7 +81,7 @@ class Component extends DCLogic {
   componentWillUnmount() { clearTimeout(this.wait); }
   renderVals() {
     const p = this.props, me = p.me ?? {}, near = this.state.near ?? p.near ?? 'list', nfc = this.state.nfc ?? p.nfc ?? 'on', found = near === 'list' || near === 'many', more = EMPTY[near] ?? {}, headTop = nfc === 'none' ? 120 : 384, listTop = headTop + 44, first = near === 'ask';
-    return { tap: nfc === 'on', off: nfc === 'off', headTop, listTop, listRoom: 734 - listTop, found, nobody: !found && !first, seeking: near === 'loading', zero: near === 'empty', now: more.now ?? '', hint: HINT, onNfc: this.onNfc, say: more.say ?? '', sayTop: first ? listTop + 14 : listTop + 92, fix: more.fix ?? '', fixIcon: more.icon ?? 'gear', fixTop: first ? listTop + 106 : listTop + 90, onFix: this.seek,
+    return { tap: nfc === 'on', off: nfc === 'off', headTop, listTop, listRoom: 734 - listTop, found, nobody: !found && !first, seeking: near === 'loading' || near === 'lost', zero: near === 'empty', now: more.now ?? '', hint: HINT, onNfc: this.onNfc, say: more.say ?? '', sayTop: first ? listTop + 14 : listTop + 92, fix: more.fix ?? '', fixIcon: more.icon ?? 'gear', fixTop: first ? listTop + 106 : listTop + 90, onFix: this.seek,
       people: PEOPLE.slice(0, near === 'many' ? 7 : 3).filter(([who]) => who !== p.without).map(([who, name, rank, rate, tone], i) => { const holds = me.holder ? me.holder.who === who : !!p.holds && i === 0; return { who, name, rank, tone: tone ?? 0, rate: holds ? '' : rate, holds, to: 'H2-11-Opponent.dc.html?props=' + encodeURIComponent(JSON.stringify({ me, by: 'near', who, holds, ...(who === 'blank' && { label: name, tone, rate: Number(rate.replace(',', '')) }) })) }; }).sort((a, b) => b.holds - a.holds),
       note: p.note ?? '', noteWho: p.note ? 'ニジマスハンター' : '', sew: p.sew, motif: p.motif ?? 'trout', home: 'H2-1-Home.dc.html?props=' + encodeURIComponent(JSON.stringify({ me })) };
   }

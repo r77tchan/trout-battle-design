@@ -41,10 +41,11 @@
   <a href="{{ home }}" class="h2-push" style="position: absolute; left: 16px; top: 746px; width: 358px; height: 60px; gap: 10px; font-weight: 900; font-size: 22px"><dc-import name="H2-Icon" kind="home" size="{{ 24 }}" hint-size="24px,24px"></dc-import>ホームへ</a>
   <a ref="{{ over }}" href="{{ timeup }}" tabindex="-1" aria-hidden="true" style="display: none"></a>
 
-  <sc-if value="{{ asking }}" hint-placeholder-val="{{ false }}"><dc-import name="H2-Ask" title="お題をあきらめますか？" note="使った1回は、戻りません。" yes="あきらめる" sc-camel-yes-icon="flag" sc-camel-yes-to="{{ quit }}" no="続ける" sc-camel-on-no="{{ stay }}" hint-size="390px,844px"></dc-import></sc-if>
+  <sc-if value="{{ asking }}" hint-placeholder-val="{{ false }}"><dc-import name="H2-Ask" title="お題をあきらめますか？" note="{{ rests }}" yes="あきらめる" sc-camel-yes-icon="flag" sc-camel-yes-to="{{ quit }}" no="続ける" sc-camel-on-no="{{ stay }}" hint-size="390px,844px"></dc-import></sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"points":{"editor":"enum","options":["1","2","3"],"default":"3"},"odai":{"editor":"string","default":""},"limit":{"editor":"int","default":30},"rest":{"editor":"int","default":1450},"asking":{"editor":"boolean","default":false},"still":{"editor":"boolean","default":false},"me":{"editor":null},"motif":{"editor":"enum","options":["trout","lure","net","ripple","none"],"default":"trout"},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"points":{"editor":"enum","options":["1","2","3"],"default":"3"},"odai":{"editor":"string","default":""},"limit":{"editor":"int","default":30},"rest":{"editor":"int","default":1450},"asking":{"editor":"boolean","default":false},"left":{"editor":"int","default":6},"still":{"editor":"boolean","default":false},"me":{"editor":null},"motif":{"editor":"enum","options":["trout","lure","net","ripple","none"],"default":"trout"},"$preview":{"width":390,"height":844}}'>
+// asking＝あきらめるかを聞いている箱。left＝今日の残りの回数（今のお題の分は、もう引いてある）。箱には、これを出す
 // 時計は、見本では開いた時から実際に減る（still で止める）。0:00 になったら、すぐ時間切れの画面へ（押す時間も、制限時間のうち）。odai が空なら、点に合う見本のお題を出す。改行は、言葉の途中で折れない所に、お題のデータが持つ。me＝今の自分（H2-1-Home）。ホームへ戻っても、挑戦は続く。出たお題と残りの秒を me.odai に入れて渡し、戻って来たら、そこから続ける。終わったら消す
 const PIECE = { 1: { odai: 'スプーンで1匹', fill: '#F0E4CE', hem: 'rgba(31,43,87,.4)', text: '#1D1B18', mark: '#8F8674', size: 26 }, 2: { odai: 'クランクで2匹', fill: '#1F2B57', hem: 'rgba(247,240,226,.5)', text: '#FFFFFF', mark: '#1F2B57', size: 38 }, 3: { odai: 'スプーンで3匹', fill: '#C8202E', hem: '#F0C566', text: '#FFFFFF', mark: '#C8202E', size: 50 } };
 const to = (name, props) => name + '.dc.html?props=' + encodeURIComponent(JSON.stringify(props));
@@ -58,9 +59,9 @@ class Component extends DCLogic {
   ask = () => this.setState({ asking: true });
   stay = () => this.setState({ asking: false });
   renderVals() {
-    const p = this.props, me = p.me ?? {}, on = me.odai ?? {}, points = Number(on.points ?? p.points ?? 3), piece = PIECE[points] ?? PIECE[3], odai = on.text || p.odai || piece.odai, limit = on.limit ?? p.limit ?? 30, left = this.left(), lines = odai.split('\n'), long = Math.max(...lines.map((l) => l.length)), over = { ...me, left: me.left ?? 6, odai: undefined }, carry = { me: over, points, odai };
+    const p = this.props, me = p.me ?? {}, on = me.odai ?? {}, points = Number(on.points ?? p.points ?? 3), piece = PIECE[points] ?? PIECE[3], odai = on.text || p.odai || piece.odai, limit = on.limit ?? p.limit ?? 30, left = this.left(), lines = odai.split('\n'), long = Math.max(...lines.map((l) => l.length)), over = { ...me, left: me.left ?? p.left ?? 6, odai: undefined }, carry = { me: over, points, odai };
     return { ...piece, points, odai, font: Math.min(lines.length > 2 ? 34 : 42, Math.floor(318 / long)), clock: Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0'), rest: Math.round(left / (limit * 60) * 1000), thread: !left ? 'none' : left <= 60 ? '#C8202E' : '#1F2B57',
-      over: this.over, ask: this.ask, stay: this.stay, asking: this.state.asking ?? !!p.asking, clear: to('H2-52-OdaiClear', carry), timeup: to('H2-53-OdaiTimeUp', carry), quit: to('H2-50-Odai', { me: over }), home: to('H2-1-Home', { me: { ...over, odai: { points, text: odai, limit, rest: left } } }), motif: p.motif ?? 'trout' };
+      over: this.over, rests: over.left > 0 ? `今日は、あと${over.left}回できます。` : '今日のお題は、これで終わりです。', ask: this.ask, stay: this.stay, asking: this.state.asking ?? !!p.asking, clear: to('H2-52-OdaiClear', carry), timeup: to('H2-53-OdaiTimeUp', carry), quit: to('H2-50-Odai', { me: over }), home: to('H2-1-Home', { me: { ...over, odai: { points, text: odai, limit, rest: left } } }), motif: p.motif ?? 'trout' };
   }
 }
 </script>

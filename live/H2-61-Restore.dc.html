@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<title>加入の確認（H2）</title>
+<title>定期購入が見つからないとき（H2）</title>
 <script src="./parts-H2.js"></script>
 <meta name="robots" content="noindex">
 <script src="./support.js"></script>
@@ -20,16 +20,15 @@
 <div class="h2">
   <dc-import name="H2-Ground" motif="{{ motif }}" hint-size="0px,0px"></dc-import>
   <a href="{{ back }}" class="h2-push" style="position: absolute; left: 16px; top: 54px; width: 104px; height: 56px; gap: 3px; font-size: 19px; font-weight: 900"><dc-import name="H2-Icon" kind="back" size="{{ 20 }}" hint-size="20px,20px"></dc-import>戻る</a>
-  <div style="position: absolute; left: 136px; top: 54px; height: 56px; display: flex; align-items: center; font-size: 27px; font-weight: 900; white-space: nowrap">加入の確認</div>
 
-  <!-- 加入が見つからない。別の Google アカウントで払っている人もいるので、「加入していない」とは言わない -->
+  <!-- 定期購入が見つからない。別の Google アカウントで払っている人もいるので、「加入していない」とは言わない -->
     <div class="h2restore-in">
-      <div style="position: absolute; left: 0; right: 0; top: 164px; text-align: center; font-weight: 900; font-size: 28px; line-height: 1.35">加入が見つかりません</div>
-      <div style="position: absolute; left: 20px; right: 16px; top: 246px"><span style="display: flex; align-items: center; gap: 12px; font-size: 18px; line-height: 1.45"><span class="h2-num" style="width: 34px; height: 34px; flex: none; border-radius: 50%; background: var(--navy); color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 19px">1</span><span>加入したときの Google アカウントに<br>切り替えてください</span></span></div>
-      <button type="button" class="h2-push" style="position: absolute; left: 16px; top: 316px; width: 358px; height: 64px; gap: 10px; font-weight: 900; font-size: 20px">Google Play を開く<dc-import name="H2-Icon" kind="out" size="{{ 22 }}" weight="{{ 2.2 }}" hint-size="22px,22px"></dc-import></button>
-      <div style="position: absolute; left: 20px; right: 16px; top: 432px"><span style="display: flex; align-items: center; gap: 12px; font-size: 18px; line-height: 1.45"><span class="h2-num" style="width: 34px; height: 34px; flex: none; border-radius: 50%; background: var(--navy); color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 19px">2</span><span>アプリに戻って、確認してください</span></span></div>
-      <a href="H2-1-Home.dc.html" class="h2-main" style="position: absolute; left: 16px; top: 484px; width: 358px; height: 72px; gap: 12px; font-weight: 900; font-size: 24px"><dc-import name="H2-Icon" kind="flip" size="{{ 26 }}" hint-size="26px,26px"></dc-import>もう一度確認する</a>
-      <div style="position: absolute; left: 0; right: 0; top: 592px; display: flex; justify-content: center"><button type="button" style="padding: 0 16px; font-size: 16px; line-height: 48px; text-decoration: underline; text-underline-offset: 4px">問い合わせ</button></div>
+      <div style="position: absolute; left: 0; right: 0; top: 142px; text-align: center; font-weight: 900; font-size: 28px; line-height: 1.35">定期購入が見つかりません</div>
+      <div style="position: absolute; left: 20px; right: 16px; top: 224px"><span style="display: flex; align-items: center; gap: 12px; font-size: 18px; line-height: 1.45"><span class="h2-num" style="width: 34px; height: 34px; flex: none; border-radius: 50%; background: var(--navy); color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 19px">1</span><span>購入に使用した Google アカウントに<br>切り替えてください</span></span></div>
+      <button type="button" class="h2-push" style="position: absolute; left: 16px; top: 294px; width: 358px; height: 64px; gap: 10px; font-weight: 900; font-size: 20px">Google Play を開く<dc-import name="H2-Icon" kind="out" size="{{ 22 }}" weight="{{ 2.2 }}" hint-size="22px,22px"></dc-import></button>
+      <div style="position: absolute; left: 20px; right: 16px; top: 410px"><span style="display: flex; align-items: center; gap: 12px; font-size: 18px; line-height: 1.45"><span class="h2-num" style="width: 34px; height: 34px; flex: none; border-radius: 50%; background: var(--navy); color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 19px">2</span><span>アプリに戻って、確認してください</span></span></div>
+      <a href="H2-1-Home.dc.html" class="h2-main" style="position: absolute; left: 16px; top: 462px; width: 358px; height: 72px; gap: 12px; font-weight: 900; font-size: 24px"><dc-import name="H2-Icon" kind="flip" size="{{ 26 }}" hint-size="26px,26px"></dc-import>もう一度確認する</a>
+      <div style="position: absolute; left: 0; right: 0; top: 570px; display: flex; justify-content: center"><button type="button" style="padding: 0 16px; font-size: 16px; line-height: 48px; text-decoration: underline; text-underline-offset: 4px">問い合わせ</button></div>
     </div>
 </div>
 </x-dc>
